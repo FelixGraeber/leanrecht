@@ -1,0 +1,25 @@
+# Eigenständiges Crate (eigener Workspace): verifizierter Fristenkern als Rust-Spiegel von
+# lean/LeanRecht/Fristen. Keine Abhängigkeiten, damit es unverändert nach WASM/JS geht.
+[package]
+name = "leanrecht-fristen"
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+rust-version = "1.88"
+description = "Fristberechnung nach §§ 187–193 BGB, § 108 AO, § 222 ZPO, § 31 VwVfG mit Feiertagen aller 16 Länder (Rust-Spiegel des Lean-4-Kerns)"
+publish = false
+
+[workspace]
+
+[lib]
+name = "leanrecht_fristen"
+path = "src/lib.rs"
+
+[[bin]]
+name = "fristen-verify"
+path = "src/bin/fristen-verify.rs"
+
+[dependencies]
+
+[profile.release]
+debug = "line-tables-only"

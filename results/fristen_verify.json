@@ -1,0 +1,4376 @@
+{
+  "schema": "leanrecht.fristen_verify/1",
+  "werkzeug": "fristen-verify 0.1.0",
+  "ok": true,
+  "fehler": [],
+  "quellen": [
+    {
+      "gesetz": "BGB",
+      "jurabk": "BGB",
+      "datei": "xml/bgb/BJNR001950896.xml",
+      "sha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "bytes": 2526165,
+      "builddate": "20261202215508",
+      "stand": [
+        {
+          "typ": "Neuf",
+          "text": "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;"
+        },
+        {
+          "typ": "Stand",
+          "text": "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+        }
+      ],
+      "anker_ok": true,
+      "anker": [
+        {
+          "norm": "§ 186",
+          "absatz": null,
+          "zitat": "gelten die Auslegungsvorschriften der §§ 187 bis 193",
+          "vorhanden": true,
+          "lean": "Anfrage (Rechtsgebiet.BGB)",
+          "ok": true,
+          "befund": "wörtlich in § 186"
+        },
+        {
+          "norm": "§ 187",
+          "absatz": "(1)",
+          "zitat": "so wird bei der Berechnung der Frist der Tag nicht mitgerechnet, in welchen das Ereignis oder der Zeitpunkt fällt",
+          "vorhanden": true,
+          "lean": "FristArt.ereignisfrist, tagesfristEnde",
+          "ok": true,
+          "befund": "wörtlich in § 187 Abs. 1"
+        },
+        {
+          "norm": "§ 187",
+          "absatz": "(2)",
+          "zitat": "Ist der Beginn eines Tages der für den Anfang einer Frist maßgebende Zeitpunkt, so wird dieser Tag bei der Berechnung der Frist mitgerechnet.",
+          "vorhanden": true,
+          "lean": "FristArt.beginnfrist, tagesfristEnde",
+          "ok": true,
+          "befund": "wörtlich in § 187 Abs. 2"
+        },
+        {
+          "norm": "§ 188",
+          "absatz": "(1)",
+          "zitat": "Eine nach Tagen bestimmte Frist endigt mit dem Ablauf des letzten Tages der Frist.",
+          "vorhanden": true,
+          "lean": "tagesfristEnde",
+          "ok": true,
+          "befund": "wörtlich in § 188 Abs. 1"
+        },
+        {
+          "norm": "§ 188",
+          "absatz": "(2)",
+          "zitat": "welcher durch seine Benennung oder seine Zahl dem Tage entspricht, in den das Ereignis oder der Zeitpunkt fällt",
+          "vorhanden": true,
+          "lean": "monatsfristEnde .ereignisfrist, rohesFristende (.wochen)",
+          "ok": true,
+          "befund": "wörtlich in § 188 Abs. 2"
+        },
+        {
+          "norm": "§ 188",
+          "absatz": "(2)",
+          "zitat": "welcher dem Tage vorhergeht, der durch seine Benennung oder seine Zahl dem Anfangstag der Frist entspricht",
+          "vorhanden": true,
+          "lean": "monatsfristEnde .beginnfrist",
+          "ok": true,
+          "befund": "wörtlich in § 188 Abs. 2"
+        },
+        {
+          "norm": "§ 188",
+          "absatz": "(3)",
+          "zitat": "Fehlt bei einer nach Monaten bestimmten Frist in dem letzten Monat der für ihren Ablauf maßgebende Tag, so endigt die Frist mit dem Ablauf des letzten Tages dieses Monats.",
+          "vorhanden": true,
+          "lean": "monatsfristEnde (Kappung auf tageImMonat)",
+          "ok": true,
+          "befund": "wörtlich in § 188 Abs. 3"
+        },
+        {
+          "norm": "§ 189",
+          "absatz": "(1)",
+          "zitat": "Unter einem halben Jahr wird eine Frist von sechs Monaten, unter einem Vierteljahr eine Frist von drei Monaten, unter einem halben Monat eine Frist von 15 Tagen verstanden.",
+          "vorhanden": true,
+          "lean": "Dauer.halbesJahr, Dauer.vierteljahr, Dauer.halberMonat",
+          "ok": true,
+          "befund": "wörtlich in § 189 Abs. 1"
+        },
+        {
+          "norm": "§ 189",
+          "absatz": "(2)",
+          "zitat": "so sind die 15 Tage zuletzt zu zählen",
+          "vorhanden": true,
+          "lean": "nicht modelliert (außerhalb des Kerns, dokumentiert)",
+          "ok": true,
+          "befund": "wörtlich in § 189 Abs. 2"
+        },
+        {
+          "norm": "§ 190",
+          "absatz": null,
+          "zitat": "Im Falle der Verlängerung einer Frist wird die neue Frist von dem Ablauf der vorigen Frist an berechnet.",
+          "vorhanden": true,
+          "lean": "nicht modelliert (außerhalb des Kerns, dokumentiert)",
+          "ok": true,
+          "befund": "wörtlich in § 190"
+        },
+        {
+          "norm": "§ 191",
+          "absatz": null,
+          "zitat": "so wird der Monat zu 30, das Jahr zu 365 Tagen gerechnet",
+          "vorhanden": true,
+          "lean": "nicht modelliert (außerhalb des Kerns, dokumentiert)",
+          "ok": true,
+          "befund": "wörtlich in § 191"
+        },
+        {
+          "norm": "§ 192",
+          "absatz": null,
+          "zitat": "unter Ende des Monats der letzte Tag des Monats verstanden",
+          "vorhanden": true,
+          "lean": "nicht modelliert (außerhalb des Kerns, dokumentiert)",
+          "ok": true,
+          "befund": "wörtlich in § 192"
+        },
+        {
+          "norm": "§ 193",
+          "absatz": null,
+          "zitat": "eine Willenserklärung abzugeben oder eine Leistung zu bewirken",
+          "vorhanden": true,
+          "lean": "Anfrage.erklaerungOderLeistung, werktagsregelGilt .BGB",
+          "ok": true,
+          "befund": "wörtlich in § 193"
+        },
+        {
+          "norm": "§ 193",
+          "absatz": null,
+          "zitat": "auf einen Sonntag, einen am Erklärungs- oder Leistungsort staatlich anerkannten allgemeinen Feiertag oder einen Sonnabend",
+          "vorhanden": true,
+          "lean": "Ort, istFeiertag, istWochenende",
+          "ok": true,
+          "befund": "wörtlich in § 193"
+        },
+        {
+          "norm": "§ 193",
+          "absatz": null,
+          "zitat": "so tritt an die Stelle eines solchen Tages der nächste Werktag",
+          "vorhanden": true,
+          "lean": "naechsterWerktag, fristende",
+          "ok": true,
+          "befund": "wörtlich in § 193"
+        }
+      ],
+      "normen": [
+        {
+          "enbez": "§ 186",
+          "titel": "Geltungsbereich",
+          "builddate": "20261202215509",
+          "absaetze": [
+            "Für die in Gesetzen, gerichtlichen Verfügungen und Rechtsgeschäften enthaltenen Frist- und Terminsbestimmungen gelten die Auslegungsvorschriften der §§ 187 bis 193."
+          ]
+        },
+        {
+          "enbez": "§ 187",
+          "titel": "Fristbeginn",
+          "builddate": "20261202215509",
+          "absaetze": [
+            "(1) Ist für den Anfang einer Frist ein Ereignis oder ein in den Lauf eines Tages fallender Zeitpunkt maßgebend, so wird bei der Berechnung der Frist der Tag nicht mitgerechnet, in welchen das Ereignis oder der Zeitpunkt fällt.",
+            "(2) Ist der Beginn eines Tages der für den Anfang einer Frist maßgebende Zeitpunkt, so wird dieser Tag bei der Berechnung der Frist mitgerechnet. Das Gleiche gilt von dem Tage der Geburt bei der Berechnung des Lebensalters."
+          ]
+        },
+        {
+          "enbez": "§ 188",
+          "titel": "Fristende",
+          "builddate": "20261202215509",
+          "absaetze": [
+            "(1) Eine nach Tagen bestimmte Frist endigt mit dem Ablauf des letzten Tages der Frist.",
+            "(2) Eine Frist, die nach Wochen, nach Monaten oder nach einem mehrere Monate umfassenden Zeitraum - Jahr, halbes Jahr, Vierteljahr - bestimmt ist, endigt im Falle des § 187 Abs. 1 mit dem Ablauf desjenigen Tages der letzten Woche oder des letzten Monats, welcher durch seine Benennung oder seine Zahl dem Tage entspricht, in den das Ereignis oder der Zeitpunkt fällt, im Falle des § 187 Abs. 2 mit dem Ablauf desjenigen Tages der letzten Woche oder des letzten Monats, welcher dem Tage vorhergeht, der durch seine Benennung oder seine Zahl dem Anfangstag der Frist entspricht.",
+            "(3) Fehlt bei einer nach Monaten bestimmten Frist in dem letzten Monat der für ihren Ablauf maßgebende Tag, so endigt die Frist mit dem Ablauf des letzten Tages dieses Monats."
+          ]
+        },
+        {
+          "enbez": "§ 189",
+          "titel": "Berechnung einzelner Fristen",
+          "builddate": "20261202215509",
+          "absaetze": [
+            "(1) Unter einem halben Jahr wird eine Frist von sechs Monaten, unter einem Vierteljahr eine Frist von drei Monaten, unter einem halben Monat eine Frist von 15 Tagen verstanden.",
+            "(2) Ist eine Frist auf einen oder mehrere ganze Monate und einen halben Monat gestellt, so sind die 15 Tage zuletzt zu zählen."
+          ]
+        },
+        {
+          "enbez": "§ 190",
+          "titel": "Fristverlängerung",
+          "builddate": "20261202215509",
+          "absaetze": [
+            "Im Falle der Verlängerung einer Frist wird die neue Frist von dem Ablauf der vorigen Frist an berechnet."
+          ]
+        },
+        {
+          "enbez": "§ 191",
+          "titel": "Berechnung von Zeiträumen",
+          "builddate": "20261202215509",
+          "absaetze": [
+            "Ist ein Zeitraum nach Monaten oder nach Jahren in dem Sinne bestimmt, dass er nicht zusammenhängend zu verlaufen braucht, so wird der Monat zu 30, das Jahr zu 365 Tagen gerechnet."
+          ]
+        },
+        {
+          "enbez": "§ 192",
+          "titel": "Anfang, Mitte, Ende des Monats",
+          "builddate": "20261202215509",
+          "absaetze": [
+            "Unter Anfang des Monats wird der erste, unter Mitte des Monats der 15., unter Ende des Monats der letzte Tag des Monats verstanden."
+          ]
+        },
+        {
+          "enbez": "§ 193",
+          "titel": "Sonn- und Feiertag; Sonnabend",
+          "builddate": "20261202215509",
+          "absaetze": [
+            "Ist an einem bestimmten Tage oder innerhalb einer Frist eine Willenserklärung abzugeben oder eine Leistung zu bewirken und fällt der bestimmte Tag oder der letzte Tag der Frist auf einen Sonntag, einen am Erklärungs- oder Leistungsort staatlich anerkannten allgemeinen Feiertag oder einen Sonnabend, so tritt an die Stelle eines solchen Tages der nächste Werktag."
+          ]
+        }
+      ]
+    },
+    {
+      "gesetz": "AO",
+      "jurabk": "AO 1977",
+      "datei": "xml/ao_1977/BJNR006130976.xml",
+      "sha256": "01215acde0a41fa75fe49924f03ef2d69f217f69e699f48668562076d0c8c597",
+      "bytes": 1064577,
+      "builddate": "20261123220005",
+      "stand": [
+        {
+          "typ": "Neuf",
+          "text": "Neugefasst durch Bek. v. 23.1.2025 I Nr. 24;"
+        },
+        {
+          "typ": "Stand",
+          "text": "zuletzt geändert durch Art. 6 G v. 22.10.2026 I Nr. 320"
+        }
+      ],
+      "anker_ok": true,
+      "anker": [
+        {
+          "norm": "§ 108",
+          "absatz": "(1)",
+          "zitat": "gelten die §§ 187 bis 193 des Bürgerlichen Gesetzbuchs entsprechend",
+          "vorhanden": true,
+          "lean": "rohesFristende (Rechtsgebiet.AO)",
+          "ok": true,
+          "befund": "wörtlich in § 108 Abs. 1"
+        },
+        {
+          "norm": "§ 108",
+          "absatz": "(2)",
+          "zitat": "beginnt mit dem Tag, der auf die Bekanntgabe der Frist folgt",
+          "vorhanden": true,
+          "lean": "FristArt.ereignisfrist (Behördenfrist)",
+          "ok": true,
+          "befund": "wörtlich in § 108 Abs. 2"
+        },
+        {
+          "norm": "§ 108",
+          "absatz": "(3)",
+          "zitat": "Fällt das Ende einer Frist auf einen Sonntag, einen gesetzlichen Feiertag oder einen Sonnabend, so endet die Frist mit dem Ablauf des nächstfolgenden Werktags.",
+          "vorhanden": true,
+          "lean": "werktagsregelGilt .AO, ao_108_abs3_unbedingt",
+          "ok": true,
+          "befund": "wörtlich in § 108 Abs. 3"
+        },
+        {
+          "norm": "§ 108",
+          "absatz": null,
+          "zitat": "unter Hinweis auf",
+          "vorhanden": false,
+          "lean": "§ 108 Abs. 3 AO kennt keinen Satz 2; Anfrage.hinweisAufBestimmtenTag wirkt nur im VwVfG",
+          "ok": true,
+          "befund": "„unter Hinweis auf“ fehlt in § 108 (wie erwartet)"
+        },
+        {
+          "norm": "§ 108",
+          "absatz": "(4)",
+          "zitat": "so endet dieser Zeitraum auch dann mit dem Ablauf seines letzten Tages",
+          "vorhanden": true,
+          "lean": "Anfrage.behoerdlicherLeistungszeitraum",
+          "ok": true,
+          "befund": "wörtlich in § 108 Abs. 4"
+        },
+        {
+          "norm": "§ 108",
+          "absatz": "(5)",
+          "zitat": "Der von einer Behörde gesetzte Termin ist auch dann einzuhalten",
+          "vorhanden": true,
+          "lean": "nicht modelliert (außerhalb des Kerns, dokumentiert)",
+          "ok": true,
+          "befund": "wörtlich in § 108 Abs. 5"
+        },
+        {
+          "norm": "§ 122",
+          "absatz": "(2)",
+          "zitat": "am vierten Tage nach der Aufgabe zur Post",
+          "vorhanden": true,
+          "lean": "bekanntgabeTageAO, bekanntgabeAO",
+          "ok": true,
+          "befund": "wörtlich in § 122 Abs. 2"
+        },
+        {
+          "norm": "§ 355",
+          "absatz": "(1)",
+          "zitat": "innerhalb eines Monats nach Bekanntgabe des Verwaltungsakts einzulegen",
+          "vorhanden": true,
+          "lean": "einspruchsfrist, Faelle.einspruchAO",
+          "ok": true,
+          "befund": "wörtlich in § 355 Abs. 1"
+        }
+      ],
+      "normen": [
+        {
+          "enbez": "§ 108",
+          "titel": "Fristen und Termine",
+          "builddate": "20261123220005",
+          "absaetze": [
+            "(1) Für die Berechnung von Fristen und für die Bestimmung von Terminen gelten die §§ 187 bis 193 des Bürgerlichen Gesetzbuchs entsprechend, soweit nicht durch die Absätze 2 bis 5 etwas anderes bestimmt ist.",
+            "(2) Der Lauf einer Frist, die von einer Behörde gesetzt wird, beginnt mit dem Tag, der auf die Bekanntgabe der Frist folgt, außer wenn der betroffenen Person etwas anderes mitgeteilt wird.",
+            "(3) Fällt das Ende einer Frist auf einen Sonntag, einen gesetzlichen Feiertag oder einen Sonnabend, so endet die Frist mit dem Ablauf des nächstfolgenden Werktags.",
+            "(4) Hat eine Behörde Leistungen nur für einen bestimmten Zeitraum zu erbringen, so endet dieser Zeitraum auch dann mit dem Ablauf seines letzten Tages, wenn dieser auf einen Sonntag, einen gesetzlichen Feiertag oder einen Sonnabend fällt.",
+            "(5) Der von einer Behörde gesetzte Termin ist auch dann einzuhalten, wenn er auf einen Sonntag, gesetzlichen Feiertag oder Sonnabend fällt.",
+            "(6) Ist eine Frist nach Stunden bestimmt, so werden Sonntage, gesetzliche Feiertage oder Sonnabende mitgerechnet."
+          ]
+        },
+        {
+          "enbez": "§ 122",
+          "titel": "Bekanntgabe des Verwaltungsakts",
+          "builddate": "20261123220005",
+          "absaetze": [
+            "(1) Ein Verwaltungsakt ist demjenigen Beteiligten bekannt zu geben, für den er bestimmt ist oder der von ihm betroffen wird. § 34 Absatz 2 ist entsprechend anzuwenden. Der Verwaltungsakt kann auch gegenüber einem Bevollmächtigten bekannt gegeben werden. Er soll dem Bevollmächtigten bekannt gegeben werden, wenn der Finanzbehörde eine schriftliche oder eine nach amtlich vorgeschriebenem Datensatz elektronisch übermittelte Empfangsvollmacht vorliegt, solange dem Bevollmächtigten nicht eine Zurückweisung nach § 80 Absatz 7 bekannt gegeben worden ist.",
+            "(2) Ein schriftlicher Verwaltungsakt, der durch die Post übermittelt wird, gilt als bekannt gegeben 1. bei einer Übermittlung im Inland am vierten Tage nach der Aufgabe zur Post, 2. bei einer Übermittlung im Ausland einen Monat nach der Aufgabe zur Post, außer wenn er nicht oder zu einem späteren Zeitpunkt zugegangen ist; im Zweifel hat die Behörde den Zugang des Verwaltungsakts und den Zeitpunkt des Zugangs nachzuweisen.",
+            "(2a) Ein elektronisch übermittelter Verwaltungsakt gilt am vierten Tage nach der Absendung als bekannt gegeben, außer wenn er nicht oder zu einem späteren Zeitpunkt zugegangen ist; im Zweifel hat die Behörde den Zugang des Verwaltungsakts und den Zeitpunkt des Zugangs nachzuweisen.",
+            "(3) Ein Verwaltungsakt darf öffentlich bekannt gegeben werden, wenn dies durch Rechtsvorschrift zugelassen ist. Eine Allgemeinverfügung darf auch dann öffentlich bekannt gegeben werden, wenn eine Bekanntgabe an die Beteiligten untunlich ist.",
+            "(4) Die öffentliche Bekanntgabe eines Verwaltungsakts wird dadurch bewirkt, dass sein verfügender Teil ortsüblich bekannt gemacht wird. In der ortsüblichen Bekanntmachung ist anzugeben, wo der Verwaltungsakt und seine Begründung eingesehen werden können. Der Verwaltungsakt gilt zwei Wochen nach dem Tag der ortsüblichen Bekanntmachung als bekannt gegeben. In einer Allgemeinverfügung kann ein hiervon abweichender Tag, jedoch frühestens der auf die Bekanntmachung folgende Tag bestimmt werden.",
+            "(5) Ein Verwaltungsakt wird zugestellt, wenn dies gesetzlich vorgeschrieben ist oder behördlich angeordnet wird. Die Zustellung richtet sich vorbehaltlich der Sätze 3 und 4 nach den Vorschriften des Verwaltungszustellungsgesetzes. Für die Zustellung an einen Bevollmächtigten gilt abweichend von § 7 Absatz 1 Satz 2 des Verwaltungszustellungsgesetzes Absatz 1 Satz 4 entsprechend. Erfolgt die öffentliche Zustellung durch Bekanntmachung einer Benachrichtigung auf der Internetseite oder in einem elektronischen Portal der Finanzbehörden, können die Anordnung und die Dokumentation nach § 10 Absatz 1 Satz 2 und Absatz 2 Satz 5 des Verwaltungszustellungsgesetzes elektronisch erfolgen.",
+            "(6) Die Bekanntgabe eines Verwaltungsakts an einen Beteiligten zugleich mit Wirkung für und gegen andere Beteiligte ist zulässig, soweit die Beteiligten einverstanden sind; diese Beteiligten können nachträglich eine Abschrift des Verwaltungsakts verlangen.",
+            "(7) Betreffen Verwaltungsakte 1. Ehegatten oder Lebenspartner oder 2. Ehegatten mit ihren Kindern, Lebenspartner mit ihren Kindern oder Alleinstehende mit ihren Kindern, so reicht es für die Bekanntgabe an alle Beteiligten aus, wenn ihnen eine Ausfertigung unter ihrer gemeinsamen Anschrift übermittelt wird. Betreffen Verwaltungsakte Ehegatten oder Lebenspartner mit gemeinsamer Anschrift, so reicht es für die Bekanntgabe durch Bereitstellung zum Datenabruf nach § 122a an alle Beteiligten aus, wenn einem der Beteiligten eine Ausfertigung zum Datenabruf nach § 122a bereitgestellt wird und dieser Beteiligte nach § 122a Absatz 1 Satz 3 informiert wurde, sofern nicht einer der Beteiligten einen Antrag nach § 122a Absatz 2 gestellt hat. Die Verwaltungsakte sind den Beteiligten einzeln bekannt zu geben, soweit sie dies beantragt haben oder soweit der Finanzbehörde bekannt ist, dass zwischen ihnen ernstliche Meinungsverschiedenheiten bestehen."
+          ]
+        },
+        {
+          "enbez": "§ 355",
+          "titel": "Einspruchsfrist",
+          "builddate": "20261123220005",
+          "absaetze": [
+            "(1) Der Einspruch nach § 347 Absatz 1 Satz 1 ist innerhalb eines Monats nach Bekanntgabe des Verwaltungsakts einzulegen. Ein Einspruch gegen eine Steueranmeldung ist innerhalb eines Monats nach Eingang der Steueranmeldung bei der Finanzbehörde, in den Fällen des § 168 Satz 2 innerhalb eines Monats nach Bekanntwerden der Zustimmung, einzulegen.",
+            "(2) Der Einspruch nach § 347 Absatz 1 Satz 2 ist unbefristet."
+          ]
+        }
+      ]
+    },
+    {
+      "gesetz": "ZPO",
+      "jurabk": "ZPO",
+      "datei": "xml/zpo/BJNR005330950.xml",
+      "sha256": "184037a036715ca1c3c6640e82852f5fb81b69ff7bc92813ad0eeb57de8c435d",
+      "bytes": 1281692,
+      "builddate": "20261130215505",
+      "stand": [
+        {
+          "typ": "Neuf",
+          "text": "Neugefasst durch Bek. v. 5.12.2005 I 3202; 2006 I 431; 2007 I 1781;"
+        },
+        {
+          "typ": "Stand",
+          "text": "zuletzt geändert durch Art. 3 G v. 20.5.2026 I Nr. 152"
+        },
+        {
+          "typ": "Sonst",
+          "text": "Mittelbare Änderung durch Art. 154a Nr. 3 Buchst. a G v. 20.11.2019 I 1626 ist nicht ausführbar, da das geänderte G v. 21.6.2019 I 846 zum Zeitpunkt des Inkrafttretens des mittelbaren Änderungsgesetzes bereits zum 1.11.2019 in Kraft getreten war"
+        }
+      ],
+      "anker_ok": true,
+      "anker": [
+        {
+          "norm": "§ 222",
+          "absatz": "(1)",
+          "zitat": "Für die Berechnung der Fristen gelten die Vorschriften des Bürgerlichen Gesetzbuchs.",
+          "vorhanden": true,
+          "lean": "rohesFristende (Rechtsgebiet.ZPO)",
+          "ok": true,
+          "befund": "wörtlich in § 222 Abs. 1"
+        },
+        {
+          "norm": "§ 222",
+          "absatz": "(2)",
+          "zitat": "Fällt das Ende einer Frist auf einen Sonntag, einen allgemeinen Feiertag oder einen Sonnabend, so endet die Frist mit Ablauf des nächsten Werktages.",
+          "vorhanden": true,
+          "lean": "werktagsregelGilt .ZPO, zpo_222_abs2_unbedingt",
+          "ok": true,
+          "befund": "wörtlich in § 222 Abs. 2"
+        },
+        {
+          "norm": "§ 222",
+          "absatz": null,
+          "zitat": "Willenserklärung",
+          "vorhanden": false,
+          "lean": "keine Beschränkung wie § 193 BGB: zpo_222_abs2_unbedingt",
+          "ok": true,
+          "befund": "„Willenserklärung“ fehlt in § 222 (wie erwartet)"
+        }
+      ],
+      "normen": [
+        {
+          "enbez": "§ 222",
+          "titel": "Fristberechnung",
+          "builddate": "20261130215506",
+          "absaetze": [
+            "(1) Für die Berechnung der Fristen gelten die Vorschriften des Bürgerlichen Gesetzbuchs.",
+            "(2) Fällt das Ende einer Frist auf einen Sonntag, einen allgemeinen Feiertag oder einen Sonnabend, so endet die Frist mit Ablauf des nächsten Werktages.",
+            "(3) Bei der Berechnung einer Frist, die nach Stunden bestimmt ist, werden Sonntage, allgemeine Feiertage und Sonnabende nicht mitgerechnet."
+          ]
+        }
+      ]
+    },
+    {
+      "gesetz": "VwVfG",
+      "jurabk": "VwVfG",
+      "datei": "xml/vwvfg/BJNR012530976.xml",
+      "sha256": "312cfa3f96f6be9af207a875bc0495140f696fadb0615e5076beef5ae5617a9e",
+      "bytes": 217885,
+      "builddate": "20261204215512",
+      "stand": [
+        {
+          "typ": "Neuf",
+          "text": "Neugefasst durch Bek. v. 23.1.2003 I 102;"
+        },
+        {
+          "typ": "Stand",
+          "text": "zuletzt geändert durch Art. 2 G v. 15.7.2024 I Nr. 236"
+        },
+        {
+          "typ": "Hinweis",
+          "text": "Änderung durch Art. 1 G v. 3.7.2026 I Nr. 199 textlich nachgewiesen, dokumentarisch noch nicht abschließend bearbeitet"
+        },
+        {
+          "typ": "Hinweis",
+          "text": "Änderung durch Art. 15 Abs. 2 G v. 3.7.2026 I Nr. 199 textlich nachgewiesen, dokumentarisch noch nicht abschließend bearbeitet"
+        },
+        {
+          "typ": "Hinweis",
+          "text": "Änderung durch Art. 11 G v. 22.7.2026 I Nr. 224 textlich nachgewiesen, dokumentarisch noch nicht abschließend bearbeitet"
+        },
+        {
+          "typ": "Sonst",
+          "text": "Mittelbare Änderung durch Art. 154a Nr. 3 Buchst. a G v. 20.11.2019 I 1626 ist nicht ausführbar, da das geänderte G v. 21.6.2019 I 846 zum Zeitpunkt des Inkrafttretens des mittelbaren Änderungsgesetzes bereits zum 1.11.2019 in Kraft getreten war"
+        }
+      ],
+      "anker_ok": true,
+      "anker": [
+        {
+          "norm": "§ 31",
+          "absatz": "(1)",
+          "zitat": "gelten die §§ 187 bis 193 des Bürgerlichen Gesetzbuchs entsprechend",
+          "vorhanden": true,
+          "lean": "rohesFristende (Rechtsgebiet.VwVfG)",
+          "ok": true,
+          "befund": "wörtlich in § 31 Abs. 1"
+        },
+        {
+          "norm": "§ 31",
+          "absatz": "(3)",
+          "zitat": "Fällt das Ende einer Frist auf einen Sonntag, einen gesetzlichen Feiertag oder einen Sonnabend, so endet die Frist mit dem Ablauf des nächstfolgenden Werktags.",
+          "vorhanden": true,
+          "lean": "werktagsregelGilt .VwVfG",
+          "ok": true,
+          "befund": "wörtlich in § 31 Abs. 3"
+        },
+        {
+          "norm": "§ 31",
+          "absatz": "(3)",
+          "zitat": "Dies gilt nicht, wenn dem Betroffenen unter Hinweis auf diese Vorschrift ein bestimmter Tag als Ende der Frist mitgeteilt worden ist.",
+          "vorhanden": true,
+          "lean": "Anfrage.hinweisAufBestimmtenTag, vwvfg_31_abs3_satz2",
+          "ok": true,
+          "befund": "wörtlich in § 31 Abs. 3"
+        },
+        {
+          "norm": "§ 31",
+          "absatz": "(4)",
+          "zitat": "so endet dieser Zeitraum auch dann mit dem Ablauf seines letzten Tages",
+          "vorhanden": true,
+          "lean": "Anfrage.behoerdlicherLeistungszeitraum, leistungszeitraum_ohne_verschiebung",
+          "ok": true,
+          "befund": "wörtlich in § 31 Abs. 4"
+        },
+        {
+          "norm": "§ 31",
+          "absatz": "(7)",
+          "zitat": "Fristen, die von einer Behörde gesetzt sind, können verlängert werden.",
+          "vorhanden": true,
+          "lean": "nicht modelliert (außerhalb des Kerns, dokumentiert)",
+          "ok": true,
+          "befund": "wörtlich in § 31 Abs. 7"
+        }
+      ],
+      "normen": [
+        {
+          "enbez": "§ 31",
+          "titel": "Fristen und Termine",
+          "builddate": "20261204215512",
+          "absaetze": [
+            "(1) Für die Berechnung von Fristen und für die Bestimmung von Terminen gelten die §§ 187 bis 193 des Bürgerlichen Gesetzbuchs entsprechend, soweit nicht durch die Absätze 2 bis 5 etwas anderes bestimmt ist.",
+            "(2) Der Lauf einer Frist, die von einer Behörde gesetzt wird, beginnt mit dem Tag, der auf die Bekanntgabe der Frist folgt, außer wenn dem Betroffenen etwas anderes mitgeteilt wird.",
+            "(3) Fällt das Ende einer Frist auf einen Sonntag, einen gesetzlichen Feiertag oder einen Sonnabend, so endet die Frist mit dem Ablauf des nächstfolgenden Werktags. Dies gilt nicht, wenn dem Betroffenen unter Hinweis auf diese Vorschrift ein bestimmter Tag als Ende der Frist mitgeteilt worden ist.",
+            "(4) Hat eine Behörde Leistungen nur für einen bestimmten Zeitraum zu erbringen, so endet dieser Zeitraum auch dann mit dem Ablauf seines letzten Tages, wenn dieser auf einen Sonntag, einen gesetzlichen Feiertag oder einen Sonnabend fällt.",
+            "(5) Der von einer Behörde gesetzte Termin ist auch dann einzuhalten, wenn er auf einen Sonntag, gesetzlichen Feiertag oder Sonnabend fällt.",
+            "(6) Ist eine Frist nach Stunden bestimmt, so werden Sonntage, gesetzliche Feiertage oder Sonnabende mitgerechnet.",
+            "(7) Fristen, die von einer Behörde gesetzt sind, können verlängert werden. Sind solche Fristen bereits abgelaufen, so können sie rückwirkend verlängert werden, insbesondere wenn es unbillig wäre, die durch den Fristablauf eingetretenen Rechtsfolgen bestehen zu lassen. Die Behörde kann die Verlängerung der Frist nach § 36 mit einer Nebenbestimmung verbinden."
+          ]
+        }
+      ]
+    }
+  ],
+  "lean": {
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "module": [
+      {
+        "datei": "LeanRecht/Fristen/Kalender.lean",
+        "saetze": 28
+      },
+      {
+        "datei": "LeanRecht/Fristen/Feiertage.lean",
+        "saetze": 20
+      },
+      {
+        "datei": "LeanRecht/Fristen/Bgb187.lean",
+        "saetze": 27
+      },
+      {
+        "datei": "LeanRecht/Fristen/Differential.lean",
+        "saetze": 2
+      },
+      {
+        "datei": "LeanRecht/Fristen/Faelle.lean",
+        "saetze": 92
+      },
+      {
+        "datei": "LeanRecht/Fristen.lean",
+        "saetze": 0
+      }
+    ],
+    "anzahl_saetze": 169,
+    "verbotene_konstrukte": [],
+    "achsenpruefung": "LeanRecht/Fristen.lean: #pruefe_fristen_achsen bricht die Elaboration ab, sobald ein Satz unter LeanRecht.Fristen eine Achse außer propext, Classical.choice, Quot.sound nutzt",
+    "faelle_lean_aktuell": true,
+    "saetze": [
+      "LeanRecht.Fristen.Kalender: schaltjahr_beispiele",
+      "LeanRecht.Fristen.Kalender: tageImMonat_beispiele",
+      "LeanRecht.Fristen.Kalender: tageszahl_beispiele",
+      "LeanRecht.Fristen.Kalender: wochentag_beispiele",
+      "LeanRecht.Fristen.Kalender: ostersonntag_2024_bis_2030",
+      "LeanRecht.Fristen.Kalender: ostersonntag_grenzfaelle",
+      "LeanRecht.Fristen.Kalender: basis_schritt",
+      "LeanRecht.Fristen.Kalender: basis_mono",
+      "LeanRecht.Fristen.Kalender: basis_eindeutig",
+      "LeanRecht.Fristen.Kalender: schaltjahr_iff",
+      "LeanRecht.Fristen.Kalender: jahreslaenge",
+      "LeanRecht.Fristen.Kalender: schaetzung",
+      "LeanRecht.Fristen.Kalender: maerzjahr_spec",
+      "LeanRecht.Fristen.Kalender: zuTagen_vonTagen",
+      "LeanRecht.Fristen.Kalender: maerzjahr_von",
+      "LeanRecht.Fristen.Kalender: vonTagen_basis",
+      "LeanRecht.Fristen.Kalender: vonTagen_zuTagen",
+      "LeanRecht.Fristen.Kalender: zuTagen_injektiv",
+      "LeanRecht.Fristen.Kalender: osterH_lt",
+      "LeanRecht.Fristen.Kalender: osterL_lt",
+      "LeanRecht.Fristen.Kalender: osterM_fakt",
+      "LeanRecht.Fristen.Kalender: osterVersatz_le",
+      "LeanRecht.Fristen.Kalender: osterTage_eq",
+      "LeanRecht.Fristen.Kalender: oster_kern",
+      "LeanRecht.Fristen.Kalender: osterTage_wochentagNr",
+      "LeanRecht.Fristen.Kalender: ostersonntag_ist_sonntag",
+      "LeanRecht.Fristen.Kalender: ostersonntag_gueltig",
+      "LeanRecht.Fristen.Kalender: ostersonntag_zuTagen",
+      "LeanRecht.Fristen.Feiertage: feiertage_2026_bayern",
+      "LeanRecht.Fristen.Feiertage: feiertage_2026_berlin",
+      "LeanRecht.Fristen.Feiertage: feiertage_2026_sachsen",
+      "LeanRecht.Fristen.Feiertage: anzahl_feiertage_2026",
+      "LeanRecht.Fristen.Feiertage: kommunale_feiertage_2026",
+      "LeanRecht.Fristen.Feiertage: feiertage_zeitlich",
+      "LeanRecht.Fristen.Feiertage: osterTage_ge",
+      "LeanRecht.Fristen.Feiertage: bewegliche_feiertage_wochentage",
+      "LeanRecht.Fristen.Feiertage: bussUndBettag_eigenschaften",
+      "LeanRecht.Fristen.Feiertage: bussUndBettag_mittwoch",
+      "LeanRecht.Fristen.Feiertage: lage_fest",
+      "LeanRecht.Fristen.Feiertage: lage_ostern",
+      "LeanRecht.Fristen.Feiertage: lage_bussUndBettag",
+      "LeanRecht.Fristen.Feiertage: regel_lage",
+      "LeanRecht.Fristen.Feiertage: feiertag_lage_regel",
+      "LeanRecht.Fristen.Feiertage: feiertag_lage",
+      "LeanRecht.Fristen.Feiertage: keine_dreierkette",
+      "LeanRecht.Fristen.Feiertage: feiertag_wenn_kein_werktag",
+      "LeanRecht.Fristen.Feiertage: dienstag_bis_donnerstag",
+      "LeanRecht.Fristen.Feiertage: werktag_binnen_neun_tagen",
+      "LeanRecht.Fristen.Bgb187: suche_schranken",
+      "LeanRecht.Fristen.Bgb187: suche_minimal",
+      "LeanRecht.Fristen.Bgb187: suche_treffer",
+      "LeanRecht.Fristen.Bgb187: naechsterWerktag_ist_werktag",
+      "LeanRecht.Fristen.Bgb187: naechsterWerktag_schranken",
+      "LeanRecht.Fristen.Bgb187: naechsterWerktag_minimal",
+      "LeanRecht.Fristen.Bgb187: naechsterWerktag_fix",
+      "LeanRecht.Fristen.Bgb187: fristende_nie_wochenende_oder_feiertag",
+      "LeanRecht.Fristen.Bgb187: fristende_naechster_werktag",
+      "LeanRecht.Fristen.Bgb187: fristende_ohne_werktagsregel",
+      "LeanRecht.Fristen.Bgb187: ereignis_vs_beginn_unterschied",
+      "LeanRecht.Fristen.Bgb187: ereignis_gleich_beginn_folgetag",
+      "LeanRecht.Fristen.Bgb187: rechtsgebiete_paritaet",
+      "LeanRecht.Fristen.Bgb187: bgb_193_tatbestand",
+      "LeanRecht.Fristen.Bgb187: ao_108_abs3_unbedingt",
+      "LeanRecht.Fristen.Bgb187: zpo_222_abs2_unbedingt",
+      "LeanRecht.Fristen.Bgb187: vwvfg_31_abs3_satz2",
+      "LeanRecht.Fristen.Bgb187: leistungszeitraum_ohne_verschiebung",
+      "LeanRecht.Fristen.Bgb187: bekanntgabe_ist_werktag",
+      "LeanRecht.Fristen.Bgb187: monatsende_kappung_2026_und_2024",
+      "LeanRecht.Fristen.Bgb187: ereignis_31jan_gleich_beginn_1feb_2026",
+      "LeanRecht.Fristen.Bgb187: monatsfrist_ereignis_beginn_asymmetrie",
+      "LeanRecht.Fristen.Bgb187: jahresfrist_schalttag",
+      "LeanRecht.Fristen.Bgb187: karfreitag_vier_tage_2026",
+      "LeanRecht.Fristen.Bgb187: weihnachten_und_neujahr",
+      "LeanRecht.Fristen.Bgb187: bundesland_divergenz_beweis",
+      "LeanRecht.Fristen.Bgb187: kommunale_divergenz_bayern",
+      "LeanRecht.Fristen.Differential: kalenderPruefsumme_kernel",
+      "LeanRecht.Fristen.Differential: osterPruefsumme_kernel",
+      "LeanRecht.Fristen.Faelle: fall_A01",
+      "LeanRecht.Fristen.Faelle: fall_A02",
+      "LeanRecht.Fristen.Faelle: fall_A03",
+      "LeanRecht.Fristen.Faelle: fall_A04",
+      "LeanRecht.Fristen.Faelle: fall_A05",
+      "LeanRecht.Fristen.Faelle: fall_A06",
+      "LeanRecht.Fristen.Faelle: fall_A07",
+      "LeanRecht.Fristen.Faelle: fall_A08",
+      "LeanRecht.Fristen.Faelle: fall_A09",
+      "LeanRecht.Fristen.Faelle: fall_A10",
+      "LeanRecht.Fristen.Faelle: fall_A11",
+      "LeanRecht.Fristen.Faelle: fall_B01",
+      "LeanRecht.Fristen.Faelle: fall_B02",
+      "LeanRecht.Fristen.Faelle: fall_B03",
+      "LeanRecht.Fristen.Faelle: fall_B04",
+      "LeanRecht.Fristen.Faelle: fall_B05",
+      "LeanRecht.Fristen.Faelle: fall_B06",
+      "LeanRecht.Fristen.Faelle: fall_B07",
+      "LeanRecht.Fristen.Faelle: fall_B08",
+      "LeanRecht.Fristen.Faelle: fall_C01",
+      "LeanRecht.Fristen.Faelle: fall_C02",
+      "LeanRecht.Fristen.Faelle: fall_C03",
+      "LeanRecht.Fristen.Faelle: fall_C04",
+      "LeanRecht.Fristen.Faelle: fall_C05",
+      "LeanRecht.Fristen.Faelle: fall_C06",
+      "LeanRecht.Fristen.Faelle: fall_C07",
+      "LeanRecht.Fristen.Faelle: fall_C08",
+      "LeanRecht.Fristen.Faelle: fall_C09",
+      "LeanRecht.Fristen.Faelle: fall_C10",
+      "LeanRecht.Fristen.Faelle: fall_C11",
+      "LeanRecht.Fristen.Faelle: fall_C12",
+      "LeanRecht.Fristen.Faelle: fall_C13",
+      "LeanRecht.Fristen.Faelle: fall_C14",
+      "LeanRecht.Fristen.Faelle: fall_D01",
+      "LeanRecht.Fristen.Faelle: fall_D02",
+      "LeanRecht.Fristen.Faelle: fall_D03",
+      "LeanRecht.Fristen.Faelle: fall_D04",
+      "LeanRecht.Fristen.Faelle: fall_D05",
+      "LeanRecht.Fristen.Faelle: fall_D06",
+      "LeanRecht.Fristen.Faelle: fall_D07",
+      "LeanRecht.Fristen.Faelle: fall_D08",
+      "LeanRecht.Fristen.Faelle: fall_D09",
+      "LeanRecht.Fristen.Faelle: fall_D10",
+      "LeanRecht.Fristen.Faelle: fall_D11",
+      "LeanRecht.Fristen.Faelle: fall_D12",
+      "LeanRecht.Fristen.Faelle: fall_D13",
+      "LeanRecht.Fristen.Faelle: fall_D14",
+      "LeanRecht.Fristen.Faelle: fall_D15",
+      "LeanRecht.Fristen.Faelle: fall_D16",
+      "LeanRecht.Fristen.Faelle: fall_D17",
+      "LeanRecht.Fristen.Faelle: fall_D18",
+      "LeanRecht.Fristen.Faelle: fall_D19",
+      "LeanRecht.Fristen.Faelle: fall_D20",
+      "LeanRecht.Fristen.Faelle: fall_D21",
+      "LeanRecht.Fristen.Faelle: fall_D22",
+      "LeanRecht.Fristen.Faelle: fall_D23",
+      "LeanRecht.Fristen.Faelle: fall_E01",
+      "LeanRecht.Fristen.Faelle: fall_E02",
+      "LeanRecht.Fristen.Faelle: fall_E03",
+      "LeanRecht.Fristen.Faelle: fall_E04",
+      "LeanRecht.Fristen.Faelle: fall_E05",
+      "LeanRecht.Fristen.Faelle: fall_E06",
+      "LeanRecht.Fristen.Faelle: fall_H01",
+      "LeanRecht.Fristen.Faelle: fall_H02",
+      "LeanRecht.Fristen.Faelle: fall_H03",
+      "LeanRecht.Fristen.Faelle: fall_H04",
+      "LeanRecht.Fristen.Faelle: fall_H05",
+      "LeanRecht.Fristen.Faelle: fall_H06",
+      "LeanRecht.Fristen.Faelle: fall_H07",
+      "LeanRecht.Fristen.Faelle: fall_H08",
+      "LeanRecht.Fristen.Faelle: fall_H09",
+      "LeanRecht.Fristen.Faelle: fall_H10",
+      "LeanRecht.Fristen.Faelle: fall_H11",
+      "LeanRecht.Fristen.Faelle: fall_H12",
+      "LeanRecht.Fristen.Faelle: fall_H13",
+      "LeanRecht.Fristen.Faelle: fall_H14",
+      "LeanRecht.Fristen.Faelle: fall_H15",
+      "LeanRecht.Fristen.Faelle: fall_R01",
+      "LeanRecht.Fristen.Faelle: fall_R02",
+      "LeanRecht.Fristen.Faelle: fall_R03",
+      "LeanRecht.Fristen.Faelle: fall_R04",
+      "LeanRecht.Fristen.Faelle: fall_R05",
+      "LeanRecht.Fristen.Faelle: fall_R06",
+      "LeanRecht.Fristen.Faelle: fall_R07",
+      "LeanRecht.Fristen.Faelle: fall_R08",
+      "LeanRecht.Fristen.Faelle: fall_F01",
+      "LeanRecht.Fristen.Faelle: fall_F02",
+      "LeanRecht.Fristen.Faelle: fall_F03",
+      "LeanRecht.Fristen.Faelle: fall_F04",
+      "LeanRecht.Fristen.Faelle: fall_F05",
+      "LeanRecht.Fristen.Faelle: fall_F06",
+      "LeanRecht.Fristen.Faelle: fall_F07"
+    ]
+  },
+  "differential": {
+    "pruefsummen": [
+      {
+        "name": "kalenderPruefsumme",
+        "rust": 1239794341817740882,
+        "lean_guard": 1239794341817740882,
+        "lean_kernel_satz": "kalenderPruefsumme_kernel",
+        "gleich": true
+      },
+      {
+        "name": "osterPruefsumme",
+        "rust": 909008883490357668,
+        "lean_guard": 909008883490357668,
+        "lean_kernel_satz": "osterPruefsumme_kernel",
+        "gleich": true
+      },
+      {
+        "name": "feiertagPruefsumme",
+        "rust": 1620035056691674125,
+        "lean_guard": 1620035056691674125,
+        "lean_kernel_satz": null,
+        "gleich": true
+      },
+      {
+        "name": "fristPruefsumme",
+        "rust": 817052673061636583,
+        "lean_guard": 817052673061636583,
+        "lean_kernel_satz": null,
+        "gleich": true
+      }
+    ],
+    "faelle": 92,
+    "faelle_ok": 92
+  },
+  "faelle": [
+    {
+      "id": "A01",
+      "gruppe": "Monatsende (§ 188 Abs. 2, 3 BGB)",
+      "titel": "31.01.2026 + 1 Monat: Kappung auf 28.02. (Sonnabend), § 193 → Montag",
+      "normen": "§ 188 Abs. 3, § 193 BGB",
+      "lean_satz": "fall_A01",
+      "eingabe": {
+        "gebiet": "BGB",
+        "art": "§ 187 Abs. 1 BGB",
+        "anker": "2026-01-31",
+        "dauer": "1 Monat(e)",
+        "ort": {
+          "land": "BE",
+          "mariae_himmelfahrt": false,
+          "friedensfest": false,
+          "fronleichnam": false
+        },
+        "erklaerung_oder_leistung": true,
+        "hinweis_auf_bestimmten_tag": false,
+        "behoerdlicher_leistungszeitraum": false
+      },
+      "soll": {
+        "roh": "2026-02-28",
+        "ende": "2026-03-02"
+      },
+      "rust": {
+        "roh": "2026-02-28",
+        "ende": "2026-03-02",
+        "werktagsregel": true,
+        "uebersprungen": [
+          "2026-02-28 Sonnabend",
+          "2026-03-01 Sonntag"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "id": "A02",
+      "gruppe": "Monatsende (§ 188 Abs. 2, 3 BGB)",
+      "titel": "31.01.2024 + 1 Monat: Schaltjahr, Kappung auf 29.02. (Donnerstag)",
+      "normen": "§ 188 Abs. 3 BGB",
+      "lean_satz": "fall_A02",
+      "eingabe": {
+        "gebiet": "BGB",
+        "art": "§ 187 Abs. 1 BGB",
+        "anker": "2024-01-31",
+        "dauer": "1 Monat(e)",
+        "ort": {
+          "land": "BE",
+          "mariae_himmelfahrt": false,
+          "friedensfest": false,
+          "fronleichnam": false
+        },
+        "erklaerung_oder_leistung": true,
+        "hinweis_auf_bestimmten_tag": false,
+        "behoerdlicher_leistungszeitraum": false
+      },
+      "soll": {
+        "roh": "2024-02-29",
+        "ende": "2024-02-29"
+      },
+      "rust": {
+        "roh": "2024-02-29",
+        "ende": "2024-02-29",
+        "werktagsregel": true,
+        "uebersprungen": []
+      },
+      "ok": true
+    },
+    {
+      "id": "A03",
+      "gruppe": "Monatsende (§ 188 Abs. 2, 3 BGB)",
+      "titel": "30.01.2026 + 1 Monat: auch der 30. wird auf den 28.02. gekappt",
+      "normen": "§ 188 Abs. 3, § 193 BGB",
+      "lean_satz": "fall_A03",
+      "eingabe": {
+        "gebiet": "BGB",
+        "art": "§ 187 Abs. 1 BGB",
+        "anker": "2026-01-30",
+        "dauer": "1 Monat(e)",
+        "ort": {
+          "land": "BE",
+          "mariae_himmelfahrt": false,
+          "friedensfest": false,
+          "fronleichnam": false
+        },
+        "erklaerung_oder_leistung": true,
+        "hinweis_auf_bestimmten_tag": false,
+        "behoerdlicher_leistungszeitraum": false
+      },
+      "soll": {
+        "roh": "2026-02-28",
+        "ende": "2026-03-02"
+      },
+      "rust": {
+        "roh": "2026-02-28",
+        "ende": "2026-03-02",
+        "werktagsregel": true,
+        "uebersprungen": [
+          "2026-02-28 Sonnabend",
+          "2026-03-01 Sonntag"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "id": "A04",
+      "gruppe": "Monatsende (§ 188 Abs. 2, 3 BGB)",
+      "titel": "31.05.2026 + 1 Monat: Kappung auf 30.06. (Dienstag)",
+      "normen": "§ 188 Abs. 3 BGB",
+      "lean_satz": "fall_A04",
+      "eingabe": {
+        "gebiet": "AO",
+        "art": "§ 187 Abs. 1 BGB",
+        "anker": "2026-05-31",
+        "dauer": "1 Monat(e)",
+        "ort": {
+          "land": "BE",
+          "mariae_himmelfahrt": false,
+          "friedensfest": false,
+          "fronleichnam": false
+        },
+        "erklaerung_oder_leistung": true,
+        "hinweis_auf_bestimmten_tag": false,
+        "behoerdlicher_leistungszeitraum": false
+      },
+      "soll": {
+        "roh": "2026-06-30",
+        "ende": "2026-06-30"
+      },
+      "rust": {
+        "roh": "2026-06-30",
+        "ende": "2026-06-30",
+        "werktagsregel": true,
+        "uebersprungen": []
+      },
+      "ok": true
+    },
+    {
+      "id": "A05",
+      "gruppe": "Monatsende (§ 188 Abs. 2, 3 BGB)",
+      "titel": "31.10.2026 + 4 Monate: 28.02.2027 ist Sonntag → 01.03.2027",
+      "normen": "§ 188 Abs. 3 BGB, § 108 Abs. 3 AO",
+      "lean_satz": "fall_A05",
+      "eingabe": {
+        "gebiet": "AO",
+        "art": "§ 187 Abs. 1 BGB",
+        "anker": "2026-10-31",
+        "dauer": "4 Monat(e)",
+        "ort": {
+          "land": "BE",
+          "mariae_himmelfahrt": false,
+          "friedensfest": false,
+          "fronleichnam": false
+        },
+        "erklaerung_oder_leistung": true,
+        "hinweis_auf_bestimmten_tag": false,
+        "behoerdlicher_leistungszeitraum": false
+      },
+      "soll": {
+        "roh": "2027-02-28",
+        "ende": "2027-03-01"
+      },
+      "rust": {
+        "roh": "2027-02-28",
+        "ende": "2027-03-01",
+        "werktagsregel": true,
+        "uebersprungen": [
+          "2027-02-28 Sonntag"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "id": "A06",
+      "gruppe": "Monatsende (§ 188 Abs. 2, 3 BGB)",
+      "titel": "31.08.2026 + Vierteljahr: Kappung auf 30.11.2026",
+      "normen": "§ 189 Abs. 1, § 188 Abs. 3 BGB",
+      "lean_satz": "fall_A06",
+      "eingabe": {
+        "gebiet": "BGB",
+        "art": "§ 187 Abs. 1 BGB",
+        "anker": "2026-08-31",
+        "dauer": "3 Monat(e)",
+        "ort": {
+          "land": "BE",
+          "mariae_himmelfahrt": false,
+          "friedensfest": false,
+          "fronleichnam": false
+        },
+        "erklaerung_oder_leistung": true,
+        "hinweis_auf_bestimmten_tag": false,
+        "behoerdlicher_leistungszeitraum": false
+      },
+      "soll": {
+        "roh": "2026-11-30",
+        "ende": "2026-11-30"
+      },
+      "rust": {
+        "roh": "2026-11-30",
+        "ende": "2026-11-30",
+        "werktagsregel": true,
+        "uebersprungen": []
+      },
+      "ok": true
+    },
+    {
+      "id": "A07",
+      "gruppe": "Monatsende (§ 188 Abs. 2, 3 BGB)",
+      "titel": "31.08.2026 + halbes Jahr: 28.02.2027 (Sonntag) → 01.03.2027",
+      "normen": "§ 189 Abs. 1, § 188 Abs. 3, § 193 BGB",
+      "lean_satz": "fall_A07",
+      "eingabe": {
+        "gebiet": "BGB",
+        "art": "§ 187 Abs. 1 BGB",
+        "anker": "2026-08-31",
+        "dauer": "6 Monat(e)",
+        "ort": {
+          "land": "BE",
+          "mariae_himmelfahrt": false,
+          "friedensfest": false,
+          "fronleichnam": false
+        },
+        "erklaerung_oder_leistung": true,
+        "hinweis_auf_bestimmten_tag": false,
+        "behoerdlicher_leistungszeitraum": false
+      },
+      "soll": {
+        "roh": "2027-02-28",
+        "ende": "2027-03-01"
+      },
+      "rust": {
+        "roh": "2027-02-28",
+        "ende": "2027-03-01",
+        "werktagsregel": true,
+        "uebersprungen": [
+          "2027-02-28 Sonntag"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "id": "A08",
+      "gruppe": "Monatsende (§ 188 Abs. 2, 3 BGB)",
+      "titel": "29.02.2024 + 1 Jahr: kein 29.02.2025 → 28.02.2025",
+      "normen": "§ 188 Abs. 2, 3 BGB",
+      "lean_satz": "fall_A08",
+      "eingabe": {
+        "gebiet": "BGB",
+        "art": "§ 187 Abs. 1 BGB",
+        "anker": "2024-02-29",
+        "dauer": "1 Jahr(e)",
+        "ort": {
+          "land": "BE",
+          "mariae_himmelfahrt": false,
+          "friedensfest": false,
+          "fronleichnam": false
+        },
+        "erklaerung_oder_leistung": true,
+        "hinweis_auf_bestimmten_tag": false,
+        "behoerdlicher_leistungszeitraum": false
+      },
+      "soll": {
+        "roh": "2025-02-28",
+        "ende": "2025-02-28"
+      },
+      "rust": {
+        "roh": "2025-02-28",
+        "ende": "2025-02-28",
+        "werktagsregel": true,
+        "uebersprungen": []
+      },
+      "ok": true
+    },
+    {
+      "id": "A09",
+      "gruppe": "Monatsende (§ 188 Abs. 2, 3 BGB)",
+      "titel": "30.11.2027 + 3 Monate: Schaltjahr 2028 → 29.02.2028",
+      "normen": "§ 188 Abs. 3 BGB",
+      "lean_satz": "fall_A09",
+      "eingabe": {
+        "gebiet": "BGB",
+        "art": "§ 187 Abs. 1 BGB",
+        "anker": "2027-11-30",
+        "dauer": "3 Monat(e)",
+        "ort": {
+          "land": "BE",
+          "mariae_himmelfahrt": false,
+          "friedensfest": false,
+          "fronleichnam": false
+        },
+        "erklaerung_oder_leistung": true,
+        "hinweis_auf_bestimmten_tag": false,
+        "behoerdlicher_leistungszeitraum": false
+      },
+      "soll": {
+        "roh": "2028-02-29",
+        "ende": "2028-02-29"
+      },
+      "rust": {
+        "roh": "2028-02-29",
+        "ende": "2028-02-29",
+        "werktagsregel": true,
+        "uebersprungen": []
+      },
+      "ok": true
+    },
+    {
+      "id": "A10",
+      "gruppe": "Monatsende (§ 188 Abs. 2, 3 BGB)",
+      "titel": "31.12.2026 + 2 Monate: Jahreswechsel und Kappung, 28.02.2027 Sonntag",
+      "normen": "§ 188 Abs. 3, § 193 BGB",
+      "lean_satz": "fall_A10",
+      "eingabe": {
+        "gebiet": "BGB",
+        "art": "§ 187 Abs. 1 BGB",
+        "anker": "2026-12-31",
+        "dauer": "2 Monat(e)",
+        "ort": {
+          "land": "BE",
+          "mariae_himmelfahrt": false,
+          "friedensfest": false,
+          "fronleichnam": false
+        },
+        "erklaerung_oder_leistung": true,
+        "hinweis_auf_bestimmten_tag": false,
+        "behoerdlicher_leistungszeitraum": false
+      },
+      "soll": {
+        "roh": "2027-02-28",
+        "ende": "2027-03-01"
+      },
+      "rust": {
+        "roh": "2027-02-28",
+        "ende": "2027-03-01",
+        "werktagsregel": true,
+        "uebersprungen": [
+          "2027-02-28 Sonntag"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "id": "A11",
+      "gruppe": "Monatsende (§ 188 Abs. 2, 3 BGB)",
+      "titel": "31.03.2026 + 1 Monat (ZPO): Kappung auf 30.04. (Donnerstag)",
+      "normen": "§ 222 Abs. 1 ZPO, § 188 Abs. 3 BGB",
+      "lean_satz": "fall_A11",
+      "eingabe": {
+        "gebiet": "ZPO",
+        "art": "§ 187 Abs. 1 BGB",
+        "anker": "2026-03-31",
+        "dauer": "1 Monat(e)",
+        "ort": {
+          "land": "BE",
+          "mariae_himmelfahrt": false,
+          "friedensfest": false,
+          "fronleichnam": false
+        },
+        "erklaerung_oder_leistung": true,
+        "hinweis_auf_bestimmten_tag": false,
+        "behoerdlicher_leistungszeitraum": false
+      },
+      "soll": {
+        "roh": "2026-04-30",
+        "ende": "2026-04-30"
+      },
+      "rust": {
+        "roh": "2026-04-30",
+        "ende": "2026-04-30",
+        "werktagsregel": true,
+        "uebersprungen": []
+      },
+      "ok": true
+    },
+    {
+      "id": "B01",
+      "gruppe": "Ereignis- vs. Beginnfrist (§ 187 BGB)",
+      "titel": "Beginnfrist ab 01.02.2026, 1 Monat: endet 28.02. (Sonnabend) → 02.03.",
+      "normen": "§ 187 Abs. 2, § 188 Abs. 2 Alt. 2, § 193 BGB",
+      "lean_satz": "fall_B01",
+      "eingabe": {
+        "gebiet": "BGB",
+        "art": "§ 187 Abs. 2 BGB",
+        "anker": "2026-02-01",
+        "dauer": "1 Monat(e)",
+        "ort": {
+          "land": "BE",
+          "mariae_himmelfahrt": false,
+          "friedensfest": false,
+          "fronleichnam": false
+        },
+        "erklaerung_oder_leistung": true,
+        "hinweis_auf_bestimmten_tag": false,
+        "behoerdlicher_leistungszeitraum": false
+      },
+      "soll": {
+        "roh": "2026-02-28",
+        "ende": "2026-03-02"
+      },
+      "rust": {
+        "roh": "2026-02-28",
+        "ende": "2026-03-02",
+        "werktagsregel": true,
+        "uebersprungen": [
+          "2026-02-28 Sonnabend",
+          "2026-03-01 Sonntag"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "id": "B02",
+      "gruppe": "Ereignis- vs. Beginnfrist (§ 187 BGB)",
+      "titel": "Ereignis am 28.02.2026, 1 Monat: 28.03. (Sonnabend) → 30.03.",
+      "normen": "§ 187 Abs. 1, § 188 Abs. 2 Alt. 1, § 193 BGB",
+      "lean_satz": "fall_B02",
+      "eingabe": {
+        "gebiet": "BGB",
+        "art": "§ 187 Abs. 1 BGB",
+        "anker": "2026-02-28",
+        "dauer": "1 Monat(e)",
+        "ort": {
+          "land": "BE",
+          "mariae_himmelfahrt": false,
+          "friedensfest": false,
+          "fronleichnam": false
+        },
+        "erklaerung_oder_leistung": true,
+        "hinweis_auf_bestimmten_tag": false,
+        "behoerdlicher_leistungszeitraum": false
+      },
+      "soll": {
+        "roh": "2026-03-28",
+        "ende": "2026-03-30"
+      },
+      "rust": {
+        "roh": "2026-03-28",
+        "ende": "2026-03-30",
+        "werktagsregel": true,
+        "uebersprungen": [
+          "2026-03-28 Sonnabend",
+          "2026-03-29 Sonntag"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "id": "B03",
+      "gruppe": "Ereignis- vs. Beginnfrist (§ 187 BGB)",
+      "titel": "Beginnfrist ab 01.03.2026, 1 Monat: 31.03. – drei Tage später als B02",
+      "normen": "§ 187 Abs. 2, § 188 Abs. 2 Alt. 2 BGB",
+      "lean_satz": "fall_B03",
+      "eingabe": {
+        "gebiet": "BGB",
+        "art": "§ 187 Abs. 2 BGB",
+        "anker": "2026-03-01",
+        "dauer": "1 Monat(e)",
+        "ort": {
+          "land": "BE",
+          "mariae_himmelfahrt": false,
+          "friedensfest": false,
+          "fronleichnam": false
+        },
+        "erklaerung_oder_leistung": true,
+        "hinweis_auf_bestimmten_tag": false,
+        "behoerdlicher_leistungszeitraum": false
+      },
+      "soll": {
+        "roh": "2026-03-31",
+        "ende": "2026-03-31"
+      },
+      "rust": {
+        "roh": "2026-03-31",
+        "ende": "2026-03-31",
+        "werktagsregel": true,
+        "uebersprungen": []
+      },
+      "ok": true
+    },
+    {
+      "id": "B04",
+      "gruppe": "Ereignis- vs. Beginnfrist (§ 187 BGB)",
+      "titel": "Beginnfrist ab 31.01.2026, 1 Monat: kein 31.02. → 28.02., wie Beginn 01.02.",
+      "normen": "§ 187 Abs. 2, § 188 Abs. 2, 3, § 193 BGB",
+      "lean_satz": "fall_B04",
+      "eingabe": {
+        "gebiet": "BGB",
+        "art": "§ 187 Abs. 2 BGB",
+        "anker": "2026-01-31",
+        "dauer": "1 Monat(e)",
+        "ort": {
+          "land": "BE",
+          "mariae_himmelfahrt": false,
+          "friedensfest": false,
+          "fronleichnam": false
+        },
+        "erklaerung_oder_leistung": true,
+        "hinweis_auf_bestimmten_tag": false,
+        "behoerdlicher_leistungszeitraum": false
+      },
+      "soll": {
+        "roh": "2026-02-28",
+        "ende": "2026-03-02"
+      },
+      "rust": {
+        "roh": "2026-02-28",
+        "ende": "2026-03-02",
+        "werktagsregel": true,
+        "uebersprungen": [
+          "2026-02-28 Sonnabend",
+          "2026-03-01 Sonntag"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "id": "B05",
+      "gruppe": "Ereignis- vs. Beginnfrist (§ 187 BGB)",
+      "titel": "Beginnfrist ab 29.02.2024, 1 Jahr: 28.02.2025",
+      "normen": "§ 187 Abs. 2, § 188 Abs. 2, 3 BGB",
+      "lean_satz": "fall_B05",
+      "eingabe": {
+        "gebiet": "BGB",
+        "art": "§ 187 Abs. 2 BGB",
+        "anker": "2024-02-29",
+        "dauer": "1 Jahr(e)",
+        "ort": {
+          "land": "BE",
+          "mariae_himmelfahrt": false,
+          "friedensfest": false,
+          "fronleichnam": false
+        },
+        "erklaerung_oder_leistung": true,
+        "hinweis_auf_bestimmten_tag": false,
+        "behoerdlicher_leistungszeitraum": false
+      },
+      "soll": {
+        "roh": "2025-02-28",
+        "ende": "2025-02-28"
+      },
+      "rust": {
+        "roh": "2025-02-28",
+        "ende": "2025-02-28",
+        "werktagsregel": true,
+        "uebersprungen": []
+      },
+      "ok": true
+    },
+    {
+      "id": "B06",
+      "gruppe": "Ereignis- vs. Beginnfrist (§ 187 BGB)",
+      "titel": "Beginnfrist ab 01.01.2026, 1 Jahr: 31.12.2026 (Silvester ist Werktag)",
+      "normen": "§ 187 Abs. 2, § 188 Abs. 2 Alt. 2 BGB",
+      "lean_satz": "fall_B06",
+      "eingabe": {
+        "gebiet": "BGB",
+        "art": "§ 187 Abs. 2 BGB",
+        "anker": "2026-01-01",
+        "dauer": "1 Jahr(e)",
+        "ort": {
+          "land": "BE",
+          "mariae_himmelfahrt": false,
+          "friedensfest": false,
+          "fronleichnam": false
+        },
+        "erklaerung_oder_leistung": true,
+        "hinweis_auf_bestimmten_tag": false,
+        "behoerdlicher_leistungszeitraum": false
+      },
+      "soll": {
+        "roh": "2026-12-31",
+        "ende": "2026-12-31"
+      },
+      "rust": {
+        "roh": "2026-12-31",
+        "ende": "2026-12-31",
+        "werktagsregel": true,
+        "uebersprungen": []
+      },
+      "ok": true
+    },
+    {
+      "id": "B07",
+      "gruppe": "Ereignis- vs. Beginnfrist (§ 187 BGB)",
+      "titel": "Beginnfrist ab 01.01.2026, 10 Tage: Anfangstag zählt → 10.01. (Sonnabend) → 12.01.",
+      "normen": "§ 187 Abs. 2, § 188 Abs. 1, § 193 BGB",
+      "lean_satz": "fall_B07",
+      "eingabe": {
+        "gebiet": "BGB",
+        "art": "§ 187 Abs. 2 BGB",
+        "anker": "2026-01-01",
+        "dauer": "10 Tag(e)",
+        "ort": {
+          "land": "BE",
+          "mariae_himmelfahrt": false,
+          "friedensfest": false,
+          "fronleichnam": false
+        },
+        "erklaerung_oder_leistung": true,
+        "hinweis_auf_bestimmten_tag": false,
+        "behoerdlicher_leistungszeitraum": false
+      },
+      "soll": {
+        "roh": "2026-01-10",
+        "ende": "2026-01-12"
+      },
+      "rust": {
+        "roh": "2026-01-10",
+        "ende": "2026-01-12",
+        "werktagsregel": true,
+        "uebersprungen": [
+          "2026-01-10 Sonnabend",
+          "2026-01-11 Sonntag"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "id": "B08",
+      "gruppe": "Ereignis- vs. Beginnfrist (§ 187 BGB)",
+      "titel": "Ereignis am 01.01.2026, 10 Tage: Ereignistag zählt nicht → 11.01. (Sonntag) → 12.01.",
+      "normen": "§ 187 Abs. 1, § 188 Abs. 1, § 193 BGB",
+      "lean_satz": "fall_B08",
+      "eingabe": {
+        "gebiet": "BGB",
+        "art": "§ 187 Abs. 1 BGB",
+        "anker": "2026-01-01",
+        "dauer": "10 Tag(e)",
+        "ort": {
+          "land": "BE",
+          "mariae_himmelfahrt": false,
+          "friedensfest": false,
+          "fronleichnam": false
+        },
+        "erklaerung_oder_leistung": true,
+        "hinweis_auf_bestimmten_tag": false,
+        "behoerdlicher_leistungszeitraum": false
+      },
+      "soll": {
+        "roh": "2026-01-11",
+        "ende": "2026-01-12"
+      },
+      "rust": {
+        "roh": "2026-01-11",
+        "ende": "2026-01-12",
+        "werktagsregel": true,
+        "uebersprungen": [
+          "2026-01-11 Sonntag"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "id": "C01",
+      "gruppe": "Tages- und Wochenfristen",
+      "titel": "Zustellung 20.03.2026, 2 Wochen: Karfreitag 03.04. bis Ostermontag 06.04. → 07.04.",
+      "normen": "§ 222 Abs. 1, 2 ZPO, § 188 Abs. 2 BGB",
+      "lean_satz": "fall_C01",
+      "eingabe": {
+        "gebiet": "ZPO",
+        "art": "§ 187 Abs. 1 BGB",
+        "anker": "2026-03-20",
+        "dauer": "2 Woche(n)",
+        "ort": {
+          "land": "BE",
+          "mariae_himmelfahrt": false,
+          "friedensfest": false,
+          "fronleichnam": false
+        },
+        "erklaerung_oder_leistung": true,
+        "hinweis_auf_bestimmten_tag": false,
+        "behoerdlicher_leistungszeitraum": false
+      },
+      "soll": {
+        "roh": "2026-04-03",
+        "ende": "2026-04-07"
+      },
+      "rust": {
+        "roh": "2026-04-03",
+        "ende": "2026-04-07",
+        "werktagsregel": true,
+        "uebersprungen": [
+          "2026-04-03 Karfreitag",
+          "2026-04-04 Sonnabend",
+          "2026-04-05 Sonntag",
+          "2026-04-06 Ostermontag"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "id": "C02",
+      "gruppe": "Tages- und Wochenfristen",
+      "titel": "Zustellung 12.03.2027, 2 Wochen: Karfreitag 26.03.2027 → Dienstag 30.03.",
+      "normen": "§ 222 Abs. 2 ZPO",
+      "lean_satz": "fall_C02",
+      "eingabe": {
+        "gebiet": "ZPO",
+        "art": "§ 187 Abs. 1 BGB",
+        "anker": "2027-03-12",
+        "dauer": "2 Woche(n)",
+        "ort": {
+          "land": "BE",
+          "mariae_himmelfahrt": false,
+          "friedensfest": false,
+          "fronleichnam": false
+        },
+        "erklaerung_oder_leistung": true,
+        "hinweis_auf_bestimmten_tag": false,
+        "behoerdlicher_leistungszeitraum": false
+      },
+      "soll": {
+        "roh": "2027-03-26",
+        "ende": "2027-03-30"
+      },
+      "rust": {
+        "roh": "2027-03-26",
+        "ende": "2027-03-30",
+        "werktagsregel": true,
+        "uebersprungen": [
+          "2027-03-26 Karfreitag",
+          "2027-03-27 Sonnabend",
+          "2027-03-28 Sonntag",
+          "2027-03-29 Ostermontag"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "id": "C03",
+      "gruppe": "Tages- und Wochenfristen",
+      "titel": "04.04.2025 + 14 Tage: Karfreitag 18.04.2025 → 22.04.",
+      "normen": "§ 188 Abs. 1, § 193 BGB",
+      "lean_satz": "fall_C03",
+      "eingabe": {
+        "gebiet": "BGB",
+        "art": "§ 187 Abs. 1 BGB",
+        "anker": "2025-04-04",
+        "dauer": "14 Tag(e)",
+        "ort": {
+          "land": "BE",
+          "mariae_himmelfahrt": false,
+          "friedensfest": false,
+          "fronleichnam": false
+        },
+        "erklaerung_oder_leistung": true,
+        "hinweis_auf_bestimmten_tag": false,
+        "behoerdlicher_leistungszeitraum": false
+      },
+      "soll": {
+        "roh": "2025-04-18",
+        "ende": "2025-04-22"
+      },
+      "rust": {
+        "roh": "2025-04-18",
+        "ende": "2025-04-22",
+        "werktagsregel": true,
+        "uebersprungen": [
+          "2025-04-18 Karfreitag",
+          "2025-04-19 Sonnabend",
+          "2025-04-20 Sonntag",
+          "2025-04-21 Ostermontag"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "id": "C04",
+      "gruppe": "Tages- und Wochenfristen",
+      "titel": "09.05.2026 + 2 Wochen: 23.05. Sonnabend, Pfingstsonntag, Pfingstmontag → 26.05.",
+      "normen": "§ 188 Abs. 2, § 193 BGB",
+      "lean_satz": "fall_C04",
+      "eingabe": {
+        "gebiet": "BGB",
+        "art": "§ 187 Abs. 1 BGB",
+        "anker": "2026-05-09",
+        "dauer": "2 Woche(n)",
+        "ort": {
+          "land": "BE",
+          "mariae_himmelfahrt": false,
+          "friedensfest": false,
+          "fronleichnam": false
+        },
+        "erklaerung_oder_leistung": true,
+        "hinweis_auf_bestimmten_tag": false,
+        "behoerdlicher_leistungszeitraum": false
+      },
+      "soll": {
+        "roh": "2026-05-23",
+        "ende": "2026-05-26"
+      },
+      "rust": {
+        "roh": "2026-05-23",
+        "ende": "2026-05-26",
+        "werktagsregel": true,
+        "uebersprungen": [
+          "2026-05-23 Sonnabend",
+          "2026-05-24 Sonntag",
+          "2026-05-25 Pfingstmontag"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "id": "C05",
+      "gruppe": "Tages- und Wochenfristen",
+      "titel": "07.05.2026 + 7 Tage: Christi Himmelfahrt 14.05. → 15.05.",
+      "normen": "§ 188 Abs. 1, § 193 BGB",
+      "lean_satz": "fall_C05",
+      "eingabe": {
+        "gebiet": "BGB",
+        "art": "§ 187 Abs. 1 BGB",
+        "anker": "2026-05-07",
+        "dauer": "7 Tag(e)",
+        "ort": {
+          "land": "BE",
+          "mariae_himmelfahrt": false,
+          "friedensfest": false,
+          "fronleichnam": false
+        },
+        "erklaerung_oder_leistung": true,
+        "hinweis_auf_bestimmten_tag": false,
+        "behoerdlicher_leistungszeitraum": false
+      },
+      "soll": {
+        "roh": "2026-05-14",
+        "ende": "2026-05-15"
+      },
+      "rust": {
+        "roh": "2026-05-14",
+        "ende": "2026-05-15",
+        "werktagsregel": true,
+        "uebersprungen": [
+          "2026-05-14 Christi Himmelfahrt"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "id": "C06",
+      "gruppe": "Tages- und Wochenfristen",
+      "titel": "23.04.2026 + 8 Tage: Tag der Arbeit (Freitag) und Wochenende → 04.05.",
+      "normen": "§ 108 Abs. 3 AO",
+      "lean_satz": "fall_C06",
+      "eingabe": {
+        "gebiet": "AO",
+        "art": "§ 187 Abs. 1 BGB",
+        "anker": "2026-04-23",
+        "dauer": "8 Tag(e)",
+        "ort": {
+          "land": "BE",
+          "mariae_himmelfahrt": false,
+          "friedensfest": false,
+          "fronleichnam": false
+        },
+        "erklaerung_oder_leistung": true,
+        "hinweis_auf_bestimmten_tag": false,
+        "behoerdlicher_leistungszeitraum": false
+      },
+      "soll": {
+        "roh": "2026-05-01",
+        "ende": "2026-05-04"
+      },
+      "rust": {
+        "roh": "2026-05-01",
+        "ende": "2026-05-04",
+        "werktagsregel": true,
+        "uebersprungen": [
+          "2026-05-01 Tag der Arbeit",
+          "2026-05-02 Sonnabend",
+          "2026-05-03 Sonntag"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "id": "C07",
+      "gruppe": "Tages- und Wochenfristen",
+      "titel": "19.09.2026 + 2 Wochen: Tag der Deutschen Einheit fällt auf Sonnabend → 05.10.",
+      "normen": "§ 222 Abs. 2 ZPO",
+      "lean_satz": "fall_C07",
+      "eingabe": {
+        "gebiet": "ZPO",
+        "art": "§ 187 Abs. 1 BGB",
+        "anker": "2026-09-19",
+        "dauer": "2 Woche(n)",
+        "ort": {
+          "land": "BE",
+          "mariae_himmelfahrt": false,
+          "friedensfest": false,
+          "fronleichnam": false
+        },
+        "erklaerung_oder_leistung": true,
+        "hinweis_auf_bestimmten_tag": false,
+        "behoerdlicher_leistungszeitraum": false
+      },
+      "soll": {
+        "roh": "2026-10-03",
+        "ende": "2026-10-05"
+      },
+      "rust": {
+        "roh": "2026-10-03",
+        "ende": "2026-10-05",
+        "werktagsregel": true,
+        "uebersprungen": [
+          "2026-10-03 Tag der Deutschen Einheit",
+          "2026-10-04 Sonntag"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "id": "C08",
+      "gruppe": "Tages- und Wochenfristen",
+      "titel": "19.09.2028 + 2 Wochen: Tag der Deutschen Einheit (Dienstag) → 04.10.2028",
+      "normen": "§ 222 Abs. 2 ZPO",
+      "lean_satz": "fall_C08",
+      "eingabe": {
+        "gebiet": "ZPO",
+        "art": "§ 187 Abs. 1 BGB",
+        "anker": "2028-09-19",
+        "dauer": "2 Woche(n)",
+        "ort": {
+          "land": "BE",
+          "mariae_himmelfahrt": false,
+          "friedensfest": false,
+          "fronleichnam": false
+        },
+        "erklaerung_oder_leistung": true,
+        "hinweis_auf_bestimmten_tag": false,
+        "behoerdlicher_leistungszeitraum": false
+      },
+      "soll": {
+        "roh": "2028-10-03",
+        "ende": "2028-10-04"
+      },
+      "rust": {
+        "roh": "2028-10-03",
+        "ende": "2028-10-04",
+        "werktagsregel": true,
+        "uebersprungen": [
+          "2028-10-03 Tag der Deutschen Einheit"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "id": "C09",
+      "gruppe": "Tages- und Wochenfristen",
+      "titel": "10.12.2026 + halber Monat (15 Tage): beide Weihnachtstage und Sonntag → 28.12.",
+      "normen": "§ 189 Abs. 1, § 188 Abs. 1, § 193 BGB",
+      "lean_satz": "fall_C09",
+      "eingabe": {
+        "gebiet": "BGB",
+        "art": "§ 187 Abs. 1 BGB",
+        "anker": "2026-12-10",
+        "dauer": "15 Tag(e)",
+        "ort": {
+          "land": "BE",
+          "mariae_himmelfahrt": false,
+          "friedensfest": false,
+          "fronleichnam": false
+        },
+        "erklaerung_oder_leistung": true,
+        "hinweis_auf_bestimmten_tag": false,
+        "behoerdlicher_leistungszeitraum": false
+      },
+      "soll": {
+        "roh": "2026-12-25",
+        "ende": "2026-12-28"
+      },
+      "rust": {
+        "roh": "2026-12-25",
+        "ende": "2026-12-28",
+        "werktagsregel": true,
+        "uebersprungen": [
+          "2026-12-25 1. Weihnachtstag",
+          "2026-12-26 2. Weihnachtstag",
+          "2026-12-27 Sonntag"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "id": "C10",
+      "gruppe": "Tages- und Wochenfristen",
+      "titel": "17.12.2026 + 2 Wochen: Silvester 31.12. ist Werktag",
+      "normen": "§ 222 Abs. 2 ZPO",
+      "lean_satz": "fall_C10",
+      "eingabe": {
+        "gebiet": "ZPO",
+        "art": "§ 187 Abs. 1 BGB",
+        "anker": "2026-12-17",
+        "dauer": "2 Woche(n)",
+        "ort": {
+          "land": "BE",
+          "mariae_himmelfahrt": false,
+          "friedensfest": false,
+          "fronleichnam": false
+        },
+        "erklaerung_oder_leistung": true,
+        "hinweis_auf_bestimmten_tag": false,
+        "behoerdlicher_leistungszeitraum": false
+      },
+      "soll": {
+        "roh": "2026-12-31",
+        "ende": "2026-12-31"
+      },
+      "rust": {
+        "roh": "2026-12-31",
+        "ende": "2026-12-31",
+        "werktagsregel": true,
+        "uebersprungen": []
+      },
+      "ok": true
+    },
+    {
+      "id": "C11",
+      "gruppe": "Tages- und Wochenfristen",
+      "titel": "18.12.2026 + 2 Wochen: Neujahr 2027 (Freitag) und Wochenende → 04.01.2027",
+      "normen": "§ 222 Abs. 2 ZPO",
+      "lean_satz": "fall_C11",
+      "eingabe": {
+        "gebiet": "ZPO",
+        "art": "§ 187 Abs. 1 BGB",
+        "anker": "2026-12-18",
+        "dauer": "2 Woche(n)",
+        "ort": {
+          "land": "BE",
+          "mariae_himmelfahrt": false,
+          "friedensfest": false,
+          "fronleichnam": false
+        },
+        "erklaerung_oder_leistung": true,
+        "hinweis_auf_bestimmten_tag": false,
+        "behoerdlicher_leistungszeitraum": false
+      },
+      "soll": {
+        "roh": "2027-01-01",
+        "ende": "2027-01-04"
+      },
+      "rust": {
+        "roh": "2027-01-01",
+        "ende": "2027-01-04",
+        "werktagsregel": true,
+        "uebersprungen": [
+          "2027-01-01 Neujahr",
+          "2027-01-02 Sonnabend",
+          "2027-01-03 Sonntag"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "id": "C12",
+      "gruppe": "Tages- und Wochenfristen",
+      "titel": "25.11.2026 + 1 Monat: 1. und 2. Weihnachtstag, Sonntag → 28.12.2026",
+      "normen": "§ 108 Abs. 3 AO",
+      "lean_satz": "fall_C12",
+      "eingabe": {
+        "gebiet": "AO",
+        "art": "§ 187 Abs. 1 BGB",
+        "anker": "2026-11-25",
+        "dauer": "1 Monat(e)",
+        "ort": {
+          "land": "BE",
+          "mariae_himmelfahrt": false,
+          "friedensfest": false,
+          "fronleichnam": false
+        },
+        "erklaerung_oder_leistung": true,
+        "hinweis_auf_bestimmten_tag": false,
+        "behoerdlicher_leistungszeitraum": false
+      },
+      "soll": {
+        "roh": "2026-12-25",
+        "ende": "2026-12-28"
+      },
+      "rust": {
+        "roh": "2026-12-25",
+        "ende": "2026-12-28",
+        "werktagsregel": true,
+        "uebersprungen": [
+          "2026-12-25 1. Weihnachtstag",
+          "2026-12-26 2. Weihnachtstag",
+          "2026-12-27 Sonntag"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "id": "C13",
+      "gruppe": "Tages- und Wochenfristen",
+      "titel": "01.12.2027 + 1 Monat: Neujahr 2028 fällt auf Sonnabend → 03.01.2028",
+      "normen": "§ 108 Abs. 3 AO",
+      "lean_satz": "fall_C13",
+      "eingabe": {
+        "gebiet": "AO",
+        "art": "§ 187 Abs. 1 BGB",
+        "anker": "2027-12-01",
+        "dauer": "1 Monat(e)",
+        "ort": {
+          "land": "BE",
+          "mariae_himmelfahrt": false,
+          "friedensfest": false,
+          "fronleichnam": false
+        },
+        "erklaerung_oder_leistung": true,
+        "hinweis_auf_bestimmten_tag": false,
+        "behoerdlicher_leistungszeitraum": false
+      },
+      "soll": {
+        "roh": "2028-01-01",
+        "ende": "2028-01-03"
+      },
+      "rust": {
+        "roh": "2028-01-01",
+        "ende": "2028-01-03",
+        "werktagsregel": true,
+        "uebersprungen": [
+          "2028-01-01 Neujahr",
+          "2028-01-02 Sonntag"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "id": "C14",
+      "gruppe": "Tages- und Wochenfristen",
+      "titel": "26.02.2027 + 1 Monat: Karfreitag 26.03.2027 → 30.03.2027",
+      "normen": "§ 108 Abs. 3 AO",
+      "lean_satz": "fall_C14",
+      "eingabe": {
+        "gebiet": "AO",
+        "art": "§ 187 Abs. 1 BGB",
+        "anker": "2027-02-26",
+        "dauer": "1 Monat(e)",
+        "ort": {
+          "land": "BE",
+          "mariae_himmelfahrt": false,
+          "friedensfest": false,
+          "fronleichnam": false
+        },
+        "erklaerung_oder_leistung": true,
+        "hinweis_auf_bestimmten_tag": false,
+        "behoerdlicher_leistungszeitraum": false
+      },
+      "soll": {
+        "roh": "2027-03-26",
+        "ende": "2027-03-30"
+      },
+      "rust": {
+        "roh": "2027-03-26",
+        "ende": "2027-03-30",
+        "werktagsregel": true,
+        "uebersprungen": [
+          "2027-03-26 Karfreitag",
+          "2027-03-27 Sonnabend",
+          "2027-03-28 Sonntag",
+          "2027-03-29 Ostermontag"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "id": "D01",
+      "gruppe": "Landesfeiertage",
+      "titel": "Heilige Drei Könige 06.01.2026 in Bayern → 07.01.",
+      "normen": "§ 108 Abs. 3 AO, BayFTG",
+      "lean_satz": "fall_D01",
+      "eingabe": {
+        "gebiet": "AO",
+        "art": "§ 187 Abs. 1 BGB",
+        "anker": "2025-12-06",
+        "dauer": "1 Monat(e)",
+        "ort": {
+          "land": "BY",
+          "mariae_himmelfahrt": false,
+          "friedensfest": false,
+          "fronleichnam": false
+        },
+        "erklaerung_oder_leistung": true,
+        "hinweis_auf_bestimmten_tag": false,
+        "behoerdlicher_leistungszeitraum": false
+      },
+      "soll": {
+        "roh": "2026-01-06",
+        "ende": "2026-01-07"
+      },
+      "rust": {
+        "roh": "2026-01-06",
+        "ende": "2026-01-07",
+        "werktagsregel": true,
+        "uebersprungen": [
+          "2026-01-06 Heilige Drei Könige"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "id": "D02",
+      "gruppe": "Landesfeiertage",
+      "titel": "Heilige Drei Könige 06.01.2026 in Berlin: kein Feiertag",
+      "normen": "§ 108 Abs. 3 AO",
+      "lean_satz": "fall_D02",
+      "eingabe": {
+        "gebiet": "AO",
+        "art": "§ 187 Abs. 1 BGB",
+        "anker": "2025-12-06",
+        "dauer": "1 Monat(e)",
+        "ort": {
+          "land": "BE",
+          "mariae_himmelfahrt": false,
+          "friedensfest": false,
+          "fronleichnam": false
+        },
+        "erklaerung_oder_leistung": true,
+        "hinweis_auf_bestimmten_tag": false,
+        "behoerdlicher_leistungszeitraum": false
+      },
+      "soll": {
+        "roh": "2026-01-06",
+        "ende": "2026-01-06"
+      },
+      "rust": {
+        "roh": "2026-01-06",
+        "ende": "2026-01-06",
+        "werktagsregel": true,
+        "uebersprungen": []
+      },
+      "ok": true
+    },
+    {
+      "id": "D03",
+      "gruppe": "Landesfeiertage",
+      "titel": "Heilige Drei Könige 06.01.2026 in Sachsen-Anhalt → 07.01.",
+      "normen": "§ 108 Abs. 3 AO, FeiertG LSA",
+      "lean_satz": "fall_D03",
+      "eingabe": {
+        "gebiet": "AO",
+        "art": "§ 187 Abs. 1 BGB",
+        "anker": "2025-12-06",
+        "dauer": "1 Monat(e)",
+        "ort": {
+          "land": "ST",
+          "mariae_himmelfahrt": false,
+          "friedensfest": false,
+          "fronleichnam": false
+        },
+        "erklaerung_oder_leistung": true,
+        "hinweis_auf_bestimmten_tag": false,
+        "behoerdlicher_leistungszeitraum": false
+      },
+      "soll": {
+        "roh": "2026-01-06",
+        "ende": "2026-01-07"
+      },
+      "rust": {
+        "roh": "2026-01-06",
+        "ende": "2026-01-07",
+        "werktagsregel": true,
+        "uebersprungen": [
+          "2026-01-06 Heilige Drei Könige"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "id": "D04",
+      "gruppe": "Landesfeiertage",
+      "titel": "Heilige Drei Könige 06.01.2027 (Mittwoch) in Baden-Württemberg → 07.01.2027",
+      "normen": "§ 193 BGB, FTG BW",
+      "lean_satz": "fall_D04",
+      "eingabe": {
+        "gebiet": "BGB",
+        "art": "§ 187 Abs. 1 BGB",
+        "anker": "2026-12-06",
+        "dauer": "1 Monat(e)",
+        "ort": {
+          "land": "BW",
+          "mariae_himmelfahrt": false,
+          "friedensfest": false,
+          "fronleichnam": false
+        },
+        "erklaerung_oder_leistung": true,
+        "hinweis_auf_bestimmten_tag": false,
+        "behoerdlicher_leistungszeitraum": false
+      },
+      "soll": {
+        "roh": "2027-01-06",
+        "ende": "2027-01-07"
+      },
+      "rust": {
+        "roh": "2027-01-06",
+        "ende": "2027-01-07",
+        "werktagsregel": true,
+        "uebersprungen": [
+          "2027-01-06 Heilige Drei Könige"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "id": "D05",
+      "gruppe": "Landesfeiertage",
+      "titel": "Frauentag 08.03.2027 in Berlin → 09.03.",
+      "normen": "§ 108 Abs. 3 AO, FeiertG BE",
+      "lean_satz": "fall_D05",
+      "eingabe": {
+        "gebiet": "AO",
+        "art": "§ 187 Abs. 1 BGB",
+        "anker": "2027-02-08",
+        "dauer": "1 Monat(e)",
+        "ort": {
+          "land": "BE",
+          "mariae_himmelfahrt": false,
+          "friedensfest": false,
+          "fronleichnam": false
+        },
+        "erklaerung_oder_leistung": true,
+        "hinweis_auf_bestimmten_tag": false,
+        "behoerdlicher_leistungszeitraum": false
+      },
+      "soll": {
+        "roh": "2027-03-08",
+        "ende": "2027-03-09"
+      },
+      "rust": {
+        "roh": "2027-03-08",
+        "ende": "2027-03-09",
+        "werktagsregel": true,
+        "uebersprungen": [
+          "2027-03-08 Internationaler Frauentag"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "id": "D06",
+      "gruppe": "Landesfeiertage",
+      "titel": "Frauentag 08.03.2027 in Mecklenburg-Vorpommern (seit 2023) → 09.03.",
+      "normen": "§ 108 Abs. 3 AO, FTG M-V",
+      "lean_satz": "fall_D06",
+      "eingabe": {
+        "gebiet": "AO",
+        "art": "§ 187 Abs. 1 BGB",
+        "anker": "2027-02-08",
+        "dauer": "1 Monat(e)",
+        "ort": {
+          "land": "MV",
+          "mariae_himmelfahrt": false,
+          "friedensfest": false,
+          "fronleichnam": false
+        },
+        "erklaerung_oder_leistung": true,
+        "hinweis_auf_bestimmten_tag": false,
+        "behoerdlicher_leistungszeitraum": false
+      },
+      "soll": {
+        "roh": "2027-03-08",
+        "ende": "2027-03-09"
+      },
+      "rust": {
+        "roh": "2027-03-08",
+        "ende": "2027-03-09",
+        "werktagsregel": true,
+        "uebersprungen": [
+          "2027-03-08 Internationaler Frauentag"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "id": "D07",
+      "gruppe": "Landesfeiertage",
+      "titel": "Frauentag 08.03.2027 in Brandenburg: kein Feiertag",
+      "normen": "§ 108 Abs. 3 AO",
+      "lean_satz": "fall_D07",
+      "eingabe": {
+        "gebiet": "AO",
+        "art": "§ 187 Abs. 1 BGB",
+        "anker": "2027-02-08",
+        "dauer": "1 Monat(e)",
+        "ort": {
+          "land": "BB",
+          "mariae_himmelfahrt": false,
+          "friedensfest": false,
+          "fronleichnam": false
+        },
+        "erklaerung_oder_leistung": true,
+        "hinweis_auf_bestimmten_tag": false,
+        "behoerdlicher_leistungszeitraum": false
+      },
+      "soll": {
+        "roh": "2027-03-08",
+        "ende": "2027-03-08"
+      },
+      "rust": {
+        "roh": "2027-03-08",
+        "ende": "2027-03-08",
+        "werktagsregel": true,
+        "uebersprungen": []
+      },
+      "ok": true
+    },
+    {
+      "id": "D08",
+      "gruppe": "Landesfeiertage",
+      "titel": "Fronleichnam 04.06.2026 in Nordrhein-Westfalen → 05.06.",
+      "normen": "§ 108 Abs. 3 AO, FTG NW",
+      "lean_satz": "fall_D08",
+      "eingabe": {
+        "gebiet": "AO",
+        "art": "§ 187 Abs. 1 BGB",
+        "anker": "2026-05-04",
+        "dauer": "1 Monat(e)",
+        "ort": {
+          "land": "NW",
+          "mariae_himmelfahrt": false,
+          "friedensfest": false,
+          "fronleichnam": false
+        },
+        "erklaerung_oder_leistung": true,
+        "hinweis_auf_bestimmten_tag": false,
+        "behoerdlicher_leistungszeitraum": false
+      },
+      "soll": {
+        "roh": "2026-06-04",
+        "ende": "2026-06-05"
+      },
+      "rust": {
+        "roh": "2026-06-04",
+        "ende": "2026-06-05",
+        "werktagsregel": true,
+        "uebersprungen": [
+          "2026-06-04 Fronleichnam"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "id": "D09",
+      "gruppe": "Landesfeiertage",
+      "titel": "Fronleichnam 04.06.2026 in Hessen → 05.06.",
+      "normen": "§ 108 Abs. 3 AO, HFeiertagsG",
+      "lean_satz": "fall_D09",
+      "eingabe": {
+        "gebiet": "AO",
+        "art": "§ 187 Abs. 1 BGB",
+        "anker": "2026-05-04",
+        "dauer": "1 Monat(e)",
+        "ort": {
+          "land": "HE",
+          "mariae_himmelfahrt": false,
+          "friedensfest": false,
+          "fronleichnam": false
+        },
+        "erklaerung_oder_leistung": true,
+        "hinweis_auf_bestimmten_tag": false,
+        "behoerdlicher_leistungszeitraum": false
+      },
+      "soll": {
+        "roh": "2026-06-04",
+        "ende": "2026-06-05"
+      },
+      "rust": {
+        "roh": "2026-06-04",
+        "ende": "2026-06-05",
+        "werktagsregel": true,
+        "uebersprungen": [
+          "2026-06-04 Fronleichnam"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "id": "D10",
+      "gruppe": "Landesfeiertage",
+      "titel": "Fronleichnam 04.06.2026 in Bayern → 05.06.",
+      "normen": "§ 108 Abs. 3 AO, BayFTG",
+      "lean_satz": "fall_D10",
+      "eingabe": {
+        "gebiet": "AO",
+        "art": "§ 187 Abs. 1 BGB",
+        "anker": "2026-05-04",
+        "dauer": "1 Monat(e)",
+        "ort": {
+          "land": "BY",
+          "mariae_himmelfahrt": false,
+          "friedensfest": false,
+          "fronleichnam": false
+        },
+        "erklaerung_oder_leistung": true,
+        "hinweis_auf_bestimmten_tag": false,
+        "behoerdlicher_leistungszeitraum": false
+      },
+      "soll": {
+        "roh": "2026-06-04",
+        "ende": "2026-06-05"
+      },
+      "rust": {
+        "roh": "2026-06-04",
+        "ende": "2026-06-05",
+        "werktagsregel": true,
+        "uebersprungen": [
+          "2026-06-04 Fronleichnam"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "id": "D11",
+      "gruppe": "Landesfeiertage",
+      "titel": "Fronleichnam 04.06.2026 in Sachsen ohne Gemeindebezug: kein Feiertag",
+      "normen": "§ 108 Abs. 3 AO, SächsSFG",
+      "lean_satz": "fall_D11",
+      "eingabe": {
+        "gebiet": "AO",
+        "art": "§ 187 Abs. 1 BGB",
+        "anker": "2026-05-04",
+        "dauer": "1 Monat(e)",
+        "ort": {
+          "land": "SN",
+          "mariae_himmelfahrt": false,
+          "friedensfest": false,
+          "fronleichnam": false
+        },
+        "erklaerung_oder_leistung": true,
+        "hinweis_auf_bestimmten_tag": false,
+        "behoerdlicher_leistungszeitraum": false
+      },
+      "soll": {
+        "roh": "2026-06-04",
+        "ende": "2026-06-04"
+      },
+      "rust": {
+        "roh": "2026-06-04",
+        "ende": "2026-06-04",
+        "werktagsregel": true,
+        "uebersprungen": []
+      },
+      "ok": true
+    },
+    {
+      "id": "D12",
+      "gruppe": "Landesfeiertage",
+      "titel": "Reformationstag 31.10.2028 in Sachsen → 01.11.",
+      "normen": "§ 222 Abs. 2 ZPO, SächsSFG",
+      "lean_satz": "fall_D12",
+      "eingabe": {
+        "gebiet": "ZPO",
+        "art": "§ 187 Abs. 1 BGB",
+        "anker": "2028-10-17",
+        "dauer": "2 Woche(n)",
+        "ort": {
+          "land": "SN",
+          "mariae_himmelfahrt": false,
+          "friedensfest": false,
+          "fronleichnam": false
+        },
+        "erklaerung_oder_leistung": true,
+        "hinweis_auf_bestimmten_tag": false,
+        "behoerdlicher_leistungszeitraum": false
+      },
+      "soll": {
+        "roh": "2028-10-31",
+        "ende": "2028-11-01"
+      },
+      "rust": {
+        "roh": "2028-10-31",
+        "ende": "2028-11-01",
+        "werktagsregel": true,
+        "uebersprungen": [
+          "2028-10-31 Reformationstag"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "id": "D13",
+      "gruppe": "Landesfeiertage",
+      "titel": "Reformationstag 31.10.2028 in Niedersachsen (seit 2018) → 01.11.",
+      "normen": "§ 222 Abs. 2 ZPO, NFeiertagsG",
+      "lean_satz": "fall_D13",
+      "eingabe": {
+        "gebiet": "ZPO",
+        "art": "§ 187 Abs. 1 BGB",
+        "anker": "2028-10-17",
+        "dauer": "2 Woche(n)",
+        "ort": {
+          "land": "NI",
+          "mariae_himmelfahrt": false,
+          "friedensfest": false,
+          "fronleichnam": false
+        },
+        "erklaerung_oder_leistung": true,
+        "hinweis_auf_bestimmten_tag": false,
+        "behoerdlicher_leistungszeitraum": false
+      },
+      "soll": {
+        "roh": "2028-10-31",
+        "ende": "2028-11-01"
+      },
+      "rust": {
+        "roh": "2028-10-31",
+        "ende": "2028-11-01",
+        "werktagsregel": true,
+        "uebersprungen": [
+          "2028-10-31 Reformationstag"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "id": "D14",
+      "gruppe": "Landesfeiertage",
+      "titel": "Reformationstag 31.10.2028 in Hamburg (seit 2018) → 01.11.",
+      "normen": "§ 222 Abs. 2 ZPO, FeiertagsG HH",
+      "lean_satz": "fall_D14",
+      "eingabe": {
+        "gebiet": "ZPO",
+        "art": "§ 187 Abs. 1 BGB",
+        "anker": "2028-10-17",
+        "dauer": "2 Woche(n)",
+        "ort": {
+          "land": "HH",
+          "mariae_himmelfahrt": false,
+          "friedensfest": false,
+          "fronleichnam": false
+        },
+        "erklaerung_oder_leistung": true,
+        "hinweis_auf_bestimmten_tag": false,
+        "behoerdlicher_leistungszeitraum": false
+      },
+      "soll": {
+        "roh": "2028-10-31",
+        "ende": "2028-11-01"
+      },
+      "rust": {
+        "roh": "2028-10-31",
+        "ende": "2028-11-01",
+        "werktagsregel": true,
+        "uebersprungen": [
+          "2028-10-31 Reformationstag"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "id": "D15",
+      "gruppe": "Landesfeiertage",
+      "titel": "Reformationstag 31.10.2028 in Bayern: kein Feiertag (Allerheiligen erst am 01.11.)",
+      "normen": "§ 222 Abs. 2 ZPO",
+      "lean_satz": "fall_D15",
+      "eingabe": {
+        "gebiet": "ZPO",
+        "art": "§ 187 Abs. 1 BGB",
+        "anker": "2028-10-17",
+        "dauer": "2 Woche(n)",
+        "ort": {
+          "land": "BY",
+          "mariae_himmelfahrt": false,
+          "friedensfest": false,
+          "fronleichnam": false
+        },
+        "erklaerung_oder_leistung": true,
+        "hinweis_auf_bestimmten_tag": false,
+        "behoerdlicher_leistungszeitraum": false
+      },
+      "soll": {
+        "roh": "2028-10-31",
+        "ende": "2028-10-31"
+      },
+      "rust": {
+        "roh": "2028-10-31",
+        "ende": "2028-10-31",
+        "werktagsregel": true,
+        "uebersprungen": []
+      },
+      "ok": true
+    },
+    {
+      "id": "D16",
+      "gruppe": "Landesfeiertage",
+      "titel": "Allerheiligen 01.11.2027 (Montag) in Bayern → 02.11.",
+      "normen": "§ 108 Abs. 3 AO, BayFTG",
+      "lean_satz": "fall_D16",
+      "eingabe": {
+        "gebiet": "AO",
+        "art": "§ 187 Abs. 1 BGB",
+        "anker": "2027-10-01",
+        "dauer": "1 Monat(e)",
+        "ort": {
+          "land": "BY",
+          "mariae_himmelfahrt": false,
+          "friedensfest": false,
+          "fronleichnam": false
+        },
+        "erklaerung_oder_leistung": true,
+        "hinweis_auf_bestimmten_tag": false,
+        "behoerdlicher_leistungszeitraum": false
+      },
+      "soll": {
+        "roh": "2027-11-01",
+        "ende": "2027-11-02"
+      },
+      "rust": {
+        "roh": "2027-11-01",
+        "ende": "2027-11-02",
+        "werktagsregel": true,
+        "uebersprungen": [
+          "2027-11-01 Allerheiligen"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "id": "D17",
+      "gruppe": "Landesfeiertage",
+      "titel": "Allerheiligen 01.11.2027 in Rheinland-Pfalz → 02.11.",
+      "normen": "§ 108 Abs. 3 AO, LFtG RP",
+      "lean_satz": "fall_D17",
+      "eingabe": {
+        "gebiet": "AO",
+        "art": "§ 187 Abs. 1 BGB",
+        "anker": "2027-10-01",
+        "dauer": "1 Monat(e)",
+        "ort": {
+          "land": "RP",
+          "mariae_himmelfahrt": false,
+          "friedensfest": false,
+          "fronleichnam": false
+        },
+        "erklaerung_oder_leistung": true,
+        "hinweis_auf_bestimmten_tag": false,
+        "behoerdlicher_leistungszeitraum": false
+      },
+      "soll": {
+        "roh": "2027-11-01",
+        "ende": "2027-11-02"
+      },
+      "rust": {
+        "roh": "2027-11-01",
+        "ende": "2027-11-02",
+        "werktagsregel": true,
+        "uebersprungen": [
+          "2027-11-01 Allerheiligen"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "id": "D18",
+      "gruppe": "Landesfeiertage",
+      "titel": "Allerheiligen 01.11.2027 in Berlin: kein Feiertag",
+      "normen": "§ 108 Abs. 3 AO",
+      "lean_satz": "fall_D18",
+      "eingabe": {
+        "gebiet": "AO",
+        "art": "§ 187 Abs. 1 BGB",
+        "anker": "2027-10-01",
+        "dauer": "1 Monat(e)",
+        "ort": {
+          "land": "BE",
+          "mariae_himmelfahrt": false,
+          "friedensfest": false,
+          "fronleichnam": false
+        },
+        "erklaerung_oder_leistung": true,
+        "hinweis_auf_bestimmten_tag": false,
+        "behoerdlicher_leistungszeitraum": false
+      },
+      "soll": {
+        "roh": "2027-11-01",
+        "ende": "2027-11-01"
+      },
+      "rust": {
+        "roh": "2027-11-01",
+        "ende": "2027-11-01",
+        "werktagsregel": true,
+        "uebersprungen": []
+      },
+      "ok": true
+    },
+    {
+      "id": "D19",
+      "gruppe": "Landesfeiertage",
+      "titel": "Buß- und Bettag 18.11.2026 in Sachsen → 19.11.",
+      "normen": "§ 108 Abs. 3 AO, SächsSFG",
+      "lean_satz": "fall_D19",
+      "eingabe": {
+        "gebiet": "AO",
+        "art": "§ 187 Abs. 1 BGB",
+        "anker": "2026-10-18",
+        "dauer": "1 Monat(e)",
+        "ort": {
+          "land": "SN",
+          "mariae_himmelfahrt": false,
+          "friedensfest": false,
+          "fronleichnam": false
+        },
+        "erklaerung_oder_leistung": true,
+        "hinweis_auf_bestimmten_tag": false,
+        "behoerdlicher_leistungszeitraum": false
+      },
+      "soll": {
+        "roh": "2026-11-18",
+        "ende": "2026-11-19"
+      },
+      "rust": {
+        "roh": "2026-11-18",
+        "ende": "2026-11-19",
+        "werktagsregel": true,
+        "uebersprungen": [
+          "2026-11-18 Buß- und Bettag"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "id": "D20",
+      "gruppe": "Landesfeiertage",
+      "titel": "Buß- und Bettag 18.11.2026 in Bayern: kein gesetzlicher Feiertag",
+      "normen": "§ 108 Abs. 3 AO",
+      "lean_satz": "fall_D20",
+      "eingabe": {
+        "gebiet": "AO",
+        "art": "§ 187 Abs. 1 BGB",
+        "anker": "2026-10-18",
+        "dauer": "1 Monat(e)",
+        "ort": {
+          "land": "BY",
+          "mariae_himmelfahrt": false,
+          "friedensfest": false,
+          "fronleichnam": false
+        },
+        "erklaerung_oder_leistung": true,
+        "hinweis_auf_bestimmten_tag": false,
+        "behoerdlicher_leistungszeitraum": false
+      },
+      "soll": {
+        "roh": "2026-11-18",
+        "ende": "2026-11-18"
+      },
+      "rust": {
+        "roh": "2026-11-18",
+        "ende": "2026-11-18",
+        "werktagsregel": true,
+        "uebersprungen": []
+      },
+      "ok": true
+    },
+    {
+      "id": "D21",
+      "gruppe": "Landesfeiertage",
+      "titel": "Weltkindertag 20.09.2027 (Montag) in Thüringen → 21.09.",
+      "normen": "§ 108 Abs. 3 AO, ThürFtG",
+      "lean_satz": "fall_D21",
+      "eingabe": {
+        "gebiet": "AO",
+        "art": "§ 187 Abs. 1 BGB",
+        "anker": "2027-08-20",
+        "dauer": "1 Monat(e)",
+        "ort": {
+          "land": "TH",
+          "mariae_himmelfahrt": false,
+          "friedensfest": false,
+          "fronleichnam": false
+        },
+        "erklaerung_oder_leistung": true,
+        "hinweis_auf_bestimmten_tag": false,
+        "behoerdlicher_leistungszeitraum": false
+      },
+      "soll": {
+        "roh": "2027-09-20",
+        "ende": "2027-09-21"
+      },
+      "rust": {
+        "roh": "2027-09-20",
+        "ende": "2027-09-21",
+        "werktagsregel": true,
+        "uebersprungen": [
+          "2027-09-20 Weltkindertag"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "id": "D22",
+      "gruppe": "Landesfeiertage",
+      "titel": "Weltkindertag 20.09.2027 in Sachsen: kein Feiertag",
+      "normen": "§ 108 Abs. 3 AO",
+      "lean_satz": "fall_D22",
+      "eingabe": {
+        "gebiet": "AO",
+        "art": "§ 187 Abs. 1 BGB",
+        "anker": "2027-08-20",
+        "dauer": "1 Monat(e)",
+        "ort": {
+          "land": "SN",
+          "mariae_himmelfahrt": false,
+          "friedensfest": false,
+          "fronleichnam": false
+        },
+        "erklaerung_oder_leistung": true,
+        "hinweis_auf_bestimmten_tag": false,
+        "behoerdlicher_leistungszeitraum": false
+      },
+      "soll": {
+        "roh": "2027-09-20",
+        "ende": "2027-09-20"
+      },
+      "rust": {
+        "roh": "2027-09-20",
+        "ende": "2027-09-20",
+        "werktagsregel": true,
+        "uebersprungen": []
+      },
+      "ok": true
+    },
+    {
+      "id": "D23",
+      "gruppe": "Landesfeiertage",
+      "titel": "Mariä Himmelfahrt 15.08.2028 (Dienstag) im Saarland → 16.08.",
+      "normen": "§ 222 Abs. 2 ZPO, FTG SL",
+      "lean_satz": "fall_D23",
+      "eingabe": {
+        "gebiet": "ZPO",
+        "art": "§ 187 Abs. 1 BGB",
+        "anker": "2028-08-01",
+        "dauer": "2 Woche(n)",
+        "ort": {
+          "land": "SL",
+          "mariae_himmelfahrt": false,
+          "friedensfest": false,
+          "fronleichnam": false
+        },
+        "erklaerung_oder_leistung": true,
+        "hinweis_auf_bestimmten_tag": false,
+        "behoerdlicher_leistungszeitraum": false
+      },
+      "soll": {
+        "roh": "2028-08-15",
+        "ende": "2028-08-16"
+      },
+      "rust": {
+        "roh": "2028-08-15",
+        "ende": "2028-08-16",
+        "werktagsregel": true,
+        "uebersprungen": [
+          "2028-08-15 Mariä Himmelfahrt"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "id": "E01",
+      "gruppe": "Kommunale Feiertage",
+      "titel": "Mariä Himmelfahrt 15.08.2028 in Bayern ohne Gemeindebezug: kein Feiertag",
+      "normen": "§ 222 Abs. 2 ZPO, Art. 1 Abs. 1 Nr. 2 BayFTG",
+      "lean_satz": "fall_E01",
+      "eingabe": {
+        "gebiet": "ZPO",
+        "art": "§ 187 Abs. 1 BGB",
+        "anker": "2028-08-01",
+        "dauer": "2 Woche(n)",
+        "ort": {
+          "land": "BY",
+          "mariae_himmelfahrt": false,
+          "friedensfest": false,
+          "fronleichnam": false
+        },
+        "erklaerung_oder_leistung": true,
+        "hinweis_auf_bestimmten_tag": false,
+        "behoerdlicher_leistungszeitraum": false
+      },
+      "soll": {
+        "roh": "2028-08-15",
+        "ende": "2028-08-15"
+      },
+      "rust": {
+        "roh": "2028-08-15",
+        "ende": "2028-08-15",
+        "werktagsregel": true,
+        "uebersprungen": []
+      },
+      "ok": true
+    },
+    {
+      "id": "E02",
+      "gruppe": "Kommunale Feiertage",
+      "titel": "Mariä Himmelfahrt 15.08.2028 in bayerischer Gemeinde mit überwiegend katholischer Bevölkerung → 16.08.",
+      "normen": "§ 222 Abs. 2 ZPO, Art. 1 Abs. 1 Nr. 2 BayFTG",
+      "lean_satz": "fall_E02",
+      "eingabe": {
+        "gebiet": "ZPO",
+        "art": "§ 187 Abs. 1 BGB",
+        "anker": "2028-08-01",
+        "dauer": "2 Woche(n)",
+        "ort": {
+          "land": "BY",
+          "mariae_himmelfahrt": true,
+          "friedensfest": false,
+          "fronleichnam": false
+        },
+        "erklaerung_oder_leistung": true,
+        "hinweis_auf_bestimmten_tag": false,
+        "behoerdlicher_leistungszeitraum": false
+      },
+      "soll": {
+        "roh": "2028-08-15",
+        "ende": "2028-08-16"
+      },
+      "rust": {
+        "roh": "2028-08-15",
+        "ende": "2028-08-16",
+        "werktagsregel": true,
+        "uebersprungen": [
+          "2028-08-15 Mariä Himmelfahrt"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "id": "E03",
+      "gruppe": "Kommunale Feiertage",
+      "titel": "Augsburger Hohes Friedensfest 08.08.2028 (Dienstag) in Augsburg → 09.08.",
+      "normen": "§ 222 Abs. 2 ZPO, Art. 1 Abs. 2 BayFTG",
+      "lean_satz": "fall_E03",
+      "eingabe": {
+        "gebiet": "ZPO",
+        "art": "§ 187 Abs. 1 BGB",
+        "anker": "2028-07-25",
+        "dauer": "2 Woche(n)",
+        "ort": {
+          "land": "BY",
+          "mariae_himmelfahrt": true,
+          "friedensfest": true,
+          "fronleichnam": false
+        },
+        "erklaerung_oder_leistung": true,
+        "hinweis_auf_bestimmten_tag": false,
+        "behoerdlicher_leistungszeitraum": false
+      },
+      "soll": {
+        "roh": "2028-08-08",
+        "ende": "2028-08-09"
+      },
+      "rust": {
+        "roh": "2028-08-08",
+        "ende": "2028-08-09",
+        "werktagsregel": true,
+        "uebersprungen": [
+          "2028-08-08 Augsburger Hohes Friedensfest"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "id": "E04",
+      "gruppe": "Kommunale Feiertage",
+      "titel": "08.08.2028 im übrigen Bayern: kein Feiertag",
+      "normen": "§ 222 Abs. 2 ZPO",
+      "lean_satz": "fall_E04",
+      "eingabe": {
+        "gebiet": "ZPO",
+        "art": "§ 187 Abs. 1 BGB",
+        "anker": "2028-07-25",
+        "dauer": "2 Woche(n)",
+        "ort": {
+          "land": "BY",
+          "mariae_himmelfahrt": true,
+          "friedensfest": false,
+          "fronleichnam": false
+        },
+        "erklaerung_oder_leistung": true,
+        "hinweis_auf_bestimmten_tag": false,
+        "behoerdlicher_leistungszeitraum": false
+      },
+      "soll": {
+        "roh": "2028-08-08",
+        "ende": "2028-08-08"
+      },
+      "rust": {
+        "roh": "2028-08-08",
+        "ende": "2028-08-08",
+        "werktagsregel": true,
+        "uebersprungen": []
+      },
+      "ok": true
+    },
+    {
+      "id": "E05",
+      "gruppe": "Kommunale Feiertage",
+      "titel": "Fronleichnam 04.06.2026 in sächsischer Gemeinde nach § 1 Abs. 2 SächsSFG → 05.06.",
+      "normen": "§ 108 Abs. 3 AO, SächsSFG",
+      "lean_satz": "fall_E05",
+      "eingabe": {
+        "gebiet": "AO",
+        "art": "§ 187 Abs. 1 BGB",
+        "anker": "2026-05-04",
+        "dauer": "1 Monat(e)",
+        "ort": {
+          "land": "SN",
+          "mariae_himmelfahrt": false,
+          "friedensfest": false,
+          "fronleichnam": true
+        },
+        "erklaerung_oder_leistung": true,
+        "hinweis_auf_bestimmten_tag": false,
+        "behoerdlicher_leistungszeitraum": false
+      },
+      "soll": {
+        "roh": "2026-06-04",
+        "ende": "2026-06-05"
+      },
+      "rust": {
+        "roh": "2026-06-04",
+        "ende": "2026-06-05",
+        "werktagsregel": true,
+        "uebersprungen": [
+          "2026-06-04 Fronleichnam"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "id": "E06",
+      "gruppe": "Kommunale Feiertage",
+      "titel": "Fronleichnam 04.06.2026 in thüringischer Gemeinde nach § 2 Abs. 2 ThürFtG → 05.06.",
+      "normen": "§ 108 Abs. 3 AO, ThürFtG",
+      "lean_satz": "fall_E06",
+      "eingabe": {
+        "gebiet": "AO",
+        "art": "§ 187 Abs. 1 BGB",
+        "anker": "2026-05-04",
+        "dauer": "1 Monat(e)",
+        "ort": {
+          "land": "TH",
+          "mariae_himmelfahrt": false,
+          "friedensfest": false,
+          "fronleichnam": true
+        },
+        "erklaerung_oder_leistung": true,
+        "hinweis_auf_bestimmten_tag": false,
+        "behoerdlicher_leistungszeitraum": false
+      },
+      "soll": {
+        "roh": "2026-06-04",
+        "ende": "2026-06-05"
+      },
+      "rust": {
+        "roh": "2026-06-04",
+        "ende": "2026-06-05",
+        "werktagsregel": true,
+        "uebersprungen": [
+          "2026-06-04 Fronleichnam"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "id": "H01",
+      "gruppe": "Historische Feiertagsstände",
+      "titel": "Reformationstag 31.10.2017 (500 Jahre) bundesweit, in Bayern zusätzlich Allerheiligen → 02.11.",
+      "normen": "§ 222 Abs. 2 ZPO",
+      "lean_satz": "fall_H01",
+      "eingabe": {
+        "gebiet": "ZPO",
+        "art": "§ 187 Abs. 1 BGB",
+        "anker": "2017-10-17",
+        "dauer": "2 Woche(n)",
+        "ort": {
+          "land": "BY",
+          "mariae_himmelfahrt": false,
+          "friedensfest": false,
+          "fronleichnam": false
+        },
+        "erklaerung_oder_leistung": true,
+        "hinweis_auf_bestimmten_tag": false,
+        "behoerdlicher_leistungszeitraum": false
+      },
+      "soll": {
+        "roh": "2017-10-31",
+        "ende": "2017-11-02"
+      },
+      "rust": {
+        "roh": "2017-10-31",
+        "ende": "2017-11-02",
+        "werktagsregel": true,
+        "uebersprungen": [
+          "2017-10-31 Reformationstag",
+          "2017-11-01 Allerheiligen"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "id": "H02",
+      "gruppe": "Historische Feiertagsstände",
+      "titel": "Reformationstag 31.10.2017 in Berlin (einmalig) → 01.11.",
+      "normen": "§ 222 Abs. 2 ZPO",
+      "lean_satz": "fall_H02",
+      "eingabe": {
+        "gebiet": "ZPO",
+        "art": "§ 187 Abs. 1 BGB",
+        "anker": "2017-10-17",
+        "dauer": "2 Woche(n)",
+        "ort": {
+          "land": "BE",
+          "mariae_himmelfahrt": false,
+          "friedensfest": false,
+          "fronleichnam": false
+        },
+        "erklaerung_oder_leistung": true,
+        "hinweis_auf_bestimmten_tag": false,
+        "behoerdlicher_leistungszeitraum": false
+      },
+      "soll": {
+        "roh": "2017-10-31",
+        "ende": "2017-11-01"
+      },
+      "rust": {
+        "roh": "2017-10-31",
+        "ende": "2017-11-01",
+        "werktagsregel": true,
+        "uebersprungen": [
+          "2017-10-31 Reformationstag"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "id": "H03",
+      "gruppe": "Historische Feiertagsstände",
+      "titel": "Reformationstag 31.10.2016 in Berlin: kein Feiertag",
+      "normen": "§ 222 Abs. 2 ZPO",
+      "lean_satz": "fall_H03",
+      "eingabe": {
+        "gebiet": "ZPO",
+        "art": "§ 187 Abs. 1 BGB",
+        "anker": "2016-10-17",
+        "dauer": "2 Woche(n)",
+        "ort": {
+          "land": "BE",
+          "mariae_himmelfahrt": false,
+          "friedensfest": false,
+          "fronleichnam": false
+        },
+        "erklaerung_oder_leistung": true,
+        "hinweis_auf_bestimmten_tag": false,
+        "behoerdlicher_leistungszeitraum": false
+      },
+      "soll": {
+        "roh": "2016-10-31",
+        "ende": "2016-10-31"
+      },
+      "rust": {
+        "roh": "2016-10-31",
+        "ende": "2016-10-31",
+        "werktagsregel": true,
+        "uebersprungen": []
+      },
+      "ok": true
+    },
+    {
+      "id": "H04",
+      "gruppe": "Historische Feiertagsstände",
+      "titel": "Frauentag 08.03.2018 in Berlin: erst ab 2019 Feiertag",
+      "normen": "§ 108 Abs. 3 AO",
+      "lean_satz": "fall_H04",
+      "eingabe": {
+        "gebiet": "AO",
+        "art": "§ 187 Abs. 1 BGB",
+        "anker": "2018-02-08",
+        "dauer": "1 Monat(e)",
+        "ort": {
+          "land": "BE",
+          "mariae_himmelfahrt": false,
+          "friedensfest": false,
+          "fronleichnam": false
+        },
+        "erklaerung_oder_leistung": true,
+        "hinweis_auf_bestimmten_tag": false,
+        "behoerdlicher_leistungszeitraum": false
+      },
+      "soll": {
+        "roh": "2018-03-08",
+        "ende": "2018-03-08"
+      },
+      "rust": {
+        "roh": "2018-03-08",
+        "ende": "2018-03-08",
+        "werktagsregel": true,
+        "uebersprungen": []
+      },
+      "ok": true
+    },
+    {
+      "id": "H05",
+      "gruppe": "Historische Feiertagsstände",
+      "titel": "Frauentag 08.03.2022 in Mecklenburg-Vorpommern: erst ab 2023 Feiertag",
+      "normen": "§ 108 Abs. 3 AO",
+      "lean_satz": "fall_H05",
+      "eingabe": {
+        "gebiet": "AO",
+        "art": "§ 187 Abs. 1 BGB",
+        "anker": "2022-02-08",
+        "dauer": "1 Monat(e)",
+        "ort": {
+          "land": "MV",
+          "mariae_himmelfahrt": false,
+          "friedensfest": false,
+          "fronleichnam": false
+        },
+        "erklaerung_oder_leistung": true,
+        "hinweis_auf_bestimmten_tag": false,
+        "behoerdlicher_leistungszeitraum": false
+      },
+      "soll": {
+        "roh": "2022-03-08",
+        "ende": "2022-03-08"
+      },
+      "rust": {
+        "roh": "2022-03-08",
+        "ende": "2022-03-08",
+        "werktagsregel": true,
+        "uebersprungen": []
+      },
+      "ok": true
+    },
+    {
+      "id": "H06",
+      "gruppe": "Historische Feiertagsstände",
+      "titel": "Buß- und Bettag 16.11.1994 in Bayern: bis 1994 bundesweit → 17.11.",
+      "normen": "§ 193 BGB",
+      "lean_satz": "fall_H06",
+      "eingabe": {
+        "gebiet": "BGB",
+        "art": "§ 187 Abs. 1 BGB",
+        "anker": "1994-10-16",
+        "dauer": "1 Monat(e)",
+        "ort": {
+          "land": "BY",
+          "mariae_himmelfahrt": false,
+          "friedensfest": false,
+          "fronleichnam": false
+        },
+        "erklaerung_oder_leistung": true,
+        "hinweis_auf_bestimmten_tag": false,
+        "behoerdlicher_leistungszeitraum": false
+      },
+      "soll": {
+        "roh": "1994-11-16",
+        "ende": "1994-11-17"
+      },
+      "rust": {
+        "roh": "1994-11-16",
+        "ende": "1994-11-17",
+        "werktagsregel": true,
+        "uebersprungen": [
+          "1994-11-16 Buß- und Bettag"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "id": "H07",
+      "gruppe": "Historische Feiertagsstände",
+      "titel": "Buß- und Bettag 22.11.1995 in Bayern: seit 1995 nur Sachsen",
+      "normen": "§ 193 BGB",
+      "lean_satz": "fall_H07",
+      "eingabe": {
+        "gebiet": "BGB",
+        "art": "§ 187 Abs. 1 BGB",
+        "anker": "1995-10-22",
+        "dauer": "1 Monat(e)",
+        "ort": {
+          "land": "BY",
+          "mariae_himmelfahrt": false,
+          "friedensfest": false,
+          "fronleichnam": false
+        },
+        "erklaerung_oder_leistung": true,
+        "hinweis_auf_bestimmten_tag": false,
+        "behoerdlicher_leistungszeitraum": false
+      },
+      "soll": {
+        "roh": "1995-11-22",
+        "ende": "1995-11-22"
+      },
+      "rust": {
+        "roh": "1995-11-22",
+        "ende": "1995-11-22",
+        "werktagsregel": true,
+        "uebersprungen": []
+      },
+      "ok": true
+    },
+    {
+      "id": "H08",
+      "gruppe": "Historische Feiertagsstände",
+      "titel": "Tag der Befreiung 08.05.2025 in Berlin (einmalig) → 09.05.",
+      "normen": "§ 108 Abs. 3 AO, FeiertG BE",
+      "lean_satz": "fall_H08",
+      "eingabe": {
+        "gebiet": "AO",
+        "art": "§ 187 Abs. 1 BGB",
+        "anker": "2025-04-08",
+        "dauer": "1 Monat(e)",
+        "ort": {
+          "land": "BE",
+          "mariae_himmelfahrt": false,
+          "friedensfest": false,
+          "fronleichnam": false
+        },
+        "erklaerung_oder_leistung": true,
+        "hinweis_auf_bestimmten_tag": false,
+        "behoerdlicher_leistungszeitraum": false
+      },
+      "soll": {
+        "roh": "2025-05-08",
+        "ende": "2025-05-09"
+      },
+      "rust": {
+        "roh": "2025-05-08",
+        "ende": "2025-05-09",
+        "werktagsregel": true,
+        "uebersprungen": [
+          "2025-05-08 Tag der Befreiung"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "id": "H09",
+      "gruppe": "Historische Feiertagsstände",
+      "titel": "08.05.2026 in Berlin: kein Feiertag",
+      "normen": "§ 108 Abs. 3 AO",
+      "lean_satz": "fall_H09",
+      "eingabe": {
+        "gebiet": "AO",
+        "art": "§ 187 Abs. 1 BGB",
+        "anker": "2026-04-08",
+        "dauer": "1 Monat(e)",
+        "ort": {
+          "land": "BE",
+          "mariae_himmelfahrt": false,
+          "friedensfest": false,
+          "fronleichnam": false
+        },
+        "erklaerung_oder_leistung": true,
+        "hinweis_auf_bestimmten_tag": false,
+        "behoerdlicher_leistungszeitraum": false
+      },
+      "soll": {
+        "roh": "2026-05-08",
+        "ende": "2026-05-08"
+      },
+      "rust": {
+        "roh": "2026-05-08",
+        "ende": "2026-05-08",
+        "werktagsregel": true,
+        "uebersprungen": []
+      },
+      "ok": true
+    },
+    {
+      "id": "H10",
+      "gruppe": "Historische Feiertagsstände",
+      "titel": "Tag der Befreiung 08.05.2025 in Brandenburg: kein Feiertag",
+      "normen": "§ 108 Abs. 3 AO",
+      "lean_satz": "fall_H10",
+      "eingabe": {
+        "gebiet": "AO",
+        "art": "§ 187 Abs. 1 BGB",
+        "anker": "2025-04-08",
+        "dauer": "1 Monat(e)",
+        "ort": {
+          "land": "BB",
+          "mariae_himmelfahrt": false,
+          "friedensfest": false,
+          "fronleichnam": false
+        },
+        "erklaerung_oder_leistung": true,
+        "hinweis_auf_bestimmten_tag": false,
+        "behoerdlicher_leistungszeitraum": false
+      },
+      "soll": {
+        "roh": "2025-05-08",
+        "ende": "2025-05-08"
+      },
+      "rust": {
+        "roh": "2025-05-08",
+        "ende": "2025-05-08",
+        "werktagsregel": true,
+        "uebersprungen": []
+      },
+      "ok": true
+    },
+    {
+      "id": "H11",
+      "gruppe": "Historische Feiertagsstände",
+      "titel": "Reformationstag 31.10.2018 in Niedersachsen (erstmals) → 01.11.",
+      "normen": "§ 222 Abs. 2 ZPO, NFeiertagsG",
+      "lean_satz": "fall_H11",
+      "eingabe": {
+        "gebiet": "ZPO",
+        "art": "§ 187 Abs. 1 BGB",
+        "anker": "2018-10-17",
+        "dauer": "2 Woche(n)",
+        "ort": {
+          "land": "NI",
+          "mariae_himmelfahrt": false,
+          "friedensfest": false,
+          "fronleichnam": false
+        },
+        "erklaerung_oder_leistung": true,
+        "hinweis_auf_bestimmten_tag": false,
+        "behoerdlicher_leistungszeitraum": false
+      },
+      "soll": {
+        "roh": "2018-10-31",
+        "ende": "2018-11-01"
+      },
+      "rust": {
+        "roh": "2018-10-31",
+        "ende": "2018-11-01",
+        "werktagsregel": true,
+        "uebersprungen": [
+          "2018-10-31 Reformationstag"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "id": "H12",
+      "gruppe": "Historische Feiertagsstände",
+      "titel": "Weltkindertag 20.09.2018 in Thüringen: erst ab 2019 Feiertag",
+      "normen": "§ 108 Abs. 3 AO",
+      "lean_satz": "fall_H12",
+      "eingabe": {
+        "gebiet": "AO",
+        "art": "§ 187 Abs. 1 BGB",
+        "anker": "2018-08-20",
+        "dauer": "1 Monat(e)",
+        "ort": {
+          "land": "TH",
+          "mariae_himmelfahrt": false,
+          "friedensfest": false,
+          "fronleichnam": false
+        },
+        "erklaerung_oder_leistung": true,
+        "hinweis_auf_bestimmten_tag": false,
+        "behoerdlicher_leistungszeitraum": false
+      },
+      "soll": {
+        "roh": "2018-09-20",
+        "ende": "2018-09-20"
+      },
+      "rust": {
+        "roh": "2018-09-20",
+        "ende": "2018-09-20",
+        "werktagsregel": true,
+        "uebersprungen": []
+      },
+      "ok": true
+    },
+    {
+      "id": "H13",
+      "gruppe": "Historische Feiertagsstände",
+      "titel": "Frauentag 08.03.2019 (Freitag) in Berlin (erstmals) → 11.03.",
+      "normen": "§ 108 Abs. 3 AO, FeiertG BE",
+      "lean_satz": "fall_H13",
+      "eingabe": {
+        "gebiet": "AO",
+        "art": "§ 187 Abs. 1 BGB",
+        "anker": "2019-02-08",
+        "dauer": "1 Monat(e)",
+        "ort": {
+          "land": "BE",
+          "mariae_himmelfahrt": false,
+          "friedensfest": false,
+          "fronleichnam": false
+        },
+        "erklaerung_oder_leistung": true,
+        "hinweis_auf_bestimmten_tag": false,
+        "behoerdlicher_leistungszeitraum": false
+      },
+      "soll": {
+        "roh": "2019-03-08",
+        "ende": "2019-03-11"
+      },
+      "rust": {
+        "roh": "2019-03-08",
+        "ende": "2019-03-11",
+        "werktagsregel": true,
+        "uebersprungen": [
+          "2019-03-08 Internationaler Frauentag",
+          "2019-03-09 Sonnabend",
+          "2019-03-10 Sonntag"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "id": "H14",
+      "gruppe": "Historische Feiertagsstände",
+      "titel": "Frauentag 08.03.2023 in Mecklenburg-Vorpommern (erstmals) → 09.03.",
+      "normen": "§ 108 Abs. 3 AO, FTG M-V",
+      "lean_satz": "fall_H14",
+      "eingabe": {
+        "gebiet": "AO",
+        "art": "§ 187 Abs. 1 BGB",
+        "anker": "2023-02-08",
+        "dauer": "1 Monat(e)",
+        "ort": {
+          "land": "MV",
+          "mariae_himmelfahrt": false,
+          "friedensfest": false,
+          "fronleichnam": false
+        },
+        "erklaerung_oder_leistung": true,
+        "hinweis_auf_bestimmten_tag": false,
+        "behoerdlicher_leistungszeitraum": false
+      },
+      "soll": {
+        "roh": "2023-03-08",
+        "ende": "2023-03-09"
+      },
+      "rust": {
+        "roh": "2023-03-08",
+        "ende": "2023-03-09",
+        "werktagsregel": true,
+        "uebersprungen": [
+          "2023-03-08 Internationaler Frauentag"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "id": "H15",
+      "gruppe": "Historische Feiertagsstände",
+      "titel": "Tag der Befreiung 08.05.2020 (Freitag) in Berlin (einmalig) → 11.05.",
+      "normen": "§ 108 Abs. 3 AO, FeiertG BE",
+      "lean_satz": "fall_H15",
+      "eingabe": {
+        "gebiet": "AO",
+        "art": "§ 187 Abs. 1 BGB",
+        "anker": "2020-04-08",
+        "dauer": "1 Monat(e)",
+        "ort": {
+          "land": "BE",
+          "mariae_himmelfahrt": false,
+          "friedensfest": false,
+          "fronleichnam": false
+        },
+        "erklaerung_oder_leistung": true,
+        "hinweis_auf_bestimmten_tag": false,
+        "behoerdlicher_leistungszeitraum": false
+      },
+      "soll": {
+        "roh": "2020-05-08",
+        "ende": "2020-05-11"
+      },
+      "rust": {
+        "roh": "2020-05-08",
+        "ende": "2020-05-11",
+        "werktagsregel": true,
+        "uebersprungen": [
+          "2020-05-08 Tag der Befreiung",
+          "2020-05-09 Sonnabend",
+          "2020-05-10 Sonntag"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "id": "R01",
+      "gruppe": "Reichweite der Werktagsregel",
+      "titel": "BGB ohne Willenserklärung/Leistung (z. B. Kündigungsfrist): keine Verschiebung",
+      "normen": "§ 193 BGB (Tatbestand)",
+      "lean_satz": "fall_R01",
+      "eingabe": {
+        "gebiet": "BGB",
+        "art": "§ 187 Abs. 1 BGB",
+        "anker": "2026-01-31",
+        "dauer": "1 Monat(e)",
+        "ort": {
+          "land": "BE",
+          "mariae_himmelfahrt": false,
+          "friedensfest": false,
+          "fronleichnam": false
+        },
+        "erklaerung_oder_leistung": false,
+        "hinweis_auf_bestimmten_tag": false,
+        "behoerdlicher_leistungszeitraum": false
+      },
+      "soll": {
+        "roh": "2026-02-28",
+        "ende": "2026-02-28"
+      },
+      "rust": {
+        "roh": "2026-02-28",
+        "ende": "2026-02-28",
+        "werktagsregel": false,
+        "uebersprungen": []
+      },
+      "ok": true
+    },
+    {
+      "id": "R02",
+      "gruppe": "Reichweite der Werktagsregel",
+      "titel": "VwVfG mit Hinweis auf bestimmten Tag: keine Verschiebung",
+      "normen": "§ 31 Abs. 3 Satz 2 VwVfG",
+      "lean_satz": "fall_R02",
+      "eingabe": {
+        "gebiet": "VwVfG",
+        "art": "§ 187 Abs. 1 BGB",
+        "anker": "2026-01-31",
+        "dauer": "1 Monat(e)",
+        "ort": {
+          "land": "BE",
+          "mariae_himmelfahrt": false,
+          "friedensfest": false,
+          "fronleichnam": false
+        },
+        "erklaerung_oder_leistung": true,
+        "hinweis_auf_bestimmten_tag": true,
+        "behoerdlicher_leistungszeitraum": false
+      },
+      "soll": {
+        "roh": "2026-02-28",
+        "ende": "2026-02-28"
+      },
+      "rust": {
+        "roh": "2026-02-28",
+        "ende": "2026-02-28",
+        "werktagsregel": false,
+        "uebersprungen": []
+      },
+      "ok": true
+    },
+    {
+      "id": "R03",
+      "gruppe": "Reichweite der Werktagsregel",
+      "titel": "VwVfG ohne Hinweis: Verschiebung auf Montag",
+      "normen": "§ 31 Abs. 3 Satz 1 VwVfG",
+      "lean_satz": "fall_R03",
+      "eingabe": {
+        "gebiet": "VwVfG",
+        "art": "§ 187 Abs. 1 BGB",
+        "anker": "2026-01-31",
+        "dauer": "1 Monat(e)",
+        "ort": {
+          "land": "BE",
+          "mariae_himmelfahrt": false,
+          "friedensfest": false,
+          "fronleichnam": false
+        },
+        "erklaerung_oder_leistung": true,
+        "hinweis_auf_bestimmten_tag": false,
+        "behoerdlicher_leistungszeitraum": false
+      },
+      "soll": {
+        "roh": "2026-02-28",
+        "ende": "2026-03-02"
+      },
+      "rust": {
+        "roh": "2026-02-28",
+        "ende": "2026-03-02",
+        "werktagsregel": true,
+        "uebersprungen": [
+          "2026-02-28 Sonnabend",
+          "2026-03-01 Sonntag"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "id": "R04",
+      "gruppe": "Reichweite der Werktagsregel",
+      "titel": "AO mit Hinweis auf bestimmten Tag: § 108 Abs. 3 AO kennt keinen Satz 2 → Verschiebung",
+      "normen": "§ 108 Abs. 3 AO",
+      "lean_satz": "fall_R04",
+      "eingabe": {
+        "gebiet": "AO",
+        "art": "§ 187 Abs. 1 BGB",
+        "anker": "2026-01-31",
+        "dauer": "1 Monat(e)",
+        "ort": {
+          "land": "BE",
+          "mariae_himmelfahrt": false,
+          "friedensfest": false,
+          "fronleichnam": false
+        },
+        "erklaerung_oder_leistung": true,
+        "hinweis_auf_bestimmten_tag": true,
+        "behoerdlicher_leistungszeitraum": false
+      },
+      "soll": {
+        "roh": "2026-02-28",
+        "ende": "2026-03-02"
+      },
+      "rust": {
+        "roh": "2026-02-28",
+        "ende": "2026-03-02",
+        "werktagsregel": true,
+        "uebersprungen": [
+          "2026-02-28 Sonnabend",
+          "2026-03-01 Sonntag"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "id": "R05",
+      "gruppe": "Reichweite der Werktagsregel",
+      "titel": "AO, behördlicher Leistungszeitraum: endet auch am Sonnabend",
+      "normen": "§ 108 Abs. 4 AO",
+      "lean_satz": "fall_R05",
+      "eingabe": {
+        "gebiet": "AO",
+        "art": "§ 187 Abs. 1 BGB",
+        "anker": "2026-01-31",
+        "dauer": "1 Monat(e)",
+        "ort": {
+          "land": "BE",
+          "mariae_himmelfahrt": false,
+          "friedensfest": false,
+          "fronleichnam": false
+        },
+        "erklaerung_oder_leistung": true,
+        "hinweis_auf_bestimmten_tag": false,
+        "behoerdlicher_leistungszeitraum": true
+      },
+      "soll": {
+        "roh": "2026-02-28",
+        "ende": "2026-02-28"
+      },
+      "rust": {
+        "roh": "2026-02-28",
+        "ende": "2026-02-28",
+        "werktagsregel": false,
+        "uebersprungen": []
+      },
+      "ok": true
+    },
+    {
+      "id": "R06",
+      "gruppe": "Reichweite der Werktagsregel",
+      "titel": "VwVfG, behördlicher Leistungszeitraum: endet auch am Sonnabend",
+      "normen": "§ 31 Abs. 4 VwVfG",
+      "lean_satz": "fall_R06",
+      "eingabe": {
+        "gebiet": "VwVfG",
+        "art": "§ 187 Abs. 1 BGB",
+        "anker": "2026-01-31",
+        "dauer": "1 Monat(e)",
+        "ort": {
+          "land": "BE",
+          "mariae_himmelfahrt": false,
+          "friedensfest": false,
+          "fronleichnam": false
+        },
+        "erklaerung_oder_leistung": true,
+        "hinweis_auf_bestimmten_tag": false,
+        "behoerdlicher_leistungszeitraum": true
+      },
+      "soll": {
+        "roh": "2026-02-28",
+        "ende": "2026-02-28"
+      },
+      "rust": {
+        "roh": "2026-02-28",
+        "ende": "2026-02-28",
+        "werktagsregel": false,
+        "uebersprungen": []
+      },
+      "ok": true
+    },
+    {
+      "id": "R07",
+      "gruppe": "Reichweite der Werktagsregel",
+      "titel": "ZPO: Werktagsregel unbedingt, auch ohne Willenserklärung/Leistung",
+      "normen": "§ 222 Abs. 2 ZPO",
+      "lean_satz": "fall_R07",
+      "eingabe": {
+        "gebiet": "ZPO",
+        "art": "§ 187 Abs. 1 BGB",
+        "anker": "2026-01-31",
+        "dauer": "1 Monat(e)",
+        "ort": {
+          "land": "BE",
+          "mariae_himmelfahrt": false,
+          "friedensfest": false,
+          "fronleichnam": false
+        },
+        "erklaerung_oder_leistung": false,
+        "hinweis_auf_bestimmten_tag": false,
+        "behoerdlicher_leistungszeitraum": false
+      },
+      "soll": {
+        "roh": "2026-02-28",
+        "ende": "2026-03-02"
+      },
+      "rust": {
+        "roh": "2026-02-28",
+        "ende": "2026-03-02",
+        "werktagsregel": true,
+        "uebersprungen": [
+          "2026-02-28 Sonnabend",
+          "2026-03-01 Sonntag"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "id": "R08",
+      "gruppe": "Reichweite der Werktagsregel",
+      "titel": "BGB-Kündigung an Weihnachten: auch Feiertage verschieben nicht",
+      "normen": "§ 193 BGB (Tatbestand)",
+      "lean_satz": "fall_R08",
+      "eingabe": {
+        "gebiet": "BGB",
+        "art": "§ 187 Abs. 1 BGB",
+        "anker": "2026-11-25",
+        "dauer": "1 Monat(e)",
+        "ort": {
+          "land": "BE",
+          "mariae_himmelfahrt": false,
+          "friedensfest": false,
+          "fronleichnam": false
+        },
+        "erklaerung_oder_leistung": false,
+        "hinweis_auf_bestimmten_tag": false,
+        "behoerdlicher_leistungszeitraum": false
+      },
+      "soll": {
+        "roh": "2026-12-25",
+        "ende": "2026-12-25"
+      },
+      "rust": {
+        "roh": "2026-12-25",
+        "ende": "2026-12-25",
+        "werktagsregel": false,
+        "uebersprungen": []
+      },
+      "ok": true
+    },
+    {
+      "id": "F01",
+      "gruppe": "Bekanntgabefiktion",
+      "titel": "Aufgabe 02.12.2026: vierter Tag Sonntag → Bekanntgabe 07.12., Einspruchsende 07.01.2027",
+      "normen": "§ 122 Abs. 2 Nr. 1 AO, § 108 Abs. 3 AO, § 355 Abs. 1 AO",
+      "lean_satz": "fall_F01",
+      "eingabe": {
+        "aufgabe_zur_post": "2026-12-02",
+        "ort": {
+          "land": "BE",
+          "mariae_himmelfahrt": false,
+          "friedensfest": false,
+          "fronleichnam": false
+        }
+      },
+      "soll": {
+        "bekanntgabe": "2026-12-07",
+        "einspruch_ende": "2027-01-07"
+      },
+      "rust": {
+        "bekanntgabe": "2026-12-07",
+        "einspruch_ende": "2027-01-07"
+      },
+      "ok": true
+    },
+    {
+      "id": "F02",
+      "gruppe": "Bekanntgabefiktion",
+      "titel": "Aufgabe 27.10.2025 in Sachsen: vierter Tag Reformationstag → 03.11., Einspruchsende 03.12.",
+      "normen": "§ 122 Abs. 2 Nr. 1 AO, § 108 Abs. 3 AO, § 355 Abs. 1 AO",
+      "lean_satz": "fall_F02",
+      "eingabe": {
+        "aufgabe_zur_post": "2025-10-27",
+        "ort": {
+          "land": "SN",
+          "mariae_himmelfahrt": false,
+          "friedensfest": false,
+          "fronleichnam": false
+        }
+      },
+      "soll": {
+        "bekanntgabe": "2025-11-03",
+        "einspruch_ende": "2025-12-03"
+      },
+      "rust": {
+        "bekanntgabe": "2025-11-03",
+        "einspruch_ende": "2025-12-03"
+      },
+      "ok": true
+    },
+    {
+      "id": "F03",
+      "gruppe": "Bekanntgabefiktion",
+      "titel": "Aufgabe 27.10.2025 in Berlin: Bekanntgabe 31.10., Einspruchsende 30.11. (Sonntag) → 01.12.",
+      "normen": "§ 122 Abs. 2 Nr. 1 AO, § 108 Abs. 3 AO, § 355 Abs. 1 AO",
+      "lean_satz": "fall_F03",
+      "eingabe": {
+        "aufgabe_zur_post": "2025-10-27",
+        "ort": {
+          "land": "BE",
+          "mariae_himmelfahrt": false,
+          "friedensfest": false,
+          "fronleichnam": false
+        }
+      },
+      "soll": {
+        "bekanntgabe": "2025-10-31",
+        "einspruch_ende": "2025-12-01"
+      },
+      "rust": {
+        "bekanntgabe": "2025-10-31",
+        "einspruch_ende": "2025-12-01"
+      },
+      "ok": true
+    },
+    {
+      "id": "F04",
+      "gruppe": "Bekanntgabefiktion",
+      "titel": "Aufgabe 31.05.2026 in Bayern: vierter Tag Fronleichnam → 05.06., Einspruchsende 05.07. (Sonntag) → 06.07.",
+      "normen": "§ 122 Abs. 2 Nr. 1 AO, § 108 Abs. 3 AO, § 355 Abs. 1 AO",
+      "lean_satz": "fall_F04",
+      "eingabe": {
+        "aufgabe_zur_post": "2026-05-31",
+        "ort": {
+          "land": "BY",
+          "mariae_himmelfahrt": false,
+          "friedensfest": false,
+          "fronleichnam": false
+        }
+      },
+      "soll": {
+        "bekanntgabe": "2026-06-05",
+        "einspruch_ende": "2026-07-06"
+      },
+      "rust": {
+        "bekanntgabe": "2026-06-05",
+        "einspruch_ende": "2026-07-06"
+      },
+      "ok": true
+    },
+    {
+      "id": "F05",
+      "gruppe": "Bekanntgabefiktion",
+      "titel": "Aufgabe 21.12.2026: vierter Tag 1. Weihnachtstag → 28.12., Einspruchsende 28.01.2027",
+      "normen": "§ 122 Abs. 2 Nr. 1 AO, § 108 Abs. 3 AO, § 355 Abs. 1 AO",
+      "lean_satz": "fall_F05",
+      "eingabe": {
+        "aufgabe_zur_post": "2026-12-21",
+        "ort": {
+          "land": "BE",
+          "mariae_himmelfahrt": false,
+          "friedensfest": false,
+          "fronleichnam": false
+        }
+      },
+      "soll": {
+        "bekanntgabe": "2026-12-28",
+        "einspruch_ende": "2027-01-28"
+      },
+      "rust": {
+        "bekanntgabe": "2026-12-28",
+        "einspruch_ende": "2027-01-28"
+      },
+      "ok": true
+    },
+    {
+      "id": "F06",
+      "gruppe": "Bekanntgabefiktion",
+      "titel": "Aufgabe 03.03.2027 in Berlin: Sonntag und Frauentag → 09.03., Einspruchsende 09.04.2027",
+      "normen": "§ 122 Abs. 2 Nr. 1 AO, § 108 Abs. 3 AO, § 355 Abs. 1 AO",
+      "lean_satz": "fall_F06",
+      "eingabe": {
+        "aufgabe_zur_post": "2027-03-03",
+        "ort": {
+          "land": "BE",
+          "mariae_himmelfahrt": false,
+          "friedensfest": false,
+          "fronleichnam": false
+        }
+      },
+      "soll": {
+        "bekanntgabe": "2027-03-09",
+        "einspruch_ende": "2027-04-09"
+      },
+      "rust": {
+        "bekanntgabe": "2027-03-09",
+        "einspruch_ende": "2027-04-09"
+      },
+      "ok": true
+    },
+    {
+      "id": "F07",
+      "gruppe": "Bekanntgabefiktion",
+      "titel": "Aufgabe 03.03.2027 in Bayern: Sonntag → 08.03., Einspruchsende 08.04.2027",
+      "normen": "§ 122 Abs. 2 Nr. 1 AO, § 108 Abs. 3 AO, § 355 Abs. 1 AO",
+      "lean_satz": "fall_F07",
+      "eingabe": {
+        "aufgabe_zur_post": "2027-03-03",
+        "ort": {
+          "land": "BY",
+          "mariae_himmelfahrt": false,
+          "friedensfest": false,
+          "fronleichnam": false
+        }
+      },
+      "soll": {
+        "bekanntgabe": "2027-03-08",
+        "einspruch_ende": "2027-04-08"
+      },
+      "rust": {
+        "bekanntgabe": "2027-03-08",
+        "einspruch_ende": "2027-04-08"
+      },
+      "ok": true
+    }
+  ],
+  "bundesland_divergenz": {
+    "szenarien": [
+      {
+        "titel": "Heilige Drei Könige 2026",
+        "gebiet": "AO",
+        "anker": "2025-12-06",
+        "dauer": "1 Monat(e)",
+        "rohes_ende": "2026-01-06",
+        "ende_je_ort": {
+          "BW": "2026-01-07",
+          "BY": "2026-01-07",
+          "BE": "2026-01-06",
+          "BB": "2026-01-06",
+          "HB": "2026-01-06",
+          "HH": "2026-01-06",
+          "HE": "2026-01-06",
+          "MV": "2026-01-06",
+          "NI": "2026-01-06",
+          "NW": "2026-01-06",
+          "RP": "2026-01-06",
+          "SL": "2026-01-06",
+          "SN": "2026-01-06",
+          "ST": "2026-01-07",
+          "SH": "2026-01-06",
+          "TH": "2026-01-06",
+          "BY+Mariä Himmelfahrt (Gemeinde)": "2026-01-07",
+          "BY+Mariä Himmelfahrt (Gemeinde)+Augsburg": "2026-01-07",
+          "SN+Fronleichnam (Gemeinde)": "2026-01-06",
+          "TH+Fronleichnam (Gemeinde)": "2026-01-06"
+        }
+      },
+      {
+        "titel": "Frauentag 2027",
+        "gebiet": "AO",
+        "anker": "2027-02-08",
+        "dauer": "1 Monat(e)",
+        "rohes_ende": "2027-03-08",
+        "ende_je_ort": {
+          "BW": "2027-03-08",
+          "BY": "2027-03-08",
+          "BE": "2027-03-09",
+          "BB": "2027-03-08",
+          "HB": "2027-03-08",
+          "HH": "2027-03-08",
+          "HE": "2027-03-08",
+          "MV": "2027-03-09",
+          "NI": "2027-03-08",
+          "NW": "2027-03-08",
+          "RP": "2027-03-08",
+          "SL": "2027-03-08",
+          "SN": "2027-03-08",
+          "ST": "2027-03-08",
+          "SH": "2027-03-08",
+          "TH": "2027-03-08",
+          "BY+Mariä Himmelfahrt (Gemeinde)": "2027-03-08",
+          "BY+Mariä Himmelfahrt (Gemeinde)+Augsburg": "2027-03-08",
+          "SN+Fronleichnam (Gemeinde)": "2027-03-08",
+          "TH+Fronleichnam (Gemeinde)": "2027-03-08"
+        }
+      },
+      {
+        "titel": "Fronleichnam 2026",
+        "gebiet": "AO",
+        "anker": "2026-05-04",
+        "dauer": "1 Monat(e)",
+        "rohes_ende": "2026-06-04",
+        "ende_je_ort": {
+          "BW": "2026-06-05",
+          "BY": "2026-06-05",
+          "BE": "2026-06-04",
+          "BB": "2026-06-04",
+          "HB": "2026-06-04",
+          "HH": "2026-06-04",
+          "HE": "2026-06-05",
+          "MV": "2026-06-04",
+          "NI": "2026-06-04",
+          "NW": "2026-06-05",
+          "RP": "2026-06-05",
+          "SL": "2026-06-05",
+          "SN": "2026-06-04",
+          "ST": "2026-06-04",
+          "SH": "2026-06-04",
+          "TH": "2026-06-04",
+          "BY+Mariä Himmelfahrt (Gemeinde)": "2026-06-05",
+          "BY+Mariä Himmelfahrt (Gemeinde)+Augsburg": "2026-06-05",
+          "SN+Fronleichnam (Gemeinde)": "2026-06-05",
+          "TH+Fronleichnam (Gemeinde)": "2026-06-05"
+        }
+      },
+      {
+        "titel": "Mariä Himmelfahrt 2028",
+        "gebiet": "ZPO",
+        "anker": "2028-08-01",
+        "dauer": "2 Woche(n)",
+        "rohes_ende": "2028-08-15",
+        "ende_je_ort": {
+          "BW": "2028-08-15",
+          "BY": "2028-08-15",
+          "BE": "2028-08-15",
+          "BB": "2028-08-15",
+          "HB": "2028-08-15",
+          "HH": "2028-08-15",
+          "HE": "2028-08-15",
+          "MV": "2028-08-15",
+          "NI": "2028-08-15",
+          "NW": "2028-08-15",
+          "RP": "2028-08-15",
+          "SL": "2028-08-16",
+          "SN": "2028-08-15",
+          "ST": "2028-08-15",
+          "SH": "2028-08-15",
+          "TH": "2028-08-15",
+          "BY+Mariä Himmelfahrt (Gemeinde)": "2028-08-16",
+          "BY+Mariä Himmelfahrt (Gemeinde)+Augsburg": "2028-08-16",
+          "SN+Fronleichnam (Gemeinde)": "2028-08-15",
+          "TH+Fronleichnam (Gemeinde)": "2028-08-15"
+        }
+      },
+      {
+        "titel": "Weltkindertag 2027",
+        "gebiet": "AO",
+        "anker": "2027-08-20",
+        "dauer": "1 Monat(e)",
+        "rohes_ende": "2027-09-20",
+        "ende_je_ort": {
+          "BW": "2027-09-20",
+          "BY": "2027-09-20",
+          "BE": "2027-09-20",
+          "BB": "2027-09-20",
+          "HB": "2027-09-20",
+          "HH": "2027-09-20",
+          "HE": "2027-09-20",
+          "MV": "2027-09-20",
+          "NI": "2027-09-20",
+          "NW": "2027-09-20",
+          "RP": "2027-09-20",
+          "SL": "2027-09-20",
+          "SN": "2027-09-20",
+          "ST": "2027-09-20",
+          "SH": "2027-09-20",
+          "TH": "2027-09-21",
+          "BY+Mariä Himmelfahrt (Gemeinde)": "2027-09-20",
+          "BY+Mariä Himmelfahrt (Gemeinde)+Augsburg": "2027-09-20",
+          "SN+Fronleichnam (Gemeinde)": "2027-09-20",
+          "TH+Fronleichnam (Gemeinde)": "2027-09-21"
+        }
+      },
+      {
+        "titel": "Reformationstag 2028",
+        "gebiet": "ZPO",
+        "anker": "2028-10-17",
+        "dauer": "2 Woche(n)",
+        "rohes_ende": "2028-10-31",
+        "ende_je_ort": {
+          "BW": "2028-10-31",
+          "BY": "2028-10-31",
+          "BE": "2028-10-31",
+          "BB": "2028-11-01",
+          "HB": "2028-11-01",
+          "HH": "2028-11-01",
+          "HE": "2028-10-31",
+          "MV": "2028-11-01",
+          "NI": "2028-11-01",
+          "NW": "2028-10-31",
+          "RP": "2028-10-31",
+          "SL": "2028-10-31",
+          "SN": "2028-11-01",
+          "ST": "2028-11-01",
+          "SH": "2028-11-01",
+          "TH": "2028-11-01",
+          "BY+Mariä Himmelfahrt (Gemeinde)": "2028-10-31",
+          "BY+Mariä Himmelfahrt (Gemeinde)+Augsburg": "2028-10-31",
+          "SN+Fronleichnam (Gemeinde)": "2028-11-01",
+          "TH+Fronleichnam (Gemeinde)": "2028-11-01"
+        }
+      },
+      {
+        "titel": "Allerheiligen 2027",
+        "gebiet": "AO",
+        "anker": "2027-10-01",
+        "dauer": "1 Monat(e)",
+        "rohes_ende": "2027-11-01",
+        "ende_je_ort": {
+          "BW": "2027-11-02",
+          "BY": "2027-11-02",
+          "BE": "2027-11-01",
+          "BB": "2027-11-01",
+          "HB": "2027-11-01",
+          "HH": "2027-11-01",
+          "HE": "2027-11-01",
+          "MV": "2027-11-01",
+          "NI": "2027-11-01",
+          "NW": "2027-11-02",
+          "RP": "2027-11-02",
+          "SL": "2027-11-02",
+          "SN": "2027-11-01",
+          "ST": "2027-11-01",
+          "SH": "2027-11-01",
+          "TH": "2027-11-01",
+          "BY+Mariä Himmelfahrt (Gemeinde)": "2027-11-02",
+          "BY+Mariä Himmelfahrt (Gemeinde)+Augsburg": "2027-11-02",
+          "SN+Fronleichnam (Gemeinde)": "2027-11-01",
+          "TH+Fronleichnam (Gemeinde)": "2027-11-01"
+        }
+      },
+      {
+        "titel": "Buß- und Bettag 2026",
+        "gebiet": "AO",
+        "anker": "2026-10-18",
+        "dauer": "1 Monat(e)",
+        "rohes_ende": "2026-11-18",
+        "ende_je_ort": {
+          "BW": "2026-11-18",
+          "BY": "2026-11-18",
+          "BE": "2026-11-18",
+          "BB": "2026-11-18",
+          "HB": "2026-11-18",
+          "HH": "2026-11-18",
+          "HE": "2026-11-18",
+          "MV": "2026-11-18",
+          "NI": "2026-11-18",
+          "NW": "2026-11-18",
+          "RP": "2026-11-18",
+          "SL": "2026-11-18",
+          "SN": "2026-11-19",
+          "ST": "2026-11-18",
+          "SH": "2026-11-18",
+          "TH": "2026-11-18",
+          "BY+Mariä Himmelfahrt (Gemeinde)": "2026-11-18",
+          "BY+Mariä Himmelfahrt (Gemeinde)+Augsburg": "2026-11-18",
+          "SN+Fronleichnam (Gemeinde)": "2026-11-19",
+          "TH+Fronleichnam (Gemeinde)": "2026-11-18"
+        }
+      }
+    ],
+    "paarmatrix": {
+      "beschreibung": "Anzahl der Ankertage 2024-01-01 … 2030-12-31, an denen die Einspruchsfrist (1 Monat, § 108 Abs. 3 AO) in Land i und Land j verschieden endet",
+      "ankertage": 2557,
+      "laender": [
+        "BW",
+        "BY",
+        "BE",
+        "BB",
+        "HB",
+        "HH",
+        "HE",
+        "MV",
+        "NI",
+        "NW",
+        "RP",
+        "SL",
+        "SN",
+        "ST",
+        "SH",
+        "TH"
+      ],
+      "werte": [
+        [0, 0, 29, 21, 21, 21, 15, 28, 21, 9, 9, 14, 28, 12, 21, 28],
+        [0, 0, 29, 21, 21, 21, 15, 28, 21, 9, 9, 14, 28, 12, 21, 28],
+        [29, 29, 0, 8, 8, 8, 14, 1, 8, 20, 20, 25, 15, 17, 8, 15],
+        [21, 21, 8, 0, 0, 0, 6, 7, 0, 12, 12, 17, 7, 9, 0, 7],
+        [21, 21, 8, 0, 0, 0, 6, 7, 0, 12, 12, 17, 7, 9, 0, 7],
+        [21, 21, 8, 0, 0, 0, 6, 7, 0, 12, 12, 17, 7, 9, 0, 7],
+        [15, 15, 14, 6, 6, 6, 0, 13, 6, 6, 6, 11, 13, 15, 6, 13],
+        [28, 28, 1, 7, 7, 7, 13, 0, 7, 19, 19, 24, 14, 16, 7, 14],
+        [21, 21, 8, 0, 0, 0, 6, 7, 0, 12, 12, 17, 7, 9, 0, 7],
+        [9, 9, 20, 12, 12, 12, 6, 19, 12, 0, 0, 5, 19, 21, 12, 19],
+        [9, 9, 20, 12, 12, 12, 6, 19, 12, 0, 0, 5, 19, 21, 12, 19],
+        [14, 14, 25, 17, 17, 17, 11, 24, 17, 5, 5, 0, 24, 26, 17, 24],
+        [28, 28, 15, 7, 7, 7, 13, 14, 7, 19, 19, 24, 0, 16, 7, 14],
+        [12, 12, 17, 9, 9, 9, 15, 16, 9, 21, 21, 26, 16, 0, 9, 16],
+        [21, 21, 8, 0, 0, 0, 6, 7, 0, 12, 12, 17, 7, 9, 0, 7],
+        [28, 28, 15, 7, 7, 7, 13, 14, 7, 19, 19, 24, 14, 16, 7, 0]
+      ]
+    },
+    "feiertage_2026": {
+      "BW": [
+        "2026-01-01 Neujahr",
+        "2026-01-06 Heilige Drei Könige",
+        "2026-04-03 Karfreitag",
+        "2026-04-06 Ostermontag",
+        "2026-05-01 Tag der Arbeit",
+        "2026-05-14 Christi Himmelfahrt",
+        "2026-05-25 Pfingstmontag",
+        "2026-06-04 Fronleichnam",
+        "2026-10-03 Tag der Deutschen Einheit",
+        "2026-11-01 Allerheiligen",
+        "2026-12-25 1. Weihnachtstag",
+        "2026-12-26 2. Weihnachtstag"
+      ],
+      "BY": [
+        "2026-01-01 Neujahr",
+        "2026-01-06 Heilige Drei Könige",
+        "2026-04-03 Karfreitag",
+        "2026-04-06 Ostermontag",
+        "2026-05-01 Tag der Arbeit",
+        "2026-05-14 Christi Himmelfahrt",
+        "2026-05-25 Pfingstmontag",
+        "2026-06-04 Fronleichnam",
+        "2026-10-03 Tag der Deutschen Einheit",
+        "2026-11-01 Allerheiligen",
+        "2026-12-25 1. Weihnachtstag",
+        "2026-12-26 2. Weihnachtstag"
+      ],
+      "BE": [
+        "2026-01-01 Neujahr",
+        "2026-03-08 Internationaler Frauentag",
+        "2026-04-03 Karfreitag",
+        "2026-04-06 Ostermontag",
+        "2026-05-01 Tag der Arbeit",
+        "2026-05-14 Christi Himmelfahrt",
+        "2026-05-25 Pfingstmontag",
+        "2026-10-03 Tag der Deutschen Einheit",
+        "2026-12-25 1. Weihnachtstag",
+        "2026-12-26 2. Weihnachtstag"
+      ],
+      "BB": [
+        "2026-01-01 Neujahr",
+        "2026-04-03 Karfreitag",
+        "2026-04-06 Ostermontag",
+        "2026-05-01 Tag der Arbeit",
+        "2026-05-14 Christi Himmelfahrt",
+        "2026-05-25 Pfingstmontag",
+        "2026-10-03 Tag der Deutschen Einheit",
+        "2026-10-31 Reformationstag",
+        "2026-12-25 1. Weihnachtstag",
+        "2026-12-26 2. Weihnachtstag"
+      ],
+      "HB": [
+        "2026-01-01 Neujahr",
+        "2026-04-03 Karfreitag",
+        "2026-04-06 Ostermontag",
+        "2026-05-01 Tag der Arbeit",
+        "2026-05-14 Christi Himmelfahrt",
+        "2026-05-25 Pfingstmontag",
+        "2026-10-03 Tag der Deutschen Einheit",
+        "2026-10-31 Reformationstag",
+        "2026-12-25 1. Weihnachtstag",
+        "2026-12-26 2. Weihnachtstag"
+      ],
+      "HH": [
+        "2026-01-01 Neujahr",
+        "2026-04-03 Karfreitag",
+        "2026-04-06 Ostermontag",
+        "2026-05-01 Tag der Arbeit",
+        "2026-05-14 Christi Himmelfahrt",
+        "2026-05-25 Pfingstmontag",
+        "2026-10-03 Tag der Deutschen Einheit",
+        "2026-10-31 Reformationstag",
+        "2026-12-25 1. Weihnachtstag",
+        "2026-12-26 2. Weihnachtstag"
+      ],
+      "HE": [
+        "2026-01-01 Neujahr",
+        "2026-04-03 Karfreitag",
+        "2026-04-06 Ostermontag",
+        "2026-05-01 Tag der Arbeit",
+        "2026-05-14 Christi Himmelfahrt",
+        "2026-05-25 Pfingstmontag",
+        "2026-06-04 Fronleichnam",
+        "2026-10-03 Tag der Deutschen Einheit",
+        "2026-12-25 1. Weihnachtstag",
+        "2026-12-26 2. Weihnachtstag"
+      ],
+      "MV": [
+        "2026-01-01 Neujahr",
+        "2026-03-08 Internationaler Frauentag",
+        "2026-04-03 Karfreitag",
+        "2026-04-06 Ostermontag",
+        "2026-05-01 Tag der Arbeit",
+        "2026-05-14 Christi Himmelfahrt",
+        "2026-05-25 Pfingstmontag",
+        "2026-10-03 Tag der Deutschen Einheit",
+        "2026-10-31 Reformationstag",
+        "2026-12-25 1. Weihnachtstag",
+        "2026-12-26 2. Weihnachtstag"
+      ],
+      "NI": [
+        "2026-01-01 Neujahr",
+        "2026-04-03 Karfreitag",
+        "2026-04-06 Ostermontag",
+        "2026-05-01 Tag der Arbeit",
+        "2026-05-14 Christi Himmelfahrt",
+        "2026-05-25 Pfingstmontag",
+        "2026-10-03 Tag der Deutschen Einheit",
+        "2026-10-31 Reformationstag",
+        "2026-12-25 1. Weihnachtstag",
+        "2026-12-26 2. Weihnachtstag"
+      ],
+      "NW": [
+        "2026-01-01 Neujahr",
+        "2026-04-03 Karfreitag",
+        "2026-04-06 Ostermontag",
+        "2026-05-01 Tag der Arbeit",
+        "2026-05-14 Christi Himmelfahrt",
+        "2026-05-25 Pfingstmontag",
+        "2026-06-04 Fronleichnam",
+        "2026-10-03 Tag der Deutschen Einheit",
+        "2026-11-01 Allerheiligen",
+        "2026-12-25 1. Weihnachtstag",
+        "2026-12-26 2. Weihnachtstag"
+      ],
+      "RP": [
+        "2026-01-01 Neujahr",
+        "2026-04-03 Karfreitag",
+        "2026-04-06 Ostermontag",
+        "2026-05-01 Tag der Arbeit",
+        "2026-05-14 Christi Himmelfahrt",
+        "2026-05-25 Pfingstmontag",
+        "2026-06-04 Fronleichnam",
+        "2026-10-03 Tag der Deutschen Einheit",
+        "2026-11-01 Allerheiligen",
+        "2026-12-25 1. Weihnachtstag",
+        "2026-12-26 2. Weihnachtstag"
+      ],
+      "SL": [
+        "2026-01-01 Neujahr",
+        "2026-04-03 Karfreitag",
+        "2026-04-06 Ostermontag",
+        "2026-05-01 Tag der Arbeit",
+        "2026-05-14 Christi Himmelfahrt",
+        "2026-05-25 Pfingstmontag",
+        "2026-06-04 Fronleichnam",
+        "2026-08-15 Mariä Himmelfahrt",
+        "2026-10-03 Tag der Deutschen Einheit",
+        "2026-11-01 Allerheiligen",
+        "2026-12-25 1. Weihnachtstag",
+        "2026-12-26 2. Weihnachtstag"
+      ],
+      "SN": [
+        "2026-01-01 Neujahr",
+        "2026-04-03 Karfreitag",
+        "2026-04-06 Ostermontag",
+        "2026-05-01 Tag der Arbeit",
+        "2026-05-14 Christi Himmelfahrt",
+        "2026-05-25 Pfingstmontag",
+        "2026-10-03 Tag der Deutschen Einheit",
+        "2026-10-31 Reformationstag",
+        "2026-11-18 Buß- und Bettag",
+        "2026-12-25 1. Weihnachtstag",
+        "2026-12-26 2. Weihnachtstag"
+      ],
+      "ST": [
+        "2026-01-01 Neujahr",
+        "2026-01-06 Heilige Drei Könige",
+        "2026-04-03 Karfreitag",
+        "2026-04-06 Ostermontag",
+        "2026-05-01 Tag der Arbeit",
+        "2026-05-14 Christi Himmelfahrt",
+        "2026-05-25 Pfingstmontag",
+        "2026-10-03 Tag der Deutschen Einheit",
+        "2026-10-31 Reformationstag",
+        "2026-12-25 1. Weihnachtstag",
+        "2026-12-26 2. Weihnachtstag"
+      ],
+      "SH": [
+        "2026-01-01 Neujahr",
+        "2026-04-03 Karfreitag",
+        "2026-04-06 Ostermontag",
+        "2026-05-01 Tag der Arbeit",
+        "2026-05-14 Christi Himmelfahrt",
+        "2026-05-25 Pfingstmontag",
+        "2026-10-03 Tag der Deutschen Einheit",
+        "2026-10-31 Reformationstag",
+        "2026-12-25 1. Weihnachtstag",
+        "2026-12-26 2. Weihnachtstag"
+      ],
+      "TH": [
+        "2026-01-01 Neujahr",
+        "2026-04-03 Karfreitag",
+        "2026-04-06 Ostermontag",
+        "2026-05-01 Tag der Arbeit",
+        "2026-05-14 Christi Himmelfahrt",
+        "2026-05-25 Pfingstmontag",
+        "2026-09-20 Weltkindertag",
+        "2026-10-03 Tag der Deutschen Einheit",
+        "2026-10-31 Reformationstag",
+        "2026-12-25 1. Weihnachtstag",
+        "2026-12-26 2. Weihnachtstag"
+      ]
+    }
+  }
+}
