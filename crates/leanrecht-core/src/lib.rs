@@ -2,6 +2,7 @@
 
 pub mod citations;
 pub mod gii;
+pub mod lean_gen;
 pub mod model;
 pub mod patch;
 pub mod sanctions;
