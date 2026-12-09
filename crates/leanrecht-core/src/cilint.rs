@@ -1152,7 +1152,7 @@ pub fn zertifikat(lauf: &CiLauf, lean_dir: &Path) -> Result<String> {
         );
         let _ = writeln!(
             theoreme,
-            "set_option maxRecDepth 200000 in\n/-- Stichtag {} („{}“): behobene Bestandsfehler. -/\ntheorem stichtag{}_behoben :\n    (behoben stand{i} stand{}).map Verweis.stelle =\n      {} := by decide\n",
+            "set_option maxRecDepth 200000 in\n/-- Stichtag {} („{}“): behobene Bestandsfehler. -/\ntheorem stichtag{}_behoben :\n    (behoben stand{i} stand{}).map Verweis.stelle =\n      {} := by decide +kernel\n",
             i + 1,
             x.stichtag,
             i + 1,
@@ -1161,7 +1161,7 @@ pub fn zertifikat(lauf: &CiLauf, lean_dir: &Path) -> Result<String> {
         );
         let _ = writeln!(
             theoreme,
-            "set_option maxRecDepth 200000 in\n/-- Stichtag {} („{}“): neu eingeführte Fehler (vorwärts und rückwärts). -/\ntheorem stichtag{}_neu :\n    (neuGebrochen stand{i} stand{}).map Verweis.stelle =\n      {} := by decide\n",
+            "set_option maxRecDepth 200000 in\n/-- Stichtag {} („{}“): neu eingeführte Fehler (vorwärts und rückwärts). -/\ntheorem stichtag{}_neu :\n    (neuGebrochen stand{i} stand{}).map Verweis.stelle =\n      {} := by decide +kernel\n",
             i + 1,
             x.stichtag,
             i + 1,
@@ -1303,7 +1303,8 @@ pub fn zertifikat(lauf: &CiLauf, lean_dir: &Path) -> Result<String> {
         out,
         "\nDie Sätze `stichtagN_behoben` / `stichtagN_neu` lässt Lean selbst ausrechnen: \
          `anwendeBatch` wendet die Befehle stichtagsweise an, `behoben`/`neuGebrochen` vergleichen \
-         die gebrochenen Verweise vor und nach dem Stichtag.\n-/\n"
+         die gebrochenen Verweise vor und nach dem Stichtag. `decide +kernel` lässt allein den \
+         Lean-Kernel auswerten (keine Compiler-Auswertung, keine zusätzlichen Axiome).\n-/\n"
     );
     let _ = writeln!(out, "namespace LeanRecht.Certs.{modul}\nopen LeanRecht\n");
     out.push_str(&tage_defs);
