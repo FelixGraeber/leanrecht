@@ -1,0 +1,84 @@
+# Daily DIP watch: the newest Gesetzentwürfe of the Bundestag (DIP API, drucksache-text),
+# compiled through hdr.rs and checked by ci-lint against every federal law.
+#
+# The GII corpus is fetched into a weekly cache. DIP_API_KEY is optional: without the secret
+# the public DIP key built into leanrecht is used. The report is uploaded as an artifact and
+# summarised on the run page; nothing is committed or sent anywhere.
+name: dip-watch
+
+on:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: Anzahl der neuesten Gesetzentwürfe
+        default: "20"
+        required: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dip-watch
+  cancel-in-progress: false
+
+jobs:
+  dip-watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Cache key (ISO week)
+        id: woche
+        run: echo "woche=$(date -u +%G-%V)" >> "$GITHUB_OUTPUT"
+      - name: GII corpus cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            data/gii/xml
+            data/gii/gii-toc.xml
+            data/gii/manifest.json
+            data/gii/manifest.jsonl
+          key: gii-${{ steps.woche.outputs.woche }}
+          restore-keys: gii-
+      - run: cargo build --release
+      - name: Fetch GII corpus
+        run: ./target/release/leanrecht fetch --data-dir data/gii
+      - name: dip-watch
+        env:
+          DIP_API_KEY: ${{ secrets.DIP_API_KEY }}
+        run: >-
+          ./target/release/leanrecht dip-watch --data-dir data/gii
+          --limit "${{ github.event.inputs.limit || '20' }}"
+          --out results/dip_ci_live.json --cache-dir data/dip
+      - name: Summary
+        if: always()
+        run: |
+          test -f results/dip_ci_live.json || exit 0
+          python3 - <<'EOF' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          d = json.load(open("results/dip_ci_live.json"))
+          z = d["zusammenfassung"]
+          print("## DIP-Watch\n")
+          print(f"{z['entwuerfe']} Entwürfe, Status {z['nach_status']}, Befehle {z['erkannte_befehle']} "
+                f"(Abdeckung {z['abdeckung']*100:.1f} %), behoben {z['behobene_bestandsfehler']}, "
+                f"neu {z['neu_eingefuehrte_fehler']} (gesichert {z['davon_gesichert']}, fraglich {z['davon_fraglich']})\n")
+          print("| Drucksache | Datum | Status | Befehle | n. u. | behoben | neu gesichert | Titel |")
+          print("|---|---|---|---|---|---|---|---|")
+          for e in d["entwuerfe"]:
+              n = e["neu_eingefuehrte_fehler"]
+              print(f"| [{e['dokumentnummer']}]({e['fundstelle_url'] or e['dip_url']}) | {e['datum']} | {e['status']} "
+                    f"| {e['erkannte_befehle']} | {e['nicht_unterstuetzte_befehle']} | {e['behobene_bestandsfehler']} "
+                    f"| {n['gesichert']} | {e['titel'][:90]} |")
+          EOF
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dip-ci-live
+          path: |
+            results/dip_ci_live.json
+            data/dip
+          retention-days: 30

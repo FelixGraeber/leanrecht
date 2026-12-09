@@ -1,0 +1,49 @@
+# leanrecht DIP watch: newest Gesetzentwürfe (DIP API) through hdr.rs and ci-lint against the
+# GII corpus. Runs as a oneshot from leanrecht-dip-watch.timer; see README.md.
+[Unit]
+Description=leanrecht DIP-Watch (Gesetzentwürfe gegen Bundesrecht prüfen)
+Documentation=https://leanrecht.de
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=leanrecht
+Group=leanrecht
+WorkingDirectory=/var/lib/leanrecht
+# Optional: DIP_API_KEY=… (without it the public DIP key is used). Mode 0600, owner root.
+EnvironmentFile=-/etc/leanrecht/dip-watch.env
+StateDirectory=leanrecht
+# Loads only missing GII files; a weekly `fetch --force` refreshes the corpus (README.md).
+ExecStartPre=/opt/leanrecht/bin/leanrecht fetch --data-dir /var/lib/leanrecht/gii
+ExecStart=/opt/leanrecht/bin/leanrecht dip-watch --data-dir /var/lib/leanrecht/gii \
+    --cache-dir /var/lib/leanrecht/dip --limit 20 \
+    --out /var/lib/leanrecht/results/dip_ci_live.json
+TimeoutStartSec=2h
+Nice=10
+IOSchedulingClass=idle
+
+# Hardening
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/var/lib/leanrecht
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+CapabilityBoundingSet=
+AmbientCapabilities=
+UMask=0027

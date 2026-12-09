@@ -1,0 +1,11 @@
+[Unit]
+Description=leanrecht DIP-Watch täglich
+
+[Timer]
+OnCalendar=*-*-* 06:30:00 Europe/Berlin
+RandomizedDelaySec=15min
+Persistent=true
+Unit=leanrecht-dip-watch.service
+
+[Install]
+WantedBy=timers.target
