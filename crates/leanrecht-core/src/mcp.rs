@@ -1,7 +1,8 @@
 //! Model Context Protocol server over stdio: newline-delimited JSON-RPC 2.0 with the methods
 //! `initialize`, `notifications/initialized`, `ping`, `tools/list` and `tools/call`. The corpus
 //! and the blast-radius graph load lazily on the first tool call that needs them; every tool is
-//! read-only.
+//! read-only. `berechne_frist` and `transfer_2026_check` need neither: they run the Rust mirrors
+//! of the Lean models in [`crate::rechner`].
 
 use std::io::{BufRead, Write};
 use std::path::{Path, PathBuf};
@@ -17,6 +18,7 @@ use crate::graph::{self, Graph};
 use crate::hdr;
 use crate::model::{EinheitStatus, NormIndex};
 use crate::patch::PatchOp;
+use crate::rechner;
 use crate::sanctions::Korpus;
 
 /// Newest protocol revision this server implements.
@@ -135,6 +137,8 @@ impl Server {
             "eu_transposition" => self.eu_transposition(args),
             "list_verified_bugs" => self.list_verified_bugs(args),
             "lint_hdr_text" => self.lint_hdr_text(args),
+            "berechne_frist" => rechner::berechne_frist(args).map(|(z, v)| (Some(z), v)),
+            "transfer_2026_check" => rechner::transfer_2026_check(args).map(|(z, v)| (Some(z), v)),
             _ => Err(anyhow!("Unbekanntes Werkzeug: {name}")),
         };
         match r {
@@ -528,8 +532,9 @@ fn initialisieren(params: &Value) -> Value {
         },
         "instructions": "Werkzeuge über das Bundesrecht aus gesetze-im-internet.de: Gesetze suchen, \
             Normtext mit SHA-256 und Byte-Span abrufen, Zitierungen und EU-Bezüge einer Norm \
-            (Wirkungsbereich), verifizierte Verweisfehler und eine CI-Prüfung von Änderungsbefehlen \
-            in HdR-Prosa. Alle Werkzeuge lesen nur.",
+            (Wirkungsbereich), verifizierte Verweisfehler, eine CI-Prüfung von Änderungsbefehlen \
+            in HdR-Prosa, ein in Lean 4 verifizierter Fristenrechner (BGB, AO, ZPO, VwVfG, alle \
+            16 Länder) und die Transferentzugsraten 2026 (Haushalte A, B, C). Alle Werkzeuge lesen nur.",
     })
 }
 
@@ -600,6 +605,38 @@ pub fn werkzeuge() -> Vec<Value> {
                 "text": { "type": "string", "description": "Gesetzentwurf oder Auszug in HdR-Prosa" },
                 "drucksache": { "type": "string" }
             }), &["text"]),
+            "annotations": nur_lesen,
+        }),
+        json!({
+            "name": "berechne_frist",
+            "title": "Frist berechnen (Lean-verifiziert)",
+            "description": "Fristende nach §§ 187–193 BGB, § 108 AO, § 222 ZPO oder § 31 VwVfG mit den gesetzlichen Feiertagen des Landes (inkl. kommunaler Feiertage in BY, SN, TH); optional zuerst die Bekanntgabefiktion des § 122 Abs. 2 Nr. 1 AO (drei Tage bei Aufgabe bis 31.12.2024, vier Tage ab 01.01.2025). Rechnet mit dem Rust-Spiegel des Lean-4-Kerns LeanRecht.Fristen und nennt die Lean-Aussage.",
+            "inputSchema": objekt(json!({
+                "startdatum": { "type": "string", "description": "Ereignistag (Ereignisfrist) bzw. erster Tag (Beginnfrist), JJJJ-MM-TT oder TT.MM.JJJJ" },
+                "aufgabe_zur_post": { "type": "string", "description": "Statt startdatum: Tag der Aufgabe eines Verwaltungsakts zur Post (§ 122 Abs. 2 Nr. 1 AO); die Frist läuft ab der fingierten Bekanntgabe" },
+                "fristart": { "type": "string", "enum": ["ereignis", "beginn"], "default": "ereignis", "description": "§ 187 Abs. 1 oder Abs. 2 BGB" },
+                "dauer": { "type": "integer", "minimum": 1, "maximum": 1200 },
+                "einheit": { "type": "string", "enum": ["tage", "wochen", "monate", "jahre"] },
+                "rechtsgebiet": { "type": "string", "enum": ["BGB", "AO", "ZPO", "VwVfG"], "default": "BGB" },
+                "land": { "type": "string", "enum": ["BW", "BY", "BE", "BB", "HB", "HH", "HE", "MV", "NI", "NW", "RP", "SL", "SN", "ST", "SH", "TH"] },
+                "mariae_himmelfahrt": { "type": "boolean", "default": false, "description": "BY: Gemeinde mit überwiegend katholischer Bevölkerung" },
+                "friedensfest": { "type": "boolean", "default": false, "description": "BY: Stadtgebiet Augsburg" },
+                "fronleichnam": { "type": "boolean", "default": false, "description": "SN/TH: Gemeinde mit Fronleichnam" },
+                "erklaerung_oder_leistung": { "type": "boolean", "default": true, "description": "§ 193 BGB: Willenserklärung oder Leistung (sonst keine Verschiebung)" },
+                "hinweis_auf_bestimmten_tag": { "type": "boolean", "default": false, "description": "§ 31 Abs. 3 Satz 2 VwVfG" },
+                "behoerdlicher_leistungszeitraum": { "type": "boolean", "default": false, "description": "§ 108 Abs. 4 AO, § 31 Abs. 4 VwVfG" }
+            }), &["land", "dauer", "einheit"]),
+            "annotations": nur_lesen,
+        }),
+        json!({
+            "name": "transfer_2026_check",
+            "title": "Transferentzugsrate 2026",
+            "description": "Haushaltsnetto 2026 bei einem Monatsbrutto (Einkommensteuer, Sozialabgaben, Grundsicherungsgeld, Wohngeld, Kinderzuschlag, Kindergeld) für drei Modellhaushalte, Grenzbelastung der letzten 10 € und die in Lean 4 bewiesenen Fallen in der Nähe, in denen mehr Brutto weniger Netto bringt. Optional Vergleich mit einem zweiten Brutto.",
+            "inputSchema": objekt(json!({
+                "haushalt": { "type": "string", "enum": ["A", "B", "C"], "description": "A: alleinerziehend, 1 Kind; B: Ehepaar, Alleinverdiener, 2 Kinder; C: alleinstehend" },
+                "brutto_euro": { "type": "number", "minimum": 0, "maximum": 6000, "description": "Monatsbrutto in Euro" },
+                "vergleich_brutto_euro": { "type": "number", "minimum": 0, "maximum": 6000 }
+            }), &["haushalt", "brutto_euro"]),
             "annotations": nur_lesen,
         }),
     ]
@@ -771,7 +808,7 @@ mod tests {
     }
 
     #[test]
-    fn handshake_lists_six_read_only_tools() {
+    fn handshake_lists_eight_read_only_tools() {
         let u = umgebung("handshake");
         let r = sitzung(
             &u.server,
@@ -806,7 +843,9 @@ mod tests {
                 "what_cites",
                 "eu_transposition",
                 "list_verified_bugs",
-                "lint_hdr_text"
+                "lint_hdr_text",
+                "berechne_frist",
+                "transfer_2026_check"
             ]
         );
         for t in r[1]["result"]["tools"].as_array().unwrap() {
@@ -850,11 +889,22 @@ mod tests {
                 aufruf(7, "lint_hdr_text", json!({ "text": ENTWURF })),
                 aufruf(8, "get_norm", json!({ "slug": "zielg", "einheit": "§ 99" })),
                 aufruf(9, "search_law", json!({})),
+                aufruf(
+                    10,
+                    "berechne_frist",
+                    json!({ "aufgabe_zur_post": "2024-12-31", "land": "BE", "dauer": 1, "einheit": "monate" }),
+                ),
+                aufruf(
+                    11,
+                    "transfer_2026_check",
+                    json!({ "haushalt": "A", "brutto_euro": 2510, "vergleich_brutto_euro": 3240 }),
+                ),
+                aufruf(12, "berechne_frist", json!({ "land": "BE" })),
             ],
         );
-        assert_eq!(r.len(), 10);
+        assert_eq!(r.len(), 13);
         let s = |i: usize| &r[i]["result"]["structuredContent"];
-        for (i, x) in r.iter().take(7).enumerate() {
+        for (i, x) in r.iter().take(7).chain(&r[9..11]).enumerate() {
             assert_eq!(x["result"]["isError"], false, "Aufruf {i}: {x:#}");
             assert!(x["result"]["content"][0]["text"].is_string());
         }
@@ -906,6 +956,26 @@ mod tests {
                 .contains("§ 99")
         );
         assert_eq!(r[8]["result"]["isError"], true);
-        assert_eq!(r[9]["error"]["code"], -32700);
+
+        // Lean: bekanntgabe_postmodg_stichtag (Aufgabe 31.12.2024 → Freitag 03.01.2025).
+        assert_eq!(s(9)["bekanntgabe"]["bekanntgabe"]["datum"], "2025-01-03");
+        assert_eq!(s(9)["fristende"]["datum"], "2025-02-03");
+        assert!(
+            r[9]["result"]["content"][0]["text"]
+                .as_str()
+                .unwrap()
+                .starts_with("Fristende: Montag, 03.02.2025")
+        );
+        // Falle A6: 2.510 € → 3.240 € Brutto, −21,30 € Netto.
+        assert_eq!(s(10)["vergleich"]["delta_netto"], -21.3);
+        assert_eq!(s(10)["haushalt"]["id"], "A");
+        assert_eq!(r[11]["result"]["isError"], true);
+        assert!(
+            r[11]["result"]["content"][0]["text"]
+                .as_str()
+                .unwrap()
+                .contains("dauer")
+        );
+        assert_eq!(r[12]["error"]["code"], -32700);
     }
 }

@@ -192,7 +192,8 @@ enum Cmd {
     },
     /// MCP-Server (Model Context Protocol) über stdio: JSON-RPC 2.0, ein Objekt pro Zeile.
     /// Werkzeuge: search_law, get_norm, what_cites, eu_transposition, list_verified_bugs,
-    /// lint_hdr_text. Korpus und Graph werden beim ersten Bedarf geladen.
+    /// lint_hdr_text, berechne_frist, transfer_2026_check. Korpus und Graph werden beim ersten
+    /// Bedarf geladen; Fristen- und Transferrechner brauchen beides nicht.
     Mcp {
         #[arg(long, default_value = "data/gii")]
         data_dir: PathBuf,

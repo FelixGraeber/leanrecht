@@ -15,5 +15,6 @@ pub mod mcp;
 pub mod meldungen;
 pub mod model;
 pub mod patch;
+pub mod rechner;
 pub mod sanctions;
 pub mod site;
