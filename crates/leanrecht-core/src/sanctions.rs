@@ -312,6 +312,62 @@ pub fn katalog_art(eigentext: &str) -> Option<(SanktionsArt, usize)> {
     }
 }
 
+/// Sentence boundary: "." or ";" before a capitalised word, a paragraph mark ("(2) § 331 …")
+/// or "§" ("Abs. 1", "Nr. 2" continue the sentence).
+static SATZGRENZE: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"[.;]\s+(?:\(\d{1,3}[a-z]?\)|[A-ZÄÖÜ„§])").unwrap());
+/// "Ordnungswidrig im Sinne des", "Straftat im Sinne des" – not "Geschäftsleiter im Sinne des".
+static SANKTION_IM_SINNE: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r"(?i)\b(?:ordnungswidrig(?:keit(?:en)?)?|straftat(?:en)?|strafbar)\s+im\s+Sinne\s+(?:des|der|von)\s*$").unwrap()
+});
+/// "Ordnungswidrig im Sinne des § 15 … oder im Sinne des § 7 …": a second anchor of the row.
+static REIHUNG_IM_SINNE: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r"\b(?:oder|und|sowie)\s+im\s+Sinne\s+(?:des|der|von)\s*$").unwrap()
+});
+static SANKTION_VOR_IM_SINNE: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r"(?i)\b(?:ordnungswidrig|straftat|strafbar)\S*\s+im\s+Sinne\b").unwrap()
+});
+static SANKTIONSFOLGE: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"\b(?:bestraft|geahndet)\b|[Oo]rdnungswidrig").unwrap());
+
+fn satzanfang(text: &str, pos: usize) -> usize {
+    SATZGRENZE
+        .find_iter(&text[..pos])
+        .last()
+        .map_or(0, |m| m.start() + 1)
+}
+
+fn satzende(text: &str, pos: usize) -> usize {
+    SATZGRENZE
+        .find(&text[pos..])
+        .map_or(text.len(), |m| pos + m.start())
+}
+
+/// A Rückverweisung ties the sanction of the catalogue to the cited norm: "Ordnungswidrig im
+/// Sinne des § 53 … handelt", "Nach § 48 … wird bestraft", or an external citation inside the
+/// sentence that introduces the catalogue ("Ordnungswidrig nach § 32 … des X-Gesetzes handelt,
+/// wer"). Definitional citations ("als Geschäftsleiter im Sinne des § 1 Absatz 2 des KWG") and
+/// citations in other sentences of the paragraph ("Die §§ 55, 56 Abs. 1 des VAG sind nicht
+/// anzuwenden.") are no anchors.
+fn sanktionsanker(text: &str, r: &RohVerweis, intro_end: usize) -> bool {
+    let k = &r.kontext;
+    if k.entgegen || k.ermaechtigung {
+        return false;
+    }
+    let satz = satzanfang(text, r.start);
+    let vor = &text[satz..r.start];
+    if k.im_sinne {
+        return SANKTION_IM_SINNE.is_match(vor)
+            || (REIHUNG_IM_SINNE.is_match(vor) && SANKTION_VOR_IM_SINNE.is_match(vor));
+    }
+    if k.nach_satzanfang {
+        return SANKTIONSFOLGE.is_match(&text[r.end..satzende(text, r.end)]);
+    }
+    r.ziel_ebene == ZielEbene::ExternBund
+        && r.start < intro_end
+        && satz == satzanfang(text, intro_end)
+}
+
 pub struct SanktionsAbsatz<'a> {
     pub einheit: &'a NormEinheit,
     pub absatz: &'a Absatz,
@@ -359,13 +415,7 @@ pub fn sanktionsabsaetze<'a>(idx: &'a NormIndex, reg: &GesetzRegistry) -> Vec<Sa
                 buchstabe: None,
             };
             for r in extrahiere(&eigen, Some(reg), &idx.gii_slug) {
-                let k = &r.kontext;
-                let ist_anker = !k.entgegen
-                    && !k.ermaechtigung
-                    && (k.im_sinne
-                        || k.nach_satzanfang
-                        || (r.start < intro_end && r.ziel_ebene == ZielEbene::ExternBund));
-                if ist_anker {
+                if sanktionsanker(&eigen, &r, intro_end) {
                     sa.anker.push(verweis_aus(
                         idx,
                         &stelle,
@@ -1668,5 +1718,55 @@ mod tests {
             "{ids:#?}"
         );
         assert!(r.statistik.klausel_anderswo >= 1);
+    }
+
+    #[test]
+    fn only_sanction_linked_citations_are_anchors() {
+        let k = korpus();
+        let reg = &k.registry;
+        let anker = |text: &str| -> Vec<String> {
+            let idx = parse_bytes(
+                doc(
+                    "BJNRX",
+                    "TestX",
+                    "Drittes Testgesetz",
+                    &norm("§ 3", "Bußgeld", &format!("<P>{text}</P>")),
+                )
+                .as_bytes(),
+                "testx",
+                "x.xml",
+            );
+            sanktionsabsaetze(&idx, reg)
+                .into_iter()
+                .flat_map(|sa| sa.anker)
+                .map(|a| format!("{}{}", a.ziel_einheit, a.ziel_pfad.anzeige()))
+                .collect()
+        };
+        // Genuine Rückverweisungen.
+        assert_eq!(
+            anker(
+                "Ordnungswidrig im Sinne des § 20 Absatz 1 Nummer 2 des Testgesetzes handelt, wer entgegen § 1 etwas tut."
+            ),
+            vec!["§ 20 Abs. 1 Nr. 2"]
+        );
+        assert_eq!(
+            anker(
+                "Ordnungswidrig im Sinne des § 20 Absatz 1 Nummer 2 des Testgesetzes oder im Sinne des § 20 Absatz 1 Nummer 4 des Testgesetzes handelt, wer entgegen § 1 etwas tut."
+            ),
+            vec!["§ 20 Abs. 1 Nr. 2", "§ 20 Abs. 1 Nr. 4"]
+        );
+        assert_eq!(
+            anker(
+                "Nach § 20 Absatz 1 Nummer 2 des Testgesetzes wird bestraft, wer entgegen § 1 etwas tut."
+            ),
+            vec!["§ 20 Abs. 1 Nr. 2"]
+        );
+        // Definitional "im Sinne" (HGB § 340n → KWG § 53) is no anchor.
+        assert!(anker("Ordnungswidrig handelt, wer als Geschäftsleiter im Sinne des § 5 des Testgesetzes einer Vorschrift zuwiderhandelt.").is_empty());
+        // A citation in another sentence of the paragraph (EinigVtr Anlage II → VAG § 56).
+        assert!(anker("Die §§ 5, 20 Abs. 1 des Testgesetzes sind nicht anzuwenden. Ordnungswidrig handelt, wer eine Bilanz nicht aufstellt.").is_empty());
+        assert!(anker("(1) Ordnungswidrig handelt, wer eine Bilanz nicht aufstellt. (2) § 20 des Testgesetzes ist auch anzuwenden auf Prüfer.").is_empty());
+        // "Nach § X" at a sentence start without a sanction in that sentence.
+        assert!(anker("Nach § 5 des Testgesetzes ist zu verfahren. Ordnungswidrig handelt, wer eine Bilanz nicht aufstellt.").is_empty());
     }
 }

@@ -39,9 +39,11 @@ static FASSUNG_DYNAMISCH: LazyLock<Regex> =
     LazyLock::new(|| re(r"^,?\s*in der jeweils (?:geltenden|gültigen) Fassung"));
 static VOM_DATUM: LazyLock<Regex> = LazyLock::new(|| {
     re(
-        r"^vom \d{1,2}\. ?(?:Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember|\d{1,2}\.) ?\d{4}",
+        r"^vom \d{1,2}\. ?(?:Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember|\d{1,2}\.) ?(\d{4})",
     )
 });
+/// "des Waffengesetzes von 1972": a historical edition named by its year.
+static VON_JAHR: LazyLock<Regex> = LazyLock::new(|| re(r"^von (1[6-9]\d{2}|20\d{2})\b"));
 static DIESES: LazyLock<Regex> = LazyLock::new(|| {
     re(
         r"^(dieses|dieser) (Gesetzes|Gesetzbuches|Gesetzbuchs|Verordnung|Buches|Abkommens|Vertrages|Übereinkommens|Anordnung|Bekanntmachung|Ordnung|Satzung|Staatsvertrages|Teils|Kapitels|Abschnitts|Unterabschnitts|Titels|Anhangs|Anlage|Vorschrift|Regelung)\b",
@@ -637,11 +639,34 @@ fn bezeichnung_nach(
     };
     if zeit.is_none() {
         let q = skip_ws(t, end);
+        let statisch = |m: &regex::Captures| {
+            (
+                Zeitbindung::Statisch(m[0].to_string()),
+                q + m.get(0).unwrap().end(),
+            )
+        };
         if let Some((z, e)) = fassung_at(t, q) {
             zeit = Some(z);
             end = e;
-        } else if VOM_DATUM.is_match(&t[q..]) {
-            zeit = Some(Zeitbindung::Unbekannt);
+        } else if let Some(m) = VOM_DATUM.captures(&t[q..]) {
+            if anderes_jahr(reg, slug.as_deref(), &m[1]) == Some(true) {
+                let (z, e) = statisch(&m);
+                zeit = Some(z);
+                end = e;
+            } else {
+                zeit = Some(Zeitbindung::Unbekannt);
+            }
+        } else if let Some(m) = VON_JAHR.captures(&t[q..]) {
+            match anderes_jahr(reg, slug.as_deref(), &m[1]) {
+                Some(true) => {
+                    let (z, e) = statisch(&m);
+                    zeit = Some(z);
+                    end = e;
+                }
+                // The Ausfertigung year only identifies the law.
+                Some(false) => {}
+                None => zeit = Some(Zeitbindung::Unbekannt),
+            }
         }
     }
     let zeitbindung = zeit.unwrap_or(match ebene {
@@ -655,6 +680,14 @@ fn bezeichnung_nach(
         zeitbindung,
         end,
     }
+}
+
+/// Whether a cited year names an edition other than the resolved law's Ausfertigung
+/// ("Waffengesetz von 1972" while the corpus holds the WaffG of 2002); `None` when the
+/// registry cannot date the law.
+fn anderes_jahr(reg: Option<&GesetzRegistry>, slug: Option<&str>, jahr: &str) -> Option<bool> {
+    let bekannt = reg?.slugs.get(slug?)?.ausfertigung_jahr.as_deref()?;
+    Some(bekannt != jahr)
 }
 
 /// A short unresolved law name: capitalised words joined by name glue words.
@@ -716,6 +749,9 @@ pub struct SlugInfo {
     pub bjnr_doknr: Option<String>,
     pub jurabk: Option<String>,
     pub titel: Option<String>,
+    /// Year of the Ausfertigung (`ausfertigung-datum`), used to recognise historical editions.
+    #[serde(default)]
+    pub ausfertigung_jahr: Option<String>,
 }
 
 pub fn norm_key(s: &str) -> String {
@@ -875,6 +911,12 @@ impl GesetzRegistry {
         let info = self.slugs.entry(slug.to_string()).or_default();
         info.bjnr_doknr = Some(idx.bjnr_doknr.clone());
         info.jurabk = Some(idx.jurabk.clone());
+        info.ausfertigung_jahr = idx
+            .ausfertigung_datum
+            .as_deref()
+            .and_then(|d| d.get(..4))
+            .filter(|j| j.chars().all(|c| c.is_ascii_digit()))
+            .map(str::to_string);
         if let Some(k) = &idx.kurzue {
             self.add_titel(k, slug);
         }
@@ -1191,5 +1233,43 @@ mod tests {
         let r = extrahiere("§ 4 des Unbekanntengesetzes", Some(&reg), "x");
         assert_eq!(r[0].ziel_ebene, ZielEbene::Unbekannt);
         assert_eq!(r[0].ziel_slug, None);
+    }
+
+    #[test]
+    fn historical_editions_pin_a_static_binding() {
+        let mut reg = GesetzRegistry::default();
+        reg.add_toc(r#"<items><item><title>Waffengesetz</title><link>http://www.gesetze-im-internet.de/waffg_2002/xml.zip</link></item><item><title>Gesetz über Ordnungswidrigkeiten</title><link>http://www.gesetze-im-internet.de/owig_1968/xml.zip</link></item></items>"#);
+        reg.slugs.get_mut("waffg_2002").unwrap().ausfertigung_jahr = Some("2002".into());
+        let eins = |t: &str| extrahiere(t, Some(&reg), "krwaffkontrg").remove(0);
+        // KrWaffKontrG § 22a Abs. 1 Nr. 3: the WaffG of 1972 is not the WaffG of 2002.
+        let r = eins(
+            "Inhaber einer Waffenbesitzkarte für Kriegswaffen gemäß § 59 Absatz 4 des Waffengesetzes von 1972 im Rahmen von Umzugshandlungen",
+        );
+        assert_eq!(r.ziel_slug.as_deref(), Some("waffg_2002"));
+        assert_eq!(r.zeitbindung, Zeitbindung::Statisch("von 1972".into()));
+        assert_eq!(r.fundtext, "§ 59 Absatz 4 des Waffengesetzes von 1972");
+        let r = eins("§ 6 des Waffengesetzes vom 19. September 1972 (BGBl. I S. 1797)");
+        assert_eq!(
+            r.zeitbindung,
+            Zeitbindung::Statisch("vom 19. September 1972".into())
+        );
+        let r = eins(
+            "§ 5 des Waffengesetzes in der Fassung der Bekanntmachung vom 8. März 1976 (BGBl. I S. 432)",
+        );
+        assert!(matches!(r.zeitbindung, Zeitbindung::Statisch(_)));
+        // The Ausfertigung year only identifies the law.
+        assert_eq!(
+            eins("§ 59 des Waffengesetzes von 2002 gilt").zeitbindung,
+            Zeitbindung::Dynamisch
+        );
+        assert_eq!(
+            eins("§ 6 des Waffengesetzes vom 11. Oktober 2002").zeitbindung,
+            Zeitbindung::Unbekannt
+        );
+        // Undatable law: a cited year never resolves dynamically.
+        assert_eq!(
+            eins("§ 17 des Gesetzes über Ordnungswidrigkeiten von 1968").zeitbindung,
+            Zeitbindung::Unbekannt
+        );
     }
 }
