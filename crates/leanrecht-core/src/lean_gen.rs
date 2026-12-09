@@ -192,6 +192,56 @@ impl Auswahl {
     }
 }
 
+/// `AbsatzEintrag` literal of one paragraph (numbers and letters included).
+pub fn absatz_eintrag(a: &crate::model::Absatz) -> String {
+    let mut af = vec![format!("label := {}", lean_str(&a.label))];
+    if a.status != EinheitStatus::Aktiv {
+        af.push(format!("status := {}", einheit_status(a.status)));
+    }
+    if a.rueckverweisungsklausel.is_some() {
+        af.push("rueckverweisungsklausel := true".into());
+    }
+    if !a.nummern.is_empty() {
+        let ns: Vec<String> = a
+            .nummern
+            .iter()
+            .map(|n| {
+                let mut nf = vec![format!("label := {}", lean_str(&n.label))];
+                if n.status != EinheitStatus::Aktiv {
+                    nf.push(format!("status := {}", einheit_status(n.status)));
+                }
+                if n.rueckverweisungsklausel.is_some() {
+                    nf.push("rueckverweisungsklausel := true".into());
+                }
+                if !n.buchstaben.is_empty() {
+                    let bs: Vec<String> = n
+                        .buchstaben
+                        .iter()
+                        .map(|b| {
+                            if b.status == EinheitStatus::Aktiv {
+                                format!("{{ label := {} }}", lean_str(&b.label))
+                            } else {
+                                format!(
+                                    "{{ label := {}, status := {} }}",
+                                    lean_str(&b.label),
+                                    einheit_status(b.status)
+                                )
+                            }
+                        })
+                        .collect();
+                    nf.push(format!("buchstaben := [{}]", bs.join(", ")));
+                }
+                format!("{{ {} }}", nf.join(", "))
+            })
+            .collect();
+        af.push(format!(
+            "nummern := [\n          {}]",
+            ns.join(",\n          ")
+        ));
+    }
+    format!("{{ {} }}", af.join(", "))
+}
+
 pub fn einheit_eintrag(e: &crate::model::NormEinheit, detail: bool) -> String {
     let mut f = vec![format!("enbez := {}", lean_str(&e.enbez))];
     if e.status != EinheitStatus::Aktiv {
@@ -203,58 +253,7 @@ pub fn einheit_eintrag(e: &crate::model::NormEinheit, detail: bool) -> String {
         if e.gliederung_bekannt {
             f.push("gliederungBekannt := true".into());
         }
-        let abs: Vec<String> = e
-            .gliederung
-            .iter()
-            .map(|a| {
-                let mut af = vec![format!("label := {}", lean_str(&a.label))];
-                if a.status != EinheitStatus::Aktiv {
-                    af.push(format!("status := {}", einheit_status(a.status)));
-                }
-                if a.rueckverweisungsklausel.is_some() {
-                    af.push("rueckverweisungsklausel := true".into());
-                }
-                if !a.nummern.is_empty() {
-                    let ns: Vec<String> = a
-                        .nummern
-                        .iter()
-                        .map(|n| {
-                            let mut nf = vec![format!("label := {}", lean_str(&n.label))];
-                            if n.status != EinheitStatus::Aktiv {
-                                nf.push(format!("status := {}", einheit_status(n.status)));
-                            }
-                            if n.rueckverweisungsklausel.is_some() {
-                                nf.push("rueckverweisungsklausel := true".into());
-                            }
-                            if !n.buchstaben.is_empty() {
-                                let bs: Vec<String> = n
-                                    .buchstaben
-                                    .iter()
-                                    .map(|b| {
-                                        if b.status == EinheitStatus::Aktiv {
-                                            format!("{{ label := {} }}", lean_str(&b.label))
-                                        } else {
-                                            format!(
-                                                "{{ label := {}, status := {} }}",
-                                                lean_str(&b.label),
-                                                einheit_status(b.status)
-                                            )
-                                        }
-                                    })
-                                    .collect();
-                                nf.push(format!("buchstaben := [{}]", bs.join(", ")));
-                            }
-                            format!("{{ {} }}", nf.join(", "))
-                        })
-                        .collect();
-                    af.push(format!(
-                        "nummern := [\n          {}]",
-                        ns.join(",\n          ")
-                    ));
-                }
-                format!("{{ {} }}", af.join(", "))
-            })
-            .collect();
+        let abs: Vec<String> = e.gliederung.iter().map(absatz_eintrag).collect();
         if !abs.is_empty() {
             f.push(format!(
                 "absaetze := [\n        {}]",

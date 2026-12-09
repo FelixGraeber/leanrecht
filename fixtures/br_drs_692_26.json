@@ -1,22 +1,91 @@
 {
   "drucksache": "BR-Drs. 692/26",
-  "hinweis": "Arbeitsmodell nach Plan B v2: Artikelzuordnung, Inkrafttreten und Wortlaut sind modelliert und NICHT gegen den Originaltext der Drucksache geprüft. Der Text von § 50a GwG ist ein Platzhalter; geprüft wird nur die Verweisstruktur.",
+  "titel": "Gesetz für mehr Gerechtigkeit durch die Stärkung der Zollverwaltung und die Bekämpfung der Finanzkriminalität (Gesetzesbeschluss des Deutschen Bundestages vom 12. November 2026)",
+  "quelle": {
+    "url": "https://dserver.bundestag.de/brd/2026/0692-26.pdf",
+    "sha256": "6810cb23dc066047737877eac7b67894a398979d10c016793c853c287fe68380",
+    "abgerufen": "2026-12-09"
+  },
+  "hinweis": "Wortlaut von Art. 10 (S. 68), Art. 19 Nr. 30 (S. 104) und Art. 26 (S. 206–207) wörtlich aus der amtlichen PDF übernommen. Modelliert sind nur die Befehle, die AO § 31b Abs. 3a und GwG § 50a betreffen; die übrigen Nummern von Art. 19, die weitere Änderung von AO § 31b durch Art. 11 (Grundtermin 1. Januar 2027) und alle übrigen Artikel sind nicht modelliert. Art. 9, Art. 13 und Art. 23 Abs. 9 tragen nur ihren Inkrafttretenszeitpunkt nach Art. 26.",
   "stichtag": "Tag nach der Verkündung",
+  "inkrafttretensvorschrift": {
+    "artikel": "Art. 26",
+    "fundstelle": "S. 206–207",
+    "absaetze": [
+      {
+        "absatz": "1",
+        "betrifft": [],
+        "inkrafttreten": { "Stichtag": "1. Januar 2027" },
+        "wortlaut": "(1) Dieses Gesetz tritt vorbehaltlich der Absätze 2 bis 6 am 1. Januar 2027 in Kraft."
+      },
+      {
+        "absatz": "2",
+        "betrifft": ["Art. 10", "Art. 17", "Art. 19", "Art. 23 Abs. 10"],
+        "inkrafttreten": { "Stichtag": "Tag nach der Verkündung" },
+        "wortlaut": "(2) Die Artikel 10, 17, 19 und 23 Absatz 10 treten am Tag nach der Verkündung in Kraft."
+      },
+      {
+        "absatz": "3",
+        "betrifft": ["Art. 13 Nr. 1 Buchst. b"],
+        "inkrafttreten": { "Ereignisabhaengig": "Tag, an dem die Generalzolldirektion ihre innerorganisatorische Zielstruktur eingenommen hat; Bekanntgabe durch das Bundesministerium der Finanzen im Bundesanzeiger" },
+        "wortlaut": "(3) Artikel 13 Nummer 1 Buchstabe b tritt an dem Tag in Kraft, an dem die Generalzolldirektion ihre innerorganisatorische Zielstruktur eingenommen hat. Das Bundesministerium der Finanzen gibt diesen Tag im Bundesanzeiger bekannt."
+      },
+      {
+        "absatz": "4",
+        "betrifft": ["Art. 13 Nr. 2–4"],
+        "inkrafttreten": { "Stichtag": "1. Januar 2028" },
+        "wortlaut": "(4) Artikel 13 Nummer 2 bis 4 tritt am 1. Januar 2028 in Kraft."
+      },
+      {
+        "absatz": "5",
+        "betrifft": ["Art. 23 Abs. 9"],
+        "inkrafttreten": { "Ereignisabhaengig": "Tag, an dem die technischen Voraussetzungen zur Speicherung der Daten nach § 3 Absatz 1 Nummer 11 und § 29 Nummer 4 des AZR-Gesetzes im Ausländerzentralregister vorliegen; Bekanntgabe durch das Bundesministerium des Innern im Bundesgesetzblatt" },
+        "wortlaut": "(5) Artikel 23 Absatz 9 tritt an dem Tag in Kraft, an dem die technischen Voraussetzungen zur Speicherung der Daten nach § 3 Absatz 1 Nummer 11 und § 29 Nummer 4 des AZR-Gesetzes im Ausländerzentralregister vorliegen. Das Bundesministerium des Innern gibt den Tag des Inkrafttretens im Bundesgesetzblatt bekannt."
+      },
+      {
+        "absatz": "6",
+        "betrifft": ["Art. 9"],
+        "inkrafttreten": { "Ereignisabhaengig": "Tag der Inbetriebnahme des Europäischen Reiseinformations- und -genehmigungssystems (Beschluss der Kommission gemäß Artikel 88 Absatz 1 der Verordnung (EU) 2018/1240); Bekanntgabe durch das Bundesministerium des Innern im Bundesgesetzblatt" },
+        "wortlaut": "(6) Artikel 9 tritt am Tag der Inbetriebnahme des Europäischen Reiseinformations- und -genehmigungssystems, das durch Beschluss der Kommission gemäß Artikel 88 Absatz 1 der Verordnung (EU) 2018/1240 festgelegt wird, in Kraft. Das Bundesministerium des Innern gibt den Tag des Inkrafttretens im Bundesgesetzblatt bekannt."
+      }
+    ]
+  },
   "artikel": [
+    {
+      "bezeichnung": "Art. 9",
+      "ziel_slug": "schwarzarbg_2004",
+      "inkrafttreten": { "Ereignisabhaengig": "Tag der Inbetriebnahme des Europäischen Reiseinformations- und -genehmigungssystems (Beschluss der Kommission gemäß Artikel 88 Absatz 1 der Verordnung (EU) 2018/1240); Bekanntgabe durch das Bundesministerium des Innern im Bundesgesetzblatt" },
+      "ops": [
+        { "EventDependentUndecidable": { "beschreibung": "Weitere Änderung des Schwarzarbeitsbekämpfungsgesetzes (Wortlaut nicht modelliert)" } }
+      ]
+    },
     {
       "bezeichnung": "Art. 10",
       "ziel_slug": "ao_1977",
       "inkrafttreten": { "Stichtag": "Tag nach der Verkündung" },
       "ops": [
         {
-          "ReplaceWords": {
+          "ReplaceAbsatz": {
             "enbez": "§ 31b",
             "absatz": "3a",
-            "alt": "§ 50c des Geldwäschegesetzes",
-            "neu": "§ 50a des Geldwäschegesetzes"
+            "text": "(3a) Die Finanzbehörden übermitteln einer Aufsichtsbehörde der Länder nach § 50 Nummer 9 des Geldwäschegesetzes oder einer Koordinierenden Stelle eines Landes nach § 50a des Geldwäschegesetzes auf Ersuchen Name und Anschrift der bei ihnen geführten Steuerpflichtigen im Sinne des § 2 Absatz 1 Nummer 13, 14 oder 16 des Geldwäschegesetzes nach Maßgabe des § 55 Absatz 3b des Geldwäschegesetzes, geordnet nach Wirtschaftszweigen und Betriebsgrößenklassen. Sammelersuchen sind zulässig. Die von den Finanzbehörden an die zuständigen Koordinierenden Stellen nach § 50a des Geldwäschegesetzes übermittelten Daten können von diesen an die zuständigen Aufsichtsbehörden nach § 50 Nummer 9 des Geldwäschegesetzes zur Erfüllung ihrer Aufgaben nach dem Geldwäschegesetz weitergegeben werden."
           }
         }
       ]
+    },
+    {
+      "bezeichnung": "Art. 13 Nr. 1 Buchst. b",
+      "ziel_slug": "bbesg",
+      "inkrafttreten": { "Ereignisabhaengig": "Tag, an dem die Generalzolldirektion ihre innerorganisatorische Zielstruktur eingenommen hat; Bekanntgabe durch das Bundesministerium der Finanzen im Bundesanzeiger" },
+      "ops": [
+        { "EventDependentUndecidable": { "beschreibung": "Änderung des Bundesbesoldungsgesetzes (Wortlaut nicht modelliert)" } }
+      ]
+    },
+    {
+      "bezeichnung": "Art. 13 Nr. 2–4",
+      "ziel_slug": "bbesg",
+      "inkrafttreten": { "Stichtag": "1. Januar 2028" },
+      "ops": []
     },
     {
       "bezeichnung": "Art. 19",
@@ -26,22 +95,18 @@
         {
           "InsertParagraf": {
             "enbez": "§ 50a",
-            "titel": "Koordinierende Stellen der Länder (Platzhalter)",
-            "text": "(1) [Platzhalter: Die Länder können Koordinierende Stellen einrichten.] (2) [Platzhalter: Aufgaben der Koordinierenden Stellen.]"
+            "titel": "Koordinierende Stellen von Bund und Ländern",
+            "text": "(1) Die Länder unterhalten eine zentrale Stelle zur Koordinierung der strategischen und risikobasierten Ausrichtung der Verhinderung und Bekämpfung von Geldwäsche und Terrorismusfinanzierung der zuständigen Stellen des jeweiligen Landes (Koordinierende Stelle). (2) Die Koordinierenden Stellen der Länder haben insbesondere folgende Aufgaben: 1. Sicherstellung eines laufenden Informationsaustauschs auf Landesebene zwischen den betroffenen Ressorts aus den Bereichen Strafverfolgung, Finanzverwaltung und Aufsicht zur Verhinderung und Bekämpfung von Geldwäsche und Terrorismusfinanzierung, 2. Zusammenarbeit mit den für die Verhinderung und Bekämpfung von Geldwäsche und Terrorismusfinanzierung zuständigen Behörden und Gremien, 3. Unterstützung der jeweils zuständigen Stellen nach § 50 Nummer 9 bei der Bestimmung der Verpflichteten nach § 2 Absatz 1 Nummer 13, 14 und 16 durch Datenabrufe nach § 55 Absatz 3b und Übermittlung dieser Daten zur Aufsichtswahrnehmung nach § 51. (3) Das Bundesministerium der Finanzen unterhält eine Koordinierende Stelle Bund, die die Koordinierenden Stellen der Länder bei der Aufgabenwahrnehmung nach den Absätzen 1 und 2 unterstützt."
           }
         }
       ]
     },
     {
-      "bezeichnung": "Art. 26",
-      "ziel_slug": "gwg_2017",
-      "inkrafttreten": { "Ereignisabhaengig": "an dem Tag, an dem die Voraussetzungen nach Bekanntmachung des Bundesministeriums der Finanzen im Bundesgesetzblatt vorliegen" },
+      "bezeichnung": "Art. 23 Abs. 9",
+      "ziel_slug": "azrg-dv",
+      "inkrafttreten": { "Ereignisabhaengig": "Tag, an dem die technischen Voraussetzungen zur Speicherung der Daten nach § 3 Absatz 1 Nummer 11 und § 29 Nummer 4 des AZR-Gesetzes im Ausländerzentralregister vorliegen; Bekanntgabe durch das Bundesministerium des Innern im Bundesgesetzblatt" },
       "ops": [
-        {
-          "EventDependentUndecidable": {
-            "beschreibung": "Folgeänderung, deren Inkrafttreten von einem bekanntzumachenden Ereignis abhängt"
-          }
-        }
+        { "EventDependentUndecidable": { "beschreibung": "Änderung der AZRG-Durchführungsverordnung (Wortlaut nicht modelliert)" } }
       ]
     }
   ]

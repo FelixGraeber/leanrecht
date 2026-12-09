@@ -294,8 +294,10 @@ def pruefeSanktionsKette (k : Sanktionskette) : KettenStatus :=
 /-! ## Änderungsbefehle und Stichtags-Atomarität -/
 
 inductive PatchOp where
-  /-- Absatz neu fassen (oder anfügen, falls nicht vorhanden). -/
-  | replaceAbsatz (enbez : String) (neu : AbsatzEintrag)
+  /-- Absatz neu fassen (oder anfügen, falls nicht vorhanden). Wirkung auf den Verweisgraphen:
+      alle Verweise, die aus diesem Absatz stammen, werden durch `neueVerweise` (die aus dem
+      neuen Wortlaut extrahierten Verweise) ersetzt. -/
+  | replaceAbsatz (enbez : String) (neu : AbsatzEintrag) (neueVerweise : List Verweis)
   /-- Einheit einfügen (ersetzt einen gleichnamigen Eintrag). -/
   | insertParagraf (eintrag : EinheitEintrag)
   /-- Wortersetzung an einer Fundstelle; Wirkung auf den Verweisgraphen:
@@ -341,7 +343,7 @@ def ersetzeAbsatz (l : List AbsatzEintrag) (neu : AbsatzEintrag) : List AbsatzEi
 
 def anwendeAufDokument (d : DokumentIndex) (op : PatchOp) : DokumentIndex :=
   match op with
-  | .replaceAbsatz enbez neu =>
+  | .replaceAbsatz enbez neu _ =>
     { d with einheiten := d.einheiten.map (fun e =>
         if e.enbez == enbez then { e with absaetze := ersetzeAbsatz e.absaetze neu } else e) }
   | .insertParagraf eintrag =>
@@ -364,9 +366,19 @@ def anwendeAufVerweis (slug : String) (op : PatchOp) (v : Verweis) : Verweis :=
     else v
   | _ => v
 
+/-- Stammt der Verweis aus Absatz `absatz` der Einheit `enbez` im Dokument `slug`? -/
+def ausAbsatz (slug enbez : String) (absatz : Option String) (v : Verweis) : Bool :=
+  v.quelle.giiSlug == slug && v.quelle.einheit == enbez && v.quelle.pfad.absatz == absatz
+
+def anwendeAufVerweise (slug : String) (op : PatchOp) (vs : List Verweis) : List Verweis :=
+  match op with
+  | .replaceAbsatz enbez neu neue =>
+    vs.filter (fun v => !ausAbsatz slug enbez (some neu.label) v) ++ neue
+  | _ => vs.map (anwendeAufVerweis slug op)
+
 def anwendeOp (s : Rechtsstand) (slug : String) (op : PatchOp) : Rechtsstand :=
   { dokumente := s.dokumente.map (fun d => if d.giiSlug == slug then anwendeAufDokument d op else d)
-    verweise := s.verweise.map (anwendeAufVerweis slug op) }
+    verweise := anwendeAufVerweise slug op s.verweise }
 
 def anwendeArtikel (s : Rechtsstand) (a : Aenderungsartikel) : Rechtsstand :=
   a.ops.foldl (fun acc op => anwendeOp acc a.zielSlug op) s
@@ -386,6 +398,14 @@ def pruefeImStand (s : Rechtsstand) (v : Verweis) : PruefStatus :=
 
 def pruefeAlle (s : Rechtsstand) : List PruefStatus :=
   s.verweise.map (pruefeImStand s)
+
+/-- Zielangaben (Einheiten) der Verweise, die aus einem bestimmten Absatz stammen. -/
+def zieleVon (s : Rechtsstand) (slug enbez : String) (absatz : Option String) : List String :=
+  (s.verweise.filter (ausAbsatz slug enbez absatz)).map (·.zielEinheit)
+
+/-- Prüfstatus aller Verweise auf die Zieleinheit `ziel`. -/
+def statusFuer (s : Rechtsstand) (ziel : String) : List PruefStatus :=
+  (s.verweise.filter (fun v => v.zielEinheit == ziel)).map (pruefeImStand s)
 
 def unentscheidbareArtikel (arts : List Aenderungsartikel) (tag : String) : List String :=
   (arts.filter (fun a => stichtagsStatus a tag == .unentscheidbar)).map (·.bezeichnung)

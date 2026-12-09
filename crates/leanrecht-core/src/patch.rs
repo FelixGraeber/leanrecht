@@ -4,7 +4,7 @@
 //! event-dependent articles are never applied and are reported as undecidable.
 
 use crate::gii::clean_ws;
-use crate::model::{Absatz, EinheitStatus, NormEinheit, NormIndex};
+use crate::model::{Absatz, EinheitStatus, NormEinheit, NormIndex, Nummer};
 use anyhow::{Context, Result, bail};
 use regex::Regex;
 use serde::{Deserialize, Serialize};
@@ -72,22 +72,89 @@ impl Aenderungsartikel {
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct FixtureQuelle {
+    pub url: String,
+    pub sha256: String,
+    pub abgerufen: String,
+}
+
+/// One paragraph of the Inkrafttretensvorschrift. `betrifft` empty = Grundtermin (all other
+/// articles).
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct InkrafttretensAbsatz {
+    pub absatz: String,
+    pub betrifft: Vec<String>,
+    pub inkrafttreten: Inkrafttreten,
+    pub wortlaut: String,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Inkrafttretensvorschrift {
+    pub artikel: String,
+    pub fundstelle: String,
+    pub absaetze: Vec<InkrafttretensAbsatz>,
+}
+
+impl Inkrafttretensvorschrift {
+    /// The rule for an article: the paragraph naming it, otherwise the Grundtermin.
+    pub fn fuer(&self, bezeichnung: &str) -> Option<&InkrafttretensAbsatz> {
+        self.absaetze
+            .iter()
+            .find(|a| a.betrifft.iter().any(|b| b == bezeichnung))
+            .or_else(|| self.absaetze.iter().find(|a| a.betrifft.is_empty()))
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Aenderungsgesetz {
     pub drucksache: String,
+    #[serde(default)]
+    pub titel: Option<String>,
+    #[serde(default)]
+    pub quelle: Option<FixtureQuelle>,
     /// Provenance and caveats of the modelled amendment text.
     pub hinweis: String,
     pub stichtag: String,
+    #[serde(default)]
+    pub inkrafttretensvorschrift: Option<Inkrafttretensvorschrift>,
     pub artikel: Vec<Aenderungsartikel>,
 }
 
 impl Aenderungsgesetz {
     pub fn laden(path: &std::path::Path) -> Result<Self> {
         let s = std::fs::read_to_string(path).with_context(|| format!("{}", path.display()))?;
-        serde_json::from_str(&s).with_context(|| format!("JSON {}", path.display()))
+        let g: Self =
+            serde_json::from_str(&s).with_context(|| format!("JSON {}", path.display()))?;
+        g.pruefe_inkrafttreten()
+            .with_context(|| format!("{}", path.display()))?;
+        Ok(g)
     }
 
     pub fn artikel(&self, bezeichnung: &str) -> Option<&Aenderungsartikel> {
         self.artikel.iter().find(|a| a.bezeichnung == bezeichnung)
+    }
+
+    /// Every modelled article must carry exactly the date its Inkrafttretensvorschrift gives it.
+    pub fn pruefe_inkrafttreten(&self) -> Result<()> {
+        let Some(v) = &self.inkrafttretensvorschrift else {
+            return Ok(());
+        };
+        for a in &self.artikel {
+            let regel = v
+                .fuer(&a.bezeichnung)
+                .with_context(|| format!("{}: keine Regel in {}", a.bezeichnung, v.artikel))?;
+            if regel.inkrafttreten != a.inkrafttreten {
+                bail!(
+                    "{}: Inkrafttreten {:?} widerspricht {} Abs. {} ({:?})",
+                    a.bezeichnung,
+                    a.inkrafttreten,
+                    v.artikel,
+                    regel.absatz,
+                    regel.inkrafttreten
+                );
+            }
+        }
+        Ok(())
     }
 }
 
@@ -116,17 +183,67 @@ fn absaetze_aus_text(text: &str) -> Vec<Absatz> {
     out
 }
 
+static NUMMER_START: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"(?:^|\s)(\d{1,2})\.\s").unwrap());
+
+/// "folgende Aufgaben: 1. …, 2. …, 3. …": a numbered list after a colon, counted from 1.
+fn nummern_aus_text(text: &str) -> (usize, Vec<Nummer>) {
+    let Some(doppelpunkt) = text.find(':') else {
+        return (text.len(), Vec::new());
+    };
+    let mut starts: Vec<(usize, usize, String)> = Vec::new();
+    for c in NUMMER_START.captures_iter(&text[doppelpunkt..]) {
+        let l = &c[1];
+        if l.parse::<usize>().ok() == Some(starts.len() + 1) {
+            let m = c.get(1).unwrap();
+            starts.push((
+                doppelpunkt + m.start(),
+                doppelpunkt + m.end() + 1,
+                l.to_string(),
+            ));
+        }
+    }
+    if starts.len() < 2 {
+        return (text.len(), Vec::new());
+    }
+    let nummern = starts
+        .iter()
+        .enumerate()
+        .map(|(i, (_, inhalt, label))| {
+            let ende = starts.get(i + 1).map_or(text.len(), |n| n.0);
+            let t = clean_ws(&text[*inhalt..ende]);
+            Nummer {
+                label: label.clone(),
+                status: EinheitStatus::Aktiv,
+                text: t.clone(),
+                eigentext: t,
+                byte_span: (0, 0),
+                buchstaben: Vec::new(),
+                rueckverweisungsklausel: None,
+                liste: 0,
+            }
+        })
+        .collect();
+    (starts[0].0, nummern)
+}
+
 fn neuer_absatz(label: String, text: &str) -> Absatz {
     let text = clean_ws(text);
+    let (einleitung_ende, nummern) = nummern_aus_text(&text);
+    let eigentext = clean_ws(&text[..einleitung_ende]);
     Absatz {
         label,
         status: EinheitStatus::Aktiv,
-        eigentext: text.clone(),
+        listen_einleitungen: if nummern.is_empty() {
+            Vec::new()
+        } else {
+            vec![eigentext.clone()]
+        },
+        eigentext,
         text,
         byte_span: (0, 0),
-        nummern: Vec::new(),
+        nummern,
         rueckverweisungsklausel: None,
-        listen_einleitungen: Vec::new(),
     }
 }
 
@@ -418,5 +535,74 @@ mod tests {
         )
         .unwrap();
         assert_eq!(idx.einheit("§ 31b").unwrap().absaetze, vec!["1", "2", "3"]);
+    }
+
+    #[test]
+    fn fixture_follows_the_official_inkrafttretensvorschrift() {
+        let pfad = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("../../fixtures/br_drs_692_26.json");
+        let g = Aenderungsgesetz::laden(&pfad).unwrap();
+        let v = g.inkrafttretensvorschrift.as_ref().unwrap();
+        assert_eq!(v.absaetze.len(), 6);
+        let ink = |b: &str| v.fuer(b).unwrap().inkrafttreten.clone();
+        let tag = Inkrafttreten::Stichtag("Tag nach der Verkündung".into());
+        for b in ["Art. 10", "Art. 17", "Art. 19", "Art. 23 Abs. 10"] {
+            assert_eq!(ink(b), tag, "{b}");
+        }
+        assert_eq!(
+            ink("Art. 11"),
+            Inkrafttreten::Stichtag("1. Januar 2027".into())
+        );
+        assert_eq!(
+            ink("Art. 13 Nr. 2–4"),
+            Inkrafttreten::Stichtag("1. Januar 2028".into())
+        );
+        for b in ["Art. 9", "Art. 13 Nr. 1 Buchst. b", "Art. 23 Abs. 9"] {
+            assert!(matches!(ink(b), Inkrafttreten::Ereignisabhaengig(_)), "{b}");
+        }
+        // Art. 10 replaces AO § 31b Abs. 3a completely (S. 68).
+        let PatchOp::ReplaceAbsatz {
+            enbez,
+            absatz,
+            text,
+        } = &g.artikel("Art. 10").unwrap().ops[0]
+        else {
+            panic!("Art. 10 muss ReplaceAbsatz sein");
+        };
+        assert_eq!((enbez.as_str(), absatz.as_str()), ("§ 31b", "3a"));
+        assert_eq!(text.matches("§ 50a des Geldwäschegesetzes").count(), 2);
+        assert_eq!(
+            text.matches("§ 50 Nummer 9 des Geldwäschegesetzes").count(),
+            2
+        );
+        assert!(!text.contains("§ 50c"));
+        // A modelled date that contradicts Art. 26 is rejected.
+        let mut falsch = g.clone();
+        falsch.artikel[1].inkrafttreten = Inkrafttreten::Stichtag("1. Januar 2027".into());
+        assert!(falsch.pruefe_inkrafttreten().is_err());
+    }
+
+    #[test]
+    fn inserted_paragraph_keeps_numbered_tasks() {
+        let mut idx = stand().dokumente["gwg_2017"].clone();
+        anwende_op(
+            &mut idx,
+            &PatchOp::InsertParagraf {
+                enbez: "§ 50a".into(),
+                titel: None,
+                text: "(1) Eins. (2) Folgende Aufgaben: 1. a nach § 50 Nummer 9, 2. b, 3. c nach § 51. (3) Drei nach den Absätzen 1 und 2.".into(),
+            },
+        )
+        .unwrap();
+        let e = idx.einheit("§ 50a").unwrap();
+        assert_eq!(e.absaetze, vec!["1", "2", "3"]);
+        let labels: Vec<&str> = e.gliederung[1]
+            .nummern
+            .iter()
+            .map(|n| n.label.as_str())
+            .collect();
+        assert_eq!(labels, vec!["1", "2", "3"]);
+        assert_eq!(e.gliederung[1].nummern[2].text, "c nach § 51.");
+        assert!(e.gliederung[0].nummern.is_empty());
     }
 }
