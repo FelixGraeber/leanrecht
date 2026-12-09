@@ -303,8 +303,13 @@ inductive PatchOp where
   /-- Wortersetzung an einer Fundstelle; Wirkung auf den Verweisgraphen:
       Verweise dieser Fundstelle mit Ziel `alt` zeigen danach auf `neu`. -/
   | replaceWords (quelleEinheit : String) (quelleAbsatz : Option String) (alt neu : String)
+  /-- Einheit aufheben; Verweise aus ihrem Wortlaut entfallen. -/
   | repealParagraf (enbez : String)
   | eventDependentUndecidable (beschreibung : String)
+  /-- Einheit einfügen oder in neuer Fassung setzen (ersetzt jeden gleichnamigen Eintrag),
+      zusammen mit den Verweisen ihres neuen Wortlauts: alle Verweise aus dieser Einheit werden
+      durch `neueVerweise` ersetzt. So übersetzt `ci-lint` jeden wortlautändernden Befehl. -/
+  | insertParagrafMit (eintrag : EinheitEintrag) (neueVerweise : List Verweis)
   deriving Repr
 
 inductive Inkrafttreten where
@@ -346,7 +351,7 @@ def anwendeAufDokument (d : DokumentIndex) (op : PatchOp) : DokumentIndex :=
   | .replaceAbsatz enbez neu _ =>
     { d with einheiten := d.einheiten.map (fun e =>
         if e.enbez == enbez then { e with absaetze := ersetzeAbsatz e.absaetze neu } else e) }
-  | .insertParagraf eintrag =>
+  | .insertParagraf eintrag | .insertParagrafMit eintrag _ =>
     if d.einheiten.any (fun e => e.enbez == eintrag.enbez) then
       { d with einheiten := d.einheiten.map (fun e => if e.enbez == eintrag.enbez then eintrag else e) }
     else
@@ -370,10 +375,17 @@ def anwendeAufVerweis (slug : String) (op : PatchOp) (v : Verweis) : Verweis :=
 def ausAbsatz (slug enbez : String) (absatz : Option String) (v : Verweis) : Bool :=
   v.quelle.giiSlug == slug && v.quelle.einheit == enbez && v.quelle.pfad.absatz == absatz
 
+/-- Stammt der Verweis aus der Einheit `enbez` im Dokument `slug`? -/
+def ausEinheit (slug enbez : String) (v : Verweis) : Bool :=
+  v.quelle.giiSlug == slug && v.quelle.einheit == enbez
+
 def anwendeAufVerweise (slug : String) (op : PatchOp) (vs : List Verweis) : List Verweis :=
   match op with
   | .replaceAbsatz enbez neu neue =>
     vs.filter (fun v => !ausAbsatz slug enbez (some neu.label) v) ++ neue
+  | .insertParagrafMit eintrag neue =>
+    vs.filter (fun v => !ausEinheit slug eintrag.enbez v) ++ neue
+  | .repealParagraf enbez => vs.filter (fun v => !ausEinheit slug enbez v)
   | _ => vs.map (anwendeAufVerweis slug op)
 
 def anwendeOp (s : Rechtsstand) (slug : String) (op : PatchOp) : Rechtsstand :=
@@ -409,6 +421,31 @@ def statusFuer (s : Rechtsstand) (ziel : String) : List PruefStatus :=
 
 def unentscheidbareArtikel (arts : List Aenderungsartikel) (tag : String) : List String :=
   (arts.filter (fun a => stichtagsStatus a tag == .unentscheidbar)).map (·.bezeichnung)
+
+/-! ## CI-Delta: behobene und neu eingeführte Fehler eines Stichtags -/
+
+/-- Gleiche Fundstelle und gleiches Ziel (Schlüssel der Rust-Engine; Wortlaut und Byte-Span
+    können sich durch die Neufassung verschieben). -/
+def Verweis.gleicheStelle (a b : Verweis) : Bool :=
+  a.quelle.giiSlug == b.quelle.giiSlug && a.quelle.einheit == b.quelle.einheit &&
+    a.quelle.pfad == b.quelle.pfad && a.zielSlug == b.zielSlug &&
+    a.zielEinheit == b.zielEinheit && a.zielPfad == b.zielPfad
+
+/-- Fundstelle und Ziel als lesbares Paar (für Zertifikatsaussagen). -/
+def Verweis.stelle (v : Verweis) : String × String :=
+  (v.quelle.giiSlug ++ " " ++ v.quelle.einheit, v.zielSlug ++ " " ++ v.zielEinheit)
+
+/-- Gebrochene Verweise eines Rechtsstands (`zielAufgehoben` oder `zielFehlt…`). -/
+def gebrochen (s : Rechtsstand) : List Verweis :=
+  s.verweise.filter (fun v => istBruch (pruefeImStand s v))
+
+/-- Fehler, die `nachher` neu hat. -/
+def neuGebrochen (vorher nachher : Rechtsstand) : List Verweis :=
+  (gebrochen nachher).filter (fun v => !(gebrochen vorher).any (Verweis.gleicheStelle v))
+
+/-- Bestandsfehler, die `nachher` nicht mehr hat. -/
+def behoben (vorher nachher : Rechtsstand) : List Verweis :=
+  (gebrochen vorher).filter (fun v => !(gebrochen nachher).any (Verweis.gleicheStelle v))
 
 /-! ## Zertifikat -/
 
@@ -492,5 +529,77 @@ theorem anwendeBatch_ereignis_noop (s : Rechtsstand) (arts : List Aenderungsarti
     have hs : stichtagsStatus a tag = .unentscheidbar := ereignis_unentscheidbar a tag e he
     simp only [List.foldl_cons, hs]
     exact ih s (fun b hb => h b (List.mem_cons_of_mem _ hb))
+
+/-! ## Rückwärtsprüfung: Aufhebung trifft jeden zitierenden Verweis -/
+
+theorem findeEinheit_aufgehoben (d : DokumentIndex) (enbez : String)
+    (he : ∃ e ∈ d.einheiten, e.enbez = enbez) :
+    ∃ e, findeEinheit (anwendeAufDokument d (.repealParagraf enbez)) enbez = some e ∧
+      e.status = .weggefallen := by
+  obtain ⟨e₀, hm, hn⟩ := he
+  unfold findeEinheit anwendeAufDokument
+  simp only [List.find?_map]
+  have hcomp : ((fun e : EinheitEintrag => e.enbez == enbez) ∘ fun e =>
+      if (e.enbez == enbez) = true then
+        { e with status := EinheitStatus.weggefallen, absaetze := [] } else e) =
+      fun e => e.enbez == enbez := by
+    funext e
+    by_cases h : e.enbez = enbez <;> simp [h]
+  rw [hcomp]
+  cases hf : d.einheiten.find? (fun e => e.enbez == enbez) with
+  | none =>
+    rw [List.find?_eq_none] at hf
+    have := hf e₀ hm
+    simp [hn] at this
+  | some e =>
+    have hp := List.find?_some hf
+    have h : e.enbez = enbez := by simpa using hp
+    exact ⟨_, rfl, by simp [h]⟩
+
+/-- Wird eine Einheit eines vollständigen Dokuments aufgehoben, so lautet jeder dynamische
+    Bundesrechtsverweis auf sie danach `zielAufgehoben` – unabhängig vom Pfad darunter. -/
+theorem repeal_bricht_verweis (d : DokumentIndex) (enbez : String) (v : Verweis)
+    (hv : d.vollstaendig = true) (he : ∃ e ∈ d.einheiten, e.enbez = enbez)
+    (hz : v.zeitbindung = .dynamisch) (heb : v.zielEbene = .intern ∨ v.zielEbene = .externBund)
+    (hs : v.zielSlug = d.giiSlug) (hn : v.zielEinheit = enbez) :
+    pruefeVerweisIn (anwendeAufDokument d (.repealParagraf enbez)) v = .zielAufgehoben := by
+  obtain ⟨e, hf, hst⟩ := findeEinheit_aufgehoben d enbez he
+  have hslug : (anwendeAufDokument d (.repealParagraf enbez)).giiSlug = d.giiSlug := rfl
+  have hvoll : (anwendeAufDokument d (.repealParagraf enbez)).vollstaendig = d.vollstaendig := rfl
+  have hp : pruefePfad (anwendeAufDokument d (.repealParagraf enbez)) enbez v.zielPfad =
+      .zielAufgehoben := by
+    unfold pruefePfad
+    simp [hvoll, hv, hf, hst]
+  unfold pruefeVerweisIn
+  rw [hz]
+  rcases heb with h | h <;> simp [h, hslug, hs, hn, hp]
+
+/-- Rückwärtsprüfung im Rechtsstand: Die Aufhebung von `enbez` in `slug` macht jeden
+    dynamischen Bundesrechtsverweis auf diese Einheit – aus welchem Gesetz auch immer –
+    zu `zielAufgehoben`. -/
+theorem repeal_trifft_jeden_zitierenden (s : Rechtsstand) (slug enbez : String)
+    (d : DokumentIndex) (v : Verweis) (hd : s.dokument slug = some d)
+    (hv : d.vollstaendig = true) (he : ∃ e ∈ d.einheiten, e.enbez = enbez)
+    (hz : v.zeitbindung = .dynamisch) (heb : v.zielEbene = .intern ∨ v.zielEbene = .externBund)
+    (hs : v.zielSlug = slug) (hn : v.zielEinheit = enbez) :
+    pruefeImStand (anwendeOp s slug (.repealParagraf enbez)) v = .zielAufgehoben := by
+  have hds := List.find?_some hd
+  have hslug : d.giiSlug = slug := by simpa using hds
+  have hdok : (anwendeOp s slug (.repealParagraf enbez)).dokument v.zielSlug =
+      some (anwendeAufDokument d (.repealParagraf enbez)) := by
+    unfold anwendeOp Rechtsstand.dokument
+    simp only [List.find?_map]
+    have hcomp : ((fun x : DokumentIndex => x.giiSlug == v.zielSlug) ∘
+        fun x => if x.giiSlug == slug then anwendeAufDokument x (.repealParagraf enbez) else x) =
+        fun x => x.giiSlug == v.zielSlug := by
+      funext x
+      by_cases h : x.giiSlug = slug <;> simp [h, anwendeAufDokument]
+    rw [hcomp, hs]
+    unfold Rechtsstand.dokument at hd
+    rw [hd]
+    simp [hslug]
+  unfold pruefeImStand
+  rw [hdok]
+  exact repeal_bricht_verweis d enbez v hv he hz heb (by rw [hs, hslug]) hn
 
 end LeanRecht
