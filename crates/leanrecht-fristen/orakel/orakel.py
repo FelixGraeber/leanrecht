@@ -8,7 +8,7 @@ Korrektur, Kalender über ``datetime``, Monatslängen über ``calendar``. Prüft
 
 Aufruf aus dem Repo-Wurzelverzeichnis::
 
-    cargo run --manifest-path crates/leanrecht-fristen/Cargo.toml --release -- --faelle-tsv > /tmp/faelle.tsv
+    cargo run -p leanrecht-fristen --release --bin fristen-verify -- --faelle-tsv > /tmp/faelle.tsv
     python3 crates/leanrecht-fristen/orakel/orakel.py /tmp/faelle.tsv lean/LeanRecht/Fristen/Differential.lean
 """
 

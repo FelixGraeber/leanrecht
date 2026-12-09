@@ -1,13 +1,11 @@
 [package]
 name = "leanrecht-transfer"
-version = "0.1.0"
-edition = "2024"
-license = "MIT OR Apache-2.0"
-rust-version = "1.88"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
 description = "Transferentzugsraten 2026: exakter Ganzzahl-Spiegel der Lean-4-Formalisierung (LeanRecht.Transfer)"
-
-# Eigenständiges Paket: bewusst kein Mitglied des Wurzel-Workspace.
-[workspace]
+publish = false
 
 [[bin]]
 name = "transfer-export"
@@ -15,6 +13,3 @@ path = "src/main.rs"
 
 [dependencies]
 sha2 = "0.11.0"
-
-[profile.release]
-debug = "line-tables-only"

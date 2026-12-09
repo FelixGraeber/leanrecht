@@ -5,13 +5,14 @@ Feiertagen aller 16 Länder. Das Crate ist der abhängigkeitsfreie Rust-Spiegel 
 `lean/LeanRecht/Fristen*`; jede Funktion nennt ihr Lean-Gegenstück.
 
 ```sh
-cargo test --manifest-path crates/leanrecht-fristen/Cargo.toml --release
-cargo run  --manifest-path crates/leanrecht-fristen/Cargo.toml --release -- \
+cargo test -p leanrecht-fristen --release
+cargo run  -p leanrecht-fristen --release --bin fristen-verify -- \
   --data-dir data/gii --out results/fristen_verify.json
-cargo run  --manifest-path crates/leanrecht-fristen/Cargo.toml --release -- --emit-lean   # Faelle.lean neu
+cargo run  -p leanrecht-fristen --release --bin fristen-verify -- --emit-lean   # Faelle.lean neu
 ```
 
-Das Crate hat einen eigenen Workspace und gehört nicht zum Wurzel-Workspace.
+Das Crate gehört zum Wurzel-Workspace und teilt dessen `Cargo.lock`. Der MCP-Server
+(`leanrecht mcp`, Werkzeug `berechne_frist`) und die Website rechnen mit genau diesem Kern.
 
 ## Wie Lean und Rust zusammenhängen
 
