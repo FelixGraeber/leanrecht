@@ -2,7 +2,7 @@ use anyhow::{Context, Result};
 use clap::{Parser, Subcommand};
 use leanrecht_core::model::{EinheitStatus, PruefStatus};
 use leanrecht_core::sanctions::{Korpus, ist_referenzfall, scan};
-use leanrecht_core::{anchor, fetch, gii, lean_gen};
+use leanrecht_core::{anchor, dip, fetch, gii, graph, lean_gen, mcp, meldungen};
 use serde::Serialize;
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
@@ -113,6 +113,89 @@ enum Cmd {
         out: PathBuf,
         #[arg(long, default_value = "leanrecht.de")]
         domain: String,
+    },
+    /// Welle 1: Normfehler-Meldungen je verifiziertem Befund (Entwurf, kein Versand) und
+    /// Fix-Tracker; jede HdR-Reparatur wird per ci-lint gegen alle Gesetze gegengeprüft.
+    Meldungen {
+        #[arg(long, default_value = "data/gii")]
+        data_dir: PathBuf,
+        #[arg(long, default_value = "results")]
+        results_dir: PathBuf,
+        #[arg(long, default_value = "fixtures")]
+        fixtures_dir: PathBuf,
+        #[arg(long, default_value = "meldungen")]
+        out: PathBuf,
+        #[arg(long, default_value = "results/meldungen_index.json")]
+        index: PathBuf,
+        /// Manuell gepflegter Status (z. B. „Gemeldet“); Standard: <out>/status.json.
+        #[arg(long)]
+        status: Option<PathBuf>,
+        /// Reparaturen nicht per ci-lint gegenprüfen (schneller).
+        #[arg(long)]
+        ohne_gegenprobe: bool,
+    },
+    /// Welle 2: neueste Gesetzentwürfe live aus der DIP-API (drucksache-text), durch hdr.rs
+    /// kompiliert und per ci-lint gegen alle Gesetze geprüft (vorwärts und rückwärts).
+    /// API-Schlüssel aus `DIP_API_KEY`, sonst der öffentliche DIP-Schlüssel.
+    DipWatch {
+        #[arg(long, default_value = "data/gii")]
+        data_dir: PathBuf,
+        #[arg(long, default_value_t = 20)]
+        limit: usize,
+        #[arg(long, default_value_t = 21)]
+        wahlperiode: u32,
+        #[arg(long, default_value = "results/dip_ci_live.json")]
+        out: PathBuf,
+        /// Rohdokumente und HdR-Fixtures (nicht versioniert).
+        #[arg(long, default_value = "data/dip")]
+        cache_dir: PathBuf,
+        /// Nur den Cache lesen, kein Netzwerk.
+        #[arg(long)]
+        offline: bool,
+        #[arg(long, default_value_t = 10)]
+        max_seiten: usize,
+        /// Exit-Code 1, wenn ein Entwurf neue Fehler einführt.
+        #[arg(long)]
+        streng: bool,
+    },
+    /// Welle 4: Verweis- und EU-Graph über das ganze Korpus (alle aufgelösten Verweise,
+    /// CELEX-Bezüge aus GII-Hinweisen und Inline-Zitaten, Entsprechungsklauseln).
+    GraphExport {
+        #[arg(long, default_value = "data/gii")]
+        data_dir: PathBuf,
+        #[arg(long, default_value = "results/blast_graph.json")]
+        out: PathBuf,
+    },
+    /// Wirkungsbereich einer Einheit: wer sie zitiert (1. und 2. Grad) und welche EU-Akte an
+    /// ihr hängen. Liest den exportierten Graphen; ohne Graph wird er aus dem Korpus gebaut.
+    Impact {
+        #[arg(long, default_value = "data/gii")]
+        data_dir: PathBuf,
+        #[arg(long)]
+        slug: String,
+        #[arg(long)]
+        einheit: String,
+        #[arg(long, default_value = "results/blast_graph.json")]
+        graph: PathBuf,
+        /// Graph immer frisch aus dem Korpus bauen.
+        #[arg(long)]
+        live: bool,
+        /// JSON statt Text ausgeben.
+        #[arg(long)]
+        json: bool,
+        #[arg(long, default_value_t = 25)]
+        max_gesetze: usize,
+    },
+    /// MCP-Server (Model Context Protocol) über stdio: JSON-RPC 2.0, ein Objekt pro Zeile.
+    /// Werkzeuge: search_law, get_norm, what_cites, eu_transposition, list_verified_bugs,
+    /// lint_hdr_text. Korpus und Graph werden beim ersten Bedarf geladen.
+    Mcp {
+        #[arg(long, default_value = "data/gii")]
+        data_dir: PathBuf,
+        #[arg(long, default_value = "results")]
+        results_dir: PathBuf,
+        #[arg(long, default_value = "fixtures")]
+        fixtures_dir: PathBuf,
     },
     /// Korpusstatistik und Parse-Zeiten.
     Stats {
@@ -565,6 +648,210 @@ fn main() -> Result<()> {
                 quellen.lean.theoreme,
                 t.elapsed().as_millis()
             );
+        }
+        Cmd::Meldungen {
+            data_dir,
+            results_dir,
+            fixtures_dir,
+            out,
+            index,
+            status,
+            ohne_gegenprobe,
+        } => {
+            let t = Instant::now();
+            let k = Korpus::laden(&data_dir)?;
+            let status = status.unwrap_or_else(|| out.join("status.json"));
+            let q = meldungen::Quellen::laden(&results_dir, &fixtures_dir, Some(&status))?;
+            let stand = q.audit.stand.clone();
+            let m = meldungen::erstellen(&k, &data_dir, &q, !ohne_gegenprobe)?;
+            let idx = meldungen::schreiben(m, &out, &stand)?;
+            json_schreiben(&index, &idx)?;
+            for e in &idx.eintraege {
+                println!(
+                    "{:<24} {:<6} {:<9} Gegenprobe: {}",
+                    e.id,
+                    e.ministerium.kurz,
+                    format!("{:?}", e.status),
+                    e.gegenprobe
+                        .as_ref()
+                        .map(|g| format!(
+                            "{} (behoben {}/{}, neu {}, nicht unterstützt {})",
+                            g.ergebnis,
+                            g.befund_verweise_behoben,
+                            g.befund_verweise,
+                            g.neu_eingefuehrte_fehler,
+                            g.nicht_unterstuetzt
+                        ))
+                        .unwrap_or_else(|| "–".into())
+                );
+            }
+            println!(
+                "{} Meldungen ({} Befunde) → {}/, Index {}; Status {:?}; Gegenprobe {:?}; {} ms",
+                idx.meldungen,
+                idx.befunde,
+                out.display(),
+                index.display(),
+                idx.nach_status,
+                idx.gegenprobe,
+                t.elapsed().as_millis()
+            );
+        }
+        Cmd::DipWatch {
+            data_dir,
+            limit,
+            wahlperiode,
+            out,
+            cache_dir,
+            offline,
+            max_seiten,
+            streng,
+        } => {
+            let t = Instant::now();
+            let k = Korpus::laden(&data_dir)?;
+            let o = dip::AbrufOptionen {
+                limit,
+                wahlperiode,
+                cache_dir,
+                offline,
+                max_seiten,
+                api_key: std::env::var("DIP_API_KEY").ok(),
+            };
+            let b = dip::watch(&k, &o)?;
+            json_schreiben(&out, &b)?;
+            for e in &b.entwuerfe {
+                println!(
+                    "{:<8} {} {:<26} Art. {:>2} (Änd. {:>2}) Befehle {:>3} (n. u. {:>3}) behoben {:>2} neu {:>2} (Befehl {:>2}) unentsch. {:>2}  {}",
+                    e.dokumentnummer,
+                    e.datum,
+                    serde_json::to_value(e.status)?.as_str().unwrap_or_default(),
+                    e.erkannte_artikel,
+                    e.aenderungsartikel,
+                    e.erkannte_befehle,
+                    e.nicht_unterstuetzte_befehle,
+                    e.behobene_bestandsfehler,
+                    e.neu_eingefuehrte_fehler.gesamt,
+                    e.neu_eingefuehrte_fehler.befehl_nicht_ausfuehrbar,
+                    e.unentscheidbar,
+                    e.titel.chars().take(70).collect::<String>()
+                );
+            }
+            let z = &b.zusammenfassung;
+            println!(
+                "{} Entwürfe ({} via {}, {} Seiten, Schlüssel {}): {:?}; Befehle {} (Abdeckung {:.1} %), behoben {}, neu {} (Verweis {}, Befehl {}), unentscheidbar {}; {} → {} ms",
+                z.entwuerfe,
+                b.abruf.dokumente_geladen,
+                b.abruf.modus,
+                b.abruf.seiten,
+                b.abruf.schluessel,
+                z.nach_status,
+                z.erkannte_befehle,
+                z.abdeckung * 100.0,
+                z.behobene_bestandsfehler,
+                z.neu_eingefuehrte_fehler,
+                z.davon_verweisfehler,
+                z.davon_befehl_nicht_ausfuehrbar,
+                z.unentscheidbar,
+                out.display(),
+                t.elapsed().as_millis()
+            );
+            if streng && z.neu_eingefuehrte_fehler > 0 {
+                std::process::exit(1);
+            }
+        }
+        Cmd::GraphExport { data_dir, out } => {
+            let t = Instant::now();
+            let k = Korpus::laden(&data_dir)?;
+            let t_laden = t.elapsed().as_millis();
+            let mut g = graph::Graph::bauen(&k);
+            g.dauer_ms.insert("laden_parsen".into(), t_laden);
+            let t_schreiben = Instant::now();
+            let bytes = g.schreiben(&out)?;
+            let st = &g.statistik;
+            println!(
+                "Verweise {} (intern {}, gesetzesübergreifend {}) aus {} von {} aktiven Einheiten auf {} Normen; {} Gesetzespaare",
+                st.verweise,
+                st.verweise_intern,
+                st.verweise_gesetzesuebergreifend,
+                st.zitierende_normen,
+                st.einheiten_aktiv,
+                st.zitierte_normen,
+                st.gesetzespaare
+            );
+            println!(
+                "EU: {} Akte, {} Verknüpfungen (Fußnoten {}, Zitate {}) in {} Gesetzen; Umsetzungs-/Durchführungsgesetze {}; nach Beziehung {:?}; nach Typ {:?}; CELEX unklar {}; Entsprechungsklauseln {} Gesetze",
+                st.eu_akte,
+                st.eu_verknuepfungen,
+                st.eu_aus_fussnoten,
+                st.eu_aus_zitaten,
+                st.eu_gesetze,
+                st.eu_umsetzungsgesetze,
+                st.eu_nach_beziehung,
+                st.eu_nach_typ,
+                st.celex_unklar.len(),
+                st.entsprechungen_angewandt
+            );
+            for r in g.meistzitiert.iter().take(5) {
+                println!(
+                    "  meistzitiert: {} {} — {} Normen, {} andere Gesetze",
+                    r.jurabk, r.einheit, r.normen, r.gesetze
+                );
+            }
+            for r in g.eu_meistzitiert.iter().take(5) {
+                println!(
+                    "  EU: {} {} — {} Gesetze, {} Umsetzungsgesetze",
+                    r.celex,
+                    r.bezeichnung,
+                    r.gesetze,
+                    r.umsetzungsgesetze.len()
+                );
+            }
+            println!(
+                "{} ({:.1} MB) in {} ms (laden {} ms, {:?}, schreiben {} ms)",
+                out.display(),
+                bytes as f64 / 1e6,
+                t.elapsed().as_millis(),
+                t_laden,
+                g.dauer_ms,
+                t_schreiben.elapsed().as_millis()
+            );
+        }
+        Cmd::Impact {
+            data_dir,
+            slug,
+            einheit,
+            graph: pfad,
+            live,
+            json,
+            max_gesetze,
+        } => {
+            let t = Instant::now();
+            let (g, quelle) = if !live && pfad.exists() {
+                (graph::Graph::laden(&pfad)?, "graph")
+            } else {
+                (graph::Graph::bauen(&Korpus::laden(&data_dir)?), "live")
+            };
+            let t_laden = t.elapsed().as_millis();
+            let t = Instant::now();
+            let mut imp = g.impact(&slug, &einheit);
+            imp.dauer_ms.insert(format!("laden_{quelle}"), t_laden);
+            imp.dauer_ms
+                .insert("abfrage".into(), t.elapsed().as_millis());
+            if json {
+                println!("{}", serde_json::to_string_pretty(&imp)?);
+            } else {
+                print!("{}", imp.text(max_gesetze));
+            }
+            if !imp.gesetz_bekannt {
+                std::process::exit(2);
+            }
+        }
+        Cmd::Mcp {
+            data_dir,
+            results_dir,
+            fixtures_dir,
+        } => {
+            let server = mcp::Server::neu(&data_dir, &results_dir, &fixtures_dir);
+            server.serve(std::io::stdin().lock(), std::io::stdout().lock())?;
         }
         Cmd::Stats { data_dir, out } => {
             let t = Instant::now();
