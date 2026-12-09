@@ -14,7 +14,9 @@ pub const SCHRITT: N = 1_000;
 pub const PUNKTE: usize = 601;
 
 pub fn kurve(g: &Gesetz, a: &AnnahmeParameter, h: &HaushaltsAnnahme) -> Vec<Ergebnis> {
-    (0..PUNKTE).map(|i| rechne(g, a, h, i as N * SCHRITT)).collect()
+    (0..PUNKTE)
+        .map(|i| rechne(g, a, h, i as N * SCHRITT))
+        .collect()
 }
 
 /// Zeile des Lean-Gitters (`komponenten` in Lean, Brutto vorangestellt).
@@ -88,7 +90,12 @@ pub fn episoden(k: &[Ergebnis]) -> Vec<Episode> {
                 bis = t;
             }
         }
-        out.push(Episode { von: gipfel, bis, erholung, verlust: n[gipfel] - n[bis] });
+        out.push(Episode {
+            von: gipfel,
+            bis,
+            erholung,
+            verlust: n[gipfel] - n[bis],
+        });
         match erholung {
             Some(e) => {
                 gipfel = e;
@@ -133,10 +140,22 @@ impl Vorschrift {
     }
     pub fn abschalten(self, g: &Gesetz) -> Gesetz {
         match self {
-            Vorschrift::Sofortzuschlag => Gesetz { sofortzuschlag: 0, ..g.clone() },
-            Vorschrift::WoggMindestbetrag => Gesetz { wogg_mindestbetrag: 0, ..g.clone() },
-            Vorschrift::KizMinderung => Gesetz { kiz_minderung_prozent: 0, ..g.clone() },
-            Vorschrift::MinijobMindestbemessung => Gesetz { minijob_rv_mindest: 0, ..g.clone() },
+            Vorschrift::Sofortzuschlag => Gesetz {
+                sofortzuschlag: 0,
+                ..g.clone()
+            },
+            Vorschrift::WoggMindestbetrag => Gesetz {
+                wogg_mindestbetrag: 0,
+                ..g.clone()
+            },
+            Vorschrift::KizMinderung => Gesetz {
+                kiz_minderung_prozent: 0,
+                ..g.clone()
+            },
+            Vorschrift::MinijobMindestbemessung => Gesetz {
+                minijob_rv_mindest: 0,
+                ..g.clone()
+            },
         }
     }
 }
@@ -246,7 +265,10 @@ pub fn ursachen(g: &Gesetz, k: &[Ergebnis], ep: &Episode) -> (Vec<&'static str>,
                 if q.brutto <= 200_000 {
                     push("§ 20 Abs. 2a SGB IV, § 2 Abs. 2 BVV", &mut zitate);
                 } else {
-                    push("§ 241 SGB V, § 55 SGB XI, § 341 SGB III, RVBeitrSBek 2026", &mut zitate);
+                    push(
+                        "§ 241 SGB V, § 55 SGB XI, § 341 SGB III, RVBeitrSBek 2026",
+                        &mut zitate,
+                    );
                 }
             }
         }
@@ -308,7 +330,10 @@ pub fn fallen(g: &Gesetz, a: &AnnahmeParameter, h: &HaushaltsAnnahme) -> Vec<Fal
                 .into_iter()
                 .map(|vs| {
                     let k2 = kurve(&abschalten(g, &vs), a, h);
-                    Gegenprobe { verbleibender_verlust: max_drawdown(&k2, ep.von, ende), abgeschaltet: vs }
+                    Gegenprobe {
+                        verbleibender_verlust: max_drawdown(&k2, ep.von, ende),
+                        abgeschaltet: vs,
+                    }
                 })
                 .collect();
             Falle {
@@ -397,5 +422,8 @@ pub fn einordnung(f: &Falle, k: &[Ergebnis]) -> Einordnung {
             beleg: "KiZ Einkommen des Kindes",
         });
     }
-    Einordnung { klassifikation, voraussetzungen: v }
+    Einordnung {
+        klassifikation,
+        voraussetzungen: v,
+    }
 }

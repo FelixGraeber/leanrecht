@@ -1,11 +1,15 @@
 //! Spiegel der Lean-Theoreme und Stichproben gegen von Hand nachgerechnete Werte.
 
-use leanrecht_transfer::gesetz::{ANNAHMEN, BELEGE, GESETZ, N, faktor_f, geringfuegigkeitsgrenze, gesamtsv_satz};
-use leanrecht_transfer::kurve::{PUNKTE, Vorschrift, abschalten, einordnung, episoden, fallen, kurve, monoton};
+use leanrecht_transfer::gesetz::{
+    ANNAHMEN, BELEGE, GESETZ, N, faktor_f, geringfuegigkeitsgrenze, gesamtsv_satz,
+};
+use leanrecht_transfer::kurve::{
+    PUNKTE, Vorschrift, abschalten, einordnung, episoden, fallen, kurve, monoton,
+};
 use leanrecht_transfer::lean::gegenproben_ok;
 use leanrecht_transfer::modell::{
-    Regime, be_satz1, be_satz6, bedarf, emb12_wohnanteil_prozent, est_splitting, est_tarif, haushalte,
-    kiz_wohnanteil_eltern, rechne, sv_beitraege, wogg_miete,
+    Regime, be_satz1, be_satz6, bedarf, emb12_wohnanteil_prozent, est_splitting, est_tarif,
+    haushalte, kiz_wohnanteil_eltern, rechne, sv_beitraege, wogg_miete,
 };
 
 fn haushalt(id: &str) -> leanrecht_transfer::modell::HaushaltsAnnahme {
@@ -39,7 +43,10 @@ fn tarif_monoton_und_sprungfrei() {
     let mut vorher = est_tarif(g, 0);
     for x in 1..=400_000 {
         let jetzt = est_tarif(g, x);
-        assert!(vorher <= jetzt && jetzt <= vorher + 1, "zvE {x}: {vorher} -> {jetzt}");
+        assert!(
+            vorher <= jetzt && jetzt <= vorher + 1,
+            "zvE {x}: {vorher} -> {jetzt}"
+        );
         vorher = jetzt;
     }
 }
@@ -49,11 +56,23 @@ fn netto_ist_summe_der_komponenten() {
     for h in haushalte() {
         for e in kurve(&GESETZ, &ANNAHMEN, &h) {
             let summe = e.brutto as i128 - e.steuer.monat as i128 - e.sv.summe() as i128
-                + (e.grundsicherungsgeld + e.sofortzuschlag + e.wohngeld + e.kinderzuschlag + e.kindergeld) as i128;
-            assert_eq!(summe, e.netto as i128, "Haushalt {}, Brutto {}", h.id, e.brutto);
+                + (e.grundsicherungsgeld
+                    + e.sofortzuschlag
+                    + e.wohngeld
+                    + e.kinderzuschlag
+                    + e.kindergeld) as i128;
+            assert_eq!(
+                summe, e.netto as i128,
+                "Haushalt {}, Brutto {}",
+                h.id, e.brutto
+            );
             match e.regime {
-                Regime::Grundsicherung => assert_eq!(e.wohngeld + e.kinderzuschlag, 0, "§ 7 WoGG, § 6a BKGG"),
-                Regime::Vorrang => assert_eq!(e.grundsicherungsgeld + e.sofortzuschlag, 0, "§ 12a SGB II"),
+                Regime::Grundsicherung => {
+                    assert_eq!(e.wohngeld + e.kinderzuschlag, 0, "§ 7 WoGG, § 6a BKGG")
+                }
+                Regime::Vorrang => {
+                    assert_eq!(e.grundsicherungsgeld + e.sofortzuschlag, 0, "§ 12a SGB II")
+                }
             }
         }
     }
@@ -88,7 +107,10 @@ fn stichproben_von_hand_nachgerechnet() {
 #[test]
 fn fallen_und_gegenproben() {
     assert!(gegenproben_ok());
-    let alle: Vec<_> = haushalte().iter().flat_map(|h| fallen(&GESETZ, &ANNAHMEN, h)).collect();
+    let alle: Vec<_> = haushalte()
+        .iter()
+        .flat_map(|h| fallen(&GESETZ, &ANNAHMEN, h))
+        .collect();
     assert_eq!(alle.len(), 43);
     let verlust = |id: &str| alle.iter().find(|f| f.id() == id).unwrap().episode.verlust;
     assert_eq!(verlust("A1"), 2_105); // § 163 Abs. 8 SGB VI
@@ -99,8 +121,16 @@ fn fallen_und_gegenproben() {
     assert_eq!(verlust("C2"), 518); // § 21 Nr. 1 WoGG
     for f in &alle {
         assert!(f.episode.verlust > 0 && f.episode.von < f.episode.bis);
-        assert!(f.episode.erholung.is_some(), "{} erholt sich im Gitter", f.id());
-        assert!(!f.schalter.is_empty(), "{} hat eine abschaltbare Ursache", f.id());
+        assert!(
+            f.episode.erholung.is_some(),
+            "{} erholt sich im Gitter",
+            f.id()
+        );
+        assert!(
+            !f.schalter.is_empty(),
+            "{} hat eine abschaltbare Ursache",
+            f.id()
+        );
     }
 }
 
@@ -112,7 +142,11 @@ fn fallen_vollstaendig() {
         let eps = episoden(&k);
         for i in 0..PUNKTE - 1 {
             if k[i + 1].netto < k[i].netto {
-                assert!(eps.iter().any(|e| e.von <= i && i < e.erholung.unwrap()), "{} Schritt {i}", h.id);
+                assert!(
+                    eps.iter().any(|e| e.von <= i && i < e.erholung.unwrap()),
+                    "{} Schritt {i}",
+                    h.id
+                );
             }
         }
     }
@@ -157,13 +191,25 @@ fn faktor_f_und_bemessungsgrundlagen() {
     assert_eq!(be_satz1(g, &ANNAHMEN, 150_000), 142_703);
     assert_eq!(be_satz6(g, 150_000), 128_418);
     // § 2 Abs. 2 S. 6 BVV: Kinderlosenzuschlag 0,6 % auf die BE nach § 20 Abs. 2a S. 1 SGB IV.
-    assert_eq!(sv_beitraege(g, &ANNAHMEN, &haushalt("C"), 150_000).pv, 2_312 + 856);
-    assert_eq!(sv_beitraege(g, &ANNAHMEN, &haushalt("A"), 150_000).pv, 2_312);
+    assert_eq!(
+        sv_beitraege(g, &ANNAHMEN, &haushalt("C"), 150_000).pv,
+        2_312 + 856
+    );
+    assert_eq!(
+        sv_beitraege(g, &ANNAHMEN, &haushalt("A"), 150_000).pv,
+        2_312
+    );
     // § 2 Abs. 2 S. 7 BVV: Abschlag 0,25 % auf die BE nach S. 6, getrennt gerundet.
-    assert_eq!(sv_beitraege(g, &ANNAHMEN, &haushalt("B"), 150_000).pv, 2_312 - 321);
+    assert_eq!(
+        sv_beitraege(g, &ANNAHMEN, &haushalt("B"), 150_000).pv,
+        2_312 - 321
+    );
     for h in haushalte() {
         for ae in (60_400..=200_000).step_by(100) {
-            assert!(be_satz1(g, &ANNAHMEN, ae) >= be_satz6(g, ae), "BE S. 1 ≥ BE S. 6 bei {ae}");
+            assert!(
+                be_satz1(g, &ANNAHMEN, ae) >= be_satz6(g, ae),
+                "BE S. 1 ≥ BE S. 6 bei {ae}"
+            );
         }
         let _ = h;
     }
@@ -173,8 +219,14 @@ fn faktor_f_und_bemessungsgrundlagen() {
 #[test]
 fn da_kiz_tabelle_aus_emb12() {
     for n in 1..=5 {
-        assert_eq!(ANNAHMEN.kiz_wohnanteil_prozent_alleinstehend[n - 1], emb12_wohnanteil_prozent(&ANNAHMEN, 1, n as N));
-        assert_eq!(ANNAHMEN.kiz_wohnanteil_prozent_paar[n - 1], emb12_wohnanteil_prozent(&ANNAHMEN, 2, n as N));
+        assert_eq!(
+            ANNAHMEN.kiz_wohnanteil_prozent_alleinstehend[n - 1],
+            emb12_wohnanteil_prozent(&ANNAHMEN, 1, n as N)
+        );
+        assert_eq!(
+            ANNAHMEN.kiz_wohnanteil_prozent_paar[n - 1],
+            emb12_wohnanteil_prozent(&ANNAHMEN, 2, n as N)
+        );
     }
 }
 
@@ -183,7 +235,13 @@ fn da_kiz_tabelle_aus_emb12() {
 fn kinderzuschlag_in_vollen_euro() {
     for h in haushalte() {
         for e in kurve(&GESETZ, &ANNAHMEN, &h) {
-            assert_eq!(e.kiz_berechnet % 100, 0, "Haushalt {}, Brutto {}", h.id, e.brutto);
+            assert_eq!(
+                e.kiz_berechnet % 100,
+                0,
+                "Haushalt {}, Brutto {}",
+                h.id,
+                e.brutto
+            );
         }
     }
 }
@@ -204,7 +262,10 @@ fn fallen_einordnung() {
                 }
                 "A2" | "B2" => {
                     assert_eq!(e.klassifikation, "bedingt");
-                    assert!(normen.contains(&"§ 12a Satz 2 Nr. 2 SGB II") && normen.contains(&"§ 6a Abs. 1a BKGG"));
+                    assert!(
+                        normen.contains(&"§ 12a Satz 2 Nr. 2 SGB II")
+                            && normen.contains(&"§ 6a Abs. 1a BKGG")
+                    );
                 }
                 "B35" | "C2" => assert_eq!(normen, ["§ 27 Abs. 2 WoGG"]),
                 id => {
@@ -215,7 +276,12 @@ fn fallen_einordnung() {
                 }
             }
             for v in &e.voraussetzungen {
-                assert!(BELEGE.iter().any(|b| b.parameter == v.beleg), "{}: Beleg {} fehlt", f.id(), v.beleg);
+                assert!(
+                    BELEGE.iter().any(|b| b.parameter == v.beleg),
+                    "{}: Beleg {} fehlt",
+                    f.id(),
+                    v.beleg
+                );
             }
         }
     }

@@ -113,7 +113,11 @@ impl Sv {
 
 /// Beitragszuschlag für Kinderlose (Basispunkte), § 55 Abs. 3 Satz 1 SGB XI.
 pub fn pv_zuschlag(g: &Gesetz, h: &HaushaltsAnnahme) -> N {
-    if h.kinder() == 0 { g.pv_zuschlag_kinderlos } else { 0 }
+    if h.kinder() == 0 {
+        g.pv_zuschlag_kinderlos
+    } else {
+        0
+    }
 }
 
 /// Beitragsabschläge ab dem zweiten bis zum fünften Kind (Basispunkte), § 55 Abs. 3 Satz 4 SGB XI.
@@ -148,7 +152,10 @@ pub fn be_satz1(g: &Gesetz, a: &AnnahmeParameter, ae: N) -> N {
     let gg = geringfuegigkeitsgrenze(g);
     let o = g.uebergang_obergrenze;
     let f = faktor_f(g, a);
-    rdiv(f * gg * (o - gg) + (o * 10_000 - gg * f) * sub(ae, gg), 10_000 * (o - gg))
+    rdiv(
+        f * gg * (o - gg) + (o * 10_000 - gg * f) * sub(ae, gg),
+        10_000 * (o - gg),
+    )
 }
 
 /// Arbeitnehmeranteile für ein monatliches Arbeitsentgelt `ae` (Cent).
@@ -160,7 +167,10 @@ pub fn sv_beitraege(g: &Gesetz, a: &AnnahmeParameter, h: &HaushaltsAnnahme, ae: 
         // Minijob: § 163 Abs. 8, § 168 Abs. 1 Nr. 1b SGB VI; keine KV/PV/AV-Arbeitnehmerbeiträge.
         let gesamt = beitrag(ae.max(g.minijob_rv_mindest), g.rv_satz);
         let ag = beitrag(ae, g.minijob_ag_rv_satz);
-        Sv { rv: sub(gesamt, ag), ..Sv::default() }
+        Sv {
+            rv: sub(gesamt, ag),
+            ..Sv::default()
+        }
     } else if ae <= g.uebergang_obergrenze {
         // Übergangsbereich, § 2 Abs. 2 BVV: halbe Sätze auf die BE nach § 20 Abs. 2a Satz 6 SGB IV
         // (Satz 3), der Kinderlosenzuschlag allein auf die höhere BE nach Satz 1 (Satz 6), die
@@ -169,7 +179,8 @@ pub fn sv_beitraege(g: &Gesetz, a: &AnnahmeParameter, h: &HaushaltsAnnahme, ae: 
         let be1 = be_satz1(g, a, ae);
         Sv {
             kv: beitrag(be6, kv_satz_an(g, a)),
-            pv: beitrag(be6, g.pv_satz / 2) + beitrag(be1, pv_zuschlag(g, h)) - beitrag(be6, pv_abschlag(g, h)),
+            pv: beitrag(be6, g.pv_satz / 2) + beitrag(be1, pv_zuschlag(g, h))
+                - beitrag(be6, pv_abschlag(g, h)),
             rv: beitrag(be6, g.rv_satz / 2),
             av: beitrag(be6, g.av_satz / 2),
         }
@@ -211,34 +222,64 @@ pub fn steuer(g: &Gesetz, h: &HaushaltsAnnahme, ae: N, sv: &Sv) -> Steuer {
     let basis = 12 * (sv.kv * (100 - g.kv_krankengeld_abschlag_prozent) + sv.pv * 100);
     let sonstige = 12 * sv.av * 100;
     let hoechst = g.vorsorge_hoechst_an * 10_000 * h.erwachsene;
-    let vorsorge_kvpv = if basis >= hoechst { basis } else { (basis + sonstige).min(hoechst) };
+    let vorsorge_kvpv = if basis >= hoechst {
+        basis
+    } else {
+        (basis + sonstige).min(hoechst)
+    };
     let pausch = g.sonderausgaben_pausch * 10_000 * h.erwachsene;
     let entlastung = if h.alleinerziehend() {
         (g.entlastungsbetrag_ae + g.entlastungsbetrag_weiteres_kind * sub(h.kinder(), 1)) * 10_000
     } else {
         0
     };
-    let zve_ohne = sub(sub(sub(sub(einkuenfte, vorsorge_rv), vorsorge_kvpv), pausch), entlastung) / 10_000;
+    let zve_ohne = sub(
+        sub(sub(sub(einkuenfte, vorsorge_rv), vorsorge_kvpv), pausch),
+        entlastung,
+    ) / 10_000;
     let fb_je_kind = if zus || h.freibetraege_verdoppelt {
         2 * (g.kinderfreibetrag + g.bea_freibetrag)
     } else {
         g.kinderfreibetrag + g.bea_freibetrag
     };
     let zve_mit = sub(zve_ohne, fb_je_kind * h.kinder());
-    let tarif = |x: N| if zus { est_splitting(g, x) } else { est_tarif(g, x) };
+    let tarif = |x: N| {
+        if zus {
+            est_splitting(g, x)
+        } else {
+            est_tarif(g, x)
+        }
+    };
     let est_ohne = tarif(zve_ohne);
     let est_mit = tarif(zve_mit);
     let kg_jahr = 12 * g.kindergeld * h.kinder();
     let guenstiger = sub(est_ohne, est_mit) > kg_jahr;
-    let est = if guenstiger { est_mit + kg_jahr } else { est_ohne };
-    let freigrenze = if zus { g.soli_freigrenze_zusammen } else { g.soli_freigrenze_einzel };
+    let est = if guenstiger {
+        est_mit + kg_jahr
+    } else {
+        est_ohne
+    };
+    let freigrenze = if zus {
+        g.soli_freigrenze_zusammen
+    } else {
+        g.soli_freigrenze_einzel
+    };
     let soli = if est_mit <= freigrenze {
         0
     } else {
-        (est_mit * g.soli_satz_promille * 100 / 1_000).min((est_mit - freigrenze) * g.soli_milderung_promille * 100 / 1_000)
+        (est_mit * g.soli_satz_promille * 100 / 1_000)
+            .min((est_mit - freigrenze) * g.soli_milderung_promille * 100 / 1_000)
     };
     let monat = (est * 100 + soli) / 12;
-    Steuer { zve_ohne_kfb: zve_ohne, est_ohne_kfb: est_ohne, est_mit_kfb: est_mit, freibetraege_guenstiger: guenstiger, est, soli, monat }
+    Steuer {
+        zve_ohne_kfb: zve_ohne,
+        est_ohne_kfb: est_ohne,
+        est_mit_kfb: est_mit,
+        freibetraege_guenstiger: guenstiger,
+        est,
+        soli,
+        monat,
+    }
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -263,7 +304,11 @@ pub fn mehrbedarf_prozent(g: &Gesetz, h: &HaushaltsAnnahme) -> N {
     }
     let unter7 = h.kinder_alter.iter().filter(|a| **a < 7).count() as N;
     let unter16 = h.kinder_alter.iter().filter(|a| **a < 16).count() as N;
-    let nr1 = if unter7 >= 1 || unter16 == 2 || unter16 == 3 { g.mehrbedarf_ae_36 } else { 0 };
+    let nr1 = if unter7 >= 1 || unter16 == 2 || unter16 == 3 {
+        g.mehrbedarf_ae_36
+    } else {
+        0
+    };
     let nr2 = (g.mehrbedarf_ae_je_kind * h.kinder()).min(g.mehrbedarf_ae_max);
     nr1.max(nr2)
 }
@@ -282,12 +327,22 @@ pub fn kdu(h: &HaushaltsAnnahme) -> N {
 }
 
 pub fn bedarf(g: &Gesetz, h: &HaushaltsAnnahme) -> N {
-    regelbedarf_eltern(g, h) + mehrbedarf(g, h) + h.kinder_alter.iter().map(|a| regelbedarf_kind(g, *a)).sum::<N>() + kdu(h)
+    regelbedarf_eltern(g, h)
+        + mehrbedarf(g, h)
+        + h.kinder_alter
+            .iter()
+            .map(|a| regelbedarf_kind(g, *a))
+            .sum::<N>()
+        + kdu(h)
 }
 
 /// § 11b Abs. 2 und 3 SGB II: Grundabsetzbetrag plus Erwerbstätigenfreibetrag (Cent).
 pub fn absetzbetraege(g: &Gesetz, h: &HaushaltsAnnahme, ae: N) -> N {
-    let obergrenze = if h.kinder() > 0 { g.fb_stufe3_bis_mit_kind } else { g.fb_stufe3_bis };
+    let obergrenze = if h.kinder() > 0 {
+        g.fb_stufe3_bis_mit_kind
+    } else {
+        g.fb_stufe3_bis
+    };
     let abs2 = ae.min(g.grundabsetzbetrag);
     let s1 = sub(ae.min(g.fb_stufe1_bis), g.grundabsetzbetrag);
     let s2 = sub(ae.min(g.fb_stufe2_bis), g.fb_stufe1_bis);
@@ -299,14 +354,22 @@ pub fn absetzbetraege(g: &Gesetz, h: &HaushaltsAnnahme, ae: N) -> N {
 // Wohngeld (WoGG)
 
 pub fn wogg_tabelle(tab: &[N; 5], mehr: N, n: N) -> N {
-    if n <= 5 { tab[(n - 1) as usize] } else { tab[4] + mehr * (n - 5) }
+    if n <= 5 {
+        tab[(n - 1) as usize]
+    } else {
+        tab[4] + mehr * (n - 5)
+    }
 }
 
 /// Zu berücksichtigende Miete M (§ 11, § 12 WoGG), Cent.
 pub fn wogg_miete(g: &Gesetz, h: &HaushaltsAnnahme) -> N {
     let n = h.mitglieder();
     let s = (h.mietenstufe - 1) as usize;
-    let hoechst = if n <= 5 { g.wogg_hoechst[(n - 1) as usize][s] } else { g.wogg_hoechst[4][s] + g.wogg_hoechst_mehr[s] * (n - 5) };
+    let hoechst = if n <= 5 {
+        g.wogg_hoechst[(n - 1) as usize][s]
+    } else {
+        g.wogg_hoechst[4][s] + g.wogg_hoechst_mehr[s] * (n - 5)
+    };
     let klima = wogg_tabelle(&g.wogg_klima, g.wogg_klima_mehr, n);
     let heiz = wogg_tabelle(&g.wogg_heiz, g.wogg_heiz_mehr, n);
     h.bruttokaltmiete.min(hoechst + klima) + heiz
@@ -329,9 +392,13 @@ pub fn wohngeld(g: &Gesetz, h: &HaushaltsAnnahme, ae: N, sv: &Sv, st: &Steuer) -
     let n = h.mitglieder();
     let i = (n.min(5) - 1) as usize;
     let jahr = sub(12 * ae, g.an_pauschbetrag * 100);
-    let abzug = g.wogg_abzug_prozent
-        * ((st.est > 0) as N + (sv.kv + sv.pv > 0) as N + (sv.rv > 0) as N);
-    let fb = if h.alleinerziehend() { g.wogg_fb_alleinerziehend } else { 0 };
+    let abzug =
+        g.wogg_abzug_prozent * ((st.est > 0) as N + (sv.kv + sv.pv > 0) as N + (sv.rv > 0) as N);
+    let fb = if h.alleinerziehend() {
+        g.wogg_fb_alleinerziehend
+    } else {
+        0
+    };
     let netto = sub(jahr * (100 - abzug), 100 * fb);
     let y = rdiv(netto * 1_000_000, 12).max(g.wogg_y_min[i] * 100_000_000);
     let m = (wogg_miete(g, h) * 100_000_000).max(g.wogg_m_min[i] * 100_000_000);
@@ -341,8 +408,18 @@ pub fn wohngeld(g: &Gesetz, h: &HaushaltsAnnahme, ae: N, sv: &Sv, st: &Steuer) -
     let z3 = sub(m, z2);
     let z4 = rdiv(115 * z3, 100);
     let gerundet = rdiv(z4, e10);
-    let betrag = if gerundet < g.wogg_mindestbetrag / 100 { 0 } else { gerundet * 100 };
-    Wohngeld { abzug_prozent: abzug, y, z4, gerundet, betrag }
+    let betrag = if gerundet < g.wogg_mindestbetrag / 100 {
+        0
+    } else {
+        gerundet * 100
+    };
+    Wohngeld {
+        abzug_prozent: abzug,
+        y,
+        z4,
+        gerundet,
+        betrag,
+    }
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -350,8 +427,16 @@ pub fn wohngeld(g: &Gesetz, h: &HaushaltsAnnahme, ae: N, sv: &Sv, st: &Steuer) -
 
 /// Wohnkostenanteil der Eltern in Prozent (DA-KiZ-Tabelle zu § 6a Abs. 5 Satz 4 BKGG).
 pub fn kiz_wohnanteil_prozent(a: &AnnahmeParameter, h: &HaushaltsAnnahme) -> N {
-    let tab = if h.erwachsene == 2 { &a.kiz_wohnanteil_prozent_paar } else { &a.kiz_wohnanteil_prozent_alleinstehend };
-    if h.kinder() == 0 { 100 } else { tab[(h.kinder().min(5) - 1) as usize] }
+    let tab = if h.erwachsene == 2 {
+        &a.kiz_wohnanteil_prozent_paar
+    } else {
+        &a.kiz_wohnanteil_prozent_alleinstehend
+    };
+    if h.kinder() == 0 {
+        100
+    } else {
+        tab[(h.kinder().min(5) - 1) as usize]
+    }
 }
 
 /// Wohnkostenanteil der Eltern (Cent) nach § 6a Abs. 5 Satz 4 BKGG mit dem Prozentsatz der DA-KiZ.
@@ -361,7 +446,11 @@ pub fn kiz_wohnanteil_eltern(a: &AnnahmeParameter, h: &HaushaltsAnnahme) -> N {
 
 /// Verhältnis des 12. Existenzminimumberichts in ganzen Prozent (Herleitung der DA-KiZ-Tabelle).
 pub fn emb12_wohnanteil_prozent(a: &AnnahmeParameter, erwachsene: N, kinder: N) -> N {
-    let e = if erwachsene == 2 { a.emb12_wohnkosten_ehepaar } else { a.emb12_wohnkosten_alleinstehend };
+    let e = if erwachsene == 2 {
+        a.emb12_wohnkosten_ehepaar
+    } else {
+        a.emb12_wohnkosten_alleinstehend
+    };
     rdiv(100 * e, e + a.emb12_wohnkosten_kind * kinder)
 }
 
@@ -369,14 +458,27 @@ pub fn kiz_elternbedarf(g: &Gesetz, a: &AnnahmeParameter, h: &HaushaltsAnnahme) 
     regelbedarf_eltern(g, h) + mehrbedarf(g, h) + kiz_wohnanteil_eltern(a, h)
 }
 
-pub fn kinderzuschlag(g: &Gesetz, a: &AnnahmeParameter, h: &HaushaltsAnnahme, ae: N, elterneinkommen: N) -> N {
+pub fn kinderzuschlag(
+    g: &Gesetz,
+    a: &AnnahmeParameter,
+    h: &HaushaltsAnnahme,
+    ae: N,
+    elterneinkommen: N,
+) -> N {
     let n = h.kinder();
-    let mindest = if h.alleinerziehend() { g.kiz_mindest_ae } else { g.kiz_mindest_paar };
+    let mindest = if h.alleinerziehend() {
+        g.kiz_mindest_ae
+    } else {
+        g.kiz_mindest_paar
+    };
     if n == 0 || ae < mindest {
         return 0;
     }
     let ueber = sub(elterneinkommen, kiz_elternbedarf(g, a, h));
-    let roh = sub(n * a.kiz_hoechstbetrag, rdiv(g.kiz_minderung_prozent * ueber, 100));
+    let roh = sub(
+        n * a.kiz_hoechstbetrag,
+        rdiv(g.kiz_minderung_prozent * ueber, 100),
+    );
     // § 11 Abs. 2 BKGG: auszuzahlender Betrag auf volle Euro, unter 50 Cent ab-, sonst aufrunden.
     rdiv(roh, 100) * 100
 }
@@ -432,7 +534,10 @@ pub fn rechne(g: &Gesetz, a: &AnnahmeParameter, h: &HaushaltsAnnahme, ae: N) -> 
     // Netto ohne Zwischenabschneiden: Beim Minijob unter 28,30 € übersteigt der RV-Mindestbeitrag
     // (§ 163 Abs. 8 SGB VI) das Entgelt; das negative Erwerbsnetto mindert das Haushaltsnetto,
     // während das SGB-II-Einkommen bei 0 endet.
-    let netto = sub(sub(ae + kg + gsg + sofort + wg_b + kiz_b, sv.summe()), st.monat);
+    let netto = sub(
+        sub(ae + kg + gsg + sofort + wg_b + kiz_b, sv.summe()),
+        st.monat,
+    );
     Ergebnis {
         brutto: ae,
         sv,
@@ -458,10 +563,16 @@ pub fn netto(g: &Gesetz, a: &AnnahmeParameter, h: &HaushaltsAnnahme, ae: N) -> N
 
 /// Gegenprobe: § 21 Nr. 1 WoGG abgeschaltet (Mindestbetrag 0).
 pub fn ohne_wogg_mindestbetrag(g: &Gesetz) -> Gesetz {
-    Gesetz { wogg_mindestbetrag: 0, ..g.clone() }
+    Gesetz {
+        wogg_mindestbetrag: 0,
+        ..g.clone()
+    }
 }
 
 /// Gegenprobe: § 72 SGB II abgeschaltet (Sofortzuschlag 0).
 pub fn ohne_sofortzuschlag(g: &Gesetz) -> Gesetz {
-    Gesetz { sofortzuschlag: 0, ..g.clone() }
+    Gesetz {
+        sofortzuschlag: 0,
+        ..g.clone()
+    }
 }

@@ -26,14 +26,22 @@ fn gitter_lean() -> String {
 /// Liest `def tabelleX : List (List Nat) := [ … ]` aus der Lean-Datei.
 fn tabelle(text: &str, id: &str) -> Vec<Vec<N>> {
     let kopf = format!("def tabelle{id} : List (List Nat) := [\n");
-    let start = text.find(&kopf).unwrap_or_else(|| panic!("tabelle{id} fehlt")) + kopf.len();
+    let start = text
+        .find(&kopf)
+        .unwrap_or_else(|| panic!("tabelle{id} fehlt"))
+        + kopf.len();
     let ende = start + text[start..].find("\n]\n").expect("Tabellenende");
     text[start..ende]
         .lines()
         .map(|z| {
             let z = z.trim().trim_end_matches(',');
-            let z = z.strip_prefix('[').and_then(|z| z.strip_suffix(']')).expect("Zeile [..]");
-            z.split(", ").map(|v| v.parse::<N>().expect("Zahl")).collect()
+            let z = z
+                .strip_prefix('[')
+                .and_then(|z| z.strip_suffix(']'))
+                .expect("Zeile [..]");
+            z.split(", ")
+                .map(|v| v.parse::<N>().expect("Zahl"))
+                .collect()
         })
         .collect()
 }
@@ -45,7 +53,12 @@ fn vergleiche_haushalt(id: &str) {
     assert_eq!(lean.len(), PUNKTE, "601 Gitterpunkte 0 … 6 000 €");
     for (i, zeile) in lean.iter().enumerate() {
         let rust = gitterzeile(&rechne(&GESETZ, &ANNAHMEN, &h, i as N * SCHRITT));
-        assert_eq!(zeile.as_slice(), rust.as_slice(), "Haushalt {id}, Brutto {} €", i * 10);
+        assert_eq!(
+            zeile.as_slice(),
+            rust.as_slice(),
+            "Haushalt {id}, Brutto {} €",
+            i * 10
+        );
     }
     assert!(
         text.contains(&format!("theorem gitter_{id} : gitter rechtsstand2026 annahmen2026 haushalt{id} = tabelle{id} := by\n  decide +kernel\n")),
@@ -79,7 +92,10 @@ fn gitter_datei_ist_aktuell() {
 #[test]
 fn lean_theoreme_stimmen() {
     let text = transfer_lean();
-    let fehlend: Vec<String> = erwartete_aussagen().into_iter().filter(|a| !text.contains(a.as_str())).collect();
+    let fehlend: Vec<String> = erwartete_aussagen()
+        .into_iter()
+        .filter(|a| !text.contains(a.as_str()))
+        .collect();
     assert!(
         fehlend.is_empty(),
         "Transfer.lean weicht von Rust ab (transfer-export --lean-aussagen):\n{}",
@@ -101,13 +117,25 @@ fn jedes_lean_theorem_hat_axiomschutz() {
     }
     assert_eq!(anzahl, 152, "Theoremzahl in Transfer.lean");
     for verboten in ["sorryAx", "ofReduceBool", "Classical.em"] {
-        assert!(!text.contains(&format!("depends on axioms: [{verboten}")), "{verboten}");
+        assert!(
+            !text.contains(&format!("depends on axioms: [{verboten}")),
+            "{verboten}"
+        );
     }
     let erlaubt = ["propext", "Classical.choice", "Quot.sound"];
     for zeile in text.lines().filter(|z| z.contains("depends on axioms: [")) {
-        let liste = zeile.split("depends on axioms: [").nth(1).unwrap().split(']').next().unwrap();
+        let liste = zeile
+            .split("depends on axioms: [")
+            .nth(1)
+            .unwrap()
+            .split(']')
+            .next()
+            .unwrap();
         for ax in liste.split(", ") {
-            assert!(erlaubt.contains(&ax), "Nicht-Standardaxiom {ax} in: {zeile}");
+            assert!(
+                erlaubt.contains(&ax),
+                "Nicht-Standardaxiom {ax} in: {zeile}"
+            );
         }
     }
 }
@@ -116,11 +144,17 @@ fn jedes_lean_theorem_hat_axiomschutz() {
 fn keine_verbotenen_konstrukte() {
     for text in [transfer_lean(), gitter_lean()] {
         for wort in text.split(|c: char| !(c.is_alphanumeric() || c == '_')) {
-            assert!(!matches!(wort, "sorry" | "admit" | "native_decide"), "verboten: {wort}");
+            assert!(
+                !matches!(wort, "sorry" | "admit" | "native_decide"),
+                "verboten: {wort}"
+            );
         }
         for zeile in text.lines() {
             let z = zeile.trim_start();
-            assert!(!z.starts_with("axiom ") && !z.starts_with("opaque "), "{zeile}");
+            assert!(
+                !z.starts_with("axiom ") && !z.starts_with("opaque "),
+                "{zeile}"
+            );
         }
     }
 }

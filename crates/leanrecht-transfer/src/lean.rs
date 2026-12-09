@@ -31,7 +31,10 @@ pub fn gitter_datei() -> String {
     s.push_str("set_option maxRecDepth 20000\n");
     for h in haushalte() {
         let k = kurve(&GESETZ, &ANNAHMEN, &h);
-        s.push_str(&format!("\n/-- Haushalt {}: {}. -/\ndef tabelle{} : List (List Nat) := [\n", h.id, h.name, h.id));
+        s.push_str(&format!(
+            "\n/-- Haushalt {}: {}. -/\ndef tabelle{} : List (List Nat) := [\n",
+            h.id, h.name, h.id
+        ));
         for (i, e) in k.iter().enumerate() {
             s.push_str("  ");
             s.push_str(&liste(&gitterzeile(e)));
@@ -51,10 +54,13 @@ pub fn gitter_datei() -> String {
 }
 
 pub fn alle_fallen() -> Vec<(HaushaltsAnnahme, Vec<Falle>)> {
-    haushalte().into_iter().map(|h| {
-        let f = fallen(&GESETZ, &ANNAHMEN, &h);
-        (h, f)
-    }).collect()
+    haushalte()
+        .into_iter()
+        .map(|h| {
+            let f = fallen(&GESETZ, &ANNAHMEN, &h);
+            (h, f)
+        })
+        .collect()
 }
 
 fn rechtsstand_lean(f: &Falle) -> String {
@@ -72,7 +78,11 @@ fn befund(h: &HaushaltsAnnahme, i: usize) -> String {
         "Befund rechtsstand2026 annahmen2026 {} {} {} {} {}",
         haushalt_lean(h.id),
         i,
-        if e.regime == Regime::Grundsicherung { "true" } else { "false" },
+        if e.regime == Regime::Grundsicherung {
+            "true"
+        } else {
+            "false"
+        },
         liste(&z[1..]),
         e.wohngeld_berechnet.gerundet
     )
@@ -90,7 +100,10 @@ pub fn erwartete_aussagen() -> Vec<String> {
             pruefsumme(&k)
         ));
         let fs = fallen(&GESETZ, &ANNAHMEN, &h);
-        let eps: Vec<String> = fs.iter().map(|f| format!("({}, {})", f.episode.von, f.ende())).collect();
+        let eps: Vec<String> = fs
+            .iter()
+            .map(|f| format!("({}, {})", f.episode.von, f.ende()))
+            .collect();
         out.push(format!(
             "theorem fallen_vollstaendig_{} : FallenVollstaendig rechtsstand2026 annahmen2026 {} [{}] := by",
             h.id,
@@ -98,7 +111,11 @@ pub fn erwartete_aussagen() -> Vec<String> {
             eps.join(", ")
         ));
         for f in &fs {
-            assert!(f.episode.erholung.is_some(), "offene Episode {} ohne Erholung im Gitter", f.id());
+            assert!(
+                f.episode.erholung.is_some(),
+                "offene Episode {} ohne Erholung im Gitter",
+                f.id()
+            );
             let e = &f.episode;
             out.push(format!(
                 "theorem falle_{} : IstFalle rechtsstand2026 annahmen2026 {} {} {} {} {} := by",
@@ -132,7 +149,11 @@ pub fn erwartete_aussagen() -> Vec<String> {
                     f.ende()
                 ));
             }
-            out.push(format!("theorem falle_{}_ursache :\n    {} := by", f.id(), teile.join(" ∧\n    ")));
+            out.push(format!(
+                "theorem falle_{}_ursache :\n    {} := by",
+                f.id(),
+                teile.join(" ∧\n    ")
+            ));
         }
     }
     out

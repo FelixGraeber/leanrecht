@@ -28,7 +28,12 @@ impl Json {
         Json::Zahl(dezimal(cent, 2))
     }
     pub fn objekt(felder: Vec<(&str, Json)>) -> Json {
-        Json::Objekt(felder.into_iter().map(|(k, v)| (k.to_string(), v)).collect())
+        Json::Objekt(
+            felder
+                .into_iter()
+                .map(|(k, v)| (k.to_string(), v))
+                .collect(),
+        )
     }
 
     pub fn schreiben(&self, out: &mut String, einzug: usize) {
@@ -61,8 +66,12 @@ impl Json {
                     out.push_str("{}");
                     return;
                 }
-                let flach = f.iter().all(|(_, v)| matches!(v, Json::Null | Json::Bool(_) | Json::Zahl(_) | Json::Text(_)))
-                    && f.len() <= 16;
+                let flach = f.iter().all(|(_, v)| {
+                    matches!(
+                        v,
+                        Json::Null | Json::Bool(_) | Json::Zahl(_) | Json::Text(_)
+                    )
+                }) && f.len() <= 16;
                 if flach {
                     out.push('{');
                     for (i, (k, v)) in f.iter().enumerate() {

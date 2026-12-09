@@ -110,14 +110,21 @@ pub fn normen(xml: &str) -> Vec<Norm> {
             pos = von + 5;
             continue;
         }
-        let Some(ende) = xml[von..].find("</norm>") else { break };
+        let Some(ende) = xml[von..].find("</norm>") else {
+            break;
+        };
         let bis = von + ende + "</norm>".len();
         let n = &xml[von..bis];
         let enbez = match (n.find("<enbez>"), n.find("</enbez>")) {
             (Some(a), Some(b)) if a < b => n[a + 7..b].trim().to_string(),
             _ => String::new(),
         };
-        out.push(Norm { enbez, text: normalisieren(n), von, bis });
+        out.push(Norm {
+            enbez,
+            text: normalisieren(n),
+            von,
+            bis,
+        });
         pos = bis;
     }
     out
@@ -128,7 +135,15 @@ pub fn gesetz_datei(data_dir: &Path, gesetz: &str) -> Result<(GesetzDatei, Strin
     let daten = fs::read(&pfad).map_err(|e| format!("{}: {e}", pfad.display()))?;
     let sha256 = sha256_hex(&daten);
     let text = String::from_utf8(daten).map_err(|e| format!("{}: {e}", pfad.display()))?;
-    Ok((GesetzDatei { gesetz: gesetz.to_string(), bytes: text.len(), pfad, sha256 }, text))
+    Ok((
+        GesetzDatei {
+            gesetz: gesetz.to_string(),
+            bytes: text.len(),
+            pfad,
+            sha256,
+        },
+        text,
+    ))
 }
 
 /// Prüft alle Belege; Fehler, wenn eine Textstelle nicht wörtlich in ihrer Einheit steht.
@@ -144,26 +159,39 @@ pub fn pruefen(data_dir: &Path) -> Result<(Vec<GesetzDatei>, Vec<Fundstelle>), S
         let (datei, xml) = gesetz_datei(data_dir, g)?;
         let normen = normen(&xml);
         for b in BELEGE.iter().filter(|b| b.gesetz == g) {
-            let treffer = normen.iter().find(|n| n.enbez == b.einheit && n.text.contains(b.textstelle));
+            let treffer = normen
+                .iter()
+                .find(|n| n.enbez == b.einheit && n.text.contains(b.textstelle));
             match treffer {
                 Some(n) => {
                     let text_von = xml[n.von..n.bis].find(b.textstelle).map(|o| n.von + o);
                     fund.push(Fundstelle {
                         beleg: b,
                         sha256: datei.sha256.clone(),
-                        datei: datei.pfad.file_name().map(|f| f.to_string_lossy().into_owned()).unwrap_or_default(),
+                        datei: datei
+                            .pfad
+                            .file_name()
+                            .map(|f| f.to_string_lossy().into_owned())
+                            .unwrap_or_default(),
                         norm_von: n.von,
                         norm_bis: n.bis,
                         text_von,
                         text_bis: text_von.map(|v| v + b.textstelle.len()),
                     })
                 }
-                None => fehler.push(format!("{} {} ({}): Textstelle nicht gefunden: {}", b.gesetz, b.einheit, b.parameter, b.textstelle)),
+                None => fehler.push(format!(
+                    "{} {} ({}): Textstelle nicht gefunden: {}",
+                    b.gesetz, b.einheit, b.parameter, b.textstelle
+                )),
             }
         }
         dateien.push(datei);
     }
-    if fehler.is_empty() { Ok((dateien, fund)) } else { Err(fehler.join("\n")) }
+    if fehler.is_empty() {
+        Ok((dateien, fund))
+    } else {
+        Err(fehler.join("\n"))
+    }
 }
 
 /// Formelbilder: Datei muss neben der XML liegen und in der zitierten Einheit referenziert sein.
@@ -173,12 +201,22 @@ pub fn bilder_pruefen(data_dir: &Path) -> Result<Vec<Bildbeleg>, String> {
         let (_, xml) = gesetz_datei(data_dir, b.gesetz)?;
         let verweis = format!("SRC=\"{}\"", b.datei);
         let normen = normen(&xml);
-        if !normen.iter().any(|n| n.enbez == b.einheit && xml[n.von..n.bis].contains(&verweis)) {
-            return Err(format!("{} {}: Formelbild {} nicht referenziert", b.gesetz, b.einheit, b.datei));
+        if !normen
+            .iter()
+            .any(|n| n.enbez == b.einheit && xml[n.von..n.bis].contains(&verweis))
+        {
+            return Err(format!(
+                "{} {}: Formelbild {} nicht referenziert",
+                b.gesetz, b.einheit, b.datei
+            ));
         }
         let pfad = data_dir.join("xml").join(b.gesetz).join(b.datei);
         let daten = fs::read(&pfad).map_err(|e| format!("{}: {e}", pfad.display()))?;
-        out.push(Bildbeleg { bild: b, sha256: sha256_hex(&daten), bytes: daten.len() });
+        out.push(Bildbeleg {
+            bild: b,
+            sha256: sha256_hex(&daten),
+            bytes: daten.len(),
+        });
     }
     Ok(out)
 }
