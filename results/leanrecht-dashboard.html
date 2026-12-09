@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>leanrecht.de: Live-Ergebnisse Bundesrecht</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+    color: var(--foreground);
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  .wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+  }
+
+  /* KPI Strip */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .kpi-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius, 8px);
+    padding: 12px 14px;
+  }
+  .kpi-val {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.15;
+  }
+  .kpi-val.c1 { color: var(--chart-1); }
+  .kpi-val.good { color: var(--success); }
+  .kpi-title {
+    font-size: 11px;
+    font-weight: 650;
+    margin-top: 4px;
+    color: var(--foreground);
+  }
+  .kpi-sub {
+    font-size: 11px;
+    color: var(--muted-foreground);
+    margin-top: 2px;
+  }
+
+  /* Box */
+  .box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius, 8px);
+    padding: 16px;
+  }
+  .box-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .box-title {
+    font-size: 14px;
+    font-weight: 650;
+    margin: 0;
+  }
+  .box-hint {
+    font-size: 11px;
+    color: var(--muted-foreground);
+  }
+
+  /* Pipeline timing bar */
+  .pipe-bar {
+    display: flex;
+    height: 14px;
+    border-radius: 99px;
+    overflow: hidden;
+    background: var(--secondary);
+    border: 1px solid var(--border);
+    margin-bottom: 8px;
+  }
+  .pipe-seg { height: 100%; }
+  .pipe-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 11px;
+    color: var(--muted-foreground);
+  }
+  .leg-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 99px;
+    flex-shrink: 0;
+  }
+  .mono {
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Filter tabs */
+  .tabs {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .tab {
+    border: 1px solid var(--border);
+    background: var(--secondary);
+    color: var(--foreground);
+    border-radius: 6px;
+    padding: 5px 10px;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .tab:hover { border-color: var(--primary); }
+  .tab.active {
+    background: var(--primary);
+    color: var(--primary-foreground);
+    border-color: var(--primary);
+  }
+
+  /* Findings table */
+  .finding-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .f-row {
+    display: grid;
+    grid-template-columns: 1.05fr 1.25fr auto;
+    gap: 10px;
+    align-items: center;
+    background: var(--secondary);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px 10px;
+  }
+  .f-src {
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 11.5px;
+    font-weight: 650;
+    color: var(--foreground);
+  }
+  .f-tgt {
+    font-size: 11px;
+    color: var(--muted-foreground);
+    margin-top: 2px;
+  }
+  .f-note {
+    font-size: 11.5px;
+    color: var(--foreground);
+    line-height: 1.35;
+  }
+  .pill {
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 7px;
+    border-radius: 99px;
+    white-space: nowrap;
+  }
+  .pill.err {
+    background: var(--destructive-surface, rgba(220, 38, 38, 0.14));
+    color: var(--destructive);
+    border: 1px solid var(--destructive);
+  }
+  .pill.ok {
+    background: rgba(22, 163, 74, 0.14);
+    color: var(--success);
+    border: 1px solid var(--success);
+  }
+  .pill.warn {
+    background: var(--warning-surface, rgba(217, 119, 6, 0.14));
+    color: var(--warning);
+    border: 1px solid var(--warning);
+  }
+  .pill.info {
+    background: var(--accent-surface, rgba(59, 130, 246, 0.14));
+    color: var(--info, var(--chart-1));
+    border: 1px solid var(--info, var(--chart-1));
+  }
+
+  /* Audit Before / After comparison */
+  .audit-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 12px;
+  }
+  .bar-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .b-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .b-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11.5px;
+  }
+  .b-label { font-weight: 600; color: var(--foreground); }
+  .b-nums { font-family: var(--font-mono, ui-monospace, monospace); color: var(--muted-foreground); }
+  .b-track {
+    position: relative;
+    height: 10px;
+    border-radius: 99px;
+    background: var(--secondary);
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+  .b-before {
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    background: var(--muted-foreground);
+    opacity: 0.28;
+    border-radius: 99px;
+  }
+  .b-after {
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    border-radius: 99px;
+  }
+
+  .proof-box {
+    background: var(--code-background, var(--secondary));
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .proof-stat {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 5px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 11.5px;
+  }
+  .proof-stat:last-child { border-bottom: none; padding-bottom: 0; }
+  .proof-k { color: var(--muted-foreground); }
+  .proof-v {
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-weight: 650;
+    color: var(--foreground);
+    white-space: nowrap;
+    text-align: right;
+  }
+
+  @media (max-width: 600px) {
+    .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .f-row { grid-template-columns: 1fr; gap: 6px; }
+    .audit-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- 1. KPI Strip -->
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-val c1">6.153</div>
+      <div class="kpi-title">Bundesgesetze (100 %)</div>
+      <div class="kpi-sub">112.980 Normen, 292,6 MB XML</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-val good">950 ms</div>
+      <div class="kpi-title">Rust-Gesamtscan</div>
+      <div class="kpi-sub">772 MB/s Parse, 375.742 Verweise</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-val good">168</div>
+      <div class="kpi-title">Lean-4-Theoreme</div>
+      <div class="kpi-sub">4,41 s Build, 0 sorry / Axiome</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-val">10 + 94</div>
+      <div class="kpi-title">Auditierte Bugs + Goldlabels</div>
+      <div class="kpi-sub">30/30 Tests, 0 Clippy-Warnungen</div>
+    </div>
+  </div>
+
+  <!-- 2. Rust Performance Breakdown -->
+  <div class="box">
+    <div class="box-head">
+      <h2 class="box-title">Laufzeitprofil: Vollkorpus-Scan (950 ms) und Lean-4-Kernel (4,41 s)</h2>
+      <span class="box-hint mono">HEAD 8637014 · 6.153 XML</span>
+    </div>
+    <div class="pipe-bar">
+      <div class="pipe-seg" style="width: 46.1%; background: var(--chart-1);" title="Laden und XML-Parse: 438 ms"></div>
+      <div class="pipe-seg" style="width: 46.8%; background: var(--chart-2);" title="Parallele Zitations- und Kettenprüfung: 445 ms"></div>
+      <div class="pipe-seg" style="width: 4.0%; background: var(--chart-3);" title="Aggregation und Rückwärtsindex: 38 ms"></div>
+      <div class="pipe-seg" style="width: 3.1%; background: var(--chart-4);" title="40 Lean-Zertifikate schreiben: 5 ms"></div>
+    </div>
+    <div class="pipe-legend">
+      <span class="leg-item"><span class="dot" style="background: var(--chart-1);"></span>XML laden und parsen: <strong class="mono">438 ms</strong></span>
+      <span class="leg-item"><span class="dot" style="background: var(--chart-2);"></span>375.742 Verweise + 931 Ketten: <strong class="mono">445 ms</strong></span>
+      <span class="leg-item"><span class="dot" style="background: var(--chart-3);"></span>Aggregation: <strong class="mono">38 ms</strong></span>
+      <span class="leg-item"><span class="dot" style="background: var(--chart-4);"></span>Lean-Codegen: <strong class="mono">5 ms</strong></span>
+    </div>
+  </div>
+
+  <!-- 3. Interactive Verified Findings Explorer -->
+  <div class="box">
+    <div class="box-head">
+      <h2 class="box-title">Geprüfte Live-Befunde im geltenden Bundesrecht (Stand 9. Dez. 2026)</h2>
+      <span class="box-hint">Nach Kategorie filtern</span>
+    </div>
+    <div class="tabs" id="filterTabs">
+      <button class="tab active" data-cat="all">Alle geprüften Fälle (11)</button>
+      <button class="tab" data-cat="cross">Gesetzesübergreifend (2)</button>
+      <button class="tab" data-cat="intra">Neue Audit-Bugs (4)</button>
+      <button class="tab" data-cat="ref">Referenz- und Übergangsfälle (5)</button>
+    </div>
+    <div class="finding-list" id="findingList"></div>
+  </div>
+
+  <!-- 4. Adversarial Audit Effect + Lean Verification Proof -->
+  <div class="audit-grid">
+    <div class="box">
+      <div class="box-head">
+        <h2 class="box-title">Präzisionssprung nach Astra-Audit</h2>
+        <span class="box-hint">Vorher (grau) vs. nachher</span>
+      </div>
+      <div class="bar-rows">
+        <div class="b-item">
+          <div class="b-head"><span class="b-label">Befunde gesamt</span><span class="b-nums">150 -> 128 (-15 %)</span></div>
+          <div class="b-track"><div class="b-before" style="width:100%;"></div><div class="b-after" style="width:85.3%; background: var(--chart-1);"></div></div>
+        </div>
+        <div class="b-item">
+          <div class="b-head"><span class="b-label">KetteRueckverweisGebrochen</span><span class="b-nums">3 -> 0 (alle FP weg)</span></div>
+          <div class="b-track"><div class="b-before" style="width:100%;"></div><div class="b-after" style="width:0%; background: var(--success);"></div></div>
+        </div>
+        <div class="b-item">
+          <div class="b-head"><span class="b-label">KetteKlauselFehlt (niedrig)</span><span class="b-nums">43 -> 26 (-40 %)</span></div>
+          <div class="b-track"><div class="b-before" style="width:100%;"></div><div class="b-after" style="width:60.5%; background: var(--chart-2);"></div></div>
+        </div>
+        <div class="b-item">
+          <div class="b-head"><span class="b-label">ExternBezugsnormGebrochen</span><span class="b-nums">24 -> 22 (KrWaff offen)</span></div>
+          <div class="b-track"><div class="b-before" style="width:100%;"></div><div class="b-after" style="width:91.7%; background: var(--chart-3);"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="box">
+      <div class="box-head">
+        <h2 class="box-title">Lean-4-Kernel und Ankerfall</h2>
+        <span class="box-hint">audit.sh PASS</span>
+      </div>
+      <div class="proof-box">
+        <div class="proof-stat"><span class="proof-k">Lean-Toolchain</span><span class="proof-v">v4.36.0 (Lake 5.0)</span></div>
+        <div class="proof-stat"><span class="proof-k">Sauberer Neubau (90 Jobs)</span><span class="proof-v">4,41 s</span></div>
+        <div class="proof-stat"><span class="proof-k">Geprüfte Theoreme</span><span class="proof-v">168 (0 sorry)</span></div>
+        <div class="proof-stat"><span class="proof-k">BR-Drs. 692/26 Fixture</span><span class="proof-v">Amtl. PDF + SHA-256</span></div>
+        <div class="proof-stat"><span class="proof-k">Art. 10 + 19 (ReplaceAbsatz)</span><span class="proof-v">atomar bewiesen</span></div>
+        <div class="proof-stat"><span class="proof-k">Art. 26 (3 ereignisabh.)</span><span class="proof-v">unentscheidbar</span></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  const items = [
+    {
+      cat: "cross",
+      src: "AO § 31b Abs. 3a -> GwG § 50c",
+      tgt: "Ankerfall + BR-Drs. 692/26 (Art. 10, 19, 26)",
+      note: "§ 50c fehlt im vollständigen GwG; Nachbar § 55 Abs. 3b intakt; BR-Drs. 692/26 repariert atomar auf § 50a.",
+      cls: "err",
+      pill: "zielFehlt + Fix"
+    },
+    {
+      cat: "cross",
+      src: "WpHG § 120 Abs. 8 Nr. 122 -> BörsG § 26e",
+      tgt: "Gesetzesübergreifender Bußgeld-Bug (neu auditiert)",
+      note: "BörsG § 26e seit 10.02.2026 aufgehoben, Aussetzung endete 2023; Pflichtverweis WpHG § 82 Abs. 11 fehlt ebenfalls.",
+      cls: "err",
+      pill: "ECHTER BUG"
+    },
+    {
+      cat: "intra",
+      src: "EnEfG § 19 Abs. 1 Nr. 3 -> § 9 Abs. 2 S. 1",
+      tgt: "Gegen BGBl. 2023 I Nr. 309 S. 8 bestätigt",
+      note: "§ 9 enthält keinen Absatz 2; der Text läuft schon im amtlichen Verkündungs-PDF unnummeriert weiter.",
+      cls: "err",
+      pill: "ECHTER BUG"
+    },
+    {
+      cat: "intra",
+      src: "NotSanG § 28 Abs. 1 Nr. 2 -> § 30 Abs. 2",
+      tgt: "Gegen BGBl. 2013 I S. 1355–1356 bestätigt",
+      note: "§ 30 hat nur einen unnummerierten Absatz mit zwei Sätzen; das Gesetz verwechselt Satz 2 mit Absatz 2.",
+      cls: "err",
+      pill: "ECHTER BUG"
+    },
+    {
+      cat: "intra",
+      src: "LuftVG § 58 Abs. 1 Nr. 6 -> § 21 Abs. 4 S. 1",
+      tgt: "Sanktionskatalog gegen weggefallene Pflichtnorm",
+      note: "§ 21 Abs. 4 ist ausdrücklich weggefallen; die Bußgeldnorm führt die Alternative 4 Satz 1 weiter.",
+      cls: "err",
+      pill: "ECHTER BUG"
+    },
+    {
+      cat: "intra",
+      src: "GewO § 144 Abs. 2 Nr. 1b -> § 38 Abs. 3",
+      tgt: "ErmaechtigungGebrochen (Astra bestätigt)",
+      note: "§ 38 Abs. 3 ist weggefallen; der GII-Herausgeberhinweis deckt ausschließlich Abs. 1 und Abs. 2.",
+      cls: "err",
+      pill: "ECHTER BUG"
+    },
+    {
+      cat: "ref",
+      src: "AWaffV § 34 Nr. 11 -> § 12 Abs. 2 S. 2",
+      tgt: "Referenzfall (Art. 103 Abs. 2 GG)",
+      note: "§ 12 AWaffV weggefallen; Lean-Zertifikat beweist zielAufgehoben ohne Gegenbeleg.",
+      cls: "err",
+      pill: "zielAufgehoben"
+    },
+    {
+      cat: "ref",
+      src: "BörsG § 50 Abs. 2 Nr. 22 -> § 26e",
+      tgt: "Referenzfall (automatisch gefunden)",
+      note: "Ziel § 26e seit 10.02.2026 aufgehoben; konsistent mit dem gesetzesübergreifenden WpHG-Befund.",
+      cls: "err",
+      pill: "zielFehlt"
+    },
+    {
+      cat: "ref",
+      src: "TierSchNutztV § 44 Abs. 1 Nr. 44b -> § 35 Abs. 7",
+      tgt: "Referenzfall (automatisch gefunden)",
+      note: "§ 35 Abs. 7 fehlt im vollständigen Verordnungsindex; Lean-Zertifikat kompiliert.",
+      cls: "err",
+      pill: "zielFehlt"
+    },
+    {
+      cat: "ref",
+      src: "WeinV § 52 / EnergieStV § 111",
+      tgt: "Referenzfälle mit automatischem Gegenbeleg",
+      note: "Aufgehobene Ziele erkannt plus Gegenbeleg automatisch verknüpft (§ 54 Abs. 15 WeinV, § 112 Abs. 3 EnergieStV).",
+      cls: "warn",
+      pill: "Gegenbeleg"
+    },
+    {
+      cat: "ref",
+      src: "SeeLG § 47 Abs. 1 Nr. 7 -> § 4 Nr. 5",
+      tgt: "Übergangslücke (17.11.2026 bis 16.12.2026)",
+      note: "Am Prüftag echte Lücke; BGBl. 2026 I Nr. 339 stellt § 47 zeitversetzt am 16.12.2026 um.",
+      cls: "info",
+      pill: "Übergang"
+    }
+  ];
+
+  function renderList(cat) {
+    const filtered = cat === "all" ? items : items.filter(i => i.cat === cat);
+    document.getElementById("findingList").innerHTML = filtered.map(i => `
+      <div class="f-row">
+        <div>
+          <div class="f-src">${i.src}</div>
+          <div class="f-tgt">${i.tgt}</div>
+        </div>
+        <div class="f-note">${i.note}</div>
+        <span class="pill ${i.cls}">${i.pill}</span>
+      </div>
+    `).join("");
+  }
+
+  document.getElementById("filterTabs").addEventListener("click", (e) => {
+    const btn = e.target.closest(".tab");
+    if (!btn) return;
+    document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+    btn.classList.add("active");
+    renderList(btn.dataset.cat);
+  });
+
+  renderList("all");
+</script>
+</body>
+</html>
