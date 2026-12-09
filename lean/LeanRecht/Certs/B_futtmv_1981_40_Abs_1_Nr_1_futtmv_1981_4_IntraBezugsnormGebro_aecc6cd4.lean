@@ -11,7 +11,7 @@ FuttMV 1981 § 40 Abs. 1 Nr. 1 verweist auf § 4 futtmv_1981 – Ziel zielAufgeh
 * Quelle: `data/gii/xml/futtmv_1981/BJNR003520981.xml` (SHA-256 `99145bd26ac40bc910355c59af1ebb95c92a3ae5350b843e31f9a49738351a8d`), Bytes [75935, 76165)
 * Fassung: Neuf: Neugefasst durch Bek. v. 29.08.2016 I 2004;
 * Ziel: FuttMV 1981 § 4 ist weggefallen
-* Gegenbeleg: .keiner
+* Gegenbeleg: (.uebergangsvorschrift "FuttMV 1981 § 50: (3) Auf Sachverhalte, die vor dem 24. Dezember 2020 entstanden sind, sind die §§ 2 und 4 Absatz 1, § 40 Absatz 2 Nummer 2 und die Anlage 1 in der bis zum 24. Dezember 2020 geltenden Fassung hinsichtlich der Verfolgung von Ordnungswidrigkeiten weiter anzuwenden.")
 -/
 
 namespace LeanRecht.Certs.B_futtmv_1981_40_Abs_1_Nr_1_futtmv_1981_4_IntraBezugsnormGebro_aecc6cd4
@@ -93,7 +93,7 @@ def verweis : Verweis :=
 
 def zertifikat : Zertifikat :=
   { befundId := "futtmv_1981:§ 40 Abs. 1 Nr. 1->futtmv_1981:§ 4#IntraBezugsnormGebrochen", verweis := verweis, status := .zielAufgehoben,
-    gegenbeleg := .keiner,
+    gegenbeleg := (.uebergangsvorschrift "FuttMV 1981 § 50: (3) Auf Sachverhalte, die vor dem 24. Dezember 2020 entstanden sind, sind die §§ 2 und 4 Absatz 1, § 40 Absatz 2 Nummer 2 und die Anlage 1 in der bis zum 24. Dezember 2020 geltenden Fassung hinsichtlich der Verfolgung von Ordnungswidrigkeiten weiter anzuwenden."),
     hinweise := ["FuttMV 1981 § 4 ist weggefallen"] }
 
 set_option maxRecDepth 200000 in

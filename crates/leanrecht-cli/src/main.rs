@@ -62,9 +62,12 @@ enum Cmd {
         lean_dir: PathBuf,
         #[arg(long, default_value = "results/sanctions_report.json")]
         out: PathBuf,
-        /// Höchstzahl Zertifikate (Referenzfälle zuerst, dann Konfidenz „hoch“).
+        /// Höchstzahl Zertifikate (auditierte Befunde und Referenzfälle zuerst, dann Konfidenz).
         #[arg(long, default_value_t = 40)]
         max_certs: usize,
+        /// Registry einzeln geprüfter Befunde; diese erhalten zuerst ein Zertifikat.
+        #[arg(long, default_value = "fixtures/audit_verifiziert.json")]
+        audit: PathBuf,
         /// Nur diese Slugs scannen (kommagetrennt; Standard: gesamter Korpus).
         #[arg(long, value_delimiter = ',')]
         only: Vec<String>,
@@ -221,9 +224,15 @@ fn main() -> Result<()> {
             lean_dir,
             out,
             max_certs,
+            audit,
             only,
         } => {
             let t0 = Instant::now();
+            let auditiert = if audit.exists() {
+                leanrecht_core::audit::AuditRegistry::laden(&audit)?.gemeldete_ids()
+            } else {
+                BTreeSet::new()
+            };
             let mut dauer = BTreeMap::new();
             let t = Instant::now();
             let k = if only.is_empty() {
@@ -238,7 +247,7 @@ fn main() -> Result<()> {
             let t = Instant::now();
             let rang = |b: &leanrecht_core::sanctions::Befund| {
                 (
-                    ist_referenzfall(b).is_none(),
+                    !auditiert.contains(&b.id) && ist_referenzfall(b).is_none(),
                     match b.konfidenz {
                         "hoch" => 0,
                         "mittel" => 1,

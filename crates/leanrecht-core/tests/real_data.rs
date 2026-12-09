@@ -337,3 +337,64 @@ fn astra_audit_cases_on_full_corpus() {
     // A genuine anchor survives: RechKredV § 38 "Ordnungswidrig im Sinne des § 340n … des HGB".
     assert!(anker_ziele("rechkredv", "§ 38").contains(&"hgb".to_string()));
 }
+
+/// Every verdict in `fixtures/audit_verifiziert.json` holds on today's corpus: verified defects
+/// and Gegenbeleg cases stay reported, false alarms stay gone (or carry the curated data error).
+#[test]
+fn verified_audit_registry_holds_on_full_corpus() {
+    use leanrecht_core::audit::{AuditRegistry, Erwartung, Urteil, erwartung_erfuellt};
+    use leanrecht_core::sanctions::{Korpus, scan};
+    use std::collections::BTreeMap;
+    let Some(d) = data_dir() else { return };
+    if !d.join("gii-toc.xml").exists() {
+        return;
+    }
+    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+    let reg = AuditRegistry::laden(&root.join("fixtures/audit_verifiziert.json")).unwrap();
+    let k = Korpus::laden(&d).unwrap();
+    let r = scan(&k, &mut Default::default());
+    let gemeldet: BTreeMap<&str, _> = r.befunde.iter().map(|b| (b.id.as_str(), b)).collect();
+
+    let mut verletzt = Vec::new();
+    let mut zaehler: BTreeMap<(&str, Urteil), (usize, usize)> = BTreeMap::new();
+    for e in &reg.eintraege {
+        for id in &e.befund_ids {
+            let g = gemeldet
+                .get(id.as_str())
+                .map(|b| (b.konfidenz, &b.gegenbeleg));
+            let ok = erwartung_erfuellt(e.erwartung, g);
+            let z = zaehler.entry((e.runde.as_str(), e.urteil)).or_default();
+            z.0 += 1;
+            z.1 += usize::from(ok);
+            if !ok {
+                verletzt.push(format!("{} [{:?}] {id}: {:?}", e.id, e.erwartung, g));
+            }
+        }
+    }
+    assert!(verletzt.is_empty(), "{verletzt:#?}");
+    // Round 2 (Astra): all 16 defects detected, 3 Gegenbeleg cases handled, 13 false alarms
+    // eliminated or marked as GII data error.
+    assert_eq!(zaehler[&("R2", Urteil::EchterFehler)], (16, 16));
+    assert_eq!(zaehler[&("R2", Urteil::Gegenbeleg)], (3, 3));
+    assert_eq!(zaehler[&("R2", Urteil::Fehlalarm)], (13, 13));
+    // Round 1 false alarms stay eliminated as well.
+    assert_eq!(zaehler[&("R1", Urteil::Fehlalarm)], (6, 6));
+    // No eliminated false alarm reappears under another category or id suffix.
+    for e in reg
+        .eintraege
+        .iter()
+        .filter(|e| e.erwartung == Erwartung::KeinBefund)
+    {
+        for id in &e.befund_ids {
+            let stelle = id.split("->").next().unwrap();
+            let ziel = id.split("->").nth(1).unwrap().split('#').next().unwrap();
+            assert!(
+                !r.befunde
+                    .iter()
+                    .any(|b| b.id.starts_with(stelle) && b.id.contains(ziel)),
+                "{}: {id} wieder gemeldet",
+                e.id
+            );
+        }
+    }
+}

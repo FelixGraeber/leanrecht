@@ -4515,11 +4515,11 @@
   },
   "zertifikat": "LeanRecht.Certs.CI_SYNTHETISCH_ci_lint_Szenario_2_a015d265",
   "dauer_ms": {
-    "entwurf": 2,
-    "gesamt": 646,
-    "laden_parsen": 597,
-    "rueckwaertsindex": 31,
-    "stichtage": 11,
-    "zertifikat": 3
+    "entwurf": 1,
+    "gesamt": 529,
+    "laden_parsen": 488,
+    "rueckwaertsindex": 26,
+    "stichtage": 9,
+    "zertifikat": 2
   }
 }

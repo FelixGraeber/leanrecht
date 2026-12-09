@@ -1912,9 +1912,9 @@
     }
   ],
   "dauer_ms": {
-    "gesamt": 558,
-    "goldlabels": 3,
-    "hdr_692": 2,
-    "laden_parsen": 551
+    "gesamt": 525,
+    "goldlabels": 2,
+    "hdr_692": 3,
+    "laden_parsen": 519
   }
 }

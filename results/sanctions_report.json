@@ -27,20 +27,20 @@
       "offen": 52
     },
     "glieder_status": {
-      "datenlageOffen": 2073,
+      "datenlageOffen": 2182,
       "zielAufgehoben": 45,
-      "zielFehltInVollstaendigemDokument": 7057,
-      "zielVorhanden": 15985
+      "zielFehltInVollstaendigemDokument": 7013,
+      "zielVorhanden": 15920
     },
     "unterdrueckt_statisch": 0,
-    "unterdrueckt_praefix": 5886,
+    "unterdrueckt_praefix": 5854,
     "unterdrueckt_nummernstil": 1071,
     "unterdrueckt_mehrdeutig": 67,
     "klausel_anderswo": 83
   },
   "befunde_nach_kategorie": {
     "ErmaechtigungGebrochen": 3,
-    "ExternBezugsnormGebrochen": 22,
+    "ExternBezugsnormGebrochen": 10,
     "IntraBezugsnormGebrochen": 53,
     "KetteErmaechtigungNichtGedeckt": 24,
     "KetteKlauselFehlt": 26
@@ -371,7 +371,9 @@
       },
       "status": "ZielAufgehoben",
       "ziel_detail": "BImSchV 7 § 8 ist weggefallen",
-      "gegenbeleg": "Keiner",
+      "gegenbeleg": {
+        "HerausgeberHinweis": "Kursivdruck „oder § 8“ – Fußnote: § 7 Nr. 3 Kursivdruck: Gegenstandslos"
+      },
       "kette": {
         "verordnung_slug": "bimschv_7",
         "gesetz_slug": "bimschg",
@@ -485,7 +487,7 @@
         "BMG § 54 Abs. 2 Nr. 1 → § 28 Abs. 1 Satz 1 (Sonstig)",
         "BMG § 54 Abs. 2 Nr. 1 → § 28 Abs. 1 Satz 2 (Sonstig)"
       ],
-      "zertifikat": null
+      "zertifikat": "LeanRecht.Certs.B_bmg_54_Abs_2_Nr_5_bmg_28_Abs_4_IntraBezugsnormGebrochen_30ee00d5"
     },
     {
       "id": "eigv:§ 41 Abs. 2 Nr. 5->eigv:§ 38 Abs. 3 Satz 1#IntraBezugsnormGebrochen",
@@ -1137,7 +1139,7 @@
         "EnergieStV § 111 Abs. 1 Nr. 17 → § 101 Abs. 4 Satz 2 (Sonstig)",
         "EnergieStV § 112 Abs. 3 → § 101 (Sonstig)"
       ],
-      "zertifikat": null
+      "zertifikat": "LeanRecht.Certs.B_energiestv_111_Abs_1_Nr_2_energiestv_101_Abs_4_IntraBezugsno_1ed03f80"
     },
     {
       "id": "enwg_2005:§ 95 Abs. 1 Nr. 4c->enwg_2005:§ 35h Abs. 7 Satz 1#IntraBezugsnormGebrochen",
@@ -1194,7 +1196,7 @@
         "EnWG 2005 § 35i → § 35h (Sonstig)",
         "EnWG 2005 § 95 Abs. 1 Nr. 4b → § 35h Abs. 2 Satz 1 (Sonstig)"
       ],
-      "zertifikat": null
+      "zertifikat": "LeanRecht.Certs.B_enwg_2005_95_Abs_1_Nr_4c_enwg_2005_35h_Abs_7_Satz_1_IntraBez_f3ecab28"
     },
     {
       "id": "enwg_2005:§ 95 Abs. 1 Nr. 5 Buchst. d->enwg_2005:§ 50f Abs. 1#IntraBezugsnormGebrochen",
@@ -1244,7 +1246,7 @@
       "kette": null,
       "goldlabel_bezug": [],
       "rueckwaerts": [],
-      "zertifikat": null
+      "zertifikat": "LeanRecht.Certs.B_enwg_2005_95_Abs_1_Nr_5_Buchst_d_enwg_2005_50f_Abs_1_IntraBe_b65f9bd4"
     },
     {
       "id": "fev_2010:§ 75 Nr. 9->fev_2010:§ 10 Abs. 1 Nr. 5#IntraBezugsnormGebrochen",
@@ -1367,7 +1369,7 @@
         "FeV 2010 § 76 Nr. 20 → § 10 Abs. 1 Satz 1 Nr. 1 (Sonstig)",
         "StrabBO 1987 § 11 Abs. 1 → § 10 Abs. 2 (Sonstig)"
       ],
-      "zertifikat": null
+      "zertifikat": "LeanRecht.Certs.B_fev_2010_75_Nr_9_fev_2010_10_Abs_1_Nr_5_IntraBezugsnormGebro_ffed4442"
     },
     {
       "id": "fev_2010:§ 75 Nr. 9->fev_2010:§ 10 Abs. 1 Nr. 7#IntraBezugsnormGebrochen",
@@ -1782,7 +1784,9 @@
       },
       "status": "ZielAufgehoben",
       "ziel_detail": "FuttMV 1981 § 4 ist weggefallen",
-      "gegenbeleg": "Keiner",
+      "gegenbeleg": {
+        "Uebergangsvorschrift": "FuttMV 1981 § 50: (3) Auf Sachverhalte, die vor dem 24. Dezember 2020 entstanden sind, sind die §§ 2 und 4 Absatz 1, § 40 Absatz 2 Nummer 2 und die Anlage 1 in der bis zum 24. Dezember 2020 geltenden Fassung hinsichtlich der Verfolgung von Ordnungswidrigkeiten weiter anzuwenden."
+      },
       "kette": {
         "verordnung_slug": "futtmv_1981",
         "gesetz_slug": "lfgb",
@@ -4079,7 +4083,7 @@
     {
       "id": "tspv_2013:§ 24 Abs. 3 Nr. 11->tspv_2013:§ 14 Abs. 5#IntraBezugsnormGebrochen",
       "kategorie": "IntraBezugsnormGebrochen",
-      "konfidenz": "hoch",
+      "konfidenz": "niedrig",
       "titel": "TspV 2013 § 24 Abs. 3 Nr. 11 verweist auf § 14 Abs. 5 tspv_2013 – Ziel zielFehltInVollstaendigemDokument",
       "verweis": {
         "quelle": {
@@ -4120,7 +4124,9 @@
       },
       "status": "ZielFehltInVollstaendigemDokument",
       "ziel_detail": "TspV 2013 § 14 hat: (1); (2); (3); (4)",
-      "gegenbeleg": "Keiner",
+      "gegenbeleg": {
+        "HerausgeberHinweis": "GII-Datenfehler (fixtures/gii_datenfehler.json, geprüft 2026-12-09 (Astra, Audit-Runde 2)): Im GII-XML steht das Kitesurfverbot („Das Kitesurfen auf den Talsperren ist verboten.“) vollständig im fünften <P> von § 14, aber ohne Absatzmarke „(5)“. § 24 Abs. 3 Nr. 11 zitiert daher scheinbar einen fehlenden § 14 Abs. 5. Beleg: Amtliche WSV-Fassung der Talsperren-Schifffahrtsverordnung (ELWIS) druckt denselben Satz als § 14 Abs. 5. <https://www.elwis.de/DE/Schifffahrtsrecht/Verzeichnis-Rechtsverordnungen-Gesetze-Richtlinien/TspV.pdf?__blob=publicationFile&v=1#page=18>"
+      },
       "kette": null,
       "goldlabel_bezug": [],
       "rueckwaerts": [
@@ -4132,7 +4138,7 @@
         "TspV 2013 § 24 Abs. 5 Nr. 10 → § 14 Abs. 3 (Sonstig)",
         "TspV 2013 § 24 Abs. 5 Nr. 10 → § 14 Abs. 4 (Sonstig)"
       ],
-      "zertifikat": "LeanRecht.Certs.B_tspv_2013_24_Abs_3_Nr_11_tspv_2013_14_Abs_5_IntraBezugsnormG_d5d809e8"
+      "zertifikat": null
     },
     {
       "id": "tspv_2013:§ 24 Abs. 5 Nr. 10->tspv_2013:§ 23 Abs. 1 Nr. 1 Buchst. f#IntraBezugsnormGebrochen",
@@ -4863,766 +4869,6 @@
       "zertifikat": "LeanRecht.Certs.B_weinv_1995_53_Nr_20_weinv_1995_39_Abs_2_IntraBezugsnormGebro_8f2edf23"
     },
     {
-      "id": "binschstro2012abwv_6:§ 3 Nr. 2 Buchst. e->binschstro_2012:§ 1.28 Nr. 5#ExternBezugsnormGebrochen",
-      "kategorie": "ExternBezugsnormGebrochen",
-      "konfidenz": "hoch",
-      "titel": "BinSchStrO2012AbwV 6 § 3 Nr. 2 Buchst. e verweist auf § 1.28 Nr. 5 Binnenschifffahrtsstraßen-Ordnung – Ziel zielFehltInVollstaendigemDokument",
-      "verweis": {
-        "quelle": {
-          "bjnr_doknr": "BJNR0700A0024",
-          "gii_slug": "binschstro2012abwv_6",
-          "eli": null,
-          "jurabk": "BinSchStrO2012AbwV 6",
-          "fassung_stand": "builddate 20260506175213",
-          "source_sha256": "4fac607aa25c6a63be61490a9b87663c8f8084b55205ea52d0e537522cbb7aa8",
-          "einheit": "§ 3",
-          "pfad": {
-            "absatz": null,
-            "satz_heuristik": null,
-            "nummer": "2",
-            "buchstabe": "e"
-          },
-          "byte_span": [
-            9817,
-            10063
-          ]
-        },
-        "zitat": "entgegen § 1.28 Nummer 5 der Binnenschifffahrtsstraßen-Ordnung in der Fassung der Nummer II.2 des Anhangs zu dieser Verordnung in dem dort genannten Fall Bilder nicht aufzeichnet oder nicht zur Verfügung stellt,",
-        "fundtext": "§ 1.28 Nummer 5 der Binnenschifffahrtsstraßen-Ordnung",
-        "ziel_slug": "binschstro_2012",
-        "ziel_bezeichnung": "Binnenschifffahrtsstraßen-Ordnung",
-        "ziel_einheit": "§ 1.28",
-        "ziel_pfad": {
-          "absatz": null,
-          "satz_heuristik": null,
-          "nummer": "5",
-          "buchstabe": null
-        },
-        "ziel_ebene": "ExternBund",
-        "zeitbindung": "Dynamisch",
-        "funktion": "BlankettBussgeld",
-        "entgegen": true,
-        "bezeichnung_uebertragen": false
-      },
-      "status": "ZielFehltInVollstaendigemDokument",
-      "ziel_detail": "BinSchStrO 2012 (vollständiger Index, 719 Einheiten) enthält keine Einheit § 1.28",
-      "gegenbeleg": "Keiner",
-      "kette": null,
-      "goldlabel_bezug": [],
-      "rueckwaerts": [
-        "BinSchStrO2012AbwV 6 § 2 Abs. 1 → § 1.28 Nr. 4 Buchst. a (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 2 Nr. 1 → § 1.28 Satz 1 Nr. 4 Buchst. l (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 2 Nr. 2 → § 1.28 Satz 2 Nr. 4 Buchst. l (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 2 Nr. 3 → § 1.28 Nr. 4 Buchst. m (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 3 Nr. 1 → § 1.28 Nr. 4 Buchst. d (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 3 Nr. 2 → § 1.28 Nr. 4 Buchst. d (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 3 Nr. 3 → § 1.28 Nr. 4 Buchst. d (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 3 Nr. 4 → § 1.28 Nr. 4 Buchst. f (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 3 Nr. 5 → § 1.28 Nr. 4 Buchst. g (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 3 Nr. 6 → § 1.28 Satz 1 Nr. 4 Buchst. h (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 3 Nr. 7 → § 1.28 Satz 2 Nr. 4 Buchst. h (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 3 Nr. 8 → § 1.28 Nr. 4 Buchst. i (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 4 Nr. 1 → § 1.28 Nr. 4 Buchst. d (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 4 Nr. 2 → § 1.28 Nr. 4 Buchst. d (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 4 Nr. 3 → § 1.28 Nr. 4 Buchst. d (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 4 Nr. 4 → § 1.28 Nr. 4 Buchst. f (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 4 Nr. 5 → § 1.28 Satz 1 Nr. 4 Buchst. h (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 4 Nr. 6 → § 1.28 Satz 2 Nr. 4 Buchst. h (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 4 Nr. 7 → § 1.28 Nr. 4 Buchst. i (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 3 Nr. 2 Buchst. f → § 1.28 Nr. 8 (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 3 Nr. 3 Buchst. b → § 1.28 Nr. 4 Buchst. e (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 3 Nr. 3 Buchst. c → § 1.28 Nr. 4 Buchst. g (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 3 Nr. 3 Buchst. d → § 1.28 Nr. 4 Buchst. k (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 3 Nr. 4 Buchst. a → § 1.28 Nr. 4 Buchst. c (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 3 Nr. 4 Buchst. b → § 1.28 Nr. 4 Buchst. c (Sonstig)"
-      ],
-      "zertifikat": "LeanRecht.Certs.B_binschstro2012abwv_6_3_Nr_2_Buchst_e_binschstro_2012_1_28_Nr_a486f4bc"
-    },
-    {
-      "id": "binschstro2012abwv_6:§ 3 Nr. 2 Buchst. f->binschstro_2012:§ 1.28 Nr. 8#ExternBezugsnormGebrochen",
-      "kategorie": "ExternBezugsnormGebrochen",
-      "konfidenz": "hoch",
-      "titel": "BinSchStrO2012AbwV 6 § 3 Nr. 2 Buchst. f verweist auf § 1.28 Nr. 8 Binnenschifffahrtsstraßen-Ordnung – Ziel zielFehltInVollstaendigemDokument",
-      "verweis": {
-        "quelle": {
-          "bjnr_doknr": "BJNR0700A0024",
-          "gii_slug": "binschstro2012abwv_6",
-          "eli": null,
-          "jurabk": "BinSchStrO2012AbwV 6",
-          "fassung_stand": "builddate 20260506175213",
-          "source_sha256": "4fac607aa25c6a63be61490a9b87663c8f8084b55205ea52d0e537522cbb7aa8",
-          "einheit": "§ 3",
-          "pfad": {
-            "absatz": null,
-            "satz_heuristik": null,
-            "nummer": "2",
-            "buchstabe": "f"
-          },
-          "byte_span": [
-            10074,
-            10305
-          ]
-        },
-        "zitat": "entgegen § 1.28 Nummer 8 der Binnenschifffahrtsstraßen-Ordnung in der Fassung der Nummer II.2 des Anhangs zu dieser Verordnung nicht sicherstellt, dass die dort genannte Unterlage mitgeführt wird;",
-        "fundtext": "§ 1.28 Nummer 8 der Binnenschifffahrtsstraßen-Ordnung",
-        "ziel_slug": "binschstro_2012",
-        "ziel_bezeichnung": "Binnenschifffahrtsstraßen-Ordnung",
-        "ziel_einheit": "§ 1.28",
-        "ziel_pfad": {
-          "absatz": null,
-          "satz_heuristik": null,
-          "nummer": "8",
-          "buchstabe": null
-        },
-        "ziel_ebene": "ExternBund",
-        "zeitbindung": "Dynamisch",
-        "funktion": "BlankettBussgeld",
-        "entgegen": true,
-        "bezeichnung_uebertragen": false
-      },
-      "status": "ZielFehltInVollstaendigemDokument",
-      "ziel_detail": "BinSchStrO 2012 (vollständiger Index, 719 Einheiten) enthält keine Einheit § 1.28",
-      "gegenbeleg": "Keiner",
-      "kette": null,
-      "goldlabel_bezug": [],
-      "rueckwaerts": [
-        "BinSchStrO2012AbwV 6 § 2 Abs. 1 → § 1.28 Nr. 4 Buchst. a (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 2 Nr. 1 → § 1.28 Satz 1 Nr. 4 Buchst. l (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 2 Nr. 2 → § 1.28 Satz 2 Nr. 4 Buchst. l (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 2 Nr. 3 → § 1.28 Nr. 4 Buchst. m (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 3 Nr. 1 → § 1.28 Nr. 4 Buchst. d (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 3 Nr. 2 → § 1.28 Nr. 4 Buchst. d (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 3 Nr. 3 → § 1.28 Nr. 4 Buchst. d (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 3 Nr. 4 → § 1.28 Nr. 4 Buchst. f (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 3 Nr. 5 → § 1.28 Nr. 4 Buchst. g (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 3 Nr. 6 → § 1.28 Satz 1 Nr. 4 Buchst. h (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 3 Nr. 7 → § 1.28 Satz 2 Nr. 4 Buchst. h (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 3 Nr. 8 → § 1.28 Nr. 4 Buchst. i (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 4 Nr. 1 → § 1.28 Nr. 4 Buchst. d (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 4 Nr. 2 → § 1.28 Nr. 4 Buchst. d (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 4 Nr. 3 → § 1.28 Nr. 4 Buchst. d (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 4 Nr. 4 → § 1.28 Nr. 4 Buchst. f (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 4 Nr. 5 → § 1.28 Satz 1 Nr. 4 Buchst. h (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 4 Nr. 6 → § 1.28 Satz 2 Nr. 4 Buchst. h (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 4 Nr. 7 → § 1.28 Nr. 4 Buchst. i (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 3 Nr. 2 Buchst. e → § 1.28 Nr. 5 (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 3 Nr. 3 Buchst. b → § 1.28 Nr. 4 Buchst. e (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 3 Nr. 3 Buchst. c → § 1.28 Nr. 4 Buchst. g (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 3 Nr. 3 Buchst. d → § 1.28 Nr. 4 Buchst. k (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 3 Nr. 4 Buchst. a → § 1.28 Nr. 4 Buchst. c (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 3 Nr. 4 Buchst. b → § 1.28 Nr. 4 Buchst. c (Sonstig)"
-      ],
-      "zertifikat": "LeanRecht.Certs.B_binschstro2012abwv_6_3_Nr_2_Buchst_f_binschstro_2012_1_28_Nr_e5c75e0b"
-    },
-    {
-      "id": "binschstro2012abwv_6:§ 3 Nr. 3 Buchst. b->binschstro_2012:§ 1.28 Nr. 4 Buchst. e#ExternBezugsnormGebrochen",
-      "kategorie": "ExternBezugsnormGebrochen",
-      "konfidenz": "hoch",
-      "titel": "BinSchStrO2012AbwV 6 § 3 Nr. 3 Buchst. b verweist auf § 1.28 Nr. 4 Buchst. e Binnenschifffahrtsstraßen-Ordnung – Ziel zielFehltInVollstaendigemDokument",
-      "verweis": {
-        "quelle": {
-          "bjnr_doknr": "BJNR0700A0024",
-          "gii_slug": "binschstro2012abwv_6",
-          "eli": null,
-          "jurabk": "BinSchStrO2012AbwV 6",
-          "fassung_stand": "builddate 20260506175213",
-          "source_sha256": "4fac607aa25c6a63be61490a9b87663c8f8084b55205ea52d0e537522cbb7aa8",
-          "einheit": "§ 3",
-          "pfad": {
-            "absatz": null,
-            "satz_heuristik": null,
-            "nummer": "3",
-            "buchstabe": "b"
-          },
-          "byte_span": [
-            10520,
-            10772
-          ]
-        },
-        "zitat": "entgegen § 1.28 Nummer 4 Buchstabe e der Binnenschifffahrtsstraßen-Ordnung in der Fassung der Nummer II.2 des Anhangs zu dieser Verordnung in Verbindung mit § 1.03 Nummer 4 Satz 3 seine oder ihre Tätigkeiten ausübt,",
-        "fundtext": "§ 1.28 Nummer 4 Buchstabe e der Binnenschifffahrtsstraßen-Ordnung",
-        "ziel_slug": "binschstro_2012",
-        "ziel_bezeichnung": "Binnenschifffahrtsstraßen-Ordnung",
-        "ziel_einheit": "§ 1.28",
-        "ziel_pfad": {
-          "absatz": null,
-          "satz_heuristik": null,
-          "nummer": "4",
-          "buchstabe": "e"
-        },
-        "ziel_ebene": "ExternBund",
-        "zeitbindung": "Dynamisch",
-        "funktion": "BlankettBussgeld",
-        "entgegen": true,
-        "bezeichnung_uebertragen": false
-      },
-      "status": "ZielFehltInVollstaendigemDokument",
-      "ziel_detail": "BinSchStrO 2012 (vollständiger Index, 719 Einheiten) enthält keine Einheit § 1.28",
-      "gegenbeleg": "Keiner",
-      "kette": null,
-      "goldlabel_bezug": [],
-      "rueckwaerts": [
-        "BinSchStrO2012AbwV 6 § 2 Abs. 1 → § 1.28 Nr. 4 Buchst. a (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 2 Nr. 1 → § 1.28 Satz 1 Nr. 4 Buchst. l (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 2 Nr. 2 → § 1.28 Satz 2 Nr. 4 Buchst. l (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 2 Nr. 3 → § 1.28 Nr. 4 Buchst. m (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 3 Nr. 1 → § 1.28 Nr. 4 Buchst. d (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 3 Nr. 2 → § 1.28 Nr. 4 Buchst. d (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 3 Nr. 3 → § 1.28 Nr. 4 Buchst. d (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 3 Nr. 4 → § 1.28 Nr. 4 Buchst. f (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 3 Nr. 5 → § 1.28 Nr. 4 Buchst. g (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 3 Nr. 6 → § 1.28 Satz 1 Nr. 4 Buchst. h (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 3 Nr. 7 → § 1.28 Satz 2 Nr. 4 Buchst. h (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 3 Nr. 8 → § 1.28 Nr. 4 Buchst. i (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 4 Nr. 1 → § 1.28 Nr. 4 Buchst. d (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 4 Nr. 2 → § 1.28 Nr. 4 Buchst. d (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 4 Nr. 3 → § 1.28 Nr. 4 Buchst. d (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 4 Nr. 4 → § 1.28 Nr. 4 Buchst. f (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 4 Nr. 5 → § 1.28 Satz 1 Nr. 4 Buchst. h (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 4 Nr. 6 → § 1.28 Satz 2 Nr. 4 Buchst. h (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 4 Nr. 7 → § 1.28 Nr. 4 Buchst. i (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 3 Nr. 2 Buchst. e → § 1.28 Nr. 5 (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 3 Nr. 2 Buchst. f → § 1.28 Nr. 8 (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 3 Nr. 3 Buchst. c → § 1.28 Nr. 4 Buchst. g (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 3 Nr. 3 Buchst. d → § 1.28 Nr. 4 Buchst. k (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 3 Nr. 4 Buchst. a → § 1.28 Nr. 4 Buchst. c (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 3 Nr. 4 Buchst. b → § 1.28 Nr. 4 Buchst. c (Sonstig)"
-      ],
-      "zertifikat": "LeanRecht.Certs.B_binschstro2012abwv_6_3_Nr_3_Buchst_b_binschstro_2012_1_28_Nr_255f7b67"
-    },
-    {
-      "id": "binschstro2012abwv_6:§ 3 Nr. 3 Buchst. c->binschstro_2012:§ 1.28 Nr. 4 Buchst. g#ExternBezugsnormGebrochen",
-      "kategorie": "ExternBezugsnormGebrochen",
-      "konfidenz": "hoch",
-      "titel": "BinSchStrO2012AbwV 6 § 3 Nr. 3 Buchst. c verweist auf § 1.28 Nr. 4 Buchst. g Binnenschifffahrtsstraßen-Ordnung – Ziel zielFehltInVollstaendigemDokument",
-      "verweis": {
-        "quelle": {
-          "bjnr_doknr": "BJNR0700A0024",
-          "gii_slug": "binschstro2012abwv_6",
-          "eli": null,
-          "jurabk": "BinSchStrO2012AbwV 6",
-          "fassung_stand": "builddate 20260506175213",
-          "source_sha256": "4fac607aa25c6a63be61490a9b87663c8f8084b55205ea52d0e537522cbb7aa8",
-          "einheit": "§ 3",
-          "pfad": {
-            "absatz": null,
-            "satz_heuristik": null,
-            "nummer": "3",
-            "buchstabe": "c"
-          },
-          "byte_span": [
-            10783,
-            11038
-          ]
-        },
-        "zitat": "entgegen § 1.28 Nummer 4 Buchstabe g der Binnenschifffahrtsstraßen-Ordnung in der Fassung der Nummer II.2 des Anhangs zu dieser Verordnung für die Navigation oder Kommunikation nicht die dort genannten Geräte verwendet,",
-        "fundtext": "§ 1.28 Nummer 4 Buchstabe g der Binnenschifffahrtsstraßen-Ordnung",
-        "ziel_slug": "binschstro_2012",
-        "ziel_bezeichnung": "Binnenschifffahrtsstraßen-Ordnung",
-        "ziel_einheit": "§ 1.28",
-        "ziel_pfad": {
-          "absatz": null,
-          "satz_heuristik": null,
-          "nummer": "4",
-          "buchstabe": "g"
-        },
-        "ziel_ebene": "ExternBund",
-        "zeitbindung": "Dynamisch",
-        "funktion": "BlankettBussgeld",
-        "entgegen": true,
-        "bezeichnung_uebertragen": false
-      },
-      "status": "ZielFehltInVollstaendigemDokument",
-      "ziel_detail": "BinSchStrO 2012 (vollständiger Index, 719 Einheiten) enthält keine Einheit § 1.28",
-      "gegenbeleg": "Keiner",
-      "kette": null,
-      "goldlabel_bezug": [],
-      "rueckwaerts": [
-        "BinSchStrO2012AbwV 6 § 2 Abs. 1 → § 1.28 Nr. 4 Buchst. a (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 2 Nr. 1 → § 1.28 Satz 1 Nr. 4 Buchst. l (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 2 Nr. 2 → § 1.28 Satz 2 Nr. 4 Buchst. l (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 2 Nr. 3 → § 1.28 Nr. 4 Buchst. m (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 3 Nr. 1 → § 1.28 Nr. 4 Buchst. d (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 3 Nr. 2 → § 1.28 Nr. 4 Buchst. d (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 3 Nr. 3 → § 1.28 Nr. 4 Buchst. d (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 3 Nr. 4 → § 1.28 Nr. 4 Buchst. f (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 3 Nr. 5 → § 1.28 Nr. 4 Buchst. g (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 3 Nr. 6 → § 1.28 Satz 1 Nr. 4 Buchst. h (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 3 Nr. 7 → § 1.28 Satz 2 Nr. 4 Buchst. h (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 3 Nr. 8 → § 1.28 Nr. 4 Buchst. i (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 4 Nr. 1 → § 1.28 Nr. 4 Buchst. d (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 4 Nr. 2 → § 1.28 Nr. 4 Buchst. d (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 4 Nr. 3 → § 1.28 Nr. 4 Buchst. d (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 4 Nr. 4 → § 1.28 Nr. 4 Buchst. f (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 4 Nr. 5 → § 1.28 Satz 1 Nr. 4 Buchst. h (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 4 Nr. 6 → § 1.28 Satz 2 Nr. 4 Buchst. h (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 4 Nr. 7 → § 1.28 Nr. 4 Buchst. i (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 3 Nr. 2 Buchst. e → § 1.28 Nr. 5 (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 3 Nr. 2 Buchst. f → § 1.28 Nr. 8 (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 3 Nr. 3 Buchst. b → § 1.28 Nr. 4 Buchst. e (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 3 Nr. 3 Buchst. d → § 1.28 Nr. 4 Buchst. k (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 3 Nr. 4 Buchst. a → § 1.28 Nr. 4 Buchst. c (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 3 Nr. 4 Buchst. b → § 1.28 Nr. 4 Buchst. c (Sonstig)"
-      ],
-      "zertifikat": "LeanRecht.Certs.B_binschstro2012abwv_6_3_Nr_3_Buchst_c_binschstro_2012_1_28_Nr_c29b7f65"
-    },
-    {
-      "id": "binschstro2012abwv_6:§ 3 Nr. 3 Buchst. d->binschstro_2012:§ 1.28 Nr. 4 Buchst. k#ExternBezugsnormGebrochen",
-      "kategorie": "ExternBezugsnormGebrochen",
-      "konfidenz": "hoch",
-      "titel": "BinSchStrO2012AbwV 6 § 3 Nr. 3 Buchst. d verweist auf § 1.28 Nr. 4 Buchst. k Binnenschifffahrtsstraßen-Ordnung – Ziel zielFehltInVollstaendigemDokument",
-      "verweis": {
-        "quelle": {
-          "bjnr_doknr": "BJNR0700A0024",
-          "gii_slug": "binschstro2012abwv_6",
-          "eli": null,
-          "jurabk": "BinSchStrO2012AbwV 6",
-          "fassung_stand": "builddate 20260506175213",
-          "source_sha256": "4fac607aa25c6a63be61490a9b87663c8f8084b55205ea52d0e537522cbb7aa8",
-          "einheit": "§ 3",
-          "pfad": {
-            "absatz": null,
-            "satz_heuristik": null,
-            "nummer": "3",
-            "buchstabe": "d"
-          },
-          "byte_span": [
-            11049,
-            11279
-          ]
-        },
-        "zitat": "entgegen § 1.28 Nummer 4 Buchstabe k der Binnenschifffahrtsstraßen-Ordnung in der Fassung der Nummer II.2 des Anhangs zu dieser Verordnung in den dort genannten Fällen die Kontrolle nicht abgibt;",
-        "fundtext": "§ 1.28 Nummer 4 Buchstabe k der Binnenschifffahrtsstraßen-Ordnung",
-        "ziel_slug": "binschstro_2012",
-        "ziel_bezeichnung": "Binnenschifffahrtsstraßen-Ordnung",
-        "ziel_einheit": "§ 1.28",
-        "ziel_pfad": {
-          "absatz": null,
-          "satz_heuristik": null,
-          "nummer": "4",
-          "buchstabe": "k"
-        },
-        "ziel_ebene": "ExternBund",
-        "zeitbindung": "Dynamisch",
-        "funktion": "BlankettBussgeld",
-        "entgegen": true,
-        "bezeichnung_uebertragen": false
-      },
-      "status": "ZielFehltInVollstaendigemDokument",
-      "ziel_detail": "BinSchStrO 2012 (vollständiger Index, 719 Einheiten) enthält keine Einheit § 1.28",
-      "gegenbeleg": "Keiner",
-      "kette": null,
-      "goldlabel_bezug": [],
-      "rueckwaerts": [
-        "BinSchStrO2012AbwV 6 § 2 Abs. 1 → § 1.28 Nr. 4 Buchst. a (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 2 Nr. 1 → § 1.28 Satz 1 Nr. 4 Buchst. l (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 2 Nr. 2 → § 1.28 Satz 2 Nr. 4 Buchst. l (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 2 Nr. 3 → § 1.28 Nr. 4 Buchst. m (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 3 Nr. 1 → § 1.28 Nr. 4 Buchst. d (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 3 Nr. 2 → § 1.28 Nr. 4 Buchst. d (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 3 Nr. 3 → § 1.28 Nr. 4 Buchst. d (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 3 Nr. 4 → § 1.28 Nr. 4 Buchst. f (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 3 Nr. 5 → § 1.28 Nr. 4 Buchst. g (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 3 Nr. 6 → § 1.28 Satz 1 Nr. 4 Buchst. h (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 3 Nr. 7 → § 1.28 Satz 2 Nr. 4 Buchst. h (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 3 Nr. 8 → § 1.28 Nr. 4 Buchst. i (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 4 Nr. 1 → § 1.28 Nr. 4 Buchst. d (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 4 Nr. 2 → § 1.28 Nr. 4 Buchst. d (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 4 Nr. 3 → § 1.28 Nr. 4 Buchst. d (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 4 Nr. 4 → § 1.28 Nr. 4 Buchst. f (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 4 Nr. 5 → § 1.28 Satz 1 Nr. 4 Buchst. h (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 4 Nr. 6 → § 1.28 Satz 2 Nr. 4 Buchst. h (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 4 Nr. 7 → § 1.28 Nr. 4 Buchst. i (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 3 Nr. 2 Buchst. e → § 1.28 Nr. 5 (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 3 Nr. 2 Buchst. f → § 1.28 Nr. 8 (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 3 Nr. 3 Buchst. b → § 1.28 Nr. 4 Buchst. e (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 3 Nr. 3 Buchst. c → § 1.28 Nr. 4 Buchst. g (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 3 Nr. 4 Buchst. a → § 1.28 Nr. 4 Buchst. c (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 3 Nr. 4 Buchst. b → § 1.28 Nr. 4 Buchst. c (Sonstig)"
-      ],
-      "zertifikat": "LeanRecht.Certs.B_binschstro2012abwv_6_3_Nr_3_Buchst_d_binschstro_2012_1_28_Nr_c50fa1b1"
-    },
-    {
-      "id": "binschstro2012abwv_6:§ 3 Nr. 4 Buchst. a->binschstro_2012:§ 1.28 Nr. 4 Buchst. c#ExternBezugsnormGebrochen",
-      "kategorie": "ExternBezugsnormGebrochen",
-      "konfidenz": "hoch",
-      "titel": "BinSchStrO2012AbwV 6 § 3 Nr. 4 Buchst. a verweist auf § 1.28 Nr. 4 Buchst. c Binnenschifffahrtsstraßen-Ordnung – Ziel zielFehltInVollstaendigemDokument",
-      "verweis": {
-        "quelle": {
-          "bjnr_doknr": "BJNR0700A0024",
-          "gii_slug": "binschstro2012abwv_6",
-          "eli": null,
-          "jurabk": "BinSchStrO2012AbwV 6",
-          "fassung_stand": "builddate 20260506175213",
-          "source_sha256": "4fac607aa25c6a63be61490a9b87663c8f8084b55205ea52d0e537522cbb7aa8",
-          "einheit": "§ 3",
-          "pfad": {
-            "absatz": null,
-            "satz_heuristik": null,
-            "nummer": "4",
-            "buchstabe": "a"
-          },
-          "byte_span": [
-            11396,
-            11640
-          ]
-        },
-        "zitat": "entgegen § 1.28 Nummer 4 Buchstabe c Doppelbuchstabe aa der Binnenschifffahrtsstraßen-Ordnung in der Fassung der Nummer II.2 des Anhangs zu dieser Verordnung nicht in der Lage ist, die Kontrolle zu übernehmen,",
-        "fundtext": "§ 1.28 Nummer 4 Buchstabe c Doppelbuchstabe aa der Binnenschifffahrtsstraßen-Ordnung",
-        "ziel_slug": "binschstro_2012",
-        "ziel_bezeichnung": "Binnenschifffahrtsstraßen-Ordnung",
-        "ziel_einheit": "§ 1.28",
-        "ziel_pfad": {
-          "absatz": null,
-          "satz_heuristik": null,
-          "nummer": "4",
-          "buchstabe": "c"
-        },
-        "ziel_ebene": "ExternBund",
-        "zeitbindung": "Dynamisch",
-        "funktion": "BlankettBussgeld",
-        "entgegen": true,
-        "bezeichnung_uebertragen": false
-      },
-      "status": "ZielFehltInVollstaendigemDokument",
-      "ziel_detail": "BinSchStrO 2012 (vollständiger Index, 719 Einheiten) enthält keine Einheit § 1.28",
-      "gegenbeleg": "Keiner",
-      "kette": null,
-      "goldlabel_bezug": [],
-      "rueckwaerts": [
-        "BinSchStrO2012AbwV 6 § 2 Abs. 1 → § 1.28 Nr. 4 Buchst. a (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 2 Nr. 1 → § 1.28 Satz 1 Nr. 4 Buchst. l (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 2 Nr. 2 → § 1.28 Satz 2 Nr. 4 Buchst. l (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 2 Nr. 3 → § 1.28 Nr. 4 Buchst. m (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 3 Nr. 1 → § 1.28 Nr. 4 Buchst. d (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 3 Nr. 2 → § 1.28 Nr. 4 Buchst. d (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 3 Nr. 3 → § 1.28 Nr. 4 Buchst. d (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 3 Nr. 4 → § 1.28 Nr. 4 Buchst. f (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 3 Nr. 5 → § 1.28 Nr. 4 Buchst. g (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 3 Nr. 6 → § 1.28 Satz 1 Nr. 4 Buchst. h (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 3 Nr. 7 → § 1.28 Satz 2 Nr. 4 Buchst. h (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 3 Nr. 8 → § 1.28 Nr. 4 Buchst. i (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 4 Nr. 1 → § 1.28 Nr. 4 Buchst. d (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 4 Nr. 2 → § 1.28 Nr. 4 Buchst. d (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 4 Nr. 3 → § 1.28 Nr. 4 Buchst. d (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 4 Nr. 4 → § 1.28 Nr. 4 Buchst. f (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 4 Nr. 5 → § 1.28 Satz 1 Nr. 4 Buchst. h (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 4 Nr. 6 → § 1.28 Satz 2 Nr. 4 Buchst. h (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 4 Nr. 7 → § 1.28 Nr. 4 Buchst. i (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 3 Nr. 2 Buchst. e → § 1.28 Nr. 5 (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 3 Nr. 2 Buchst. f → § 1.28 Nr. 8 (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 3 Nr. 3 Buchst. b → § 1.28 Nr. 4 Buchst. e (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 3 Nr. 3 Buchst. c → § 1.28 Nr. 4 Buchst. g (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 3 Nr. 3 Buchst. d → § 1.28 Nr. 4 Buchst. k (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 3 Nr. 4 Buchst. b → § 1.28 Nr. 4 Buchst. c (Sonstig)"
-      ],
-      "zertifikat": "LeanRecht.Certs.B_binschstro2012abwv_6_3_Nr_4_Buchst_a_binschstro_2012_1_28_Nr_c7b511eb"
-    },
-    {
-      "id": "binschstro2012abwv_6:§ 3 Nr. 4 Buchst. b->binschstro_2012:§ 1.28 Nr. 4 Buchst. c#ExternBezugsnormGebrochen",
-      "kategorie": "ExternBezugsnormGebrochen",
-      "konfidenz": "hoch",
-      "titel": "BinSchStrO2012AbwV 6 § 3 Nr. 4 Buchst. b verweist auf § 1.28 Nr. 4 Buchst. c Binnenschifffahrtsstraßen-Ordnung – Ziel zielFehltInVollstaendigemDokument",
-      "verweis": {
-        "quelle": {
-          "bjnr_doknr": "BJNR0700A0024",
-          "gii_slug": "binschstro2012abwv_6",
-          "eli": null,
-          "jurabk": "BinSchStrO2012AbwV 6",
-          "fassung_stand": "builddate 20260506175213",
-          "source_sha256": "4fac607aa25c6a63be61490a9b87663c8f8084b55205ea52d0e537522cbb7aa8",
-          "einheit": "§ 3",
-          "pfad": {
-            "absatz": null,
-            "satz_heuristik": null,
-            "nummer": "4",
-            "buchstabe": "b"
-          },
-          "byte_span": [
-            11651,
-            11878
-          ]
-        },
-        "zitat": "entgegen § 1.28 Nummer 4 Buchstabe c Doppelbuchstabe cc der Binnenschifffahrtsstraßen-Ordnung in der Fassung der Nummer II.2 des Anhangs zu dieser Verordnung die Anwesenheit nicht sicherstellt,",
-        "fundtext": "§ 1.28 Nummer 4 Buchstabe c Doppelbuchstabe cc der Binnenschifffahrtsstraßen-Ordnung",
-        "ziel_slug": "binschstro_2012",
-        "ziel_bezeichnung": "Binnenschifffahrtsstraßen-Ordnung",
-        "ziel_einheit": "§ 1.28",
-        "ziel_pfad": {
-          "absatz": null,
-          "satz_heuristik": null,
-          "nummer": "4",
-          "buchstabe": "c"
-        },
-        "ziel_ebene": "ExternBund",
-        "zeitbindung": "Dynamisch",
-        "funktion": "BlankettBussgeld",
-        "entgegen": true,
-        "bezeichnung_uebertragen": false
-      },
-      "status": "ZielFehltInVollstaendigemDokument",
-      "ziel_detail": "BinSchStrO 2012 (vollständiger Index, 719 Einheiten) enthält keine Einheit § 1.28",
-      "gegenbeleg": "Keiner",
-      "kette": null,
-      "goldlabel_bezug": [],
-      "rueckwaerts": [
-        "BinSchStrO2012AbwV 6 § 2 Abs. 1 → § 1.28 Nr. 4 Buchst. a (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 2 Nr. 1 → § 1.28 Satz 1 Nr. 4 Buchst. l (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 2 Nr. 2 → § 1.28 Satz 2 Nr. 4 Buchst. l (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 2 Nr. 3 → § 1.28 Nr. 4 Buchst. m (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 3 Nr. 1 → § 1.28 Nr. 4 Buchst. d (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 3 Nr. 2 → § 1.28 Nr. 4 Buchst. d (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 3 Nr. 3 → § 1.28 Nr. 4 Buchst. d (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 3 Nr. 4 → § 1.28 Nr. 4 Buchst. f (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 3 Nr. 5 → § 1.28 Nr. 4 Buchst. g (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 3 Nr. 6 → § 1.28 Satz 1 Nr. 4 Buchst. h (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 3 Nr. 7 → § 1.28 Satz 2 Nr. 4 Buchst. h (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 3 Nr. 8 → § 1.28 Nr. 4 Buchst. i (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 4 Nr. 1 → § 1.28 Nr. 4 Buchst. d (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 4 Nr. 2 → § 1.28 Nr. 4 Buchst. d (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 4 Nr. 3 → § 1.28 Nr. 4 Buchst. d (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 4 Nr. 4 → § 1.28 Nr. 4 Buchst. f (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 4 Nr. 5 → § 1.28 Satz 1 Nr. 4 Buchst. h (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 4 Nr. 6 → § 1.28 Satz 2 Nr. 4 Buchst. h (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 4 Nr. 7 → § 1.28 Nr. 4 Buchst. i (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 3 Nr. 2 Buchst. e → § 1.28 Nr. 5 (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 3 Nr. 2 Buchst. f → § 1.28 Nr. 8 (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 3 Nr. 3 Buchst. b → § 1.28 Nr. 4 Buchst. e (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 3 Nr. 3 Buchst. c → § 1.28 Nr. 4 Buchst. g (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 3 Nr. 3 Buchst. d → § 1.28 Nr. 4 Buchst. k (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 3 Nr. 4 Buchst. a → § 1.28 Nr. 4 Buchst. c (Sonstig)"
-      ],
-      "zertifikat": "LeanRecht.Certs.B_binschstro2012abwv_6_3_Nr_4_Buchst_b_binschstro_2012_1_28_Nr_3ed8b7e4"
-    },
-    {
-      "id": "binschstro2012abwv_6:§ 3 Nr. 4 Buchst. c->binschstro_2012:§ 1.28 Nr. 4 Buchst. j#ExternBezugsnormGebrochen",
-      "kategorie": "ExternBezugsnormGebrochen",
-      "konfidenz": "hoch",
-      "titel": "BinSchStrO2012AbwV 6 § 3 Nr. 4 Buchst. c verweist auf § 1.28 Nr. 4 Buchst. j Binnenschifffahrtsstraßen-Ordnung – Ziel zielFehltInVollstaendigemDokument",
-      "verweis": {
-        "quelle": {
-          "bjnr_doknr": "BJNR0700A0024",
-          "gii_slug": "binschstro2012abwv_6",
-          "eli": null,
-          "jurabk": "BinSchStrO2012AbwV 6",
-          "fassung_stand": "builddate 20260506175213",
-          "source_sha256": "4fac607aa25c6a63be61490a9b87663c8f8084b55205ea52d0e537522cbb7aa8",
-          "einheit": "§ 3",
-          "pfad": {
-            "absatz": null,
-            "satz_heuristik": null,
-            "nummer": "4",
-            "buchstabe": "c"
-          },
-          "byte_span": [
-            11889,
-            12123
-          ]
-        },
-        "zitat": "entgegen § 1.28 Nummer 4 Buchstabe j der Binnenschifffahrtsstraßen-Ordnung in der Fassung der Nummer II.2 des Anhangs zu dieser Verordnung in den dort genannten Fällen die Kontrolle nicht übernimmt,",
-        "fundtext": "§ 1.28 Nummer 4 Buchstabe j der Binnenschifffahrtsstraßen-Ordnung",
-        "ziel_slug": "binschstro_2012",
-        "ziel_bezeichnung": "Binnenschifffahrtsstraßen-Ordnung",
-        "ziel_einheit": "§ 1.28",
-        "ziel_pfad": {
-          "absatz": null,
-          "satz_heuristik": null,
-          "nummer": "4",
-          "buchstabe": "j"
-        },
-        "ziel_ebene": "ExternBund",
-        "zeitbindung": "Dynamisch",
-        "funktion": "BlankettBussgeld",
-        "entgegen": true,
-        "bezeichnung_uebertragen": false
-      },
-      "status": "ZielFehltInVollstaendigemDokument",
-      "ziel_detail": "BinSchStrO 2012 (vollständiger Index, 719 Einheiten) enthält keine Einheit § 1.28",
-      "gegenbeleg": "Keiner",
-      "kette": null,
-      "goldlabel_bezug": [],
-      "rueckwaerts": [
-        "BinSchStrO2012AbwV 6 § 2 Abs. 1 → § 1.28 Nr. 4 Buchst. a (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 2 Nr. 1 → § 1.28 Satz 1 Nr. 4 Buchst. l (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 2 Nr. 2 → § 1.28 Satz 2 Nr. 4 Buchst. l (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 2 Nr. 3 → § 1.28 Nr. 4 Buchst. m (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 3 Nr. 1 → § 1.28 Nr. 4 Buchst. d (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 3 Nr. 2 → § 1.28 Nr. 4 Buchst. d (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 3 Nr. 3 → § 1.28 Nr. 4 Buchst. d (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 3 Nr. 4 → § 1.28 Nr. 4 Buchst. f (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 3 Nr. 5 → § 1.28 Nr. 4 Buchst. g (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 3 Nr. 6 → § 1.28 Satz 1 Nr. 4 Buchst. h (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 3 Nr. 7 → § 1.28 Satz 2 Nr. 4 Buchst. h (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 3 Nr. 8 → § 1.28 Nr. 4 Buchst. i (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 4 Nr. 1 → § 1.28 Nr. 4 Buchst. d (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 4 Nr. 2 → § 1.28 Nr. 4 Buchst. d (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 4 Nr. 3 → § 1.28 Nr. 4 Buchst. d (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 4 Nr. 4 → § 1.28 Nr. 4 Buchst. f (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 4 Nr. 5 → § 1.28 Satz 1 Nr. 4 Buchst. h (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 4 Nr. 6 → § 1.28 Satz 2 Nr. 4 Buchst. h (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 4 Nr. 7 → § 1.28 Nr. 4 Buchst. i (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 3 Nr. 2 Buchst. e → § 1.28 Nr. 5 (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 3 Nr. 2 Buchst. f → § 1.28 Nr. 8 (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 3 Nr. 3 Buchst. b → § 1.28 Nr. 4 Buchst. e (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 3 Nr. 3 Buchst. c → § 1.28 Nr. 4 Buchst. g (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 3 Nr. 3 Buchst. d → § 1.28 Nr. 4 Buchst. k (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 3 Nr. 4 Buchst. a → § 1.28 Nr. 4 Buchst. c (Sonstig)"
-      ],
-      "zertifikat": "LeanRecht.Certs.B_binschstro2012abwv_6_3_Nr_4_Buchst_c_binschstro_2012_1_28_Nr_4ef228cf"
-    },
-    {
-      "id": "binschstro2012abwv_6:§ 3 Nr. 4 Buchst. d->binschstro_2012:§ 1.28 Satz 1 Nr. 6#ExternBezugsnormGebrochen",
-      "kategorie": "ExternBezugsnormGebrochen",
-      "konfidenz": "hoch",
-      "titel": "BinSchStrO2012AbwV 6 § 3 Nr. 4 Buchst. d verweist auf § 1.28 Satz 1 Nr. 6 Binnenschifffahrtsstraßen-Ordnung – Ziel zielFehltInVollstaendigemDokument",
-      "verweis": {
-        "quelle": {
-          "bjnr_doknr": "BJNR0700A0024",
-          "gii_slug": "binschstro2012abwv_6",
-          "eli": null,
-          "jurabk": "BinSchStrO2012AbwV 6",
-          "fassung_stand": "builddate 20260506175213",
-          "source_sha256": "4fac607aa25c6a63be61490a9b87663c8f8084b55205ea52d0e537522cbb7aa8",
-          "einheit": "§ 3",
-          "pfad": {
-            "absatz": null,
-            "satz_heuristik": null,
-            "nummer": "4",
-            "buchstabe": "d"
-          },
-          "byte_span": [
-            12134,
-            12372
-          ]
-        },
-        "zitat": "entgegen § 1.28 Nummer 6 Satz 1 der Binnenschifffahrtsstraßen-Ordnung in der Fassung der Nummer II.2 des Anhangs zu dieser Verordnung nicht sicherstellt, dass die dort genannte Unterlage mitgeführt wird,",
-        "fundtext": "§ 1.28 Nummer 6 Satz 1 der Binnenschifffahrtsstraßen-Ordnung",
-        "ziel_slug": "binschstro_2012",
-        "ziel_bezeichnung": "Binnenschifffahrtsstraßen-Ordnung",
-        "ziel_einheit": "§ 1.28",
-        "ziel_pfad": {
-          "absatz": null,
-          "satz_heuristik": "1",
-          "nummer": "6",
-          "buchstabe": null
-        },
-        "ziel_ebene": "ExternBund",
-        "zeitbindung": "Dynamisch",
-        "funktion": "BlankettBussgeld",
-        "entgegen": true,
-        "bezeichnung_uebertragen": false
-      },
-      "status": "ZielFehltInVollstaendigemDokument",
-      "ziel_detail": "BinSchStrO 2012 (vollständiger Index, 719 Einheiten) enthält keine Einheit § 1.28",
-      "gegenbeleg": "Keiner",
-      "kette": null,
-      "goldlabel_bezug": [],
-      "rueckwaerts": [
-        "BinSchStrO2012AbwV 6 § 2 Abs. 1 → § 1.28 Nr. 4 Buchst. a (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 2 Nr. 1 → § 1.28 Satz 1 Nr. 4 Buchst. l (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 2 Nr. 2 → § 1.28 Satz 2 Nr. 4 Buchst. l (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 2 Nr. 3 → § 1.28 Nr. 4 Buchst. m (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 3 Nr. 1 → § 1.28 Nr. 4 Buchst. d (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 3 Nr. 2 → § 1.28 Nr. 4 Buchst. d (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 3 Nr. 3 → § 1.28 Nr. 4 Buchst. d (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 3 Nr. 4 → § 1.28 Nr. 4 Buchst. f (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 3 Nr. 5 → § 1.28 Nr. 4 Buchst. g (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 3 Nr. 6 → § 1.28 Satz 1 Nr. 4 Buchst. h (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 3 Nr. 7 → § 1.28 Satz 2 Nr. 4 Buchst. h (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 3 Nr. 8 → § 1.28 Nr. 4 Buchst. i (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 4 Nr. 1 → § 1.28 Nr. 4 Buchst. d (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 4 Nr. 2 → § 1.28 Nr. 4 Buchst. d (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 4 Nr. 3 → § 1.28 Nr. 4 Buchst. d (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 4 Nr. 4 → § 1.28 Nr. 4 Buchst. f (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 4 Nr. 5 → § 1.28 Satz 1 Nr. 4 Buchst. h (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 4 Nr. 6 → § 1.28 Satz 2 Nr. 4 Buchst. h (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 4 Nr. 7 → § 1.28 Nr. 4 Buchst. i (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 3 Nr. 2 Buchst. e → § 1.28 Nr. 5 (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 3 Nr. 2 Buchst. f → § 1.28 Nr. 8 (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 3 Nr. 3 Buchst. b → § 1.28 Nr. 4 Buchst. e (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 3 Nr. 3 Buchst. c → § 1.28 Nr. 4 Buchst. g (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 3 Nr. 3 Buchst. d → § 1.28 Nr. 4 Buchst. k (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 3 Nr. 4 Buchst. a → § 1.28 Nr. 4 Buchst. c (Sonstig)"
-      ],
-      "zertifikat": null
-    },
-    {
-      "id": "binschstro2012abwv_6:§ 3 Nr. 4 Buchst. e->binschstro_2012:§ 1.28 Nr. 7#ExternBezugsnormGebrochen",
-      "kategorie": "ExternBezugsnormGebrochen",
-      "konfidenz": "hoch",
-      "titel": "BinSchStrO2012AbwV 6 § 3 Nr. 4 Buchst. e verweist auf § 1.28 Nr. 7 Binnenschifffahrtsstraßen-Ordnung – Ziel zielFehltInVollstaendigemDokument",
-      "verweis": {
-        "quelle": {
-          "bjnr_doknr": "BJNR0700A0024",
-          "gii_slug": "binschstro2012abwv_6",
-          "eli": null,
-          "jurabk": "BinSchStrO2012AbwV 6",
-          "fassung_stand": "builddate 20260506175213",
-          "source_sha256": "4fac607aa25c6a63be61490a9b87663c8f8084b55205ea52d0e537522cbb7aa8",
-          "einheit": "§ 3",
-          "pfad": {
-            "absatz": null,
-            "satz_heuristik": null,
-            "nummer": "4",
-            "buchstabe": "e"
-          },
-          "byte_span": [
-            12383,
-            12617
-          ]
-        },
-        "zitat": "entgegen § 1.28 Nummer 7 der Binnenschifffahrtsstraßen-Ordnung in der Fassung der Nummer II.2 des Anhangs zu dieser Verordnung die dort genannte Unterlage nicht aushändigt oder zur Verfügung stellt.",
-        "fundtext": "§ 1.28 Nummer 7 der Binnenschifffahrtsstraßen-Ordnung",
-        "ziel_slug": "binschstro_2012",
-        "ziel_bezeichnung": "Binnenschifffahrtsstraßen-Ordnung",
-        "ziel_einheit": "§ 1.28",
-        "ziel_pfad": {
-          "absatz": null,
-          "satz_heuristik": null,
-          "nummer": "7",
-          "buchstabe": null
-        },
-        "ziel_ebene": "ExternBund",
-        "zeitbindung": "Dynamisch",
-        "funktion": "BlankettBussgeld",
-        "entgegen": true,
-        "bezeichnung_uebertragen": false
-      },
-      "status": "ZielFehltInVollstaendigemDokument",
-      "ziel_detail": "BinSchStrO 2012 (vollständiger Index, 719 Einheiten) enthält keine Einheit § 1.28",
-      "gegenbeleg": "Keiner",
-      "kette": null,
-      "goldlabel_bezug": [],
-      "rueckwaerts": [
-        "BinSchStrO2012AbwV 6 § 2 Abs. 1 → § 1.28 Nr. 4 Buchst. a (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 2 Nr. 1 → § 1.28 Satz 1 Nr. 4 Buchst. l (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 2 Nr. 2 → § 1.28 Satz 2 Nr. 4 Buchst. l (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 2 Nr. 3 → § 1.28 Nr. 4 Buchst. m (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 3 Nr. 1 → § 1.28 Nr. 4 Buchst. d (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 3 Nr. 2 → § 1.28 Nr. 4 Buchst. d (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 3 Nr. 3 → § 1.28 Nr. 4 Buchst. d (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 3 Nr. 4 → § 1.28 Nr. 4 Buchst. f (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 3 Nr. 5 → § 1.28 Nr. 4 Buchst. g (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 3 Nr. 6 → § 1.28 Satz 1 Nr. 4 Buchst. h (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 3 Nr. 7 → § 1.28 Satz 2 Nr. 4 Buchst. h (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 3 Nr. 8 → § 1.28 Nr. 4 Buchst. i (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 4 Nr. 1 → § 1.28 Nr. 4 Buchst. d (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 4 Nr. 2 → § 1.28 Nr. 4 Buchst. d (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 4 Nr. 3 → § 1.28 Nr. 4 Buchst. d (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 4 Nr. 4 → § 1.28 Nr. 4 Buchst. f (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 4 Nr. 5 → § 1.28 Satz 1 Nr. 4 Buchst. h (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 4 Nr. 6 → § 1.28 Satz 2 Nr. 4 Buchst. h (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 2 Abs. 4 Nr. 7 → § 1.28 Nr. 4 Buchst. i (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 3 Nr. 2 Buchst. e → § 1.28 Nr. 5 (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 3 Nr. 2 Buchst. f → § 1.28 Nr. 8 (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 3 Nr. 3 Buchst. b → § 1.28 Nr. 4 Buchst. e (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 3 Nr. 3 Buchst. c → § 1.28 Nr. 4 Buchst. g (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 3 Nr. 3 Buchst. d → § 1.28 Nr. 4 Buchst. k (Sonstig)",
-        "BinSchStrO2012AbwV 6 § 3 Nr. 4 Buchst. a → § 1.28 Nr. 4 Buchst. c (Sonstig)"
-      ],
-      "zertifikat": null
-    },
-    {
       "id": "dmbilg:§ 48 Abs. 1 Nr. 1 Buchst. a->hgb:§ 249 Abs. 3#ExternBezugsnormGebrochen",
       "kategorie": "ExternBezugsnormGebrochen",
       "konfidenz": "mittel",
@@ -5981,158 +5227,6 @@
         "HGBEG Art. 79 Abs. 1 → § 319a Abs. 1 (Sonstig)",
         "HGBEG Art. 79 Abs. 1 → § 319a Abs. 2 (Sonstig)",
         "HGBEG Art. 86 Abs. 1 → § 319a (Sonstig)"
-      ],
-      "zertifikat": null
-    },
-    {
-      "id": "einigvtr:Anlage II Kap III D I Abs. 2 Nr. 1 Buchst. a->hgb:§ 249 Abs. 3#ExternBezugsnormGebrochen",
-      "kategorie": "ExternBezugsnormGebrochen",
-      "konfidenz": "mittel",
-      "titel": "EinigVtr Anlage II Kap III D I Abs. 2 Nr. 1 Buchst. a verweist auf § 249 Abs. 3 Handelsgesetzbuchs – Ziel zielFehltInVollstaendigemDokument",
-      "verweis": {
-        "quelle": {
-          "bjnr_doknr": "BJNR208890990",
-          "gii_slug": "einigvtr",
-          "eli": null,
-          "jurabk": "EinigVtr",
-          "fassung_stand": "Stand: Zuletzt angepasst durch § 11 V v. 15.8.2022 I 1401",
-          "source_sha256": "9ce1f00ac81ababc6d39bdd2622d82f9c6438fdbcad26b87e96ad1fd0e08c4a1",
-          "einheit": "Anlage II Kap III D I",
-          "pfad": {
-            "absatz": "2",
-            "satz_heuristik": null,
-            "nummer": "1",
-            "buchstabe": "a"
-          },
-          "byte_span": [
-            1119592,
-            1119907
-          ]
-        },
-        "zitat": "des § 4 Abs. 2 Satz 1 oder 2 oder des § 5 Abs. 1 Satz 1 in Verbindung mit § 243 Abs. 1 oder 2, §§ 244, 245, 246, 247 Abs. 1 oder 2, §§ 248, 249 Abs. 1 Satz 1 oder Abs. 3, § 250 Abs. 1 Satz 1 oder Abs. 2 oder § 251 des Handelsgesetzbuchs über Form oder Inhalt,",
-        "fundtext": "§ 243 Abs. 1 oder 2, §§ 244, 245, 246, 247 Abs. 1 oder 2, §§ 248, 249 Abs. 1 Satz 1 oder Abs. 3, § 250 Abs. 1 Satz 1 oder Abs. 2 oder § 251 des Handelsgesetzbuchs",
-        "ziel_slug": "hgb",
-        "ziel_bezeichnung": "Handelsgesetzbuchs",
-        "ziel_einheit": "§ 249",
-        "ziel_pfad": {
-          "absatz": "3",
-          "satz_heuristik": null,
-          "nummer": null,
-          "buchstabe": null
-        },
-        "ziel_ebene": "ExternBund",
-        "zeitbindung": "Dynamisch",
-        "funktion": "BlankettBussgeld",
-        "entgegen": false,
-        "bezeichnung_uebertragen": true
-      },
-      "status": "ZielFehltInVollstaendigemDokument",
-      "ziel_detail": "HGB § 249 hat: (1) Nr. 1,2; (2)",
-      "gegenbeleg": "Keiner",
-      "kette": null,
-      "goldlabel_bezug": [],
-      "rueckwaerts": [
-        "DBGrG § 11 Abs. 1 → § 249 Abs. 1 Satz 3 (Sonstig)",
-        "DBGrG § 11 Abs. 1 → § 249 Abs. 2 (Sonstig)",
-        "DMBilG § 3 Abs. 5 → § 249 Abs. 1 Satz 1 (Sonstig)",
-        "DMBilG § 3 Abs. 5 → § 249 Abs. 1 Satz 2 (Sonstig)",
-        "DMBilG § 9 Abs. 2 → § 249 Abs. 2 (Sonstig)",
-        "DMBilG § 10 Abs. 1 → § 249 Abs. 2 (Sonstig)",
-        "DMBilG § 10 Abs. 2 → § 249 Abs. 1 Satz 2 Nr. 1 (Sonstig)",
-        "DMBilG § 10 Abs. 2 → § 249 Abs. 1 Satz 3 (Sonstig)",
-        "DMBilG § 10 Abs. 2 → § 249 Abs. 2 (Sonstig)",
-        "DMBilG § 17 Abs. 2 → § 249 Abs. 1 Satz 1 (Sonstig)",
-        "DMBilG § 17 Abs. 4 → § 249 Abs. 1 Satz 1 (Sonstig)",
-        "DMBilG § 17 Abs. 5 → § 249 Abs. 1 Satz 2 Nr. 1 (Sonstig)",
-        "DMBilG § 17 Abs. 5 → § 249 (Sonstig)",
-        "DMBilG § 17 Abs. 5 → § 249 Abs. 1 Satz 2 Nr. 1 (Sonstig)",
-        "DMBilG § 17 Abs. 5 → § 249 Abs. 1 Satz 3 (Sonstig)",
-        "DMBilG § 17 Abs. 5 → § 249 Abs. 2 (Sonstig)",
-        "DMBilG § 48 Abs. 1 Nr. 1 Buchst. a → § 249 Abs. 1 Satz 1 (Sonstig)",
-        "DMBilG § 48 Abs. 1 Nr. 1 Buchst. a → § 249 Abs. 3 (Sonstig)",
-        "DMBilG § 48 Abs. 1 Nr. 2 Buchst. b → § 249 Abs. 1 Satz 1 (Sonstig)",
-        "DMBilG § 48 Abs. 1 Nr. 2 Buchst. b → § 249 Abs. 3 (Sonstig)",
-        "DMBilG § 50 Abs. 2 → § 249 Abs. 1 Satz 2 Nr. 1 (Sonstig)",
-        "DMBilG § 50 Abs. 2 → § 249 Abs. 1 Satz 3 (Sonstig)",
-        "DMBilG § 50 Abs. 2 → § 249 Abs. 2 (Sonstig)",
-        "EinigVtr Anlage II Kap III D I Abs. 3 → § 249 Abs. 1 Satz 1 (Sonstig)",
-        "EinigVtr Anlage II Kap III D I Abs. 3 → § 249 Abs. 1 Satz 2 (Sonstig)"
-      ],
-      "zertifikat": null
-    },
-    {
-      "id": "einigvtr:Anlage II Kap III D I Abs. 2 Nr. 2 Buchst. b->hgb:§ 249 Abs. 3#ExternBezugsnormGebrochen",
-      "kategorie": "ExternBezugsnormGebrochen",
-      "konfidenz": "mittel",
-      "titel": "EinigVtr Anlage II Kap III D I Abs. 2 Nr. 2 Buchst. b verweist auf § 249 Abs. 3 Handelsgesetzbuchs – Ziel zielFehltInVollstaendigemDokument",
-      "verweis": {
-        "quelle": {
-          "bjnr_doknr": "BJNR208890990",
-          "gii_slug": "einigvtr",
-          "eli": null,
-          "jurabk": "EinigVtr",
-          "fassung_stand": "Stand: Zuletzt angepasst durch § 11 V v. 15.8.2022 I 1401",
-          "source_sha256": "9ce1f00ac81ababc6d39bdd2622d82f9c6438fdbcad26b87e96ad1fd0e08c4a1",
-          "einheit": "Anlage II Kap III D I",
-          "pfad": {
-            "absatz": "2",
-            "satz_heuristik": null,
-            "nummer": "2",
-            "buchstabe": "b"
-          },
-          "byte_span": [
-            1120879,
-            1121273
-          ]
-        },
-        "zitat": "des § 21 Abs. 4 Satz 1 in Verbindung mit den §§ 5 bis 19 oder § 297 Abs. 2 oder 3 oder § 298 Abs. 1 des Handelsgesetzbuchs, dieser in Verbindung mit § 243 Abs. 1 oder 2, §§ 244, 245, 246, 247 Abs. 1 oder 2, §§ 248, 249 Abs. 1 Satz 1 oder Abs. 3, § 250 Abs. 1 Satz 1 oder Abs. 2 oder § 251 des Handelsgesetzbuchs, über Form oder Inhalt,",
-        "fundtext": "§ 243 Abs. 1 oder 2, §§ 244, 245, 246, 247 Abs. 1 oder 2, §§ 248, 249 Abs. 1 Satz 1 oder Abs. 3, § 250 Abs. 1 Satz 1 oder Abs. 2 oder § 251 des Handelsgesetzbuchs",
-        "ziel_slug": "hgb",
-        "ziel_bezeichnung": "Handelsgesetzbuchs",
-        "ziel_einheit": "§ 249",
-        "ziel_pfad": {
-          "absatz": "3",
-          "satz_heuristik": null,
-          "nummer": null,
-          "buchstabe": null
-        },
-        "ziel_ebene": "ExternBund",
-        "zeitbindung": "Dynamisch",
-        "funktion": "BlankettBussgeld",
-        "entgegen": false,
-        "bezeichnung_uebertragen": true
-      },
-      "status": "ZielFehltInVollstaendigemDokument",
-      "ziel_detail": "HGB § 249 hat: (1) Nr. 1,2; (2)",
-      "gegenbeleg": "Keiner",
-      "kette": null,
-      "goldlabel_bezug": [],
-      "rueckwaerts": [
-        "DBGrG § 11 Abs. 1 → § 249 Abs. 1 Satz 3 (Sonstig)",
-        "DBGrG § 11 Abs. 1 → § 249 Abs. 2 (Sonstig)",
-        "DMBilG § 3 Abs. 5 → § 249 Abs. 1 Satz 1 (Sonstig)",
-        "DMBilG § 3 Abs. 5 → § 249 Abs. 1 Satz 2 (Sonstig)",
-        "DMBilG § 9 Abs. 2 → § 249 Abs. 2 (Sonstig)",
-        "DMBilG § 10 Abs. 1 → § 249 Abs. 2 (Sonstig)",
-        "DMBilG § 10 Abs. 2 → § 249 Abs. 1 Satz 2 Nr. 1 (Sonstig)",
-        "DMBilG § 10 Abs. 2 → § 249 Abs. 1 Satz 3 (Sonstig)",
-        "DMBilG § 10 Abs. 2 → § 249 Abs. 2 (Sonstig)",
-        "DMBilG § 17 Abs. 2 → § 249 Abs. 1 Satz 1 (Sonstig)",
-        "DMBilG § 17 Abs. 4 → § 249 Abs. 1 Satz 1 (Sonstig)",
-        "DMBilG § 17 Abs. 5 → § 249 Abs. 1 Satz 2 Nr. 1 (Sonstig)",
-        "DMBilG § 17 Abs. 5 → § 249 (Sonstig)",
-        "DMBilG § 17 Abs. 5 → § 249 Abs. 1 Satz 2 Nr. 1 (Sonstig)",
-        "DMBilG § 17 Abs. 5 → § 249 Abs. 1 Satz 3 (Sonstig)",
-        "DMBilG § 17 Abs. 5 → § 249 Abs. 2 (Sonstig)",
-        "DMBilG § 48 Abs. 1 Nr. 1 Buchst. a → § 249 Abs. 1 Satz 1 (Sonstig)",
-        "DMBilG § 48 Abs. 1 Nr. 1 Buchst. a → § 249 Abs. 3 (Sonstig)",
-        "DMBilG § 48 Abs. 1 Nr. 2 Buchst. b → § 249 Abs. 1 Satz 1 (Sonstig)",
-        "DMBilG § 48 Abs. 1 Nr. 2 Buchst. b → § 249 Abs. 3 (Sonstig)",
-        "DMBilG § 50 Abs. 2 → § 249 Abs. 1 Satz 2 Nr. 1 (Sonstig)",
-        "DMBilG § 50 Abs. 2 → § 249 Abs. 1 Satz 3 (Sonstig)",
-        "DMBilG § 50 Abs. 2 → § 249 Abs. 2 (Sonstig)",
-        "EinigVtr Anlage II Kap III D I Abs. 3 → § 249 Abs. 1 Satz 1 (Sonstig)",
-        "EinigVtr Anlage II Kap III D I Abs. 3 → § 249 Abs. 1 Satz 2 (Sonstig)"
       ],
       "zertifikat": null
     },
@@ -6534,7 +5628,7 @@
         "BörsG 2007 § 50a Abs. 2 → § 26e (Sonstig)",
         "BörsG 2007 § 53 → § 26e (Sonstig)"
       ],
-      "zertifikat": null
+      "zertifikat": "LeanRecht.Certs.B_wphg_120_Abs_8_Nr_122_b_rsg_2007_26e_ExternBezugsnormGebroch_c48b88cb"
     },
     {
       "id": "gewo:§ 144 Abs. 2 Nr. 1b->gewo:§ 38 Abs. 3#ErmaechtigungGebrochen",
@@ -6595,7 +5689,7 @@
         "HeimG § 25 → § 38 Satz 2 (Rechtsgrund)",
         "HeimG § 25 → § 38 Satz 4 (Rechtsgrund)"
       ],
-      "zertifikat": null
+      "zertifikat": "LeanRecht.Certs.B_gewo_144_Abs_2_Nr_1b_gewo_38_Abs_3_ErmaechtigungGebrochen_d06b519e"
     },
     {
       "id": "heimg:§ 21 Abs. 1 Nr. 3->heimg:§ 14 Abs. 7#ErmaechtigungGebrochen",
@@ -6641,9 +5735,7 @@
       },
       "status": "ZielAufgehoben",
       "ziel_detail": "HeimG § 14 hat: (1); (2) Nr. 1,2,3,4(w); (3); (4) weggefallen; (5); (6); (7) weggefallen; (8) weggefallen",
-      "gegenbeleg": {
-        "Fortgeltungsanordnung": "HeimG Inhaltsübersicht: § 1 Anwendungsbereich § 2 Zweck des Gesetzes § 3 Leistungen des Heims, Rechtsverordnungen § 4 Beratung § 5 Heimvertrag § 6 Anpassungspflicht § 7 Erhöhung des Entgelts § 8 Vertragsdauer § 9 Abweichende Vereinbarungen § 10 Mitwirkung der Bewohnerinnen und Bewohner § 11 Anforderungen an den Betrieb eines Heims § 12 Anzeige § 13 Aufzeichnungs- und Aufbewahrungspflicht § 14 Leistungen an Träger und Bes"
-      },
+      "gegenbeleg": "Keiner",
       "kette": null,
       "goldlabel_bezug": [],
       "rueckwaerts": [
@@ -6671,7 +5763,7 @@
         "WBVG § 17 Abs. 1 → § 14 Abs. 7 (Sonstig)",
         "WBVG § 17 Abs. 1 → § 14 Abs. 8 (Sonstig)"
       ],
-      "zertifikat": null
+      "zertifikat": "LeanRecht.Certs.B_heimg_21_Abs_1_Nr_3_heimg_14_Abs_7_ErmaechtigungGebrochen_9c8a0d46"
     },
     {
       "id": "seelotg:§ 47 Abs. 1 Nr. 7->seelotg:§ 4 Nr. 5#ErmaechtigungGebrochen",
@@ -6723,7 +5815,7 @@
       "rueckwaerts": [
         "SeelotG § 10 → § 4 Nr. 3 (Rechtsgrund)"
       ],
-      "zertifikat": null
+      "zertifikat": "LeanRecht.Certs.B_seelotg_47_Abs_1_Nr_7_seelotg_4_Nr_5_ErmaechtigungGebrochen_611dc2e7"
     },
     {
       "id": "aflatoxinverbotsv:§ 2 Abs. 1->amg_1976:§ 95 Abs. 1 Nr. 2#KetteKlauselFehlt",
@@ -14367,19 +13459,13 @@
   "zertifikate": [
     "LeanRecht.Certs.B_awaffv_34_Nr_11_awaffv_12_Abs_2_Satz_2_IntraBezugsnormGebroc_ddf99d78",
     "LeanRecht.Certs.B_b_rsg_2007_50_Abs_2_Nr_22_b_rsg_2007_26e_Satz_1_IntraBezugsn_04a23f66",
-    "LeanRecht.Certs.B_energiestv_111_Abs_1_Nr_17_energiestv_101_Abs_4_Satz_2_Intra_98048fd5",
-    "LeanRecht.Certs.B_tierschnutztv_44_Abs_1_Nr_44b_tierschnutztv_35_Abs_7_IntraBe_a916c84b",
-    "LeanRecht.Certs.B_weinv_1995_52_Abs_2_Nr_2_weinv_1995_47_Abs_1_Satz_2_Nr_3_Int_d02c3fe1",
-    "LeanRecht.Certs.B_weinv_1995_52_Abs_2_Nr_2_weinv_1995_47_Abs_2_Satz_2_Nr_3_Int_0bf001f5",
-    "LeanRecht.Certs.B_weinv_1995_52_Abs_2_Nr_2_weinv_1995_47_Abs_3_Satz_2_Nr_2_Int_8f6f1d2a",
-    "LeanRecht.Certs.B_weinv_1995_52_Abs_2_Nr_2_weinv_1995_47_Abs_4_Satz_2_Nr_2_Int_2598405c",
-    "LeanRecht.Certs.B_energiestv_111_Abs_1_Nr_17_energiestv_101_Abs_4_Satz_1_Intra_4ede1ebc",
     "LeanRecht.Certs.B_battdg_60_Abs_1_Nr_2_battdg_4_Abs_3_Nr_3_IntraBezugsnormGebr_d38a54ca",
     "LeanRecht.Certs.B_bimschv_7_7_Nr_3_bimschv_7_8_IntraBezugsnormGebrochen_d58b852a",
     "LeanRecht.Certs.B_eigv_41_Abs_2_Nr_5_eigv_38_Abs_3_Satz_1_IntraBezugsnormGebro_1ad7fd13",
     "LeanRecht.Certs.B_enefg_19_Abs_1_Nr_3_enefg_9_Abs_2_Satz_1_IntraBezugsnormGebr_5e39e293",
     "LeanRecht.Certs.B_energiestv_111_Abs_1_Nr_1_energiestv_15_Abs_10_IntraBezugsno_0761cbd1",
     "LeanRecht.Certs.B_energiestv_111_Abs_1_Nr_1_energiestv_19_Abs_10_IntraBezugsno_656acbdb",
+    "LeanRecht.Certs.B_energiestv_111_Abs_1_Nr_17_energiestv_101_Abs_4_Satz_2_Intra_98048fd5",
     "LeanRecht.Certs.B_futtmv_1981_40_Abs_1_Nr_1_futtmv_1981_4_IntraBezugsnormGebro_aecc6cd4",
     "LeanRecht.Certs.B_luftvg_58_Abs_1_Nr_6_luftvg_21_Abs_4_Satz_1_IntraBezugsnormG_4185dbc9",
     "LeanRecht.Certs.B_notsang_28_Abs_1_Nr_2_notsang_30_Abs_2_IntraBezugsnormGebroc_0aa7ce70",
@@ -14392,25 +13478,31 @@
     "LeanRecht.Certs.B_schsihafv_42_Nr_33_schsihafv_27_Abs_6_IntraBezugsnormGebroch_a2771647",
     "LeanRecht.Certs.B_schsihafv_42_Nr_34_schsihafv_29_Abs_3_Satz_1_IntraBezugsnorm_89ee4136",
     "LeanRecht.Certs.B_tier_lmhv_24_Abs_3_Nr_2_tier_lmhv_12_Abs_2_Satz_1_IntraBezug_b7e3486a",
+    "LeanRecht.Certs.B_tierschnutztv_44_Abs_1_Nr_44b_tierschnutztv_35_Abs_7_IntraBe_a916c84b",
     "LeanRecht.Certs.B_tierseuchschbmv_41_Abs_2_Nr_11_tierseuchschbmv_13_Abs_5_Intr_11bc1b09",
-    "LeanRecht.Certs.B_tspv_2013_24_Abs_3_Nr_11_tspv_2013_14_Abs_5_IntraBezugsnormG_d5d809e8",
     "LeanRecht.Certs.B_tspv_2013_24_Abs_5_Nr_10_tspv_2013_23_Abs_1_Nr_1_Buchst_f_In_66f6c1b7",
+    "LeanRecht.Certs.B_weinv_1995_52_Abs_2_Nr_2_weinv_1995_47_Abs_1_Satz_2_Nr_3_Int_d02c3fe1",
+    "LeanRecht.Certs.B_weinv_1995_52_Abs_2_Nr_2_weinv_1995_47_Abs_2_Satz_2_Nr_3_Int_0bf001f5",
+    "LeanRecht.Certs.B_weinv_1995_52_Abs_2_Nr_2_weinv_1995_47_Abs_3_Satz_2_Nr_2_Int_8f6f1d2a",
+    "LeanRecht.Certs.B_weinv_1995_52_Abs_2_Nr_2_weinv_1995_47_Abs_4_Satz_2_Nr_2_Int_2598405c",
     "LeanRecht.Certs.B_weinv_1995_53_Nr_15_weinv_1995_34c_Abs_3_IntraBezugsnormGebr_dded0afe",
     "LeanRecht.Certs.B_weinv_1995_53_Nr_20_weinv_1995_39_Abs_2_IntraBezugsnormGebro_8f2edf23",
-    "LeanRecht.Certs.B_binschstro2012abwv_6_3_Nr_2_Buchst_e_binschstro_2012_1_28_Nr_a486f4bc",
-    "LeanRecht.Certs.B_binschstro2012abwv_6_3_Nr_2_Buchst_f_binschstro_2012_1_28_Nr_e5c75e0b",
-    "LeanRecht.Certs.B_binschstro2012abwv_6_3_Nr_3_Buchst_b_binschstro_2012_1_28_Nr_255f7b67",
-    "LeanRecht.Certs.B_binschstro2012abwv_6_3_Nr_3_Buchst_c_binschstro_2012_1_28_Nr_c29b7f65",
-    "LeanRecht.Certs.B_binschstro2012abwv_6_3_Nr_3_Buchst_d_binschstro_2012_1_28_Nr_c50fa1b1",
-    "LeanRecht.Certs.B_binschstro2012abwv_6_3_Nr_4_Buchst_a_binschstro_2012_1_28_Nr_c7b511eb",
-    "LeanRecht.Certs.B_binschstro2012abwv_6_3_Nr_4_Buchst_b_binschstro_2012_1_28_Nr_3ed8b7e4",
-    "LeanRecht.Certs.B_binschstro2012abwv_6_3_Nr_4_Buchst_c_binschstro_2012_1_28_Nr_4ef228cf"
+    "LeanRecht.Certs.B_gewo_144_Abs_2_Nr_1b_gewo_38_Abs_3_ErmaechtigungGebrochen_d06b519e",
+    "LeanRecht.Certs.B_heimg_21_Abs_1_Nr_3_heimg_14_Abs_7_ErmaechtigungGebrochen_9c8a0d46",
+    "LeanRecht.Certs.B_seelotg_47_Abs_1_Nr_7_seelotg_4_Nr_5_ErmaechtigungGebrochen_611dc2e7",
+    "LeanRecht.Certs.B_energiestv_111_Abs_1_Nr_17_energiestv_101_Abs_4_Satz_1_Intra_4ede1ebc",
+    "LeanRecht.Certs.B_wphg_120_Abs_8_Nr_122_b_rsg_2007_26e_ExternBezugsnormGebroch_c48b88cb",
+    "LeanRecht.Certs.B_bmg_54_Abs_2_Nr_5_bmg_28_Abs_4_IntraBezugsnormGebrochen_30ee00d5",
+    "LeanRecht.Certs.B_energiestv_111_Abs_1_Nr_2_energiestv_101_Abs_4_IntraBezugsno_1ed03f80",
+    "LeanRecht.Certs.B_enwg_2005_95_Abs_1_Nr_4c_enwg_2005_35h_Abs_7_Satz_1_IntraBez_f3ecab28",
+    "LeanRecht.Certs.B_enwg_2005_95_Abs_1_Nr_5_Buchst_d_enwg_2005_50f_Abs_1_IntraBe_b65f9bd4",
+    "LeanRecht.Certs.B_fev_2010_75_Nr_9_fev_2010_10_Abs_1_Nr_5_IntraBezugsnormGebro_ffed4442"
   ],
   "dauer_ms": {
-    "aggregation": 38,
-    "gesamt": 950,
-    "laden_parsen": 438,
-    "pruefung_parallel": 445,
-    "zertifikate": 5
+    "aggregation": 57,
+    "gesamt": 1110,
+    "laden_parsen": 476,
+    "pruefung_parallel": 538,
+    "zertifikate": 6
   }
 }

@@ -1,0 +1,962 @@
+{
+  "schema": "leanrecht.audit/1",
+  "stand": "2026-12-09",
+  "hinweis": "Einzeln gegen Roh-XML und amtliche Quellen geprüfte Befunde. „echter_fehler“ heißt: veralteter oder falscher Verweis im veröffentlichten Gesetzestext (redaktioneller Fehler). Ob ein Verhalten anderweitig geahndet werden kann, ist eine eigene Rechtsfrage; keine Rechtsberatung. Der Scanner liest diese Datei nicht für seine Urteile; sie steuert nur die Zertifikatspriorität, den Regressionstest und die Website.",
+  "runden": [
+    {
+      "id": "Anker",
+      "pruefer": "leanrecht anchor-check + ci-lint gegen BR-Drs. 692/26 (amtliche PDF, SHA-256 in der Fixture)",
+      "datum": "2026-12-09",
+      "umfang": "AO § 31b Abs. 3a → GwG § 50c"
+    },
+    {
+      "id": "Referenz",
+      "pruefer": "Referenzfälle aus lexifina/germany-law (Handprüfung), in leanrecht gegen das GII-XML reproduziert",
+      "datum": "2026-12-09",
+      "umfang": "5 Referenzfälle"
+    },
+    {
+      "id": "R1",
+      "pruefer": "Astra (gpt-6.2-astra), adversarialer Audit gegen Roh-XML und BGBl.",
+      "datum": "2026-12-09",
+      "umfang": "13 gezielt ausgewählte Einträge (Commit 30481ec)"
+    },
+    {
+      "id": "R2",
+      "pruefer": "Astra (gpt-6.2-astra), adversarialer Audit gegen Roh-XML, WSV, BGBl. und Ausschussunterlagen",
+      "datum": "2026-12-09",
+      "umfang": "32 Einträge: alle 30 verbliebenen „hoch“ plus 2 „mittel“"
+    }
+  ],
+  "eintraege": [
+    {
+      "id": "ao-31b-3a",
+      "runde": "Anker",
+      "urteil": "echter_fehler",
+      "erwartung": "anker",
+      "fall": "AO § 31b Abs. 3a → GwG § 50c",
+      "gesetz": "AO",
+      "befund_ids": [],
+      "begruendung": "AO § 31b Abs. 3a nennt zweimal eine Koordinierende Stelle „nach § 50c des Geldwäschegesetzes“; das vollständig importierte GwG enthält keinen § 50c. BR-Drs. 692/26 fasst Abs. 3a neu (Art. 10, S. 68) und fügt GwG § 50a ein (Art. 19 Nr. 30, S. 104). Beide gelten ab dem Tag nach der Verkündung; nur gemeinsam angewendet löst der neue Verweis auf (Stichtags-Atomarität, in Lean bewiesen).",
+      "belege": [
+        {
+          "titel": "AO § 31b (geltende Fassung)",
+          "url": "https://www.gesetze-im-internet.de/ao_1977/__31b.html",
+          "art": "gii"
+        },
+        {
+          "titel": "GwG (geltende Fassung, ohne § 50c)",
+          "url": "https://www.gesetze-im-internet.de/gwg_2017/BJNR182210017.html",
+          "art": "gii"
+        },
+        {
+          "titel": "BR-Drs. 692/26, Art. 10 (S. 68): Neufassung AO § 31b Abs. 3a",
+          "url": "https://dserver.bundestag.de/brd/2026/0692-26.pdf#page=70",
+          "art": "amtlich"
+        },
+        {
+          "titel": "BR-Drs. 692/26, Art. 19 Nr. 30 (S. 104): GwG § 50a",
+          "url": "https://dserver.bundestag.de/brd/2026/0692-26.pdf#page=106",
+          "art": "amtlich"
+        }
+      ],
+      "lean_zertifikate": [
+        "lean/LeanRecht/Certs/Anchor_AO31b3a_GwG50c.lean",
+        "lean/LeanRecht/Certs/CI_BR_Drs_692_26_4199d73b.lean"
+      ]
+    },
+    {
+      "id": "wphg-120-8-122",
+      "runde": "R1",
+      "urteil": "echter_fehler",
+      "erwartung": "befund",
+      "fall": "WpHG § 120 Abs. 8 Nr. 122 → BörsG § 26e",
+      "gesetz": "WpHG",
+      "befund_ids": [
+        "wphg:§ 120 Abs. 8 Nr. 122->b_rsg_2007:§ 26e#ExternBezugsnormGebrochen"
+      ],
+      "begruendung": "Die Bußgeldnorm enthält weiterhin den Vorbehalt „vorbehaltlich der Regelung zu § 26e des Börsengesetzes“; § 26e BörsG ist seit 10.02.2026 aufgehoben. Die vom Scanner gefundene Aussetzung (§ 53 BörsG) endete bereits am 27.02.2023 und trägt nicht mehr. Zusätzlich zeigt die eigentliche Pflichtverweisung auf WpHG § 82 Abs. 11, während § 82 mit Abs. 9 endet.",
+      "belege": [
+        {
+          "titel": "WpHG § 120",
+          "url": "https://www.gesetze-im-internet.de/wphg/__120.html",
+          "art": "gii"
+        },
+        {
+          "titel": "BörsG § 26e (weggefallen)",
+          "url": "https://www.gesetze-im-internet.de/b_rsg_2007/__26e.html",
+          "art": "gii"
+        },
+        {
+          "titel": "BörsG § 53 (Aussetzung bis 27.02.2023)",
+          "url": "https://www.gesetze-im-internet.de/b_rsg_2007/__53.html",
+          "art": "gii"
+        },
+        {
+          "titel": "Aufhebungsdatum § 26e BörsG (buzer.de)",
+          "url": "https://www.buzer.de/26e_BoersG.htm",
+          "art": "sekundaer"
+        }
+      ],
+      "lean_zertifikate": [
+        "lean/LeanRecht/Certs/B_wphg_120_Abs_8_Nr_122_b_rsg_2007_26e_ExternBezugsnormGebroch_c48b88cb.lean"
+      ]
+    },
+    {
+      "id": "boersg-50-2-22",
+      "runde": "Referenz",
+      "urteil": "echter_fehler",
+      "erwartung": "befund",
+      "fall": "BörsG § 50 Abs. 2 Nr. 22 → § 26e S. 1",
+      "gesetz": "BörsG",
+      "befund_ids": [
+        "b_rsg_2007:§ 50 Abs. 2 Nr. 22->b_rsg_2007:§ 26e Satz 1#IntraBezugsnormGebrochen"
+      ],
+      "begruendung": "Nr. 22 ahndet weiterhin Verstöße „entgegen § 26e Satz 1“; § 26e ist weggefallen (seit 10.02.2026, vgl. Runde 1 zu WpHG § 120). Die Übergangsregel § 53 („findet bis zum 27. Februar 2023 keine Anwendung“) ist abgelaufen und erklärt den Verweis nicht.",
+      "belege": [
+        {
+          "titel": "BörsG § 50",
+          "url": "https://www.gesetze-im-internet.de/b_rsg_2007/__50.html",
+          "art": "gii"
+        },
+        {
+          "titel": "BörsG § 26e (weggefallen)",
+          "url": "https://www.gesetze-im-internet.de/b_rsg_2007/__26e.html",
+          "art": "gii"
+        },
+        {
+          "titel": "BörsG § 53",
+          "url": "https://www.gesetze-im-internet.de/b_rsg_2007/__53.html",
+          "art": "gii"
+        }
+      ],
+      "lean_zertifikate": [
+        "lean/LeanRecht/Certs/B_b_rsg_2007_50_Abs_2_Nr_22_b_rsg_2007_26e_Satz_1_IntraBezugsn_04a23f66.lean"
+      ]
+    },
+    {
+      "id": "awaffv-34-11",
+      "runde": "Referenz",
+      "urteil": "echter_fehler",
+      "erwartung": "befund",
+      "fall": "AWaffV § 34 Nr. 11 → § 12 Abs. 2 S. 2",
+      "gesetz": "AWaffV",
+      "befund_ids": [
+        "awaffv:§ 34 Nr. 11->awaffv:§ 12 Abs. 2 Satz 2#IntraBezugsnormGebrochen"
+      ],
+      "begruendung": "§ 12 AWaffV ist weggefallen; § 34 Nr. 11 ahndet weiterhin, wer „entgegen § 12 Abs. 2 Satz 2 eine Schießstätte betreibt oder benutzt“. Die Kette zur Ermächtigung (WaffG § 53 Abs. 1 Nr. 23) ist intakt, gebrochen ist nur die Bezugsnorm.",
+      "belege": [
+        {
+          "titel": "AWaffV § 34",
+          "url": "https://www.gesetze-im-internet.de/awaffv/__34.html",
+          "art": "gii"
+        },
+        {
+          "titel": "AWaffV § 12 (weggefallen)",
+          "url": "https://www.gesetze-im-internet.de/awaffv/__12.html",
+          "art": "gii"
+        }
+      ],
+      "lean_zertifikate": [
+        "lean/LeanRecht/Certs/B_awaffv_34_Nr_11_awaffv_12_Abs_2_Satz_2_IntraBezugsnormGebroc_ddf99d78.lean"
+      ]
+    },
+    {
+      "id": "tierschnutztv-44-1-44b",
+      "runde": "Referenz",
+      "urteil": "echter_fehler",
+      "erwartung": "befund",
+      "fall": "TierSchNutztV § 44 Abs. 1 Nr. 44b → § 35 Abs. 7",
+      "gesetz": "TierSchNutztV",
+      "befund_ids": [
+        "tierschnutztv:§ 44 Abs. 1 Nr. 44b->tierschnutztv:§ 35 Abs. 7#IntraBezugsnormGebrochen"
+      ],
+      "begruendung": "§ 35 TierSchNutztV hat nur die Absätze 1 bis 5; Nr. 44b zitiert „entgegen § 35 Absatz 7“. Das Dokument ist vollständig importiert, daher ist das Fehlen beweisbar.",
+      "belege": [
+        {
+          "titel": "TierSchNutztV § 44",
+          "url": "https://www.gesetze-im-internet.de/tierschnutztv/__44.html",
+          "art": "gii"
+        },
+        {
+          "titel": "TierSchNutztV § 35 (Abs. 1–5)",
+          "url": "https://www.gesetze-im-internet.de/tierschnutztv/__35.html",
+          "art": "gii"
+        }
+      ],
+      "lean_zertifikate": [
+        "lean/LeanRecht/Certs/B_tierschnutztv_44_Abs_1_Nr_44b_tierschnutztv_35_Abs_7_IntraBe_a916c84b.lean"
+      ]
+    },
+    {
+      "id": "gewo-144-2-1b",
+      "runde": "R1",
+      "urteil": "echter_fehler",
+      "erwartung": "befund",
+      "fall": "GewO § 144 Abs. 2 Nr. 1b → § 38 Abs. 3",
+      "gesetz": "GewO",
+      "befund_ids": [
+        "gewo:§ 144 Abs. 2 Nr. 1b->gewo:§ 38 Abs. 3#ErmaechtigungGebrochen"
+      ],
+      "begruendung": "§ 144 Abs. 2 Nr. 1b zählt die Verordnungsermächtigung § 38 Abs. 3 weiterhin auf; § 38 Abs. 3 ist ausdrücklich weggefallen. Der vom Scanner gefundene Herausgeberhinweis betrifft ausschließlich Abs. 1 und 2. Nachgewiesen ist der veraltete Verweis in einer von mehreren Alternativen.",
+      "belege": [
+        {
+          "titel": "GewO § 144",
+          "url": "https://www.gesetze-im-internet.de/gewo/__144.html",
+          "art": "gii"
+        },
+        {
+          "titel": "GewO § 38 samt Fußnote",
+          "url": "https://www.gesetze-im-internet.de/gewo/__38.html",
+          "art": "gii"
+        }
+      ],
+      "lean_zertifikate": [
+        "lean/LeanRecht/Certs/B_gewo_144_Abs_2_Nr_1b_gewo_38_Abs_3_ErmaechtigungGebrochen_d06b519e.lean"
+      ]
+    },
+    {
+      "id": "enefg-19-1-3",
+      "runde": "R1",
+      "urteil": "echter_fehler",
+      "erwartung": "befund",
+      "fall": "EnEfG § 19 Abs. 1 Nr. 3 → § 9 Abs. 2 S. 1",
+      "gesetz": "EnEfG",
+      "befund_ids": [
+        "enefg:§ 19 Abs. 1 Nr. 3->enefg:§ 9 Abs. 2 Satz 1#IntraBezugsnormGebrochen"
+      ],
+      "begruendung": "§ 9 EnEfG enthält die Bestätigungspflicht, aber keinen Abs. 2. Auch die amtliche Verkündung läuft nach der Aufzählung ohne Absatznummer weiter; ein XML-Importfehler ist damit ausgeschlossen.",
+      "belege": [
+        {
+          "titel": "EnEfG § 19",
+          "url": "https://www.gesetze-im-internet.de/enefg/__19.html",
+          "art": "gii"
+        },
+        {
+          "titel": "EnEfG § 9",
+          "url": "https://www.gesetze-im-internet.de/enefg/__9.html",
+          "art": "gii"
+        },
+        {
+          "titel": "BGBl. 2023 I Nr. 309, S. 8",
+          "url": "https://www.recht.bund.de/bgbl/1/2023/309/regelungstext.pdf?__blob=publicationFile#page=8",
+          "art": "amtlich"
+        }
+      ],
+      "lean_zertifikate": [
+        "lean/LeanRecht/Certs/B_enefg_19_Abs_1_Nr_3_enefg_9_Abs_2_Satz_1_IntraBezugsnormGebr_5e39e293.lean"
+      ]
+    },
+    {
+      "id": "luftvg-58-1-6",
+      "runde": "R1",
+      "urteil": "echter_fehler",
+      "erwartung": "befund",
+      "fall": "LuftVG § 58 Abs. 1 Nr. 6 → § 21 Abs. 4 S. 1",
+      "gesetz": "LuftVG",
+      "befund_ids": [
+        "luftvg:§ 58 Abs. 1 Nr. 6->luftvg:§ 21 Abs. 4 Satz 1#IntraBezugsnormGebrochen"
+      ],
+      "begruendung": "Die Bußgeldnorm nennt ausdrücklich die Alternative „4 Satz 1“; § 21 Abs. 4 ist als weggefallen ausgewiesen. Die weiteren Alternativen in Nr. 6 sind von diesem Befund unberührt.",
+      "belege": [
+        {
+          "titel": "LuftVG § 58",
+          "url": "https://www.gesetze-im-internet.de/luftvg/__58.html",
+          "art": "gii"
+        },
+        {
+          "titel": "LuftVG § 21",
+          "url": "https://www.gesetze-im-internet.de/luftvg/__21.html",
+          "art": "gii"
+        }
+      ],
+      "lean_zertifikate": [
+        "lean/LeanRecht/Certs/B_luftvg_58_Abs_1_Nr_6_luftvg_21_Abs_4_Satz_1_IntraBezugsnormG_4185dbc9.lean"
+      ]
+    },
+    {
+      "id": "notsang-28-1-2",
+      "runde": "R1",
+      "urteil": "echter_fehler",
+      "erwartung": "befund",
+      "fall": "NotSanG § 28 Abs. 1 Nr. 2 → § 30 Abs. 2",
+      "gesetz": "NotSanG",
+      "befund_ids": [
+        "notsang:§ 28 Abs. 1 Nr. 2->notsang:§ 30 Abs. 2#IntraBezugsnormGebrochen"
+      ],
+      "begruendung": "Schon die Verkündung nennt „Absatz 2“. § 30 besteht aus einem unnummerierten Absatz mit zwei Sätzen; das einschlägige Verbot steht in Satz 2. Die Verwechslung steht im Gesetz selbst.",
+      "belege": [
+        {
+          "titel": "NotSanG § 28",
+          "url": "https://www.gesetze-im-internet.de/notsang/__28.html",
+          "art": "gii"
+        },
+        {
+          "titel": "NotSanG § 30",
+          "url": "https://www.gesetze-im-internet.de/notsang/__30.html",
+          "art": "gii"
+        },
+        {
+          "titel": "BGBl. 2013 I S. 1355–1356 (Dokumentenarchiv Landtag NRW)",
+          "url": "https://www.landtag.nrw.de/portal/WWW/dokumentenarchiv/Dokument/XBCBGI1325.pdf?von=01348#page=84",
+          "art": "amtlich"
+        }
+      ],
+      "lean_zertifikate": [
+        "lean/LeanRecht/Certs/B_notsang_28_Abs_1_Nr_2_notsang_30_Abs_2_IntraBezugsnormGebroc_0aa7ce70.lean"
+      ]
+    },
+    {
+      "id": "battdg-60-1-2",
+      "runde": "R2",
+      "urteil": "echter_fehler",
+      "erwartung": "befund",
+      "fall": "BattDG § 60 Abs. 1 Nr. 2 → § 4 Abs. 3 Nr. 3",
+      "gesetz": "BattDG",
+      "befund_ids": [
+        "battdg:§ 60 Abs. 1 Nr. 2->battdg:§ 4 Abs. 3 Nr. 3#IntraBezugsnormGebrochen"
+      ],
+      "begruendung": "§ 4 Abs. 3 endet bei Nr. 2; genau dort steht das in § 60 beschriebene Verbot für Fulfilment-Dienstleister. Im Gesetzgebungsverfahren wurde die dazwischenliegende Regel für Online-Plattformen gestrichen, der Bußgeldtatbestand blieb unangepasst. Die vom Scanner gefundene Übergangsvorschrift § 64 Abs. 10 betrifft Registrierungsanträge, nicht § 4 Abs. 3.",
+      "belege": [
+        {
+          "titel": "BattDG (geltende Fassung)",
+          "url": "https://www.gesetze-im-internet.de/battdg/BJNR0E90B0025.html",
+          "art": "gii"
+        },
+        {
+          "titel": "Ausschussunterlagen zum BattDG, S. 114",
+          "url": "https://www.bundestag.de/resource/blob/1116500/006_ak.pdf#page=114",
+          "art": "amtlich"
+        }
+      ],
+      "lean_zertifikate": [
+        "lean/LeanRecht/Certs/B_battdg_60_Abs_1_Nr_2_battdg_4_Abs_3_Nr_3_IntraBezugsnormGebr_d38a54ca.lean"
+      ]
+    },
+    {
+      "id": "eigv-41-2-5",
+      "runde": "R2",
+      "urteil": "echter_fehler",
+      "erwartung": "befund",
+      "fall": "EIGV § 41 Abs. 2 Nr. 5 → § 38 Abs. 3 S. 1",
+      "gesetz": "EIGV",
+      "befund_ids": [
+        "eigv:§ 41 Abs. 2 Nr. 5->eigv:§ 38 Abs. 3 Satz 1#IntraBezugsnormGebrochen"
+      ],
+      "begruendung": "§ 38 ist weggefallen; § 38a Abs. 2 Satz 2 regelt jetzt die elektronische Mitteilung einer Änderung. Die Übergangsvorschrift § 42 Abs. 1 betrifft § 38 Abs. 1 und eine Frist im Jahr 2020, nicht den Bußgeldtatbestand.",
+      "belege": [
+        {
+          "titel": "EIGV § 41",
+          "url": "https://www.gesetze-im-internet.de/eigv/__41.html",
+          "art": "gii"
+        },
+        {
+          "titel": "EIGV § 38a",
+          "url": "https://www.gesetze-im-internet.de/eigv/__38a.html",
+          "art": "gii"
+        }
+      ],
+      "lean_zertifikate": [
+        "lean/LeanRecht/Certs/B_eigv_41_Abs_2_Nr_5_eigv_38_Abs_3_Satz_1_IntraBezugsnormGebro_1ad7fd13.lean"
+      ]
+    },
+    {
+      "id": "energiestv-111-1-1",
+      "runde": "R2",
+      "urteil": "echter_fehler",
+      "erwartung": "befund",
+      "fall": "EnergieStV § 111 Abs. 1 Nr. 1 → § 15 Abs. 10 und § 19 Abs. 10",
+      "gesetz": "EnergieStV",
+      "befund_ids": [
+        "energiestv:§ 111 Abs. 1 Nr. 1->energiestv:§ 15 Abs. 10#IntraBezugsnormGebrochen",
+        "energiestv:§ 111 Abs. 1 Nr. 1->energiestv:§ 19 Abs. 10#IntraBezugsnormGebrochen"
+      ],
+      "begruendung": "Beide Verweise stehen in der Aufzählung der Anzeigepflichten; beide Zielabsätze tragen im XML ausdrücklich den Vermerk „(10) (weggefallen)“. Betrifft eine andere Fundstelle als der Referenzfall Nr. 17.",
+      "belege": [
+        {
+          "titel": "EnergieStV § 111",
+          "url": "https://www.gesetze-im-internet.de/energiestv/__111.html",
+          "art": "gii"
+        },
+        {
+          "titel": "EnergieStV § 15",
+          "url": "https://www.gesetze-im-internet.de/energiestv/__15.html",
+          "art": "gii"
+        },
+        {
+          "titel": "EnergieStV § 19",
+          "url": "https://www.gesetze-im-internet.de/energiestv/__19.html",
+          "art": "gii"
+        }
+      ],
+      "lean_zertifikate": [
+        "lean/LeanRecht/Certs/B_energiestv_111_Abs_1_Nr_1_energiestv_15_Abs_10_IntraBezugsno_0761cbd1.lean",
+        "lean/LeanRecht/Certs/B_energiestv_111_Abs_1_Nr_1_energiestv_19_Abs_10_IntraBezugsno_656acbdb.lean"
+      ]
+    },
+    {
+      "id": "pangv-20-1",
+      "runde": "R2",
+      "urteil": "echter_fehler",
+      "erwartung": "befund",
+      "fall": "PAngV § 20 Nr. 1 → § 18",
+      "gesetz": "PAngV",
+      "befund_ids": [
+        "pangv_2022:§ 20 Nr. 1->pangv_2022:§ 18#IntraBezugsnormGebrochen"
+      ],
+      "begruendung": "§ 18 wurde zum 20.11.2026 gestrichen. Das Änderungsgesetz passte § 20 Nr. 5 an; in Nr. 1 blieb „oder entgegen § 18“ stehen. Jüngster Fehler im Bestand.",
+      "belege": [
+        {
+          "titel": "Änderungsbefehl, Art. 8 Nr. 4–6 (EUR-Lex, nationale Umsetzung)",
+          "url": "https://eur-lex.europa.eu/legal-content/DE/TXT/PDF/?uri=CELEX%3A72023L2225DEU_202603294#page=28",
+          "art": "amtlich"
+        },
+        {
+          "titel": "PAngV (geltende Fassung)",
+          "url": "https://www.gesetze-im-internet.de/pangv_2022/BJNR492110021.html",
+          "art": "gii"
+        }
+      ],
+      "lean_zertifikate": [
+        "lean/LeanRecht/Certs/B_pangv_2022_20_Nr_1_pangv_2022_18_IntraBezugsnormGebrochen_a11de7e1.lean"
+      ]
+    },
+    {
+      "id": "schsihafv-42",
+      "runde": "R2",
+      "urteil": "echter_fehler",
+      "erwartung": "befund",
+      "fall": "SchSiHafV § 42 Nr. 13, 21, 31, 33, 34 → §§ 26–29",
+      "gesetz": "SchSiHafV",
+      "befund_ids": [
+        "schsihafv:§ 42 Nr. 13->schsihafv:§ 26 Abs. 3 Satz 1#IntraBezugsnormGebrochen",
+        "schsihafv:§ 42 Nr. 13->schsihafv:§ 28 Abs. 3 Satz 1#IntraBezugsnormGebrochen",
+        "schsihafv:§ 42 Nr. 13->schsihafv:§ 29 Abs. 3 Satz 2#IntraBezugsnormGebrochen",
+        "schsihafv:§ 42 Nr. 21->schsihafv:§ 27 Abs. 5#IntraBezugsnormGebrochen",
+        "schsihafv:§ 42 Nr. 31->schsihafv:§ 27 Abs. 4#IntraBezugsnormGebrochen",
+        "schsihafv:§ 42 Nr. 33->schsihafv:§ 27 Abs. 6#IntraBezugsnormGebrochen",
+        "schsihafv:§ 42 Nr. 34->schsihafv:§ 29 Abs. 3 Satz 1#IntraBezugsnormGebrochen"
+      ],
+      "begruendung": "Nr. 13 nennt § 26 Abs. 3 S. 1, § 28 Abs. 3 S. 1 und § 29 Abs. 3 S. 2; Nr. 21, 31 und 33 nennen § 27 Abs. 5, 4 bzw. 6; Nr. 34 nennt § 29 Abs. 3 S. 1. Alle sieben Ziele sind aufgehoben. Die Hafenregelungen änderten sich 2019; für Brunsbüttel und Kiel-Holtenau dokumentiert die WSV die Entwidmung.",
+      "belege": [
+        {
+          "titel": "SchSiHafV (geltender Wortlaut)",
+          "url": "https://www.gesetze-im-internet.de/schsihafv/BJNR601700017.html",
+          "art": "gii"
+        },
+        {
+          "titel": "WSV (ELWIS) zur Entwidmung",
+          "url": "https://www.elwis.de/DE/dynamisch/Bfs/print:300560",
+          "art": "amtlich"
+        },
+        {
+          "titel": "Änderung für Helgoland und Wittdün 2019 (buzer.de)",
+          "url": "https://www.buzer.de/gesetz/12374/v228579-2019-11-01.htm",
+          "art": "sekundaer"
+        }
+      ],
+      "lean_zertifikate": [
+        "lean/LeanRecht/Certs/B_schsihafv_42_Nr_13_schsihafv_26_Abs_3_Satz_1_IntraBezugsnorm_71b690cc.lean",
+        "lean/LeanRecht/Certs/B_schsihafv_42_Nr_13_schsihafv_28_Abs_3_Satz_1_IntraBezugsnorm_bf3619d1.lean",
+        "lean/LeanRecht/Certs/B_schsihafv_42_Nr_13_schsihafv_29_Abs_3_Satz_2_IntraBezugsnorm_ea815905.lean",
+        "lean/LeanRecht/Certs/B_schsihafv_42_Nr_21_schsihafv_27_Abs_5_IntraBezugsnormGebroch_368205d2.lean",
+        "lean/LeanRecht/Certs/B_schsihafv_42_Nr_31_schsihafv_27_Abs_4_IntraBezugsnormGebroch_9e11ea84.lean",
+        "lean/LeanRecht/Certs/B_schsihafv_42_Nr_33_schsihafv_27_Abs_6_IntraBezugsnormGebroch_a2771647.lean",
+        "lean/LeanRecht/Certs/B_schsihafv_42_Nr_34_schsihafv_29_Abs_3_Satz_1_IntraBezugsnorm_89ee4136.lean"
+      ]
+    },
+    {
+      "id": "tier-lmhv-24-3-2",
+      "runde": "R2",
+      "urteil": "echter_fehler",
+      "erwartung": "befund",
+      "fall": "Tier-LMHV § 24 Abs. 3 Nr. 2 → § 12 Abs. 2 S. 1",
+      "gesetz": "Tier-LMHV",
+      "befund_ids": [
+        "tier-lmhv:§ 24 Abs. 3 Nr. 2->tier-lmhv:§ 12 Abs. 2 Satz 1#IntraBezugsnormGebrochen"
+      ],
+      "begruendung": "Der heutige § 12 besteht aus einem unnummerierten Absatz über den Begleitschein bei der Beförderung. Die frühere Fassung enthielt tatsächlich den zitierten Abs. 2 über das Inverkehrbringen von Fleisch.",
+      "belege": [
+        {
+          "titel": "Tier-LMHV § 24",
+          "url": "https://www.gesetze-im-internet.de/tier-lmhv/__24.html",
+          "art": "gii"
+        },
+        {
+          "titel": "Tier-LMHV § 12",
+          "url": "https://www.gesetze-im-internet.de/tier-lmhv/__12.html",
+          "art": "gii"
+        },
+        {
+          "titel": "Fassungsvergleich § 12 (buzer.de)",
+          "url": "https://www.buzer.de/gesetz/7852/al0-53749.htm",
+          "art": "sekundaer"
+        }
+      ],
+      "lean_zertifikate": [
+        "lean/LeanRecht/Certs/B_tier_lmhv_24_Abs_3_Nr_2_tier_lmhv_12_Abs_2_Satz_1_IntraBezug_b7e3486a.lean"
+      ]
+    },
+    {
+      "id": "bmtierssch-41-2-11",
+      "runde": "R2",
+      "urteil": "echter_fehler",
+      "erwartung": "befund",
+      "fall": "BmTierSSchV § 41 Abs. 2 Nr. 11 → § 13 Abs. 5",
+      "gesetz": "BmTierSSchV",
+      "befund_ids": [
+        "tierseuchschbmv:§ 41 Abs. 2 Nr. 11->tierseuchschbmv:§ 13 Abs. 5#IntraBezugsnormGebrochen"
+      ],
+      "begruendung": "§ 41 nennt § 13 Abs. 5 ausdrücklich, auch in Verbindung mit § 23 Abs. 1. Im Ziel steht „(5) (weggefallen)“. Die weiteren Alternativen in Nr. 11 bleiben gesondert lesbar.",
+      "belege": [
+        {
+          "titel": "BmTierSSchV § 41",
+          "url": "https://www.gesetze-im-internet.de/tierseuchschbmv/__41.html",
+          "art": "gii"
+        },
+        {
+          "titel": "BmTierSSchV § 13",
+          "url": "https://www.gesetze-im-internet.de/tierseuchschbmv/__13.html",
+          "art": "gii"
+        }
+      ],
+      "lean_zertifikate": [
+        "lean/LeanRecht/Certs/B_tierseuchschbmv_41_Abs_2_Nr_11_tierseuchschbmv_13_Abs_5_Intr_11bc1b09.lean"
+      ]
+    },
+    {
+      "id": "tspv-24-5-10",
+      "runde": "R2",
+      "urteil": "echter_fehler",
+      "erwartung": "befund",
+      "fall": "TspV § 24 Abs. 5 Nr. 10 → § 23 Abs. 1 Nr. 1 Buchst. f",
+      "gesetz": "TspV",
+      "befund_ids": [
+        "tspv_2013:§ 24 Abs. 5 Nr. 10->tspv_2013:§ 23 Abs. 1 Nr. 1 Buchst. f#IntraBezugsnormGebrochen"
+      ],
+      "begruendung": "Die Aufzählung in § 23 Abs. 1 Nr. 1 endet bei Buchstabe e; dort steht die Pflicht zum Wasserskilaufen, für die § 24 Buchstabe f nennt. Die amtliche WSV-Fassung bestätigt beide Buchstaben.",
+      "belege": [
+        {
+          "titel": "WSV-Fassung TspV, § 23",
+          "url": "https://www.elwis.de/DE/Schifffahrtsrecht/Verzeichnis-Rechtsverordnungen-Gesetze-Richtlinien/TspV.pdf?__blob=publicationFile&v=1#page=27",
+          "art": "amtlich"
+        },
+        {
+          "titel": "WSV-Fassung TspV, § 24",
+          "url": "https://www.elwis.de/DE/Schifffahrtsrecht/Verzeichnis-Rechtsverordnungen-Gesetze-Richtlinien/TspV.pdf?__blob=publicationFile&v=9#page=30",
+          "art": "amtlich"
+        },
+        {
+          "titel": "TspV § 24",
+          "url": "https://www.gesetze-im-internet.de/tspv_2013/__24.html",
+          "art": "gii"
+        }
+      ],
+      "lean_zertifikate": [
+        "lean/LeanRecht/Certs/B_tspv_2013_24_Abs_5_Nr_10_tspv_2013_23_Abs_1_Nr_1_Buchst_f_In_66f6c1b7.lean"
+      ]
+    },
+    {
+      "id": "weinv-53-15",
+      "runde": "R2",
+      "urteil": "echter_fehler",
+      "erwartung": "befund",
+      "fall": "WeinV § 53 Nr. 15 → § 34c Abs. 3",
+      "gesetz": "WeinV",
+      "befund_ids": [
+        "weinv_1995:§ 53 Nr. 15->weinv_1995:§ 34c Abs. 3#IntraBezugsnormGebrochen"
+      ],
+      "begruendung": "§ 53 Nr. 15 nennt ausdrücklich „§ 34c Absatz 1 oder 3“; die Neufassung des § 34c enthält nur Abs. 1 und 2.",
+      "belege": [
+        {
+          "titel": "WeinV § 53",
+          "url": "https://www.gesetze-im-internet.de/weinv_1995/__53.html",
+          "art": "gii"
+        },
+        {
+          "titel": "WeinV § 34c",
+          "url": "https://www.gesetze-im-internet.de/weinv_1995/__34c.html",
+          "art": "gii"
+        }
+      ],
+      "lean_zertifikate": [
+        "lean/LeanRecht/Certs/B_weinv_1995_53_Nr_15_weinv_1995_34c_Abs_3_IntraBezugsnormGebr_dded0afe.lean"
+      ]
+    },
+    {
+      "id": "weinv-52-2-2",
+      "runde": "Referenz",
+      "urteil": "gegenbeleg",
+      "erwartung": "befund_mit_gegenbeleg",
+      "fall": "WeinV § 52 Abs. 2 Nr. 2 → § 47",
+      "gesetz": "WeinV",
+      "befund_ids": [
+        "weinv_1995:§ 52 Abs. 2 Nr. 2->weinv_1995:§ 47 Abs. 1 Satz 2 Nr. 3#IntraBezugsnormGebrochen",
+        "weinv_1995:§ 52 Abs. 2 Nr. 2->weinv_1995:§ 47 Abs. 2 Satz 2 Nr. 3#IntraBezugsnormGebrochen",
+        "weinv_1995:§ 52 Abs. 2 Nr. 2->weinv_1995:§ 47 Abs. 3 Satz 2 Nr. 2#IntraBezugsnormGebrochen",
+        "weinv_1995:§ 52 Abs. 2 Nr. 2->weinv_1995:§ 47 Abs. 4 Satz 2 Nr. 2#IntraBezugsnormGebrochen"
+      ],
+      "begruendung": "§ 47 WeinV ist weggefallen; § 52 Abs. 2 Nr. 2 ahndet weiterhin Angaben „entgegen § 47 Absatz 1 Nummer 3 Satz 2, …“. Die Übergangsvorschrift § 54 Abs. 15 ließ die Kennzeichnung nach den bis 11.01.2016 geltenden Vorschriften bis 31.07.2016 und den Abverkauf bis zum Aufbrauchen der Bestände zu. Sie erklärt den Verweis für Altbestände; im heutigen Wortlaut ist er verwaist.",
+      "belege": [
+        {
+          "titel": "WeinV § 52",
+          "url": "https://www.gesetze-im-internet.de/weinv_1995/__52.html",
+          "art": "gii"
+        },
+        {
+          "titel": "WeinV § 54 Abs. 15 (Übergang)",
+          "url": "https://www.gesetze-im-internet.de/weinv_1995/__54.html",
+          "art": "gii"
+        }
+      ],
+      "lean_zertifikate": [
+        "lean/LeanRecht/Certs/B_weinv_1995_52_Abs_2_Nr_2_weinv_1995_47_Abs_1_Satz_2_Nr_3_Int_d02c3fe1.lean",
+        "lean/LeanRecht/Certs/B_weinv_1995_52_Abs_2_Nr_2_weinv_1995_47_Abs_2_Satz_2_Nr_3_Int_0bf001f5.lean",
+        "lean/LeanRecht/Certs/B_weinv_1995_52_Abs_2_Nr_2_weinv_1995_47_Abs_3_Satz_2_Nr_2_Int_8f6f1d2a.lean",
+        "lean/LeanRecht/Certs/B_weinv_1995_52_Abs_2_Nr_2_weinv_1995_47_Abs_4_Satz_2_Nr_2_Int_2598405c.lean"
+      ]
+    },
+    {
+      "id": "energiestv-111-1-17",
+      "runde": "Referenz",
+      "urteil": "gegenbeleg",
+      "erwartung": "befund_mit_gegenbeleg",
+      "fall": "EnergieStV § 111 Abs. 1 Nr. 17 → § 101 Abs. 4",
+      "gesetz": "EnergieStV",
+      "befund_ids": [
+        "energiestv:§ 111 Abs. 1 Nr. 17->energiestv:§ 101 Abs. 4 Satz 1#IntraBezugsnormGebrochen",
+        "energiestv:§ 111 Abs. 1 Nr. 17->energiestv:§ 101 Abs. 4 Satz 2#IntraBezugsnormGebrochen"
+      ],
+      "begruendung": "§ 101 EnergieStV ist weggefallen. § 112 Abs. 3 ordnet für Anträge auf Steuerentlastung nach § 55 EnergieStG in der am 31.12.2012 geltenden Fassung die Weiteranwendung von § 101 a. F. an. Für Altanträge trägt der Verweis, im heutigen Wortlaut ist er verwaist.",
+      "belege": [
+        {
+          "titel": "EnergieStV § 111",
+          "url": "https://www.gesetze-im-internet.de/energiestv/__111.html",
+          "art": "gii"
+        },
+        {
+          "titel": "EnergieStV § 112 Abs. 3 (Übergang)",
+          "url": "https://www.gesetze-im-internet.de/energiestv/__112.html",
+          "art": "gii"
+        }
+      ],
+      "lean_zertifikate": [
+        "lean/LeanRecht/Certs/B_energiestv_111_Abs_1_Nr_17_energiestv_101_Abs_4_Satz_1_Intra_4ede1ebc.lean",
+        "lean/LeanRecht/Certs/B_energiestv_111_Abs_1_Nr_17_energiestv_101_Abs_4_Satz_2_Intra_98048fd5.lean"
+      ]
+    },
+    {
+      "id": "heimg-21-1-3",
+      "runde": "R1",
+      "urteil": "gegenbeleg",
+      "erwartung": "befund",
+      "fall": "HeimG § 21 Abs. 1 Nr. 3 → § 14 Abs. 7",
+      "gesetz": "HeimG",
+      "befund_ids": [
+        "heimg:§ 21 Abs. 1 Nr. 3->heimg:§ 14 Abs. 7#ErmaechtigungGebrochen"
+      ],
+      "begruendung": "Im Bundeswortlaut ist die Ermächtigung § 14 Abs. 7 tatsächlich weggefallen. Für die heutige Sanktionswirkung ist entscheidend, dass sämtliche Länder das ordnungsrechtliche Heimrecht des Bundes durch eigene Regelungen ersetzt haben. Der früher vom Scanner angeführte Text aus der Inhaltsübersicht belegt das nicht und wird seit Runde 2 nicht mehr als Gegenbeleg gewertet.",
+      "belege": [
+        {
+          "titel": "HeimG § 21",
+          "url": "https://www.gesetze-im-internet.de/heimg/__21.html",
+          "art": "gii"
+        },
+        {
+          "titel": "HeimG § 14",
+          "url": "https://www.gesetze-im-internet.de/heimg/__14.html",
+          "art": "gii"
+        },
+        {
+          "titel": "BMBFSFJ: WBVG und Heimrecht der Länder",
+          "url": "https://www.bmbfsfj.bund.de/bmbfsfj/themen/aeltere-menschen/hilfe-und-pflege/mehr-schutz-durch-wbvg-und-heimrecht",
+          "art": "amtlich"
+        }
+      ],
+      "lean_zertifikate": [
+        "lean/LeanRecht/Certs/B_heimg_21_Abs_1_Nr_3_heimg_14_Abs_7_ErmaechtigungGebrochen_9c8a0d46.lean"
+      ]
+    },
+    {
+      "id": "seelotg-47-1-7",
+      "runde": "R1",
+      "urteil": "gegenbeleg",
+      "erwartung": "befund",
+      "fall": "SeeLG § 47 Abs. 1 Nr. 7 → § 4 Nr. 5",
+      "gesetz": "SeeLG",
+      "befund_ids": [
+        "seelotg:§ 47 Abs. 1 Nr. 7->seelotg:§ 4 Nr. 5#ErmaechtigungGebrochen"
+      ],
+      "begruendung": "Am Prüftag (09.12.2026) besteht die Lücke: Der neue § 4 gilt seit 17.11.2026, dasselbe verkündete Gesetz stellt § 47 erst zum 16.12.2026 auf § 4 Nr. 1 Buchst. e um. Ein Übergangsfehler mit verkündeter Korrektur.",
+      "belege": [
+        {
+          "titel": "SeeLG § 47",
+          "url": "https://www.gesetze-im-internet.de/seelotg/__47.html",
+          "art": "gii"
+        },
+        {
+          "titel": "SeeLG § 4",
+          "url": "https://www.gesetze-im-internet.de/seelotg/__4.html",
+          "art": "gii"
+        },
+        {
+          "titel": "BGBl. 2026 I Nr. 339, Art. 1 und 4",
+          "url": "https://www.recht.bund.de/bgbl/1/2026/339/VO.html",
+          "art": "amtlich"
+        }
+      ],
+      "lean_zertifikate": [
+        "lean/LeanRecht/Certs/B_seelotg_47_Abs_1_Nr_7_seelotg_4_Nr_5_ErmaechtigungGebrochen_611dc2e7.lean"
+      ]
+    },
+    {
+      "id": "bimschv7-7-3",
+      "runde": "R2",
+      "urteil": "gegenbeleg",
+      "erwartung": "befund_mit_gegenbeleg",
+      "fall": "7. BImSchV § 7 Nr. 3 → § 8",
+      "gesetz": "7. BImSchV",
+      "befund_ids": [
+        "bimschv_7:§ 7 Nr. 3->bimschv_7:§ 8#IntraBezugsnormGebrochen"
+      ],
+      "begruendung": "Im Quell-XML sind exakt die Wörter <I>oder § 8</I> kursiv; die zugehörige Fußnote lautet „§ 7 Nr. 3 Kursivdruck: Gegenstandslos“. Der alte § 8 regelte den zeitlich begrenzten Übergang für Bestandsanlagen. Der Scanner begrenzt den Fußnotenbefund seit Runde 2 auf die kursiv markierten Wörter in der zitierenden Stelle.",
+      "belege": [
+        {
+          "titel": "7. BImSchV § 7 mit Fußnote",
+          "url": "https://www.gesetze-im-internet.de/bimschv_7/__7.html",
+          "art": "gii"
+        },
+        {
+          "titel": "Frühere Fassung mit § 8 (Gewerbeaufsicht Baden-Württemberg)",
+          "url": "https://gewerbeaufsicht.baden-wuerttemberg.de/documents/20121/54272/2_1_07.pdf#page=3",
+          "art": "amtlich"
+        }
+      ],
+      "lean_zertifikate": [
+        "lean/LeanRecht/Certs/B_bimschv_7_7_Nr_3_bimschv_7_8_IntraBezugsnormGebrochen_d58b852a.lean"
+      ]
+    },
+    {
+      "id": "futtmv-40-1-1",
+      "runde": "R2",
+      "urteil": "gegenbeleg",
+      "erwartung": "befund_mit_gegenbeleg",
+      "fall": "FuttMV § 40 Abs. 1 Nr. 1 → § 4",
+      "gesetz": "FuttMV",
+      "befund_ids": [
+        "futtmv_1981:§ 40 Abs. 1 Nr. 1->futtmv_1981:§ 4#IntraBezugsnormGebrochen"
+      ],
+      "begruendung": "Der heutige § 40 nennt den aufgehobenen § 4 neben § 7. § 50 Abs. 3 erhält „die §§ 2 und 4 Absatz 1“ a. F. für die Verfolgung von Altsachverhalten vor dem 24.12.2020 ausdrücklich aufrecht und nennt dabei § 40 Abs. 2 Nr. 2 a. F. Der heutige Verweis ist redaktionell verwaist; die Behauptung, § 4 sei auch für alle Altfälle entfallen, wäre falsch.",
+      "belege": [
+        {
+          "titel": "FuttMV § 40",
+          "url": "https://www.gesetze-im-internet.de/futtmv_1981/__40.html",
+          "art": "gii"
+        },
+        {
+          "titel": "FuttMV § 50 Abs. 3 (Weitere Anwendung)",
+          "url": "https://www.gesetze-im-internet.de/futtmv_1981/__50.html",
+          "art": "gii"
+        },
+        {
+          "titel": "BR-Drs. 680/23, amtliche Begründung zur Aufhebung",
+          "url": "https://dserver.bundestag.de/brd/2023/0680-23.pdf#page=27",
+          "art": "amtlich"
+        }
+      ],
+      "lean_zertifikate": [
+        "lean/LeanRecht/Certs/B_futtmv_1981_40_Abs_1_Nr_1_futtmv_1981_4_IntraBezugsnormGebro_aecc6cd4.lean"
+      ]
+    },
+    {
+      "id": "weinv-53-20",
+      "runde": "R2",
+      "urteil": "gegenbeleg",
+      "erwartung": "befund_mit_gegenbeleg",
+      "fall": "WeinV § 53 Nr. 20 → § 39 Abs. 2",
+      "gesetz": "WeinV",
+      "befund_ids": [
+        "weinv_1995:§ 53 Nr. 20->weinv_1995:§ 39 Abs. 2#IntraBezugsnormGebrochen"
+      ],
+      "begruendung": "Der Verweis ist im heutigen Wortlaut verwaist. Bis 28.10.2022 enthielt § 39 Abs. 2 genau das Verbot des Herkunftshinweises. § 54 Abs. 20 und 21 berücksichtigen nach damaligem Recht gekennzeichnete Getränke einschließlich des Abverkaufs; § 54 Abs. 16 verweist auf eine ältere Fassung, in der das Hinweisverbot in Abs. 4 stand.",
+      "belege": [
+        {
+          "titel": "WeinV § 54 (Übergangsregelungen)",
+          "url": "https://www.gesetze-im-internet.de/weinv_1995/__54.html",
+          "art": "gii"
+        },
+        {
+          "titel": "Fassungsvergleich 2022 (buzer.de)",
+          "url": "https://www.buzer.de/gesetz/6206/al167382-0.htm",
+          "art": "sekundaer"
+        },
+        {
+          "titel": "Fassungsvergleich 2021 (buzer.de)",
+          "url": "https://www.buzer.de/gesetz/6206/v270637-2021-05-08.htm",
+          "art": "sekundaer"
+        }
+      ],
+      "lean_zertifikate": [
+        "lean/LeanRecht/Certs/B_weinv_1995_53_Nr_20_weinv_1995_39_Abs_2_IntraBezugsnormGebro_8f2edf23.lean"
+      ]
+    },
+    {
+      "id": "binschstro-abwv6-1-28",
+      "runde": "R2",
+      "urteil": "fehlalarm",
+      "erwartung": "kein_befund",
+      "fall": "6. BinSchStrOAbweichV § 3 → BinSchStrO § 1.28 (×10)",
+      "gesetz": "6. BinSchStrOAbweichV",
+      "befund_ids": [
+        "binschstro2012abwv_6:§ 3 Nr. 2 Buchst. e->binschstro_2012:§ 1.28 Nr. 5#ExternBezugsnormGebrochen",
+        "binschstro2012abwv_6:§ 3 Nr. 2 Buchst. f->binschstro_2012:§ 1.28 Nr. 8#ExternBezugsnormGebrochen",
+        "binschstro2012abwv_6:§ 3 Nr. 3 Buchst. b->binschstro_2012:§ 1.28 Nr. 4 Buchst. e#ExternBezugsnormGebrochen",
+        "binschstro2012abwv_6:§ 3 Nr. 3 Buchst. c->binschstro_2012:§ 1.28 Nr. 4 Buchst. g#ExternBezugsnormGebrochen",
+        "binschstro2012abwv_6:§ 3 Nr. 3 Buchst. d->binschstro_2012:§ 1.28 Nr. 4 Buchst. k#ExternBezugsnormGebrochen",
+        "binschstro2012abwv_6:§ 3 Nr. 4 Buchst. a->binschstro_2012:§ 1.28 Nr. 4 Buchst. c#ExternBezugsnormGebrochen",
+        "binschstro2012abwv_6:§ 3 Nr. 4 Buchst. b->binschstro_2012:§ 1.28 Nr. 4 Buchst. c#ExternBezugsnormGebrochen",
+        "binschstro2012abwv_6:§ 3 Nr. 4 Buchst. c->binschstro_2012:§ 1.28 Nr. 4 Buchst. j#ExternBezugsnormGebrochen",
+        "binschstro2012abwv_6:§ 3 Nr. 4 Buchst. d->binschstro_2012:§ 1.28 Satz 1 Nr. 6#ExternBezugsnormGebrochen",
+        "binschstro2012abwv_6:§ 3 Nr. 4 Buchst. e->binschstro_2012:§ 1.28 Nr. 7#ExternBezugsnormGebrochen"
+      ],
+      "begruendung": "Falsche Zielfassung: Alle zehn Quellen verweisen auf § 1.28 BinSchStrO „in der Fassung der Nummer II.2 des Anhangs zu dieser Verordnung“; dort stehen alle zehn Zielstellen. Der Prüfer suchte nur in der Stammverordnung. Fix: Fassungsbindung „in der Fassung … des Anhangs“ und Regel für Abweichungsverordnungen ergeben datenlageOffen.",
+      "belege": [
+        {
+          "titel": "6. BinSchStrOAbweichV mit Anhang (gilt bis 30.04.2027)",
+          "url": "https://www.gesetze-im-internet.de/binschstro2012abwv_6/BJNR0700A0024.html",
+          "art": "gii"
+        }
+      ],
+      "lean_zertifikate": []
+    },
+    {
+      "id": "einigvtr-hgb-249-3",
+      "runde": "R2",
+      "urteil": "fehlalarm",
+      "erwartung": "kein_befund",
+      "fall": "EinigVtr Anlage II Kap. III D I → HGB § 249 Abs. 3 (×2)",
+      "gesetz": "EinigVtr",
+      "befund_ids": [
+        "einigvtr:Anlage II Kap III D I Abs. 2 Nr. 1 Buchst. a->hgb:§ 249 Abs. 3#ExternBezugsnormGebrochen",
+        "einigvtr:Anlage II Kap III D I Abs. 2 Nr. 2 Buchst. b->hgb:§ 249 Abs. 3#ExternBezugsnormGebrochen"
+      ],
+      "begruendung": "Falsche Zeitebene: Die Anlage gibt § 48 Abs. 1 DMBilG zur D-Mark-Eröffnungsbilanz zum 01.07.1990 wieder. § 249 HGB hatte damals einen Abs. 3; erst das BilMoG 2009 machte daraus Abs. 2. Fix: Zitate in EinigVtr Anlage I–III sind statisch an die Fassung von 1990 gebunden.",
+      "belege": [
+        {
+          "titel": "Einigungsvertrag mit Anlagen",
+          "url": "https://www.gesetze-im-internet.de/einigvtr/BJNR208890990.html",
+          "art": "gii"
+        },
+        {
+          "titel": "BilMoG, BGBl. 2009 I S. 1102, Art. 1 Nr. 7",
+          "url": "https://www.bundesgerichtshof.de/SharedDocs/Downloads/DE/Bibliothek/Gesetzesmaterialien/16_wp/bilmog/bgbl20091102.pdf?__blob=publicationFile#page=2",
+          "art": "amtlich"
+        }
+      ],
+      "lean_zertifikate": []
+    },
+    {
+      "id": "tspv-14-5",
+      "runde": "R2",
+      "urteil": "fehlalarm",
+      "erwartung": "datenfehler",
+      "fall": "TspV § 24 Abs. 3 Nr. 11 → § 14 Abs. 5",
+      "gesetz": "TspV",
+      "befund_ids": [
+        "tspv_2013:§ 24 Abs. 3 Nr. 11->tspv_2013:§ 14 Abs. 5#IntraBezugsnormGebrochen"
+      ],
+      "begruendung": "Fehlende Absatzmarke im GII-XML: Das Kitesurfverbot steht vollständig im fünften <P> von § 14, aber ohne „(5)“. Die WSV gibt denselben Satz ausdrücklich als Abs. 5 wieder. Belegter Datenfehler (fixtures/gii_datenfehler.json); eine allgemeine Regel „fünftes <P> = Abs. 5“ wäre zu weit.",
+      "belege": [
+        {
+          "titel": "WSV-Fassung TspV, § 14 Abs. 5",
+          "url": "https://www.elwis.de/DE/Schifffahrtsrecht/Verzeichnis-Rechtsverordnungen-Gesetze-Richtlinien/TspV.pdf?__blob=publicationFile&v=1#page=18",
+          "art": "amtlich"
+        },
+        {
+          "titel": "TspV § 14 (GII, ohne „(5)“)",
+          "url": "https://www.gesetze-im-internet.de/tspv_2013/__14.html",
+          "art": "gii"
+        }
+      ],
+      "lean_zertifikate": []
+    },
+    {
+      "id": "krwaffkontrg-22a-22b",
+      "runde": "R1",
+      "urteil": "fehlalarm",
+      "erwartung": "kein_befund",
+      "fall": "KrWaffKontrG § 22a/§ 22b → WaffG § 59 Abs. 4 (×2)",
+      "gesetz": "KrWaffKontrG",
+      "befund_ids": [
+        "krwaffkontrg:§ 22a Abs. 1 Nr. 3->waffg_2002:§ 59 Abs. 4#ExternBezugsnormGebrochen",
+        "krwaffkontrg:§ 22b Abs. 1 Nr. 7->waffg_2002:§ 59 Abs. 4#ExternBezugsnormGebrochen"
+      ],
+      "begruendung": "Beide Quellen nennen ausdrücklich das „Waffengesetz von 1972“; der Resolver wählte dynamisch das WaffG 2002. Fix (Runde 1): Jahreszusätze, die nicht dem Ausfertigungsjahr entsprechen, binden statisch.",
+      "belege": [
+        {
+          "titel": "KrWaffKontrG § 22a",
+          "url": "https://www.gesetze-im-internet.de/krwaffkontrg/__22a.html",
+          "art": "gii"
+        },
+        {
+          "titel": "KrWaffKontrG § 22b",
+          "url": "https://www.gesetze-im-internet.de/krwaffkontrg/__22b.html",
+          "art": "gii"
+        }
+      ],
+      "lean_zertifikate": []
+    },
+    {
+      "id": "einigvtr-vag-56",
+      "runde": "R1",
+      "urteil": "fehlalarm",
+      "erwartung": "kein_befund",
+      "fall": "EinigVtr Anlage II Kap. III D I → VAG § 56 (×3)",
+      "gesetz": "EinigVtr",
+      "befund_ids": [
+        "einigvtr:Anlage II Kap III D I Abs. 2->vag_2016:§ 56 Abs. 1#KetteRueckverweisGebrochen",
+        "einigvtr:Anlage II Kap III D I Abs. 2->vag_2016:§ 56 Abs. 3#KetteRueckverweisGebrochen",
+        "einigvtr:Anlage II Kap III D I Abs. 2->vag_2016:§ 56 Abs. 4#KetteRueckverweisGebrochen"
+      ],
+      "begruendung": "Die Anlage gibt historischen DMBilG-Text wieder; § 44 Abs. 1 schließt die Anwendung einer Bilanzregel aus. Kein Sanktionsanker. Fix (Runde 1): Rückverweisungsanker nur mit Sanktionsbezug.",
+      "belege": [
+        {
+          "titel": "Einigungsvertrag mit Anlagen",
+          "url": "https://www.gesetze-im-internet.de/einigvtr/BJNR208890990.html",
+          "art": "gii"
+        },
+        {
+          "titel": "DMBilG § 44 (konsolidiert)",
+          "url": "https://www.gesetze-im-internet.de/dmbilg/__44.html",
+          "art": "gii"
+        }
+      ],
+      "lean_zertifikate": []
+    },
+    {
+      "id": "hgb-340n-kwg-53",
+      "runde": "R1",
+      "urteil": "fehlalarm",
+      "erwartung": "kein_befund",
+      "fall": "HGB § 340n Abs. 1 → KWG § 53 Abs. 2 Nr. 1",
+      "gesetz": "HGB",
+      "befund_ids": [
+        "hgb:§ 340n Abs. 1->kredwg:§ 53 Abs. 2 Nr. 1#KetteKlauselFehlt"
+      ],
+      "begruendung": "Externer Definitionsverweis: „Geschäftsleiter im Sinne des …“ bestimmt den Täterkreis, keine Rückverweisung. Fix (Runde 1): definitorische Verweise bilden keine Sanktionskette.",
+      "belege": [
+        {
+          "titel": "HGB § 340n",
+          "url": "https://www.gesetze-im-internet.de/hgb/__340n.html",
+          "art": "gii"
+        },
+        {
+          "titel": "KWG § 53",
+          "url": "https://www.gesetze-im-internet.de/kredwg/__53.html",
+          "art": "gii"
+        }
+      ],
+      "lean_zertifikate": []
+    }
+  ]
+}

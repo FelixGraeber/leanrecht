@@ -113,11 +113,11 @@
   },
   "zertifikat": "LeanRecht.Certs.CI_BR_Drs_692_26_4199d73b",
   "dauer_ms": {
-    "entwurf": 3,
-    "gesamt": 683,
-    "laden_parsen": 598,
-    "rueckwaertsindex": 71,
-    "stichtage": 4,
-    "zertifikat": 4
+    "entwurf": 2,
+    "gesamt": 526,
+    "laden_parsen": 460,
+    "rueckwaertsindex": 55,
+    "stichtage": 3,
+    "zertifikat": 3
   }
 }

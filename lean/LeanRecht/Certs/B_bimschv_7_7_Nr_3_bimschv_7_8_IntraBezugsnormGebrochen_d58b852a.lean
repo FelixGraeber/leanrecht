@@ -11,7 +11,7 @@ BImSchV 7 § 7 Nr. 3 verweist auf § 8 bimschv_7 – Ziel zielAufgehoben
 * Quelle: `data/gii/xml/bimschv_7/BJNR031330975.xml` (SHA-256 `fadaf7ed6d76713d6fd9d4adaa387261b015310a13568a78642893c279e81910`), Bytes [7060, 7245)
 * Fassung: builddate 20260506175102
 * Ziel: BImSchV 7 § 8 ist weggefallen
-* Gegenbeleg: .keiner
+* Gegenbeleg: (.herausgeberHinweis "Kursivdruck „oder § 8“ – Fußnote: § 7 Nr. 3 Kursivdruck: Gegenstandslos")
 -/
 
 namespace LeanRecht.Certs.B_bimschv_7_7_Nr_3_bimschv_7_8_IntraBezugsnormGebrochen_d58b852a
@@ -44,7 +44,7 @@ def verweis : Verweis :=
 
 def zertifikat : Zertifikat :=
   { befundId := "bimschv_7:§ 7 Nr. 3->bimschv_7:§ 8#IntraBezugsnormGebrochen", verweis := verweis, status := .zielAufgehoben,
-    gegenbeleg := .keiner,
+    gegenbeleg := (.herausgeberHinweis "Kursivdruck „oder § 8“ – Fußnote: § 7 Nr. 3 Kursivdruck: Gegenstandslos"),
     hinweise := ["BImSchV 7 § 8 ist weggefallen"] }
 
 set_option maxRecDepth 200000 in
