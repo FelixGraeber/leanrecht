@@ -1,0 +1,48 @@
+{
+  "drucksache": "BR-Drs. 692/26",
+  "hinweis": "Arbeitsmodell nach Plan B v2: Artikelzuordnung, Inkrafttreten und Wortlaut sind modelliert und NICHT gegen den Originaltext der Drucksache geprüft. Der Text von § 50a GwG ist ein Platzhalter; geprüft wird nur die Verweisstruktur.",
+  "stichtag": "Tag nach der Verkündung",
+  "artikel": [
+    {
+      "bezeichnung": "Art. 10",
+      "ziel_slug": "ao_1977",
+      "inkrafttreten": { "Stichtag": "Tag nach der Verkündung" },
+      "ops": [
+        {
+          "ReplaceWords": {
+            "enbez": "§ 31b",
+            "absatz": "3a",
+            "alt": "§ 50c des Geldwäschegesetzes",
+            "neu": "§ 50a des Geldwäschegesetzes"
+          }
+        }
+      ]
+    },
+    {
+      "bezeichnung": "Art. 19",
+      "ziel_slug": "gwg_2017",
+      "inkrafttreten": { "Stichtag": "Tag nach der Verkündung" },
+      "ops": [
+        {
+          "InsertParagraf": {
+            "enbez": "§ 50a",
+            "titel": "Koordinierende Stellen der Länder (Platzhalter)",
+            "text": "(1) [Platzhalter: Die Länder können Koordinierende Stellen einrichten.] (2) [Platzhalter: Aufgaben der Koordinierenden Stellen.]"
+          }
+        }
+      ]
+    },
+    {
+      "bezeichnung": "Art. 26",
+      "ziel_slug": "gwg_2017",
+      "inkrafttreten": { "Ereignisabhaengig": "an dem Tag, an dem die Voraussetzungen nach Bekanntmachung des Bundesministeriums der Finanzen im Bundesgesetzblatt vorliegen" },
+      "ops": [
+        {
+          "EventDependentUndecidable": {
+            "beschreibung": "Folgeänderung, deren Inkrafttreten von einem bekanntzumachenden Ereignis abhängt"
+          }
+        }
+      ]
+    }
+  ]
+}

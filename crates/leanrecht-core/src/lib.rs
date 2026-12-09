@@ -1,5 +1,6 @@
 //! leanrecht-core: deterministic engine for date-bound verification of German federal law.
 
+pub mod anchor;
 pub mod citations;
 pub mod gii;
 pub mod lean_gen;
