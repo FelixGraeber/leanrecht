@@ -11,10 +11,10 @@ use std::path::PathBuf;
 use leanrecht_fristen::faelle::{self, FAELLE, Pruefung};
 use leanrecht_fristen::feiertage::{Bundesland, Ort, ist_feiertag, ist_werktag};
 use leanrecht_fristen::frist::{
-    Anfrage, Dauer, FristArt, Rechtsgebiet, bekanntgabe_ao, fristende, fristende_datum,
-    naechster_werktag, rohes_fristende, werktagsregel_gilt,
+    Anfrage, Dauer, FristArt, POSTMODG_STICHTAG, Rechtsgebiet, bekanntgabe_ao, bekanntgabe_tage_ao,
+    fristende, fristende_datum, naechster_werktag, rohes_fristende, werktagsregel_gilt,
 };
-use leanrecht_fristen::kalender::{Datum, von_tagen, zu_tagen};
+use leanrecht_fristen::kalender::{Datum, von_tagen, wochentag, zu_tagen};
 use leanrecht_fristen::{lean_gen, lean_pruefung, quellen, sweep};
 
 fn repo() -> PathBuf {
@@ -295,14 +295,39 @@ fn divergenzmatrix_symmetrisch_und_plausibel() {
 }
 
 #[test]
-fn bekanntgabe_ist_werktag_und_nach_vier_tagen() {
+fn bekanntgabe_ist_werktag_und_nach_drei_oder_vier_tagen() {
+    let stichtag = zu_tagen(POSTMODG_STICHTAG);
     for o in sweep::pruef_orte() {
         for z in zu_tagen(d(2024, 1, 1))..=zu_tagen(d(2030, 12, 31)) {
+            let tage = bekanntgabe_tage_ao(von_tagen(z));
+            assert_eq!(tage, if z < stichtag { 3 } else { 4 });
             let b = zu_tagen(bekanntgabe_ao(o, von_tagen(z)));
             assert!(ist_werktag(o, b));
-            assert!(z + 4 <= b && b <= z + 12);
+            assert!(z + tage <= b && b <= z + tage + 8);
         }
     }
+}
+
+/// Dieselben Werte wie `bekanntgabe_postmodg_stichtag` in `Bgb187.lean`: 31.12.2024 noch
+/// Dreitagesfiktion (Freitag 03.01.2025), 02.01.2025 schon Viertagesfiktion.
+#[test]
+fn bekanntgabe_postmodg_stichtag_wie_lean() {
+    use Bundesland::{BE, BY};
+    let bg = |l, a| bekanntgabe_ao(Ort::nur_land(l), a);
+    assert_eq!(bekanntgabe_tage_ao(d(2024, 12, 31)), 3);
+    assert_eq!(bg(BE, d(2024, 12, 31)), d(2025, 1, 3));
+    assert_eq!(wochentag(zu_tagen(d(2025, 1, 3))).name(), "Freitag");
+    // Die Viertagesfiktion ergäbe Sonnabend 04.01. ⇒ Montag 06.01.2025.
+    assert_eq!(
+        von_tagen(naechster_werktag(
+            Ort::nur_land(BE),
+            zu_tagen(d(2024, 12, 31)) + 4
+        )),
+        d(2025, 1, 6)
+    );
+    assert_eq!(bekanntgabe_tage_ao(d(2025, 1, 2)), 4);
+    assert_eq!(bg(BE, d(2025, 1, 2)), d(2025, 1, 6));
+    assert_eq!(bg(BY, d(2025, 1, 2)), d(2025, 1, 7));
 }
 
 #[test]

@@ -17,8 +17,8 @@ Das Crate hat einen eigenen Workspace und gehört nicht zum Wurzel-Workspace.
 
 | Ebene | Lean | Rust | Unabhängig |
 |---|---|---|---|
-| Allgemeine Sätze | 75 Sätze (Bijektion Datum ↔ Tageszahl, Ostern ist Sonntag, Werktag binnen 9 Tagen, Fristende nie Wochenende/Feiertag, …) | Nachprüfung auf großen Bereichen (`tests/differential.rs`) | – |
-| Grenzfälle | `Faelle.lean`: 92 Sätze, je `decide +kernel` | gleiche Sollwerte | `orakel/orakel.py` |
+| Allgemeine Sätze | 80 Sätze (Bijektion Datum ↔ Tageszahl, Ostern ist Sonntag, Werktag binnen 9 Tagen, Fristende nie Wochenende/Feiertag, …) | Nachprüfung auf großen Bereichen (`tests/differential.rs`) | – |
+| Grenzfälle | `Faelle.lean`: 95 Sätze, je `decide +kernel` | gleiche Sollwerte | `orakel/orakel.py` |
 | Flächen | 4 Prüfsummen (`#guard`), davon 2 auch als Kernel-Satz | `sweep.rs` | `orakel/orakel.py` |
 
 `Faelle.lean` wird aus `src/faelle.rs` erzeugt; ein Test prüft, dass die eingecheckte Datei
@@ -39,24 +39,31 @@ aktuell ist. Die Sollwerte stammen aus der Normanwendung, nicht aus der Implemen
   einen bestimmten Tag (Satz 2). § 108 Abs. 3 AO hat **keinen** Satz 2; die Quellenprüfung hält
   das als Negativ-Anker fest. Behördliche Leistungszeiträume (§ 108 Abs. 4 AO, § 31 Abs. 4
   VwVfG) verschieben nicht.
-* **Bekanntgabefiktion** § 122 Abs. 2 Nr. 1 AO: vierter Tag nach Aufgabe zur Post, bei
-  Sonnabend, Sonntag oder Feiertag auf den nächsten Werktag (§ 108 Abs. 3 AO, BFH-Rechtsprechung).
-  Maßgeblich ist der Feiertagskalender des angegebenen Orts.
+* **Bekanntgabefiktion** § 122 Abs. 2 Nr. 1 AO: vierter Tag nach Aufgabe zur Post bei Aufgabe ab
+  dem 01.01.2025 (Postrechtsmodernisierungsgesetz), dritter Tag bei Aufgabe bis zum 31.12.2024;
+  bei Sonnabend, Sonntag oder Feiertag auf den nächsten Werktag (§ 108 Abs. 3 AO,
+  BFH-Rechtsprechung). Maßgeblich ist der Feiertagskalender des angegebenen Orts. Stichtagsfall:
+  Aufgabe 31.12.2024 in Berlin ⇒ Freitag 03.01.2025, Aufgabe 02.01.2025 ⇒ Montag 06.01.2025
+  (`bekanntgabe_postmodg_stichtag`, Fälle F08–F10).
 * **Kommunale Feiertage** sind Flags des Orts: Mariä Himmelfahrt in bayerischen Gemeinden mit
   überwiegend katholischer Bevölkerung, Augsburger Hohes Friedensfest (Stadtgebiet Augsburg),
   Fronleichnam in den durch Landesrecht bestimmten Gemeinden in Sachsen und Thüringen. Ohne
   Flag gilt nur das Landesrecht. Das Saarland feiert Mariä Himmelfahrt landesweit.
-* **Feiertage auf Sonntagen** (Ostersonntag, Pfingstsonntag in Brandenburg und Hessen) sind
-  weggelassen, weil Sonntage ohnehin verschieben.
+* **Feiertage auf Sonntagen:** Ostersonntag und Pfingstsonntag sind in Brandenburg gesetzliche
+  Feiertage (§ 2 FTG BB) und im Modell enthalten (Brandenburg 2026: 12 Feiertage). Für das
+  Fristende ändern sie nichts, weil Sonntage ohnehin verschieben. Für Hessen ist die
+  entsprechende Nennung nicht geprüft und nicht modelliert.
 * **Historische Stände:** Buß- und Bettag bis 1994 bundesweit, danach nur Sachsen;
   Reformationstag 2017 bundesweit, in HB, HH, NI, SH seit 2018; Frauentag in Berlin seit 2019,
   in Mecklenburg-Vorpommern seit 2023; Weltkindertag in Thüringen seit 2019; Tag der Befreiung
-  in Berlin 2020 und 2025; Tag der Deutschen Einheit seit 1990. Frühere Stände (etwa der
+  in Berlin 2020 und 2025; 75. Jahrestag des Volksaufstands vom 17. Juni 1953 in Berlin
+  einmalig am 17.06.2028; Tag der Deutschen Einheit seit 1990. Frühere Stände (etwa der
   17. Juni vor 1990) sind nicht modelliert.
 
 ## Nicht modelliert
 
 § 189 Abs. 2 BGB (Monate plus halber Monat), § 190 BGB (Verlängerung), §§ 191, 192 BGB,
 Termine (§ 108 Abs. 5 AO, § 31 Abs. 5 VwVfG), Stundenfristen, Fristverlängerung nach § 31
-Abs. 7 VwVfG, Auslandsbekanntgabe (§ 122 Abs. 2 Nr. 2 AO) und die bis 31.12.2024 geltende
-Dreitagesfiktion. Die Quellenprüfung zitiert diese Stellen mit dem Vermerk „nicht modelliert“.
+Abs. 7 VwVfG und Auslandsbekanntgabe (§ 122 Abs. 2 Nr. 2 AO). Die Quellenprüfung zitiert diese
+Stellen mit dem Vermerk „nicht modelliert“. Der Wortlaut der Dreitagesfiktion (Fassung bis
+31.12.2024) liegt nicht als XML vor; die Quellenprüfung belegt nur die geltende Fassung.

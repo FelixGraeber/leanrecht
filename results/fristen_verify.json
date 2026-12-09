@@ -534,11 +534,11 @@
       },
       {
         "datei": "LeanRecht/Fristen/Feiertage.lean",
-        "saetze": 20
+        "saetze": 23
       },
       {
         "datei": "LeanRecht/Fristen/Bgb187.lean",
-        "saetze": 27
+        "saetze": 29
       },
       {
         "datei": "LeanRecht/Fristen/Differential.lean",
@@ -546,14 +546,14 @@
       },
       {
         "datei": "LeanRecht/Fristen/Faelle.lean",
-        "saetze": 92
+        "saetze": 95
       },
       {
         "datei": "LeanRecht/Fristen.lean",
         "saetze": 0
       }
     ],
-    "anzahl_saetze": 169,
+    "anzahl_saetze": 177,
     "verbotene_konstrukte": [],
     "achsenpruefung": "LeanRecht/Fristen.lean: #pruefe_fristen_achsen bricht die Elaboration ab, sobald ein Satz unter LeanRecht.Fristen eine Achse außer propext, Classical.choice, Quot.sound nutzt",
     "faelle_lean_aktuell": true,
@@ -589,11 +589,14 @@
       "LeanRecht.Fristen.Feiertage: feiertage_2026_bayern",
       "LeanRecht.Fristen.Feiertage: feiertage_2026_berlin",
       "LeanRecht.Fristen.Feiertage: feiertage_2026_sachsen",
+      "LeanRecht.Fristen.Feiertage: feiertage_2026_brandenburg",
+      "LeanRecht.Fristen.Feiertage: berlin_17_juni_2028",
       "LeanRecht.Fristen.Feiertage: anzahl_feiertage_2026",
       "LeanRecht.Fristen.Feiertage: kommunale_feiertage_2026",
       "LeanRecht.Fristen.Feiertage: feiertage_zeitlich",
       "LeanRecht.Fristen.Feiertage: osterTage_ge",
       "LeanRecht.Fristen.Feiertage: bewegliche_feiertage_wochentage",
+      "LeanRecht.Fristen.Feiertage: sonntagsfeiertage_sind_sonntage",
       "LeanRecht.Fristen.Feiertage: bussUndBettag_eigenschaften",
       "LeanRecht.Fristen.Feiertage: bussUndBettag_mittwoch",
       "LeanRecht.Fristen.Feiertage: lage_fest",
@@ -625,6 +628,8 @@
       "LeanRecht.Fristen.Bgb187: vwvfg_31_abs3_satz2",
       "LeanRecht.Fristen.Bgb187: leistungszeitraum_ohne_verschiebung",
       "LeanRecht.Fristen.Bgb187: bekanntgabe_ist_werktag",
+      "LeanRecht.Fristen.Bgb187: bekanntgabe_tage_stichtag",
+      "LeanRecht.Fristen.Bgb187: bekanntgabe_postmodg_stichtag",
       "LeanRecht.Fristen.Bgb187: monatsende_kappung_2026_und_2024",
       "LeanRecht.Fristen.Bgb187: ereignis_31jan_gleich_beginn_1feb_2026",
       "LeanRecht.Fristen.Bgb187: monatsfrist_ereignis_beginn_asymmetrie",
@@ -726,7 +731,10 @@
       "LeanRecht.Fristen.Faelle: fall_F04",
       "LeanRecht.Fristen.Faelle: fall_F05",
       "LeanRecht.Fristen.Faelle: fall_F06",
-      "LeanRecht.Fristen.Faelle: fall_F07"
+      "LeanRecht.Fristen.Faelle: fall_F07",
+      "LeanRecht.Fristen.Faelle: fall_F08",
+      "LeanRecht.Fristen.Faelle: fall_F09",
+      "LeanRecht.Fristen.Faelle: fall_F10"
     ]
   },
   "differential": {
@@ -747,8 +755,8 @@
       },
       {
         "name": "feiertagPruefsumme",
-        "rust": 1620035056691674125,
-        "lean_guard": 1620035056691674125,
+        "rust": 503550786770642094,
+        "lean_guard": 503550786770642094,
         "lean_kernel_satz": null,
         "gleich": true
       },
@@ -760,8 +768,8 @@
         "gleich": true
       }
     ],
-    "faelle": 92,
-    "faelle_ok": 92
+    "faelle": 95,
+    "faelle_ok": 95
   },
   "faelle": [
     {
@@ -3889,6 +3897,81 @@
         "einspruch_ende": "2027-04-08"
       },
       "ok": true
+    },
+    {
+      "id": "F08",
+      "gruppe": "Bekanntgabefiktion",
+      "titel": "Aufgabe 31.12.2024 in Berlin: Dreitagesfiktion (vor PostModG) → Freitag 03.01.2025, Einspruchsende 03.02.2025",
+      "normen": "§ 122 Abs. 2 Nr. 1 AO, § 108 Abs. 3 AO, § 355 Abs. 1 AO",
+      "lean_satz": "fall_F08",
+      "eingabe": {
+        "aufgabe_zur_post": "2024-12-31",
+        "ort": {
+          "land": "BE",
+          "mariae_himmelfahrt": false,
+          "friedensfest": false,
+          "fronleichnam": false
+        }
+      },
+      "soll": {
+        "bekanntgabe": "2025-01-03",
+        "einspruch_ende": "2025-02-03"
+      },
+      "rust": {
+        "bekanntgabe": "2025-01-03",
+        "einspruch_ende": "2025-02-03"
+      },
+      "ok": true
+    },
+    {
+      "id": "F09",
+      "gruppe": "Bekanntgabefiktion",
+      "titel": "Aufgabe 02.01.2025 in Berlin: Viertagesfiktion (PostModG) → Montag 06.01., Einspruchsende 06.02.2025",
+      "normen": "§ 122 Abs. 2 Nr. 1 AO, § 108 Abs. 3 AO, § 355 Abs. 1 AO",
+      "lean_satz": "fall_F09",
+      "eingabe": {
+        "aufgabe_zur_post": "2025-01-02",
+        "ort": {
+          "land": "BE",
+          "mariae_himmelfahrt": false,
+          "friedensfest": false,
+          "fronleichnam": false
+        }
+      },
+      "soll": {
+        "bekanntgabe": "2025-01-06",
+        "einspruch_ende": "2025-02-06"
+      },
+      "rust": {
+        "bekanntgabe": "2025-01-06",
+        "einspruch_ende": "2025-02-06"
+      },
+      "ok": true
+    },
+    {
+      "id": "F10",
+      "gruppe": "Bekanntgabefiktion",
+      "titel": "Aufgabe 02.01.2025 in Bayern: vierter Tag Heilige Drei Könige → 07.01., Einspruchsende 07.02.2025",
+      "normen": "§ 122 Abs. 2 Nr. 1 AO, § 108 Abs. 3 AO, § 355 Abs. 1 AO",
+      "lean_satz": "fall_F10",
+      "eingabe": {
+        "aufgabe_zur_post": "2025-01-02",
+        "ort": {
+          "land": "BY",
+          "mariae_himmelfahrt": false,
+          "friedensfest": false,
+          "fronleichnam": false
+        }
+      },
+      "soll": {
+        "bekanntgabe": "2025-01-07",
+        "einspruch_ende": "2025-02-07"
+      },
+      "rust": {
+        "bekanntgabe": "2025-01-07",
+        "einspruch_ende": "2025-02-07"
+      },
+      "ok": true
     }
   ],
   "bundesland_divergenz": {
@@ -4210,9 +4293,11 @@
       "BB": [
         "2026-01-01 Neujahr",
         "2026-04-03 Karfreitag",
+        "2026-04-05 Ostersonntag",
         "2026-04-06 Ostermontag",
         "2026-05-01 Tag der Arbeit",
         "2026-05-14 Christi Himmelfahrt",
+        "2026-05-24 Pfingstsonntag",
         "2026-05-25 Pfingstmontag",
         "2026-10-03 Tag der Deutschen Einheit",
         "2026-10-31 Reformationstag",

@@ -49,6 +49,10 @@ def feiertage(land: str, y: int, mh: bool = False, ff: bool = False, fl: bool = 
         h.add(D(y, 3, 8))
     if land == "BE" and y in (2020, 2025):
         h.add(D(y, 5, 8))
+    if land == "BE" and y == 2028:  # 75. Jahrestag des 17. Juni 1953
+        h.add(D(y, 6, 17))
+    if land == "BB":  # § 2 FTG BB: Ostersonntag und Pfingstsonntag
+        h.update({e, e + 49 * TAG})
     if land in ("BW", "BY", "HE", "NW", "RP", "SL") or (fl and land in ("SN", "TH")):
         h.add(e + 60 * TAG)
     if land == "BY" and ff:
@@ -112,7 +116,9 @@ def pruefe_faelle(tsv: str) -> int:
             r = roh(fa, anker, dauer)
             e = naechster(r, ort) if werktagsregel(geb, erkl == "1", hin == "1", lei == "1") else r
         else:
-            r = naechster(anker + 4 * TAG, ort)
+            # § 122 Abs. 2 Nr. 1 AO: dritter Tag bis 31.12.2024, vierter Tag ab 01.01.2025 (PostModG)
+            tage = 3 if anker < dt.date(2025, 1, 1) else 4
+            r = naechster(anker + tage * TAG, ort)
             e = naechster(plus_monate(r, 1, "ereignis"), ort)
         if (r.isoformat(), e.isoformat()) != (s1, s2):
             fehler += 1

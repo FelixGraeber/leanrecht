@@ -15,13 +15,15 @@ Kommunal abhängige Feiertage sind nicht landesweit und werden nur über `Ort` z
 * Fronleichnam in Sachsen und Thüringen nur in den durch Landesrecht bestimmten Gemeinden
   (`Ort.fronleichnam`); in BW, BY, HE, NW, RP und SL landesweit.
 
-Ostersonntag und Pfingstsonntag (in Brandenburg ausdrücklich gesetzliche Feiertage) fehlen in der
-Tabelle: sie sind Sonntage und für das Fristende nach § 193 BGB ohnehin kein Werktag.
+Ostersonntag und Pfingstsonntag sind in Brandenburg ausdrücklich gesetzliche Feiertage (§ 2 FTG BB)
+und stehen deshalb in der Tabelle; für das Fristende ändern sie nichts, weil Sonntage ohnehin kein
+Werktag sind (`sonntagsfeiertage_sind_sonntage`).
 
 Zeitliche Änderungen seit 1995: Buß- und Bettag nur noch in Sachsen (bis 1994 überall),
 Reformationstag 2017 einmalig bundesweit und ab 2018 auch in HB, HH, NI, SH, Frauentag in
 Berlin ab 2019 und in Mecklenburg-Vorpommern ab 2023, Weltkindertag in Thüringen ab 2019,
-Tag der Befreiung (8.5.) in Berlin einmalig 2020 und 2025.
+Tag der Befreiung (8.5.) in Berlin einmalig 2020 und 2025, 75. Jahrestag des Volksaufstands vom
+17. Juni 1953 in Berlin einmalig am 17.06.2028.
 
 Hauptsatz: `werktag_binnen_neun_tagen` – von jedem Tag aus ist in jedem Land und für jede
 kommunale Konstellation binnen neun Tagen ein Werktag erreicht. Der Beweis zeigt, dass
@@ -87,12 +89,15 @@ inductive Feiertag where
   | heiligeDreiKoenige
   | frauentag
   | karfreitag
+  | ostersonntag
   | ostermontag
   | tagDerArbeit
   | tagDerBefreiung
   | christiHimmelfahrt
+  | pfingstsonntag
   | pfingstmontag
   | fronleichnam
+  | jahrestag17Juni
   | friedensfest
   | mariaeHimmelfahrt
   | weltkindertag
@@ -105,9 +110,9 @@ inductive Feiertag where
   deriving DecidableEq, Repr
 
 def Feiertag.alle : List Feiertag :=
-  [.neujahr, .heiligeDreiKoenige, .frauentag, .karfreitag, .ostermontag, .tagDerArbeit,
-   .tagDerBefreiung, .christiHimmelfahrt, .pfingstmontag, .fronleichnam, .friedensfest,
-   .mariaeHimmelfahrt, .weltkindertag, .tagDerDeutschenEinheit, .reformationstag,
+  [.neujahr, .heiligeDreiKoenige, .frauentag, .karfreitag, .ostersonntag, .ostermontag,
+   .tagDerArbeit, .tagDerBefreiung, .christiHimmelfahrt, .pfingstsonntag, .pfingstmontag,
+   .fronleichnam, .jahrestag17Juni, .friedensfest, .mariaeHimmelfahrt, .weltkindertag, .tagDerDeutschenEinheit, .reformationstag,
    .allerheiligen, .bussUndBettag, .ersterWeihnachtstag, .zweiterWeihnachtstag]
 
 def Feiertag.name : Feiertag → String
@@ -115,12 +120,15 @@ def Feiertag.name : Feiertag → String
   | .heiligeDreiKoenige => "Heilige Drei Könige"
   | .frauentag => "Internationaler Frauentag"
   | .karfreitag => "Karfreitag"
+  | .ostersonntag => "Ostersonntag"
   | .ostermontag => "Ostermontag"
   | .tagDerArbeit => "Tag der Arbeit"
   | .tagDerBefreiung => "Tag der Befreiung"
   | .christiHimmelfahrt => "Christi Himmelfahrt"
+  | .pfingstsonntag => "Pfingstsonntag"
   | .pfingstmontag => "Pfingstmontag"
   | .fronleichnam => "Fronleichnam"
+  | .jahrestag17Juni => "75. Jahrestag des Volksaufstands vom 17. Juni 1953"
   | .friedensfest => "Augsburger Hohes Friedensfest"
   | .mariaeHimmelfahrt => "Mariä Himmelfahrt"
   | .weltkindertag => "Weltkindertag"
@@ -136,12 +144,15 @@ def Feiertag.regel : Feiertag → Regel
   | .heiligeDreiKoenige => .fest 1 6
   | .frauentag => .fest 3 8
   | .karfreitag => .ostern 2 0
+  | .ostersonntag => .ostern 0 0
   | .ostermontag => .ostern 0 1
   | .tagDerArbeit => .fest 5 1
   | .tagDerBefreiung => .fest 5 8
   | .christiHimmelfahrt => .ostern 0 39
+  | .pfingstsonntag => .ostern 0 49
   | .pfingstmontag => .ostern 0 50
   | .fronleichnam => .ostern 0 60
+  | .jahrestag17Juni => .fest 6 17
   | .friedensfest => .fest 8 8
   | .mariaeHimmelfahrt => .fest 8 15
   | .weltkindertag => .fest 9 20
@@ -171,14 +182,17 @@ def Feiertag.gilt : Feiertag → Ort → Nat → Bool
   | .heiligeDreiKoenige, o, _ => [Bundesland.BW, .BY, .ST].contains o.land
   | .frauentag, o, y => (o.land == .BE && 2019 ≤ y) || (o.land == .MV && 2023 ≤ y)
   | .karfreitag, _, _ => true
+  | .ostersonntag, o, _ => o.land == .BB
   | .ostermontag, _, _ => true
   | .tagDerArbeit, _, _ => true
   | .tagDerBefreiung, o, y => o.land == .BE && (y == 2020 || y == 2025)
   | .christiHimmelfahrt, _, _ => true
+  | .pfingstsonntag, o, _ => o.land == .BB
   | .pfingstmontag, _, _ => true
   | .fronleichnam, o, _ =>
       [Bundesland.BW, .BY, .HE, .NW, .RP, .SL].contains o.land ||
         (o.fronleichnam && [Bundesland.SN, .TH].contains o.land)
+  | .jahrestag17Juni, o, y => o.land == .BE && y == 2028
   | .friedensfest, o, _ => o.land == .BY && o.friedensfest
   | .mariaeHimmelfahrt, o, _ => o.land == .SL || (o.land == .BY && o.mariaeHimmelfahrt)
   | .weltkindertag, o, y => o.land == .TH && 2019 ≤ y
@@ -239,11 +253,34 @@ theorem feiertage_2026_sachsen :
        (.ersterWeihnachtstag, ⟨2026, 12, 25⟩), (.zweiterWeihnachtstag, ⟨2026, 12, 26⟩)] := by
   decide
 
+/-- **Brandenburg (§ 2 FTG BB):** zwölf gesetzliche Feiertage 2026 einschließlich Ostersonntag und
+Pfingstsonntag. -/
+theorem feiertage_2026_brandenburg :
+    feiertageImJahr (.nurLand .BB) 2026 =
+      [(.neujahr, ⟨2026, 1, 1⟩), (.karfreitag, ⟨2026, 4, 3⟩), (.ostersonntag, ⟨2026, 4, 5⟩),
+       (.ostermontag, ⟨2026, 4, 6⟩), (.tagDerArbeit, ⟨2026, 5, 1⟩),
+       (.christiHimmelfahrt, ⟨2026, 5, 14⟩), (.pfingstsonntag, ⟨2026, 5, 24⟩),
+       (.pfingstmontag, ⟨2026, 5, 25⟩), (.tagDerDeutschenEinheit, ⟨2026, 10, 3⟩),
+       (.reformationstag, ⟨2026, 10, 31⟩), (.ersterWeihnachtstag, ⟨2026, 12, 25⟩),
+       (.zweiterWeihnachtstag, ⟨2026, 12, 26⟩)] ∧
+    (feiertageImJahr (.nurLand .BB) 2026).length = 12 := by decide
+
+/-- **Berlin, 17.06.2028:** einmaliger Feiertag zum 75. Jahrestag des Volksaufstands vom
+17. Juni 1953 (ein Sonnabend); nicht 2027, nicht in Brandenburg. -/
+theorem berlin_17_juni_2028 :
+    istFeiertag (.nurLand .BE) (zuTagen { jahr := 2028, monat := 6, tag := 17 }) = true ∧
+    feiertagAm (.nurLand .BE) (zuTagen ⟨2028, 6, 17⟩) = some .jahrestag17Juni ∧
+    wochentag (zuTagen ⟨2028, 6, 17⟩) = .sonnabend ∧
+    istFeiertag (.nurLand .BE) (zuTagen ⟨2027, 6, 17⟩) = false ∧
+    istFeiertag (.nurLand .BE) (zuTagen ⟨2029, 6, 17⟩) = false ∧
+    istFeiertag (.nurLand .BB) (zuTagen ⟨2028, 6, 17⟩) = false ∧
+    (feiertageImJahr (.nurLand .BE) 2028).length = 11 := by decide
+
 /-- Anzahl landesweiter Feiertage 2026 in BW, BY, BE, BB, HB, HH, HE, MV, NI, NW, RP, SL, SN,
 ST, SH, TH. -/
 theorem anzahl_feiertage_2026 :
     Bundesland.alle.map (fun bl => (feiertageImJahr (.nurLand bl) 2026).length) =
-      [12, 12, 10, 10, 10, 10, 10, 11, 10, 11, 11, 12, 11, 11, 10, 11] := by decide
+      [12, 12, 10, 12, 10, 10, 10, 11, 10, 11, 11, 12, 11, 11, 10, 11] := by decide
 
 /-- Kommunale Zusätze: katholische Gemeinde in Bayern 13, Stadt Augsburg 14 Feiertage. -/
 theorem kommunale_feiertage_2026 :
@@ -297,6 +334,17 @@ theorem bewegliche_feiertage_wochentage (y : Nat) :
   have e5 : wochentagNr (osterTage y + 60 - 0) = 3 := by simp only [wochentagNr]; omega
   simp only [Feiertag.tage, Feiertag.regel, Regel.tage, wochentag, e1, e2, e3, e4, e5,
     Wochentag.vonNr, and_self]
+
+/-- Ostersonntag und Pfingstsonntag fallen in jedem Jahr auf einen Sonntag. -/
+theorem sonntagsfeiertage_sind_sonntage (y : Nat) :
+    wochentag (Feiertag.ostersonntag.tage y) = .sonntag ∧
+    wochentag (Feiertag.pfingstsonntag.tage y) = .sonntag := by
+  have hw := osterTage_wochentagNr y
+  simp only [wochentagNr] at hw
+  have e1 : wochentagNr (osterTage y + 0 - 0) = 6 := by simp only [wochentagNr]; omega
+  have e2 : wochentagNr (osterTage y + 49 - 0) = 6 := by simp only [wochentagNr]; omega
+  simp only [Feiertag.tage, Feiertag.regel, Regel.tage, wochentag, e1, e2, Wochentag.vonNr,
+    and_self]
 
 theorem bussUndBettag_eigenschaften (y : Nat) :
     wochentagNr (bussUndBettagTage y) = 2 ∧

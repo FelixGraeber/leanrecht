@@ -21,8 +21,10 @@ Wortlaut geprüft gegen `data/gii/xml/{bgb,ao_1977,zpo,vwvfg}` (SHA-256 in
   - VwVfG § 31 Abs. 3 Satz 1, außer bei Mitteilung eines bestimmten Tages unter Hinweis auf
     die Vorschrift (Satz 2) und bei behördlichen Leistungszeiträumen (Abs. 4).
   § 108 Abs. 3 AO kennt keinen Satz 2; der Hinweis-Vorbehalt gilt nur im VwVfG.
-* § 122 Abs. 2 Nr. 1 AO: Bekanntgabe „am vierten Tage nach der Aufgabe zur Post“; nach
-  BFH, Urteil vom 14.10.2003 – IX R 68/98, verschiebt § 108 Abs. 3 AO auch diesen Tag.
+* § 122 Abs. 2 Nr. 1 AO: Bekanntgabe „am vierten Tage nach der Aufgabe zur Post“ (Fassung des
+  Postrechtsmodernisierungsgesetzes, anzuwenden bei Aufgabe zur Post ab dem 01.01.2025); bei
+  Aufgabe bis zum 31.12.2024 gilt die frühere Fiktion „am dritten Tage“. Nach BFH, Urteil vom
+  14.10.2003 – IX R 68/98, verschiebt § 108 Abs. 3 AO auch diesen Tag.
 -/
 
 namespace LeanRecht.Fristen
@@ -197,12 +199,18 @@ def fristende (a : Anfrage) : Nat :=
 
 def fristendeDatum (a : Anfrage) : Datum := vonTagen (fristende a)
 
-/-- § 122 Abs. 2 Nr. 1 AO: „am vierten Tage nach der Aufgabe zur Post“. -/
-def bekanntgabeTageAO : Nat := 4
+/-- Stichtag des Postrechtsmodernisierungsgesetzes für § 122 Abs. 2 Nr. 1 AO: Aufgabe zur Post
+ab dem 01.01.2025. -/
+def postModGStichtag : Datum := ⟨2025, 1, 1⟩
+
+/-- § 122 Abs. 2 Nr. 1 AO: „am vierten Tage nach der Aufgabe zur Post“ bei Aufgabe ab dem
+01.01.2025, „am dritten Tage“ bei Aufgabe bis zum 31.12.2024 (Fassung vor dem PostModG). -/
+def bekanntgabeTageAO (aufgabe : Datum) : Nat :=
+  if zuTagen aufgabe < zuTagen postModGStichtag then 3 else 4
 
 /-- Bekanntgabefiktion nach § 122 Abs. 2 Nr. 1 AO mit Verschiebung nach § 108 Abs. 3 AO. -/
 def bekanntgabeAO (o : Ort) (aufgabe : Datum) : Datum :=
-  vonTagen (naechsterWerktag o (zuTagen aufgabe + bekanntgabeTageAO))
+  vonTagen (naechsterWerktag o (zuTagen aufgabe + bekanntgabeTageAO aufgabe))
 
 /-! ## Allgemeine Sätze -/
 
@@ -301,6 +309,29 @@ theorem bekanntgabe_ist_werktag (o : Ort) (aufgabe : Datum) :
     istWerktag o (zuTagen (bekanntgabeAO o aufgabe)) = true := by
   simp only [bekanntgabeAO, zuTagen_vonTagen]
   exact naechsterWerktag_ist_werktag _ _
+
+/-- Die Fiktion zählt drei Tage bei Aufgabe vor dem 01.01.2025 und vier Tage ab dann – für jedes
+Datum. -/
+theorem bekanntgabe_tage_stichtag (aufgabe : Datum) :
+    (zuTagen aufgabe < zuTagen postModGStichtag → bekanntgabeTageAO aufgabe = 3) ∧
+    (zuTagen postModGStichtag ≤ zuTagen aufgabe → bekanntgabeTageAO aufgabe = 4) := by
+  unfold bekanntgabeTageAO
+  constructor
+  · intro h; simp [h]
+  · intro h; simp [Nat.not_lt.mpr h]
+
+/-- **PostModG-Stichtag (§ 122 Abs. 2 Nr. 1 AO), Berlin.** Aufgabe zur Post am Dienstag
+31.12.2024: Dreitagesfiktion ⇒ Bekanntgabe Freitag 03.01.2025 (die Viertagesfiktion ergäbe
+Sonnabend 04.01. ⇒ Montag 06.01.2025). Aufgabe am Donnerstag 02.01.2025: Viertagesfiktion ⇒
+Montag 06.01.2025; in Bayern ist das Heilige Drei Könige ⇒ Dienstag 07.01.2025. -/
+theorem bekanntgabe_postmodg_stichtag :
+    bekanntgabeTageAO ⟨2024, 12, 31⟩ = 3 ∧
+    bekanntgabeAO (.nurLand .BE) ⟨2024, 12, 31⟩ = ⟨2025, 1, 3⟩ ∧
+    wochentag (zuTagen ⟨2025, 1, 3⟩) = .freitag ∧
+    vonTagen (naechsterWerktag (.nurLand .BE) (zuTagen ⟨2024, 12, 31⟩ + 4)) = ⟨2025, 1, 6⟩ ∧
+    bekanntgabeTageAO ⟨2025, 1, 2⟩ = 4 ∧
+    bekanntgabeAO (.nurLand .BE) ⟨2025, 1, 2⟩ = ⟨2025, 1, 6⟩ ∧
+    bekanntgabeAO (.nurLand .BY) ⟨2025, 1, 2⟩ = ⟨2025, 1, 7⟩ := by decide +kernel
 
 /-! ## Monatsende, Schaltjahr, Feiertagsketten (Kernauswertung) -/
 

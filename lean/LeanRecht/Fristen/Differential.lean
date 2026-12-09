@@ -68,7 +68,7 @@ def fristPruefsumme : Nat :=
 
 #guard kalenderPruefsumme = 1239794341817740882
 #guard osterPruefsumme = 909008883490357668
-#guard feiertagPruefsumme = 1620035056691674125
+#guard feiertagPruefsumme = 503550786770642094
 #guard fristPruefsumme = 817052673061636583
 
 /-- Kernel-Beweis der Kalender-Prüfsumme 1990–2040 (derselbe Wert wie im Rust-Spiegel). -/

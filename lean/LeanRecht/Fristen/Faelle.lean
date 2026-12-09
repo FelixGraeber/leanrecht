@@ -6,7 +6,7 @@ import LeanRecht.Fristen.Bgb187
 Automatisch erzeugt aus `crates/leanrecht-fristen/src/faelle.rs`
 (`fristen-verify --emit-lean`). Nicht von Hand bearbeiten.
 
-92 Grenzfälle mit von Hand hergeleiteten Sollwerten. Jeder Satz wird vom Lean-Kern per
+95 Grenzfälle mit von Hand hergeleiteten Sollwerten. Jeder Satz wird vom Lean-Kern per
 `decide +kernel` bewiesen; der Rust-Spiegel prüft dieselben Sollwerte in
 `tests/differential.rs`. Damit stimmen Lean, Rust und Normanwendung fallweise überein.
 -/
@@ -739,6 +739,24 @@ theorem fall_F06 :
 theorem fall_F07 :
     bekanntgabeAO (.nurLand .BY) ⟨2027, 3, 3⟩ = ⟨2027, 3, 8⟩ ∧
       fristendeDatum (einspruchAO (.nurLand .BY) (bekanntgabeAO (.nurLand .BY) ⟨2027, 3, 3⟩)) = ⟨2027, 4, 8⟩ := by
+  decide +kernel
+
+/-- F08 · Bekanntgabefiktion: Aufgabe 31.12.2024 in Berlin: Dreitagesfiktion (vor PostModG) → Freitag 03.01.2025, Einspruchsende 03.02.2025 (§ 122 Abs. 2 Nr. 1 AO, § 108 Abs. 3 AO, § 355 Abs. 1 AO) -/
+theorem fall_F08 :
+    bekanntgabeAO (.nurLand .BE) ⟨2024, 12, 31⟩ = ⟨2025, 1, 3⟩ ∧
+      fristendeDatum (einspruchAO (.nurLand .BE) (bekanntgabeAO (.nurLand .BE) ⟨2024, 12, 31⟩)) = ⟨2025, 2, 3⟩ := by
+  decide +kernel
+
+/-- F09 · Bekanntgabefiktion: Aufgabe 02.01.2025 in Berlin: Viertagesfiktion (PostModG) → Montag 06.01., Einspruchsende 06.02.2025 (§ 122 Abs. 2 Nr. 1 AO, § 108 Abs. 3 AO, § 355 Abs. 1 AO) -/
+theorem fall_F09 :
+    bekanntgabeAO (.nurLand .BE) ⟨2025, 1, 2⟩ = ⟨2025, 1, 6⟩ ∧
+      fristendeDatum (einspruchAO (.nurLand .BE) (bekanntgabeAO (.nurLand .BE) ⟨2025, 1, 2⟩)) = ⟨2025, 2, 6⟩ := by
+  decide +kernel
+
+/-- F10 · Bekanntgabefiktion: Aufgabe 02.01.2025 in Bayern: vierter Tag Heilige Drei Könige → 07.01., Einspruchsende 07.02.2025 (§ 122 Abs. 2 Nr. 1 AO, § 108 Abs. 3 AO, § 355 Abs. 1 AO) -/
+theorem fall_F10 :
+    bekanntgabeAO (.nurLand .BY) ⟨2025, 1, 2⟩ = ⟨2025, 1, 7⟩ ∧
+      fristendeDatum (einspruchAO (.nurLand .BY) (bekanntgabeAO (.nurLand .BY) ⟨2025, 1, 2⟩)) = ⟨2025, 2, 7⟩ := by
   decide +kernel
 
 end LeanRecht.Fristen.Faelle

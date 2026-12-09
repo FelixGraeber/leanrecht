@@ -256,14 +256,25 @@ pub fn fristende_datum(a: &Anfrage) -> Datum {
     von_tagen(fristende(a))
 }
 
-/// Lean: `bekanntgabeTageAO` – § 122 Abs. 2 Nr. 1 AO „am vierten Tage nach der Aufgabe zur Post“.
-pub const BEKANNTGABE_TAGE_AO: u64 = 4;
+/// Lean: `postModGStichtag` – § 122 Abs. 2 Nr. 1 AO in der Fassung des
+/// Postrechtsmodernisierungsgesetzes gilt bei Aufgabe zur Post ab dem 01.01.2025.
+pub const POSTMODG_STICHTAG: Datum = Datum::new(2025, 1, 1);
+
+/// Lean: `bekanntgabeTageAO` – „am vierten Tage nach der Aufgabe zur Post“ ab dem 01.01.2025,
+/// „am dritten Tage“ bei Aufgabe bis zum 31.12.2024.
+pub fn bekanntgabe_tage_ao(aufgabe: Datum) -> u64 {
+    if zu_tagen(aufgabe) < zu_tagen(POSTMODG_STICHTAG) {
+        3
+    } else {
+        4
+    }
+}
 
 /// Lean: `bekanntgabeAO` – Bekanntgabefiktion mit Verschiebung nach § 108 Abs. 3 AO.
 pub fn bekanntgabe_ao(o: Ort, aufgabe: Datum) -> Datum {
     von_tagen(naechster_werktag(
         o,
-        zu_tagen(aufgabe) + BEKANNTGABE_TAGE_AO,
+        zu_tagen(aufgabe) + bekanntgabe_tage_ao(aufgabe),
     ))
 }
 

@@ -165,12 +165,15 @@ pub enum Feiertag {
     HeiligeDreiKoenige,
     Frauentag,
     Karfreitag,
+    Ostersonntag,
     Ostermontag,
     TagDerArbeit,
     TagDerBefreiung,
     ChristiHimmelfahrt,
+    Pfingstsonntag,
     Pfingstmontag,
     Fronleichnam,
+    Jahrestag17Juni,
     Friedensfest,
     MariaeHimmelfahrt,
     Weltkindertag,
@@ -184,17 +187,20 @@ pub enum Feiertag {
 
 impl Feiertag {
     /// Lean: `Feiertag.alle` (gleiche Reihenfolge).
-    pub const ALLE: [Feiertag; 19] = [
+    pub const ALLE: [Feiertag; 22] = [
         Feiertag::Neujahr,
         Feiertag::HeiligeDreiKoenige,
         Feiertag::Frauentag,
         Feiertag::Karfreitag,
+        Feiertag::Ostersonntag,
         Feiertag::Ostermontag,
         Feiertag::TagDerArbeit,
         Feiertag::TagDerBefreiung,
         Feiertag::ChristiHimmelfahrt,
+        Feiertag::Pfingstsonntag,
         Feiertag::Pfingstmontag,
         Feiertag::Fronleichnam,
+        Feiertag::Jahrestag17Juni,
         Feiertag::Friedensfest,
         Feiertag::MariaeHimmelfahrt,
         Feiertag::Weltkindertag,
@@ -213,12 +219,15 @@ impl Feiertag {
             Feiertag::HeiligeDreiKoenige => "Heilige Drei Könige",
             Feiertag::Frauentag => "Internationaler Frauentag",
             Feiertag::Karfreitag => "Karfreitag",
+            Feiertag::Ostersonntag => "Ostersonntag",
             Feiertag::Ostermontag => "Ostermontag",
             Feiertag::TagDerArbeit => "Tag der Arbeit",
             Feiertag::TagDerBefreiung => "Tag der Befreiung",
             Feiertag::ChristiHimmelfahrt => "Christi Himmelfahrt",
+            Feiertag::Pfingstsonntag => "Pfingstsonntag",
             Feiertag::Pfingstmontag => "Pfingstmontag",
             Feiertag::Fronleichnam => "Fronleichnam",
+            Feiertag::Jahrestag17Juni => "75. Jahrestag des Volksaufstands vom 17. Juni 1953",
             Feiertag::Friedensfest => "Augsburger Hohes Friedensfest",
             Feiertag::MariaeHimmelfahrt => "Mariä Himmelfahrt",
             Feiertag::Weltkindertag => "Weltkindertag",
@@ -239,12 +248,15 @@ impl Feiertag {
             Feiertag::HeiligeDreiKoenige => Fest { monat: 1, tag: 6 },
             Feiertag::Frauentag => Fest { monat: 3, tag: 8 },
             Feiertag::Karfreitag => Ostern { vor: 2, nach: 0 },
+            Feiertag::Ostersonntag => Ostern { vor: 0, nach: 0 },
             Feiertag::Ostermontag => Ostern { vor: 0, nach: 1 },
             Feiertag::TagDerArbeit => Fest { monat: 5, tag: 1 },
             Feiertag::TagDerBefreiung => Fest { monat: 5, tag: 8 },
             Feiertag::ChristiHimmelfahrt => Ostern { vor: 0, nach: 39 },
+            Feiertag::Pfingstsonntag => Ostern { vor: 0, nach: 49 },
             Feiertag::Pfingstmontag => Ostern { vor: 0, nach: 50 },
             Feiertag::Fronleichnam => Ostern { vor: 0, nach: 60 },
+            Feiertag::Jahrestag17Juni => Fest { monat: 6, tag: 17 },
             Feiertag::Friedensfest => Fest { monat: 8, tag: 8 },
             Feiertag::MariaeHimmelfahrt => Fest { monat: 8, tag: 15 },
             Feiertag::Weltkindertag => Fest { monat: 9, tag: 20 },
@@ -275,9 +287,12 @@ impl Feiertag {
             | Feiertag::Pfingstmontag
             | Feiertag::ErsterWeihnachtstag
             | Feiertag::ZweiterWeihnachtstag => true,
+            // § 2 FTG BB: Ostersonntag und Pfingstsonntag sind in Brandenburg gesetzliche Feiertage.
+            Feiertag::Ostersonntag | Feiertag::Pfingstsonntag => o.land == BB,
             Feiertag::HeiligeDreiKoenige => in_liste(&[BW, BY, ST]),
             Feiertag::Frauentag => (o.land == BE && 2019 <= y) || (o.land == MV && 2023 <= y),
             Feiertag::TagDerBefreiung => o.land == BE && (y == 2020 || y == 2025),
+            Feiertag::Jahrestag17Juni => o.land == BE && y == 2028,
             Feiertag::Fronleichnam => {
                 in_liste(&[BW, BY, HE, NW, RP, SL]) || (o.fronleichnam && in_liste(&[SN, TH]))
             }
@@ -356,9 +371,33 @@ mod tests {
         assert_eq!(
             n,
             [
-                12, 12, 10, 10, 10, 10, 10, 11, 10, 11, 11, 12, 11, 11, 10, 11
+                12, 12, 10, 12, 10, 10, 10, 11, 10, 11, 11, 12, 11, 11, 10, 11
             ]
         );
+    }
+
+    /// Lean: `feiertage_2026_brandenburg` (§ 2 FTG BB).
+    #[test]
+    fn brandenburg_2026_mit_sonntagsfeiertagen() {
+        let bb = feiertage_im_jahr(Ort::nur_land(Bundesland::BB), 2026);
+        assert_eq!(bb.len(), 12);
+        assert!(bb.contains(&(Feiertag::Ostersonntag, Datum::new(2026, 4, 5))));
+        assert!(bb.contains(&(Feiertag::Pfingstsonntag, Datum::new(2026, 5, 24))));
+        let be = feiertage_im_jahr(Ort::nur_land(Bundesland::BE), 2026);
+        assert!(!be.iter().any(|(f, _)| *f == Feiertag::Ostersonntag));
+    }
+
+    /// Lean: `berlin_17_juni_2028`.
+    #[test]
+    fn berlin_17_juni_2028_einmalig() {
+        let be = Ort::nur_land(Bundesland::BE);
+        let z = zu_tagen(Datum::new(2028, 6, 17));
+        assert_eq!(feiertag_am(be, z), Some(Feiertag::Jahrestag17Juni));
+        assert_eq!(crate::kalender::wochentag(z).name(), "Sonnabend");
+        assert!(!ist_feiertag(be, zu_tagen(Datum::new(2027, 6, 17))));
+        assert!(!ist_feiertag(be, zu_tagen(Datum::new(2029, 6, 17))));
+        assert!(!ist_feiertag(Ort::nur_land(Bundesland::BB), z));
+        assert_eq!(feiertage_im_jahr(be, 2028).len(), 11);
     }
 
     #[test]

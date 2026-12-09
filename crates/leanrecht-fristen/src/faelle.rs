@@ -1069,6 +1069,31 @@ pub const FAELLE: &[Fall] = &[
         d(2027, 3, 8),
         d(2027, 4, 8),
     ),
+    // PostModG: Aufgabe bis 31.12.2024 dritter Tag, ab 01.01.2025 vierter Tag.
+    bekanntgabe(
+        "F08",
+        "Aufgabe 31.12.2024 in Berlin: Dreitagesfiktion (vor PostModG) → Freitag 03.01.2025, Einspruchsende 03.02.2025",
+        BE,
+        d(2024, 12, 31),
+        d(2025, 1, 3),
+        d(2025, 2, 3),
+    ),
+    bekanntgabe(
+        "F09",
+        "Aufgabe 02.01.2025 in Berlin: Viertagesfiktion (PostModG) → Montag 06.01., Einspruchsende 06.02.2025",
+        BE,
+        d(2025, 1, 2),
+        d(2025, 1, 6),
+        d(2025, 2, 6),
+    ),
+    bekanntgabe(
+        "F10",
+        "Aufgabe 02.01.2025 in Bayern: vierter Tag Heilige Drei Könige → 07.01., Einspruchsende 07.02.2025",
+        BY,
+        d(2025, 1, 2),
+        d(2025, 1, 7),
+        d(2025, 2, 7),
+    ),
 ];
 
 /// Einspruchsfrist nach Bekanntgabe am Ort `ort` (§ 355 Abs. 1 AO).

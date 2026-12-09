@@ -80,6 +80,9 @@ open LeanRecht.Fristen
 #print axioms ereignis_vs_beginn_unterschied
 #print axioms monatsende_kappung_2026_und_2024
 #print axioms bundesland_divergenz_beweis
+#print axioms bekanntgabe_postmodg_stichtag
+#print axioms feiertage_2026_brandenburg
+#print axioms berlin_17_juni_2028
 #print axioms kommunale_divergenz_bayern
 #print axioms Faelle.fall_R04
 #print axioms Differential.kalenderPruefsumme_kernel
