@@ -26,7 +26,9 @@ fn prose_fixture_is_pinned() {
 #[test]
 fn br_drs_692_26_prose_compiles_to_fixture_patch_batch() {
     let Some(d) = data_dir() else { return };
-    let reg = korpus_aus_slugs(&d, &["ao_1977", "gwg_2017"]).unwrap().registry;
+    let reg = korpus_aus_slugs(&d, &["ao_1977", "gwg_2017"])
+        .unwrap()
+        .registry;
     let (e, sha) =
         hdr::kompiliere_datei(&wurzel().join("fixtures/br_drs_692_26_hdr.txt"), &reg).unwrap();
     assert_eq!(sha, PROSA_SHA256);
@@ -40,7 +42,10 @@ fn br_drs_692_26_prose_compiles_to_fixture_patch_batch() {
         kompiliert.unentscheidbar,
         vec!["Art. 13 Nr. 1 Buchst. b", "Art. 23 Abs. 9", "Art. 9"]
     );
-    assert_eq!(e.gesetz.inkrafttretensvorschrift, json.inkrafttretensvorschrift);
+    assert_eq!(
+        e.gesetz.inkrafttretensvorschrift,
+        json.inkrafttretensvorschrift
+    );
     assert_eq!(e.gesetz.drucksache, json.drucksache);
     assert_eq!(e.gesetz.titel, json.titel);
     assert_eq!(e.gesetz.quelle, json.quelle);
@@ -57,4 +62,36 @@ fn br_drs_692_26_prose_compiles_to_fixture_patch_batch() {
         .filter(|t| matches!(t.inkrafttreten, Inkrafttreten::Ereignisabhaengig(_)))
         .count();
     assert_eq!(ereignisse, 3);
+}
+
+#[test]
+fn hdr_bench_on_full_corpus() {
+    let Some(d) = data_dir() else { return };
+    let k = leanrecht_core::sanctions::Korpus::laden(&d).unwrap();
+    let b = leanrecht_core::hdr_bench::bench(
+        &k,
+        &wurzel().join("fixtures/br_drs_692_26_hdr.txt"),
+        &wurzel().join("fixtures/br_drs_692_26.json"),
+    )
+    .unwrap();
+    assert_eq!(b.goldlabels, 94);
+    let s = &b.strukturpruefung;
+    assert_eq!((s.positive, s.negative), (12, 28));
+    assert_eq!((s.tp, s.fn_, s.fp, s.tn), (9, 0, 1, 23));
+    assert_eq!(b.zeitlogik.geprueft, 46);
+    assert_eq!(b.zeitlogik.konsistent, 46);
+    assert_eq!(b.abdeckung.grund_gelesen, 92);
+    assert!(b.br_drs_692_26.patch_batch_identisch);
+    assert!(b.br_drs_692_26.inkrafttretensvorschrift_identisch);
+    // The SG § 29 note quotes its commands: compiled, none of them silently dropped.
+    let sg = b
+        .hinweis_befehle
+        .iter()
+        .find(|h| h.gii_slug == "sg")
+        .unwrap();
+    assert_eq!(
+        sg.befehle.len(),
+        sg.ausgefuehrt + sg.nicht_ausfuehrbar + sg.nicht_unterstuetzt
+    );
+    assert!(sg.nicht_ausfuehrbar > 0);
 }

@@ -5,6 +5,7 @@ pub mod citations;
 pub mod fetch;
 pub mod gii;
 pub mod hdr;
+pub mod hdr_bench;
 pub mod lean_gen;
 pub mod model;
 pub mod patch;

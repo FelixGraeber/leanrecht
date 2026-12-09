@@ -69,6 +69,17 @@ enum Cmd {
         #[arg(long, value_delimiter = ',')]
         only: Vec<String>,
     },
+    /// Phase 2: GII-Goldlabels „nicht ausführbar“ gegen den Live-Index; 692/26-Prosa durch hdr.rs.
+    HdrBench {
+        #[arg(long, default_value = "data/gii")]
+        data_dir: PathBuf,
+        #[arg(long, default_value = "fixtures/br_drs_692_26_hdr.txt")]
+        prosa: PathBuf,
+        #[arg(long, default_value = "fixtures/br_drs_692_26.json")]
+        fixture: PathBuf,
+        #[arg(long, default_value = "results/hdr_bench.json")]
+        out: PathBuf,
+    },
     /// Korpusstatistik und Parse-Zeiten.
     Stats {
         #[arg(long, default_value = "data/gii")]
@@ -311,6 +322,84 @@ fn main() -> Result<()> {
             );
             println!("Dauer: {:?}", bericht.dauer_ms);
             println!("Bericht: {}", out.display());
+        }
+        Cmd::HdrBench {
+            data_dir,
+            prosa,
+            fixture,
+            out,
+        } => {
+            let t0 = Instant::now();
+            let k = Korpus::laden(&data_dir)?;
+            let laden = t0.elapsed().as_millis();
+            let mut b = leanrecht_core::hdr_bench::bench(&k, &prosa, &fixture)?;
+            b.dauer_ms.insert("laden_parsen", laden);
+            b.dauer_ms.insert("gesamt", t0.elapsed().as_millis());
+            json_schreiben(&out, &b)?;
+            let s = &b.strukturpruefung;
+            println!(
+                "Goldlabels: {} | Kategorien {:?}",
+                b.goldlabels, b.kategorien
+            );
+            println!(
+                "Abdeckung: Grund gelesen {}/{} ({:.1} %), mit Ziel {}",
+                b.abdeckung.grund_gelesen,
+                b.goldlabels,
+                b.abdeckung.anteil * 100.0,
+                b.abdeckung.mit_ziel
+            );
+            println!(
+                "Strukturprüfung: positiv {} / negativ {} | TP {} FN {} FP {} TN {} | precision {:.4} recall {:.4} (über alle strukturellen {:.4}) | nicht prüfbar {:?}",
+                s.positive,
+                s.negative,
+                s.tp,
+                s.fn_,
+                s.fp,
+                s.tn,
+                s.precision,
+                s.recall,
+                s.recall_ueber_alle_strukturellen,
+                s.nicht_pruefbar_strukturell
+            );
+            for f in s.falsch_negativ.iter().chain(&s.falsch_positiv) {
+                println!("    {f}");
+            }
+            let z = &b.zeitlogik;
+            println!(
+                "Zeitlogik „bereits in Kraft“: {} geprüft, {} konsistent, {} widersprüchlich, {} nicht lesbar",
+                z.geprueft,
+                z.konsistent,
+                z.widerspruechlich.len(),
+                z.nicht_lesbar.len()
+            );
+            for h in &b.hinweis_befehle {
+                println!(
+                    "Hinweisbefehle #{} {} {}: {} Befehle, ausgeführt {}, nicht ausführbar {}, nicht unterstützt {}",
+                    h.nr,
+                    h.gii_slug,
+                    h.kontext,
+                    h.befehle.len(),
+                    h.ausgefuehrt,
+                    h.nicht_ausfuehrbar,
+                    h.nicht_unterstuetzt
+                );
+            }
+            let p = &b.br_drs_692_26;
+            println!(
+                "BR-Drs. 692/26 Prosa sha256={} | {} Befehle, {} nicht unterstützt, {} Auslassungen | PatchBatch „{}“ identisch: {} | Inkrafttretensvorschrift identisch: {} | unentscheidbar {:?}",
+                &p.prosa_sha256[..16],
+                p.befehle,
+                p.nicht_unterstuetzt,
+                p.auslassungen,
+                p.patch_batch.stichtag,
+                p.patch_batch_identisch,
+                p.inkrafttretensvorschrift_identisch,
+                p.patch_batch.unentscheidbar
+            );
+            println!("Dauer: {:?} | Bericht: {}", b.dauer_ms, out.display());
+            if !p.patch_batch_identisch || !p.inkrafttretensvorschrift_identisch {
+                std::process::exit(3);
+            }
         }
         Cmd::Stats { data_dir, out } => {
             let t = Instant::now();

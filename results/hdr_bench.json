@@ -1,0 +1,1920 @@
+{
+  "werkzeug": "leanrecht 0.1.0",
+  "definitionen": [
+    "Positiv: Notiz behauptet, das Ziel (Einheit/Absatz/Inhaltsübersicht) fehle oder sei aufgehoben (zielFehlt, absatzFehlt).",
+    "Negativ: Notiz nennt eine Stelle und führt das Scheitern auf den Wortlaut zurück (wortlautAbweichung); die Stelle besteht nach Angabe der Dokumentationsstelle.",
+    "Vorhersage „nicht ausführbar“: pruefe_pfad liefert ZielFehlt oder ZielAufgehoben im heutigen Live-Index.",
+    "precision = TP/(TP+FP), recall = TP/(TP+FN) über prüfbare Labels; recall_ueber_alle_strukturellen zählt Enthaltungen (Satzebene, kein Ziel) als verfehlt.",
+    "Sätze werden nie geprüft; unvollständige Dokumente sind Datenlage offen; beides wird nicht geraten.",
+    "Abdeckung = Notizen, deren Grund gelesen wurde (Unterkategorie ≠ unbekannt)."
+  ],
+  "korpus_dokumente": 6153,
+  "goldlabels": 94,
+  "kategorien": {
+    "absatzFehlt": 5,
+    "andere": 54,
+    "wortlautAbweichung": 28,
+    "zielFehlt": 7
+  },
+  "unterkategorien": {
+    "absatz_aufgehoben": 2,
+    "absatz_nicht_vorhanden": 1,
+    "bereits_in_kraft": 46,
+    "bereits_umgesetzt": 1,
+    "eingangsformel": 4,
+    "keine_inhaltsuebersicht": 5,
+    "satz_nicht_vorhanden": 2,
+    "sinngemaess_konsolidiert": 4,
+    "textliche_unstimmigkeit": 23,
+    "unbekannt": 2,
+    "unbestimmt": 2,
+    "ziel_aufgehoben": 1,
+    "ziel_nicht_vorhanden": 1
+  },
+  "abdeckung": {
+    "grund_gelesen": 92,
+    "anteil": 0.9787,
+    "mit_ziel": 41,
+    "unbekannt": [
+      "#18 d_nenschv: Änderung durch Art. 2 Nr. 2 Buchst. a bis c V v. 2.9.2019 VkBl. 628 ist in § 3 nicht ausführbar",
+      "#41 hkgaufhua_ndg: (+++ Änderungsanweisung zu Art. 2 Nr. 8 (betr. GewRSchÜblG 5) nicht ausführbar +++)"
+    ]
+  },
+  "strukturpruefung": {
+    "positive": 12,
+    "negative": 28,
+    "tp": 9,
+    "fn": 0,
+    "fp": 1,
+    "tn": 23,
+    "precision": 0.9,
+    "recall": 1.0,
+    "recall_ueber_alle_strukturellen": 0.75,
+    "nicht_pruefbar_strukturell": {
+      "Datenlage offen": 1,
+      "Satzebene": 2
+    },
+    "falsch_negativ": [],
+    "falsch_positiv": [
+      "#14 bsig_2025: § 2 Abs. 14 Satz 1 im Live-Index: fehlt"
+    ]
+  },
+  "zeitlogik": {
+    "hinweis": "Datumslogik aus dem Notiztext (nicht aus dem Index): Inkrafttreten des ändernden Gesetzes (mWv, sonst frühestens Ausfertigung) liegt nach dem Inkrafttreten der geänderten Vorschrift",
+    "geprueft": 46,
+    "konsistent": 46,
+    "widerspruechlich": [],
+    "nicht_lesbar": []
+  },
+  "hinweis_befehle": [
+    {
+      "nr": 57,
+      "gii_slug": "sg",
+      "kontext": "§ 29",
+      "befehle": [
+        {
+          "gliederung": "Satz 1",
+          "wortlaut": "Absatz 1 Satz 1 wird durch die folgenden Sätze ersetzt: „Über jeden Soldaten ist eine Personalakte zu führen. Sie ist vertraulich zu behandeln und durch technische und organisatorische Maßnahmen nach den Artikeln 24, 25 und 32 der Verordnung (EU) 2016/679 des Europäischen Parlaments und des Rates vom 27. April 2016 zum Schutz natürlicher Personen bei der Verarbeitung personenbezogener Daten, zum freien Datenverkehr und zur Aufhebung der Richtlinie 95/46/EG (Datenschutz-Grundverordnung) (ABl. L 119 vom 4.5.2016, S. 1;L 314 vom 22.11.2016, S. 72; L 127 vom 23.5.2018, S. 2) in der jeweils geltenden Fassung vor unbefugter Einsichtnahme zu schützen.“",
+          "op": {
+            "NichtUnterstuetzt": {
+              "raw_text": "Absatz 1 Satz 1 wird durch die folgenden Sätze ersetzt:",
+              "grund": "Satzebene wird nicht modelliert (Sätze werden nie geprüft)"
+            }
+          },
+          "ergebnis": "nicht_unterstuetzt: Satzebene wird nicht modelliert (Sätze werden nie geprüft)"
+        },
+        {
+          "gliederung": "Satz 2",
+          "wortlaut": "In Absatz 1 wird in dem neuen Satz 6 das Wort „verwendet“ durch das Wort „verarbeitet“ ersetzt.",
+          "op": {
+            "ReplaceWords": {
+              "enbez": "§ 29",
+              "absatz": "1",
+              "alt": "verwendet",
+              "neu": "verarbeitet"
+            }
+          },
+          "ergebnis": "nicht_ausfuehrbar: „verwendet“ kommt in § 29 Abs. 1 nicht vor: Änderungsbefehl nicht ausführbar"
+        },
+        {
+          "gliederung": "Satz 3",
+          "wortlaut": "In Absatz 1 wird der neue Satz 7 aufgehoben.",
+          "op": {
+            "NichtUnterstuetzt": {
+              "raw_text": "In Absatz 1 wird der neue Satz 7 aufgehoben.",
+              "grund": "Satzebene wird nicht modelliert (Sätze werden nie geprüft)"
+            }
+          },
+          "ergebnis": "nicht_unterstuetzt: Satzebene wird nicht modelliert (Sätze werden nie geprüft)"
+        },
+        {
+          "gliederung": "Satz 4",
+          "wortlaut": "In Absatz 2 werden die Wörter „erheben und verwenden“ durch das Wort „verarbeiten“ ersetzt.",
+          "op": {
+            "ReplaceWords": {
+              "enbez": "§ 29",
+              "absatz": "2",
+              "alt": "erheben und verwenden",
+              "neu": "verarbeiten"
+            }
+          },
+          "ergebnis": "nicht_ausfuehrbar: „erheben und verwenden“ kommt in § 29 Abs. 2 nicht vor: Änderungsbefehl nicht ausführbar"
+        },
+        {
+          "gliederung": "Satz 5",
+          "wortlaut": "In Absatz 3 werden die Sätze 3 bis 5 durch die folgenden Sätze ersetzt: „Den mit Angelegenheiten der Innenrevision beauftragten Beschäftigten ist Einsicht in die Personalakte zu gewähren, soweit sie die zur Erfüllung ihrer Aufgaben erforderlichen Erkenntnisse nicht durch eine in sonstiger Weise erteilte Auskunft aus der Personalakte gewinnen können. Jede Einsichtnahme nach Satz 3 ist zu dokumentieren.“",
+          "op": {
+            "NichtUnterstuetzt": {
+              "raw_text": "In Absatz 3 werden die Sätze 3 bis 5 durch die folgenden Sätze ersetzt:",
+              "grund": "Satzebene wird nicht modelliert (Sätze werden nie geprüft)"
+            }
+          },
+          "ergebnis": "nicht_unterstuetzt: Satzebene wird nicht modelliert (Sätze werden nie geprüft)"
+        },
+        {
+          "gliederung": "Satz 6",
+          "wortlaut": "In Absatz 3 Satz 10 wird das Wort „Betroffenen“ durch die Wörter „betroffenen Personen“ ersetzt.",
+          "op": {
+            "ReplaceWords": {
+              "enbez": "§ 29",
+              "absatz": "3",
+              "alt": "Betroffenen",
+              "neu": "betroffenen Personen"
+            }
+          },
+          "ergebnis": "nicht_ausfuehrbar: „Betroffenen“ kommt in § 29 Abs. 3 nicht vor: Änderungsbefehl nicht ausführbar"
+        },
+        {
+          "gliederung": "Satz 7",
+          "wortlaut": "In Absatz 4 wird Satz 4 wie folgt gefasst: „Die personenbezogenen Daten sind zu anonymisieren, sobald dies nach dem Forschungszweck möglich ist; § 27 Absatz 3 Satz 2 und 3 des Bundesdatenschutzgesetzes gilt entsprechend.“",
+          "op": {
+            "NichtUnterstuetzt": {
+              "raw_text": "In Absatz 4 wird Satz 4 wie folgt gefasst:",
+              "grund": "Satzebene wird nicht modelliert (Sätze werden nie geprüft)"
+            }
+          },
+          "ergebnis": "nicht_unterstuetzt: Satzebene wird nicht modelliert (Sätze werden nie geprüft)"
+        },
+        {
+          "gliederung": "Satz 8",
+          "wortlaut": "Die Absätze 7 und 8 werden durch folgenden Absatz 7 ersetzt: „(7) § 110 des Bundesbeamtengesetzes gilt entsprechend.“",
+          "op": {
+            "NichtUnterstuetzt": {
+              "raw_text": "Die Absätze 7 und 8 werden durch folgenden Absatz 7 ersetzt:",
+              "grund": "Absatzersetzung an mehreren Fundstellen (§ 29 Abs. 7, 8)"
+            }
+          },
+          "ergebnis": "nicht_unterstuetzt: Absatzersetzung an mehreren Fundstellen (§ 29 Abs. 7, 8)"
+        },
+        {
+          "gliederung": "Satz 9",
+          "wortlaut": "Absatz 9 wird Absatz 8.",
+          "op": {
+            "NichtUnterstuetzt": {
+              "raw_text": "Absatz 9 wird Absatz 8.",
+              "grund": "Umnummerierung wird nicht modelliert"
+            }
+          },
+          "ergebnis": "nicht_unterstuetzt: Umnummerierung wird nicht modelliert"
+        }
+      ],
+      "ausgefuehrt": 0,
+      "nicht_ausfuehrbar": 3,
+      "nicht_unterstuetzt": 6
+    }
+  ],
+  "br_drs_692_26": {
+    "prosa": "fixtures/br_drs_692_26_hdr.txt",
+    "prosa_sha256": "22b8618c911a8154f36b641966b22882094f9d14eda9967688b8eb53e1d84747",
+    "fixture": "fixtures/br_drs_692_26.json",
+    "fixture_sha256": "0cdcf93046c519edc7be74b9ae5fcd25edfdcd6e36e70820aaa541e03c26e4fe",
+    "artikel": [
+      {
+        "bezeichnung": "Art. 10",
+        "titel": "Änderung der Abgabenordnung",
+        "art": "Aenderung",
+        "ziel_name": "Abgabenordnung",
+        "ziel_slug": "ao_1977",
+        "fundstelle": "S. 68",
+        "befehle": 1,
+        "nicht_unterstuetzt": 0,
+        "auslassungen": 0
+      },
+      {
+        "bezeichnung": "Art. 19",
+        "titel": "Änderung des Geldwäschegesetzes",
+        "art": "Aenderung",
+        "ziel_name": "Geldwäschegesetzes",
+        "ziel_slug": "gwg_2017",
+        "fundstelle": "S. 92–104",
+        "befehle": 1,
+        "nicht_unterstuetzt": 0,
+        "auslassungen": 2
+      },
+      {
+        "bezeichnung": "Art. 26",
+        "titel": "Inkrafttreten",
+        "art": "Inkrafttreten",
+        "ziel_name": null,
+        "ziel_slug": null,
+        "fundstelle": "S. 206–207",
+        "befehle": 0,
+        "nicht_unterstuetzt": 0,
+        "auslassungen": 0
+      }
+    ],
+    "befehle": 2,
+    "nicht_unterstuetzt": 0,
+    "auslassungen": 3,
+    "termine": [
+      {
+        "absatz": "1",
+        "betrifft": [],
+        "art": "Fest",
+        "inkrafttreten": {
+          "Stichtag": "1. Januar 2027"
+        }
+      },
+      {
+        "absatz": "2",
+        "betrifft": [
+          "Art. 10",
+          "Art. 17",
+          "Art. 19",
+          "Art. 23 Abs. 10"
+        ],
+        "art": "Verkuendungsabhaengig",
+        "inkrafttreten": {
+          "Stichtag": "Tag nach der Verkündung"
+        }
+      },
+      {
+        "absatz": "3",
+        "betrifft": [
+          "Art. 13 Nr. 1 Buchst. b"
+        ],
+        "art": "Ereignisabhaengig",
+        "inkrafttreten": {
+          "Ereignisabhaengig": "Tag, an dem die Generalzolldirektion ihre innerorganisatorische Zielstruktur eingenommen hat; Bekanntgabe durch das Bundesministerium der Finanzen im Bundesanzeiger"
+        }
+      },
+      {
+        "absatz": "4",
+        "betrifft": [
+          "Art. 13 Nr. 2–4"
+        ],
+        "art": "Fest",
+        "inkrafttreten": {
+          "Stichtag": "1. Januar 2028"
+        }
+      },
+      {
+        "absatz": "5",
+        "betrifft": [
+          "Art. 23 Abs. 9"
+        ],
+        "art": "Ereignisabhaengig",
+        "inkrafttreten": {
+          "Ereignisabhaengig": "Tag, an dem die technischen Voraussetzungen zur Speicherung der Daten nach § 3 Absatz 1 Nummer 11 und § 29 Nummer 4 des AZR-Gesetzes im Ausländerzentralregister vorliegen; Bekanntgabe durch das Bundesministerium des Innern im Bundesgesetzblatt"
+        }
+      },
+      {
+        "absatz": "6",
+        "betrifft": [
+          "Art. 9"
+        ],
+        "art": "Ereignisabhaengig",
+        "inkrafttreten": {
+          "Ereignisabhaengig": "Tag der Inbetriebnahme des Europäischen Reiseinformations- und -genehmigungssystems (Beschluss der Kommission gemäß Artikel 88 Absatz 1 der Verordnung (EU) 2018/1240); Bekanntgabe durch das Bundesministerium des Innern im Bundesgesetzblatt"
+        }
+      }
+    ],
+    "stichtag": "Tag nach der Verkündung",
+    "patch_batch": {
+      "stichtag": "Tag nach der Verkündung",
+      "wirksam": [
+        {
+          "bezeichnung": "Art. 10",
+          "ziel_slug": "ao_1977",
+          "inkrafttreten": {
+            "Stichtag": "Tag nach der Verkündung"
+          },
+          "ops": [
+            {
+              "ReplaceAbsatz": {
+                "enbez": "§ 31b",
+                "absatz": "3a",
+                "text": "(3a) Die Finanzbehörden übermitteln einer Aufsichtsbehörde der Länder nach § 50 Nummer 9 des Geldwäschegesetzes oder einer Koordinierenden Stelle eines Landes nach § 50a des Geldwäschegesetzes auf Ersuchen Name und Anschrift der bei ihnen geführten Steuerpflichtigen im Sinne des § 2 Absatz 1 Nummer 13, 14 oder 16 des Geldwäschegesetzes nach Maßgabe des § 55 Absatz 3b des Geldwäschegesetzes, geordnet nach Wirtschaftszweigen und Betriebsgrößenklassen. Sammelersuchen sind zulässig. Die von den Finanzbehörden an die zuständigen Koordinierenden Stellen nach § 50a des Geldwäschegesetzes übermittelten Daten können von diesen an die zuständigen Aufsichtsbehörden nach § 50 Nummer 9 des Geldwäschegesetzes zur Erfüllung ihrer Aufgaben nach dem Geldwäschegesetz weitergegeben werden."
+              }
+            }
+          ]
+        },
+        {
+          "bezeichnung": "Art. 19",
+          "ziel_slug": "gwg_2017",
+          "inkrafttreten": {
+            "Stichtag": "Tag nach der Verkündung"
+          },
+          "ops": [
+            {
+              "InsertParagraf": {
+                "enbez": "§ 50a",
+                "titel": "Koordinierende Stellen von Bund und Ländern",
+                "text": "(1) Die Länder unterhalten eine zentrale Stelle zur Koordinierung der strategischen und risikobasierten Ausrichtung der Verhinderung und Bekämpfung von Geldwäsche und Terrorismusfinanzierung der zuständigen Stellen des jeweiligen Landes (Koordinierende Stelle). (2) Die Koordinierenden Stellen der Länder haben insbesondere folgende Aufgaben: 1. Sicherstellung eines laufenden Informationsaustauschs auf Landesebene zwischen den betroffenen Ressorts aus den Bereichen Strafverfolgung, Finanzverwaltung und Aufsicht zur Verhinderung und Bekämpfung von Geldwäsche und Terrorismusfinanzierung, 2. Zusammenarbeit mit den für die Verhinderung und Bekämpfung von Geldwäsche und Terrorismusfinanzierung zuständigen Behörden und Gremien, 3. Unterstützung der jeweils zuständigen Stellen nach § 50 Nummer 9 bei der Bestimmung der Verpflichteten nach § 2 Absatz 1 Nummer 13, 14 und 16 durch Datenabrufe nach § 55 Absatz 3b und Übermittlung dieser Daten zur Aufsichtswahrnehmung nach § 51. (3) Das Bundesministerium der Finanzen unterhält eine Koordinierende Stelle Bund, die die Koordinierenden Stellen der Länder bei der Aufgabenwahrnehmung nach den Absätzen 1 und 2 unterstützt."
+              }
+            }
+          ]
+        }
+      ],
+      "unentscheidbar": [
+        "Art. 13 Nr. 1 Buchst. b",
+        "Art. 23 Abs. 9",
+        "Art. 9"
+      ]
+    },
+    "patch_batch_identisch": true,
+    "inkrafttretensvorschrift_identisch": true
+  },
+  "eintraege": [
+    {
+      "nr": 1,
+      "gii_slug": "apog",
+      "ort": "Standkommentar",
+      "einheit": null,
+      "kategorie": "andere",
+      "unterkategorie": "unbestimmt",
+      "ziel": null,
+      "rolle": "Keine",
+      "status": null,
+      "urteil": "NichtPruefbar",
+      "begruendung": "unbestimmter Befehl: kein strukturelles Ziel",
+      "aenderungsbefehl": "Art. 3 Nr. 2 G v. 18.4.2016 I 886",
+      "zitat": "Art. 3 Nr. 2 G v. 18.4.2016 I 886 infolge unzureichender Bestimmtheit nicht ausführbar"
+    },
+    {
+      "nr": 2,
+      "gii_slug": "arbgg",
+      "ort": "Standkommentar",
+      "einheit": null,
+      "kategorie": "andere",
+      "unterkategorie": "bereits_in_kraft",
+      "ziel": null,
+      "rolle": "Keine",
+      "status": null,
+      "urteil": "NichtPruefbar",
+      "begruendung": "zeitlich: Ziel ist ein Artikel eines Änderungsgesetzes, nicht im Korpus",
+      "aenderungsbefehl": "Art. 154a Nr. 3 Buchst. a G v. 20.11.2019 I 1626",
+      "zitat": "Mittelbare Änderung durch Art. 154a Nr. 3 Buchst. a G v. 20.11.2019 I 1626 ist nicht ausführbar, da das geänderte G v. 21.6.2019 I 846 zum Zeitpunkt des Inkrafttretens des mittelbaren Änderungsgesetzes bereits zum 1.11.2019 in Kraft getreten war"
+    },
+    {
+      "nr": 3,
+      "gii_slug": "arbgg",
+      "ort": "Fussnote",
+      "einheit": "§ 46f",
+      "kategorie": "andere",
+      "unterkategorie": "bereits_in_kraft",
+      "ziel": null,
+      "rolle": "Keine",
+      "status": null,
+      "urteil": "NichtPruefbar",
+      "begruendung": "zeitlich: Ziel ist ein Artikel eines Änderungsgesetzes, nicht im Korpus",
+      "aenderungsbefehl": "Art. 6 Abs. 1 G v. 21.6.2019 I 846",
+      "zitat": "(+++ Hinweis: Die Änderung d. Art. 6 Abs. 1 G v. 21.6.2019 I 846 (Verschiebung d. Inkrafttretens zum 1.11.2020) durch Art. 154a Nr. 3 Buchst. a G v. 20.11.2019 I 1626 mWv 26.11.2019 ist nicht ausführbar, da Art. 5 d. G v. 21.6.2019 I 846 zum Zeitpunkt d. Inkrafttretens d. G v. 20.11.2019 I 1626 bereits mWv 1.11.2019 in Kraft getreten war +++)"
+    },
+    {
+      "nr": 4,
+      "gii_slug": "arbschg",
+      "ort": "Standkommentar",
+      "einheit": null,
+      "kategorie": "zielFehlt",
+      "unterkategorie": "keine_inhaltsuebersicht",
+      "ziel": {
+        "enbez": "Inhaltsübersicht",
+        "absatz": null,
+        "satz": null
+      },
+      "rolle": "Positiv",
+      "status": "ZielFehltInVollstaendigemDokument",
+      "urteil": "Tp",
+      "begruendung": "Inhaltsübersicht im Live-Index: fehlt",
+      "aenderungsbefehl": "Art. 1 Nr. 1 V v. 23.10.2013 I 3882",
+      "zitat": "Änderung der Inhaltsübersicht durch Art. 1 Nr. 1 V v. 23.10.2013 I 3882 ist nicht ausführbar, da dieses G keine amtliche Inhaltsübersicht hat"
+    },
+    {
+      "nr": 5,
+      "gii_slug": "azrg",
+      "ort": "Fussnote",
+      "einheit": "§ 6",
+      "kategorie": "wortlautAbweichung",
+      "unterkategorie": "textliche_unstimmigkeit",
+      "ziel": {
+        "enbez": "§ 6",
+        "absatz": null,
+        "satz": null
+      },
+      "rolle": "Negativ",
+      "status": "ZielVorhanden",
+      "urteil": "Tn",
+      "begruendung": "§ 6 vorhanden; Fehler liegt im Wortlaut",
+      "aenderungsbefehl": null,
+      "zitat": "2025 aufgrund textlicher Unstimmigkeiten nicht ausführbar"
+    },
+    {
+      "nr": 6,
+      "gii_slug": "azrg-dv",
+      "ort": "Fussnote",
+      "einheit": "Anlage",
+      "kategorie": "wortlautAbweichung",
+      "unterkategorie": "textliche_unstimmigkeit",
+      "ziel": {
+        "enbez": "Anlage",
+        "absatz": null,
+        "satz": null
+      },
+      "rolle": "Negativ",
+      "status": "ZielVorhanden",
+      "urteil": "Tn",
+      "begruendung": "Anlage vorhanden; Fehler liegt im Wortlaut",
+      "aenderungsbefehl": null,
+      "zitat": "Aufgrund textlicher Unstimmigkeit ist die Änderungsanweisung nicht ausführbar."
+    },
+    {
+      "nr": 7,
+      "gii_slug": "azrg-dv",
+      "ort": "Fussnote",
+      "einheit": "Anlage",
+      "kategorie": "wortlautAbweichung",
+      "unterkategorie": "textliche_unstimmigkeit",
+      "ziel": {
+        "enbez": "Anlage",
+        "absatz": null,
+        "satz": null
+      },
+      "rolle": "Negativ",
+      "status": "ZielVorhanden",
+      "urteil": "Tn",
+      "begruendung": "Anlage vorhanden; Fehler liegt im Wortlaut",
+      "aenderungsbefehl": null,
+      "zitat": "Aufgrund textlicher Unstimmigkeit ist die Änderungsanweisung nicht ausführbar."
+    },
+    {
+      "nr": 8,
+      "gii_slug": "bfdg",
+      "ort": "Standkommentar",
+      "einheit": null,
+      "kategorie": "zielFehlt",
+      "unterkategorie": "keine_inhaltsuebersicht",
+      "ziel": {
+        "enbez": "Inhaltsübersicht",
+        "absatz": null,
+        "satz": null
+      },
+      "rolle": "Positiv",
+      "status": "ZielFehltInVollstaendigemDokument",
+      "urteil": "Tp",
+      "begruendung": "Inhaltsübersicht im Live-Index: fehlt",
+      "aenderungsbefehl": "Art. 50 Nr. 1 G v. 12.12.2019 I 2652",
+      "zitat": "Änderung der Inhaltsübersicht durch Art. 50 Nr. 1 G v. 12.12.2019 I 2652 ist nicht ausführbar, da dieses G keine amtliche Inhaltsübersicht hat"
+    },
+    {
+      "nr": 9,
+      "gii_slug": "bkag_2018",
+      "ort": "Fussnote",
+      "einheit": "§ 33b",
+      "kategorie": "wortlautAbweichung",
+      "unterkategorie": "textliche_unstimmigkeit",
+      "ziel": {
+        "enbez": "§ 33b",
+        "absatz": "1",
+        "satz": "4"
+      },
+      "rolle": "Negativ",
+      "status": "ZielVorhanden",
+      "urteil": "Tn",
+      "begruendung": "§ 33b Abs. 1 Satz 4 vorhanden; Fehler liegt im Wortlaut",
+      "aenderungsbefehl": "Art. 11 Nr. 2 G v. 23.4.2026 I Nr. 111",
+      "zitat": "(+++ § 33b Abs. 1 Satz 4: Änderungsanweisung durch Art. 11 Nr. 2 G v. 23.4.2026 I Nr. 111 mWv 12.6.2026 wegen textlicher Unstimmigkeit nicht ausführbar +++)"
+    },
+    {
+      "nr": 10,
+      "gii_slug": "bkrfqg_2020",
+      "ort": "Standkommentar",
+      "einheit": null,
+      "kategorie": "andere",
+      "unterkategorie": "bereits_in_kraft",
+      "ziel": null,
+      "rolle": "Keine",
+      "status": null,
+      "urteil": "NichtPruefbar",
+      "begruendung": "zeitlich: Ziel ist ein Artikel eines Änderungsgesetzes, nicht im Korpus",
+      "aenderungsbefehl": "Art. 2 G v. 3.2.2026 I Nr. 30",
+      "zitat": "Mittelbare Änderung durch Art. 2 G v. 3.2.2026 I Nr. 30 ist nicht ausführbar, da der geänderte Art. 4 Abs. 3 G v. 26.11.2020 I 2575 zum Zeitpunkt des Inkrafttretens des mittelbaren Änderungsgesetzes bereits zum 1.1.2026 in Kraft getreten war"
+    },
+    {
+      "nr": 11,
+      "gii_slug": "bmg",
+      "ort": "Fussnote",
+      "einheit": "§ 10",
+      "kategorie": "andere",
+      "unterkategorie": "bereits_in_kraft",
+      "ziel": null,
+      "rolle": "Keine",
+      "status": null,
+      "urteil": "NichtPruefbar",
+      "begruendung": "zeitlich: Ziel ist ein Artikel eines Änderungsgesetzes, nicht im Korpus",
+      "aenderungsbefehl": "Art. 6 Abs. 1 G v. 21.6.2019 I 846",
+      "zitat": "(+++ Hinweis: Die Änderung d. Art. 6 Abs. 1 G v. 21.6.2019 I 846 durch Art. 154a Nr. 3 Buchst. a G v. 20.11.2019 I 1626 (Verschiebung d. Inkrafttretens zum 1.11.2020) ist nicht ausführbar, da Art. 5 d. G v. 21.6.2019 I 846 zum Zeitpunkt d. Inkrafttretens d. G v. 20.11.2019 I 1626 bereits mWv 1.11.2019 in Kraft getreten war +++)"
+    },
+    {
+      "nr": 12,
+      "gii_slug": "bndg",
+      "ort": "Fussnote",
+      "einheit": "§ 4",
+      "kategorie": "andere",
+      "unterkategorie": "unbestimmt",
+      "ziel": {
+        "enbez": "§ 4",
+        "absatz": null,
+        "satz": null
+      },
+      "rolle": "Keine",
+      "status": null,
+      "urteil": "NichtPruefbar",
+      "begruendung": "unbestimmter Befehl: kein strukturelles Ziel",
+      "aenderungsbefehl": "Art. 1 Nr. 4 G v. 19.4.2021 I 771",
+      "zitat": "(+++ Hinweis: Durch Art. 1 Nr. 4 G v. 19.4.2021 I 771 wird § 4 Satz 4 mWv 1.1.2022 aufgehoben; der Änderungsbefehl ist mangels hinreichender Bestimmtheit nicht ausführbar +++)"
+    },
+    {
+      "nr": 13,
+      "gii_slug": "bsi-itsikv",
+      "ort": "Fussnote",
+      "einheit": "Eingangsformel",
+      "kategorie": "andere",
+      "unterkategorie": "eingangsformel",
+      "ziel": null,
+      "rolle": "Keine",
+      "status": null,
+      "urteil": "NichtPruefbar",
+      "begruendung": "rechtsförmlich: Eingangsformel nicht änderbar",
+      "aenderungsbefehl": "Art. 9 Nr. 1 G v. 5.12.2025 I Nr. 301",
+      "zitat": "(+++ Änderung durch Art. 9 Nr. 1 G v. 5.12.2025 I Nr. 301 nicht ausführbar, da Eingangsformeln von Verordnungen nachträglich nicht geändert werden können (Handbuch der Rechtsförmlichkeit 4. Aufl. Rn. 634)+++)"
+    },
+    {
+      "nr": 14,
+      "gii_slug": "bsig_2025",
+      "ort": "Fussnote",
+      "einheit": "§ 2",
+      "kategorie": "wortlautAbweichung",
+      "unterkategorie": "textliche_unstimmigkeit",
+      "ziel": {
+        "enbez": "§ 2",
+        "absatz": "14",
+        "satz": "1"
+      },
+      "rolle": "Negativ",
+      "status": "ZielFehltInVollstaendigemDokument",
+      "urteil": "Fp",
+      "begruendung": "§ 2 Abs. 14 Satz 1 im Live-Index: fehlt",
+      "aenderungsbefehl": "Art. 8 G v. 22.10.2026 I Nr. 318",
+      "zitat": "(+++ § 2 Abs. 14 Satz 1 Nr. 1: Die Änderungsanweisung d. Art. 8 G v. 22.10.2026 I Nr. 318 mWv 28.10.2026 ist wegen textlicher Unstimmigkeit nicht ausführbar +++)"
+    },
+    {
+      "nr": 15,
+      "gii_slug": "bsizertv_2014",
+      "ort": "Fussnote",
+      "einheit": "Eingangsformel",
+      "kategorie": "andere",
+      "unterkategorie": "eingangsformel",
+      "ziel": null,
+      "rolle": "Keine",
+      "status": null,
+      "urteil": "NichtPruefbar",
+      "begruendung": "rechtsförmlich: Eingangsformel nicht änderbar",
+      "aenderungsbefehl": "Art. 7 Nr. 1 G v. 5.12.2025 I Nr. 301",
+      "zitat": "(+++ Änderung durch Art. 7 Nr. 1 G v. 5.12.2025 I Nr. 301 nicht ausführbar, da Eingangsformeln von Verordnungen nachträglich nicht geändert werden können (Handbuch der Rechtsförmlichkeit 4. Aufl. Rn. 634)+++)"
+    },
+    {
+      "nr": 16,
+      "gii_slug": "bzrg",
+      "ort": "Standkommentar",
+      "einheit": null,
+      "kategorie": "andere",
+      "unterkategorie": "bereits_in_kraft",
+      "ziel": null,
+      "rolle": "Keine",
+      "status": null,
+      "urteil": "NichtPruefbar",
+      "begruendung": "zeitlich: Ziel ist ein Artikel eines Änderungsgesetzes, nicht im Korpus",
+      "aenderungsbefehl": "Art. 154a Nr. 3 Buchst. a G v. 20.11.2019 I 1626",
+      "zitat": "Mittelbare Änderung durch Art. 154a Nr. 3 Buchst. a G v. 20.11.2019 I 1626 ist nicht ausführbar, da das geänderte G v. 21.6.2019 I 846 zum Zeitpunkt des Inkrafttretens des mittelbaren Änderungsgesetzes bereits zum 1.11.2019 in Kraft getreten war"
+    },
+    {
+      "nr": 17,
+      "gii_slug": "bzrg",
+      "ort": "Fussnote",
+      "einheit": "§ 30c",
+      "kategorie": "andere",
+      "unterkategorie": "bereits_in_kraft",
+      "ziel": null,
+      "rolle": "Keine",
+      "status": null,
+      "urteil": "NichtPruefbar",
+      "begruendung": "zeitlich: Ziel ist ein Artikel eines Änderungsgesetzes, nicht im Korpus",
+      "aenderungsbefehl": "Art. 6 Abs. 1 G v. 21.6.2019 I 846",
+      "zitat": "(+++ Hinweis: Die Änderung d. Art. 6 Abs. 1 G v. 21.6.2019 I 846 (Verschiebung d. Inkrafttretens zum 1.11.2020) durch Art. 154a Nr. 3 Buchst. a G v. 20.11.2019 I 1626 mWv 26.11.2019 ist nicht ausführbar, da Art. 5 d. G v. 21.6.2019 I 846 zum Zeitpunkt d. Inkrafttretens d. G v. 20.11.2019 I 1626 bereits mWv 1.11.2019 in Kraft getreten war +++)"
+    },
+    {
+      "nr": 18,
+      "gii_slug": "d_nenschv",
+      "ort": "Standkommentar",
+      "einheit": null,
+      "kategorie": "andere",
+      "unterkategorie": "unbekannt",
+      "ziel": null,
+      "rolle": "Keine",
+      "status": null,
+      "urteil": "NichtPruefbar",
+      "begruendung": "Grund nicht angegeben",
+      "aenderungsbefehl": null,
+      "zitat": "Änderung durch Art. 2 Nr. 2 Buchst. a bis c V v. 2.9.2019 VkBl. 628 ist in § 3 nicht ausführbar"
+    },
+    {
+      "nr": 19,
+      "gii_slug": "de-mail-g",
+      "ort": "Standkommentar",
+      "einheit": null,
+      "kategorie": "andere",
+      "unterkategorie": "bereits_in_kraft",
+      "ziel": null,
+      "rolle": "Keine",
+      "status": null,
+      "urteil": "NichtPruefbar",
+      "begruendung": "zeitlich: Ziel ist ein Artikel eines Änderungsgesetzes, nicht im Korpus",
+      "aenderungsbefehl": "Art. 154a Nr. 3 Buchst. a G v. 20.11.2019 I 1626",
+      "zitat": "Mittelbare Änderung durch Art. 154a Nr. 3 Buchst. a G v. 20.11.2019 I 1626 ist nicht ausführbar, da das geänderte G v. 21.6.2019 I 846 zum Zeitpunkt des Inkrafttretens des mittelbaren Änderungsgesetzes bereits zum 1.11.2019 in Kraft getreten war"
+    },
+    {
+      "nr": 20,
+      "gii_slug": "de-mail-g",
+      "ort": "Fussnote",
+      "einheit": "§ 3",
+      "kategorie": "andere",
+      "unterkategorie": "bereits_in_kraft",
+      "ziel": null,
+      "rolle": "Keine",
+      "status": null,
+      "urteil": "NichtPruefbar",
+      "begruendung": "zeitlich: Ziel ist ein Artikel eines Änderungsgesetzes, nicht im Korpus",
+      "aenderungsbefehl": "Art. 6 Abs. 1 G v. 21.6.2019 I 846",
+      "zitat": "(+++ Hinweis: Die Änderung d. Art. 6 Abs. 1 G v. 21.6.2019 I 846 durch Art. 154a Nr. 3 Buchst. a G v. 20.11.2019 I 1626 (Verschiebung d. Inkrafttretens zum 1.11.2020) ist nicht ausführbar, da Art. 5 d. G v. 21.6.2019 I 846 zum Zeitpunkt d. Inkrafttretens d. G v. 20.11.2019 I 1626 bereits mWv 1.11.2019 in Kraft getreten war +++)"
+    },
+    {
+      "nr": 21,
+      "gii_slug": "de-mail-g",
+      "ort": "Fussnote",
+      "einheit": "§ 4",
+      "kategorie": "andere",
+      "unterkategorie": "bereits_in_kraft",
+      "ziel": null,
+      "rolle": "Keine",
+      "status": null,
+      "urteil": "NichtPruefbar",
+      "begruendung": "zeitlich: Ziel ist ein Artikel eines Änderungsgesetzes, nicht im Korpus",
+      "aenderungsbefehl": "Art. 6 Abs. 1 G v. 21.6.2019 I 846",
+      "zitat": "(+++ Hinweis: Die Änderung d. Art. 6 Abs. 1 G v. 21.6.2019 I 846 durch Art. 154a Nr. 3 Buchst. a G v. 20.11.2019 I 1626 (Verschiebung d. Inkrafttretens zum 1.11.2020) ist nicht ausführbar, da Art. 5 d. G v. 21.6.2019 I 846 zum Zeitpunkt d. Inkrafttretens d. G v. 20.11.2019 I 1626 bereits mWv 1.11.2019 in Kraft getreten war +++)"
+    },
+    {
+      "nr": 22,
+      "gii_slug": "eemd-zv",
+      "ort": "Fussnote",
+      "einheit": "Eingangsformel",
+      "kategorie": "andere",
+      "unterkategorie": "eingangsformel",
+      "ziel": null,
+      "rolle": "Keine",
+      "status": null,
+      "urteil": "NichtPruefbar",
+      "begruendung": "rechtsförmlich: Eingangsformel nicht änderbar",
+      "aenderungsbefehl": "Art. 3 Nr. 1 V v. 27.11.2023 I Nr. 329",
+      "zitat": "(+++ Änderung durch Art. 3 Nr. 1 V v. 27.11.2023 I Nr. 329 nicht ausführbar, da Eingangsformeln von Verordnungen nachträglich nicht geändert werden können +++)"
+    },
+    {
+      "nr": 23,
+      "gii_slug": "egovg",
+      "ort": "Fussnote",
+      "einheit": "§ 2",
+      "kategorie": "andere",
+      "unterkategorie": "bereits_in_kraft",
+      "ziel": null,
+      "rolle": "Keine",
+      "status": null,
+      "urteil": "NichtPruefbar",
+      "begruendung": "zeitlich: Ziel ist ein Artikel eines Änderungsgesetzes, nicht im Korpus",
+      "aenderungsbefehl": "Art. 6 Abs. 1 G v. 21.6.2019 I 846",
+      "zitat": "(+++ Hinweis: Die Änderung d. Art. 6 Abs. 1 G v. 21.6.2019 I 846 durch Art. 154a Nr. 3 Buchst. a G v. 20.11.2019 I 1626 (Verschiebung d. Inkrafttretens zum 1.11.2020) ist nicht ausführbar, da Art. 5 d. G v. 21.6.2019 I 846 zum Zeitpunkt d. Inkrafttretens d. G v. 20.11.2019 I 1626 bereits mWv 1.11.2019 in Kraft getreten war +++)"
+    },
+    {
+      "nr": 24,
+      "gii_slug": "eidkg",
+      "ort": "Fussnote",
+      "einheit": "§ 9",
+      "kategorie": "andere",
+      "unterkategorie": "bereits_in_kraft",
+      "ziel": null,
+      "rolle": "Keine",
+      "status": null,
+      "urteil": "NichtPruefbar",
+      "begruendung": "zeitlich: Ziel ist ein Artikel eines Änderungsgesetzes, nicht im Korpus",
+      "aenderungsbefehl": "Art. 1 G v. 21.6.2019 I 846",
+      "zitat": "(+++ Hinweis: Die Änderung des Art. 1 G v. 21.6.2019 I 846 durch Art. 154a Nr. 1 G v. 20.11.2019 I 1626 (Neufassung d. § 9 Abs. 5 eIDKG) sowie die Änderung d. Art. 6 Abs. 1 G v. 21.6.2019 I 846 durch Art. 154a Nr. 3 Buchst. a G v. 20.11.2019 I 1626 (Verschiebung d. Inkrafttretens zum 1.11.2020) sind nicht ausführbar, da Art. 1 d. G v. 21.6.2019 I 846 zum Zeitpunkt d. Inkrafttretens d. G v. 20.11.2019 I 1626 bereits mWv 1.11.2019 in Kraft getreten war +++)"
+    },
+    {
+      "nr": 25,
+      "gii_slug": "enwg_2005",
+      "ort": "Fussnote",
+      "einheit": "§ 13",
+      "kategorie": "absatzFehlt",
+      "unterkategorie": "absatz_aufgehoben",
+      "ziel": {
+        "enbez": "§ 13",
+        "absatz": "1b",
+        "satz": null
+      },
+      "rolle": "Positiv",
+      "status": "DatenlageOffen",
+      "urteil": "NichtPruefbar",
+      "begruendung": "Datenlage offen",
+      "aenderungsbefehl": "Art. 1 Nr. 2 G v. 8.7.2022 I 1054",
+      "zitat": "(+++ § 13 Abs. 1b Nr. 1: Früherer Abs. 1b aufgeh. durch Art. 1 Nr. 2 G v. 8.7.2022 I 1054 mWv 12.7.2022, dadurch Änderungsanweisung des Art. 1 Nr. 9 Buchst. a G v. 19.7.2022 I 1214 mWv 29.7.2022 nicht ausführbar +++)"
+    },
+    {
+      "nr": 26,
+      "gii_slug": "enwg_2005",
+      "ort": "Fussnote",
+      "einheit": "§ 59",
+      "kategorie": "wortlautAbweichung",
+      "unterkategorie": "textliche_unstimmigkeit",
+      "ziel": {
+        "enbez": "§ 59",
+        "absatz": null,
+        "satz": null
+      },
+      "rolle": "Negativ",
+      "status": "ZielVorhanden",
+      "urteil": "Tn",
+      "begruendung": "§ 59 vorhanden; Fehler liegt im Wortlaut",
+      "aenderungsbefehl": "Art. 1 Nr. 53 Buchst. a G v. 16.7.2021 I 3026",
+      "zitat": "(+++ Änderungsanweisung gem. Art. 1 Nr. 53 Buchst. a G v. 16.7.2021 I 3026 ist aufgrund textlicher Unstimmigkeit nicht ausführbar +++)"
+    },
+    {
+      "nr": 27,
+      "gii_slug": "europolg",
+      "ort": "Standkommentar",
+      "einheit": null,
+      "kategorie": "zielFehlt",
+      "unterkategorie": "ziel_aufgehoben",
+      "ziel": {
+        "enbez": "§ 8",
+        "absatz": null,
+        "satz": null
+      },
+      "rolle": "Positiv",
+      "status": "ZielFehltInVollstaendigemDokument",
+      "urteil": "Tp",
+      "begruendung": "§ 8 im Live-Index: fehlt",
+      "aenderungsbefehl": "Art. 10 Abs. 1 G v. 30.10.2017 I 3618",
+      "zitat": "Änderung des § 8 (bezeichnet als Art. 2 § 8) durch Art. 10 Abs. 1 G v. 30.10.2017 I 3618 ist aufgrund bereits erfolgter Aufhebung der §§ 8 bis 10 durch Art. 1 Nr. 10 G v. 23.6.2017 I 1882 gegenstandslos und mithin nicht ausführbar."
+    },
+    {
+      "nr": 28,
+      "gii_slug": "famfg",
+      "ort": "Standkommentar",
+      "einheit": null,
+      "kategorie": "andere",
+      "unterkategorie": "bereits_in_kraft",
+      "ziel": null,
+      "rolle": "Keine",
+      "status": null,
+      "urteil": "NichtPruefbar",
+      "begruendung": "zeitlich: Ziel ist ein Artikel eines Änderungsgesetzes, nicht im Korpus",
+      "aenderungsbefehl": "Art. 154a Nr. 3 Buchst. a G v. 20.11.2019 I 1626",
+      "zitat": "Mittelbare Änderung durch Art. 154a Nr. 3 Buchst. a G v. 20.11.2019 I 1626 ist nicht ausführbar, da das geänderte G v. 21.6.2019 I 846 zum Zeitpunkt des Inkrafttretens des mittelbaren Änderungsgesetzes bereits zum 1.11.2019 in Kraft getreten war"
+    },
+    {
+      "nr": 29,
+      "gii_slug": "famfg",
+      "ort": "Fussnote",
+      "einheit": "§ 14a",
+      "kategorie": "andere",
+      "unterkategorie": "bereits_in_kraft",
+      "ziel": null,
+      "rolle": "Keine",
+      "status": null,
+      "urteil": "NichtPruefbar",
+      "begruendung": "zeitlich: Ziel ist ein Artikel eines Änderungsgesetzes, nicht im Korpus",
+      "aenderungsbefehl": "Art. 6 Abs. 1 G v. 21.6.2019 I 846",
+      "zitat": "(+++ Hinweis: Die Änderung d. Art. 6 Abs. 1 G v. 21.6.2019 I 846 (Verschiebung d. Inkrafttretens zum 1.11.2020) durch Art. 154a Nr. 3 Buchst. a G v. 20.11.2019 I 1626 mWv 26.11.2019 ist nicht ausführbar, da Art. 5 d. G v. 21.6.2019 I 846 zum Zeitpunkt d. Inkrafttretens d. G v. 20.11.2019 I 1626 bereits mWv 1.11.2019 in Kraft getreten war +++)"
+    },
+    {
+      "nr": 30,
+      "gii_slug": "fev_2010",
+      "ort": "Standkommentar",
+      "einheit": null,
+      "kategorie": "andere",
+      "unterkategorie": "bereits_in_kraft",
+      "ziel": null,
+      "rolle": "Keine",
+      "status": null,
+      "urteil": "NichtPruefbar",
+      "begruendung": "zeitlich: Ziel ist ein Artikel eines Änderungsgesetzes, nicht im Korpus",
+      "aenderungsbefehl": "Art. 154a Nr. 3 Buchst. a G v. 20.11.2019 I 1626",
+      "zitat": "Mittelbare Änderung durch Art. 154a Nr. 3 Buchst. a G v. 20.11.2019 I 1626 (Nr. 41) ist nicht ausführbar, da das geänderte G v. 21.6.2019 I 846 zum Zeitpunkt des Inkrafttretens des mittelbaren Änderungsgesetzes bereits zum 1.11.2019 in Kraft getreten war"
+    },
+    {
+      "nr": 31,
+      "gii_slug": "fev_2010",
+      "ort": "Fussnote",
+      "einheit": "§ 64",
+      "kategorie": "andere",
+      "unterkategorie": "bereits_in_kraft",
+      "ziel": null,
+      "rolle": "Keine",
+      "status": null,
+      "urteil": "NichtPruefbar",
+      "begruendung": "zeitlich: Ziel ist ein Artikel eines Änderungsgesetzes, nicht im Korpus",
+      "aenderungsbefehl": "Art. 6 Abs. 1 G v. 21.6.2019 I 846",
+      "zitat": "(+++ Hinweis: Die Änderung d. Art. 6 Abs. 1 G v. 21.6.2019 I 846 durch Art. 154a Nr. 3 Buchst. a G v. 20.11.2019 I 1626 (Verschiebung d. Inkrafttretens zum 1.11.2020) ist nicht ausführbar, da Art. 5 d. G v. 21.6.2019 I 846 zum Zeitpunkt d. Inkrafttretens d. G v. 20.11.2019 I 1626 bereits mWv 1.11.2019 in Kraft getreten war +++)"
+    },
+    {
+      "nr": 32,
+      "gii_slug": "fgo",
+      "ort": "Standkommentar",
+      "einheit": null,
+      "kategorie": "andere",
+      "unterkategorie": "bereits_in_kraft",
+      "ziel": null,
+      "rolle": "Keine",
+      "status": null,
+      "urteil": "NichtPruefbar",
+      "begruendung": "zeitlich: Ziel ist ein Artikel eines Änderungsgesetzes, nicht im Korpus",
+      "aenderungsbefehl": "Art. 154a Nr. 3 Buchst. a G v. 20.11.2019 I 1626",
+      "zitat": "Mittelbare Änderung durch Art. 154a Nr. 3 Buchst. a G v. 20.11.2019 I 1626 ist nicht ausführbar, da das geänderte G v. 21.6.2019 I 846 zum Zeitpunkt des Inkrafttretens des mittelbaren Änderungsgesetzes bereits zum 1.11.2019 in Kraft getreten war"
+    },
+    {
+      "nr": 33,
+      "gii_slug": "fgo",
+      "ort": "Fussnote",
+      "einheit": "§ 52c",
+      "kategorie": "andere",
+      "unterkategorie": "bereits_in_kraft",
+      "ziel": null,
+      "rolle": "Keine",
+      "status": null,
+      "urteil": "NichtPruefbar",
+      "begruendung": "zeitlich: Ziel ist ein Artikel eines Änderungsgesetzes, nicht im Korpus",
+      "aenderungsbefehl": "Art. 6 Abs. 1 G v. 21.6.2019 I 846",
+      "zitat": "(+++ Hinweis: Die Änderung d. Art. 6 Abs. 1 G v. 21.6.2019 I 846 (Verschiebung d. Inkrafttretens zum 1.11.2020) durch Art. 154a Nr. 3 Buchst. a G v. 20.11.2019 I 1626 mWv 26.11.2019 ist nicht ausführbar, da Art. 5 d. G v. 21.6.2019 I 846 zum Zeitpunkt d. Inkrafttretens d. G v. 20.11.2019 I 1626 bereits mWv 1.11.2019 in Kraft getreten war +++)"
+    },
+    {
+      "nr": 34,
+      "gii_slug": "gewanzv_2014",
+      "ort": "Standkommentar",
+      "einheit": null,
+      "kategorie": "andere",
+      "unterkategorie": "bereits_in_kraft",
+      "ziel": null,
+      "rolle": "Keine",
+      "status": null,
+      "urteil": "NichtPruefbar",
+      "begruendung": "zeitlich: Ziel ist ein Artikel eines Änderungsgesetzes, nicht im Korpus",
+      "aenderungsbefehl": "Art. 154a Nr. 3 Buchst. a G v. 20.11.2019 I 1626",
+      "zitat": "Mittelbare Änderung durch Art. 154a Nr. 3 Buchst. a G v. 20.11.2019 I 1626 ist nicht ausführbar, da das geänderte G v. 21.6.2019 I 846 zum Zeitpunkt des Inkrafttretens des mittelbaren Änderungsgesetzes bereits zum 1.11.2019 in Kraft getreten war"
+    },
+    {
+      "nr": 35,
+      "gii_slug": "gewanzv_2014",
+      "ort": "Fussnote",
+      "einheit": "§ 2",
+      "kategorie": "andere",
+      "unterkategorie": "bereits_in_kraft",
+      "ziel": null,
+      "rolle": "Keine",
+      "status": null,
+      "urteil": "NichtPruefbar",
+      "begruendung": "zeitlich: Ziel ist ein Artikel eines Änderungsgesetzes, nicht im Korpus",
+      "aenderungsbefehl": "Art. 6 Abs. 1 G v. 21.6.2019 I 846",
+      "zitat": "(+++ Hinweis: Die Änderung d. Art. 6 Abs. 1 G v. 21.6.2019 I 846 durch Art. 154a Nr. 3 Buchst. a G v. 20.11.2019 I 1626 (Verschiebung d. Inkrafttretens zum 1.11.2020) ist nicht ausführbar, da Art. 5 d. G v. 21.6.2019 I 846 zum Zeitpunkt d. Inkrafttretens d. G v. 20.11.2019 I 1626 bereits mWv 1.11.2019 in Kraft getreten war +++)"
+    },
+    {
+      "nr": 36,
+      "gii_slug": "gewo",
+      "ort": "Fussnote",
+      "einheit": "§ 150e",
+      "kategorie": "andere",
+      "unterkategorie": "bereits_in_kraft",
+      "ziel": null,
+      "rolle": "Keine",
+      "status": null,
+      "urteil": "NichtPruefbar",
+      "begruendung": "zeitlich: Ziel ist ein Artikel eines Änderungsgesetzes, nicht im Korpus",
+      "aenderungsbefehl": "Art. 6 Abs. 1 G v. 21.6.2019 I 846",
+      "zitat": "(+++ Hinweis: Die Änderung d. Art. 6 Abs. 1 G v. 21.6.2019 I 846 durch Art. 154a Nr. 3 Buchst. a G v. 20.11.2019 I 1626 (Verschiebung d. Inkrafttretens zum 1.11.2020) ist nicht ausführbar, da Art. 5 d. G v. 21.6.2019 I 846 zum Zeitpunkt d. Inkrafttretens d. G v. 20.11.2019 I 1626 bereits mWv 1.11.2019 in Kraft getreten war +++)"
+    },
+    {
+      "nr": 37,
+      "gii_slug": "gwg_2017",
+      "ort": "Standkommentar",
+      "einheit": null,
+      "kategorie": "zielFehlt",
+      "unterkategorie": "ziel_nicht_vorhanden",
+      "ziel": {
+        "enbez": "§ 50c",
+        "absatz": null,
+        "satz": null
+      },
+      "rolle": "Positiv",
+      "status": "ZielFehltInVollstaendigemDokument",
+      "urteil": "Tp",
+      "begruendung": "§ 50c im Live-Index: fehlt",
+      "aenderungsbefehl": "Art. 41 Nr. 1 G v. 2.12.2024 I Nr. 387",
+      "zitat": "Änderung durch Art. 41 Nr. 1 G v. 2.12.2024 I Nr. 387 mWv 6.12.2024 ist nicht ausführbar, da § 50c nicht vorhanden ist"
+    },
+    {
+      "nr": 38,
+      "gii_slug": "gwg_2017",
+      "ort": "Standkommentar",
+      "einheit": null,
+      "kategorie": "andere",
+      "unterkategorie": "bereits_in_kraft",
+      "ziel": null,
+      "rolle": "Keine",
+      "status": null,
+      "urteil": "NichtPruefbar",
+      "begruendung": "zeitlich: Ziel ist ein Artikel eines Änderungsgesetzes, nicht im Korpus",
+      "aenderungsbefehl": "Art. 154a Nr. 3 Buchst. a G v. 20.11.2019 I 1626",
+      "zitat": "Mittelbare Änderung durch Art. 154a Nr. 3 Buchst. a G v. 20.11.2019 I 1626 ist nicht ausführbar, da das geänderte G v. 21.6.2019 I 846 zum Zeitpunkt des Inkrafttretens des mittelbaren Änderungsgesetzes bereits zum 1.11.2019 in Kraft getreten ist"
+    },
+    {
+      "nr": 39,
+      "gii_slug": "gwg_2017",
+      "ort": "Fussnote",
+      "einheit": "§ 12",
+      "kategorie": "andere",
+      "unterkategorie": "bereits_in_kraft",
+      "ziel": null,
+      "rolle": "Keine",
+      "status": null,
+      "urteil": "NichtPruefbar",
+      "begruendung": "zeitlich: Ziel ist ein Artikel eines Änderungsgesetzes, nicht im Korpus",
+      "aenderungsbefehl": "Art. 6 Abs. 1 G v. 21.6.2019 I 846",
+      "zitat": "(+++ Hinweis: Die Änderung d. Art. 6 Abs. 1 G v. 21.6.2019 I 846 durch Art. 154a Nr. 3 Buchst. a G v. 20.11.2019 I 1626 (Verschiebung d. Inkrafttretens zum 1.11.2020) ist nicht ausführbar, da Art. 5 d. G v. 21.6.2019 I 846 zum Zeitpunkt d. Inkrafttretens d. G v. 20.11.2019 I 1626 bereits mWv 1.11.2019 in Kraft getreten war +++)"
+    },
+    {
+      "nr": 40,
+      "gii_slug": "hgb",
+      "ort": "Fussnote",
+      "einheit": "§ 335",
+      "kategorie": "andere",
+      "unterkategorie": "bereits_in_kraft",
+      "ziel": null,
+      "rolle": "Keine",
+      "status": null,
+      "urteil": "NichtPruefbar",
+      "begruendung": "zeitlich: Ziel ist ein Artikel eines Änderungsgesetzes, nicht im Korpus",
+      "aenderungsbefehl": "Art. 6 Abs. 1 G v. 21.6.2019 I 846",
+      "zitat": "(+++ Hinweis: Die Änderung d. Art. 6 Abs. 1 G v. 21.6.2019 I 846 durch Art. 154a Nr. 3 Buchst. a G v. 20.11.2019 I 1626 (Verschiebung d. Inkrafttretens zum 1.11.2020) ist nicht ausführbar, da Art. 5 d. G v. 21.6.2019 I 846 zum Zeitpunkt d. Inkrafttretens d. G v. 20.11.2019 I 1626 bereits mWv 1.11.2019 in Kraft getreten war +++)"
+    },
+    {
+      "nr": 41,
+      "gii_slug": "hkgaufhua_ndg",
+      "ort": "Fussnote",
+      "einheit": null,
+      "kategorie": "andere",
+      "unterkategorie": "unbekannt",
+      "ziel": null,
+      "rolle": "Keine",
+      "status": null,
+      "urteil": "NichtPruefbar",
+      "begruendung": "Grund nicht angegeben",
+      "aenderungsbefehl": null,
+      "zitat": "(+++ Änderungsanweisung zu Art. 2 Nr. 8 (betr. GewRSchÜblG 5) nicht ausführbar +++)"
+    },
+    {
+      "nr": 42,
+      "gii_slug": "khentgg",
+      "ort": "Fussnote",
+      "einheit": "§ 9",
+      "kategorie": "wortlautAbweichung",
+      "unterkategorie": "textliche_unstimmigkeit",
+      "ziel": {
+        "enbez": "§ 9",
+        "absatz": "1",
+        "satz": null
+      },
+      "rolle": "Negativ",
+      "status": "ZielVorhanden",
+      "urteil": "Tn",
+      "begruendung": "§ 9 Abs. 1 vorhanden; Fehler liegt im Wortlaut",
+      "aenderungsbefehl": "Art. 3 Nr. 6 Buchst. a DBuchst. cc G v. 24.7.2026 I Nr. 228",
+      "zitat": "(+++ § 9 Abs. 1 Nr. 10 Buchst. i: Änderungsanweisung gem. Art. 3 Nr. 6 Buchst. a DBuchst. cc G v. 24.7.2026 I Nr. 228 mWv 30.7.2026 wegen textlicher Unstimmigkeit nicht ausführbar +++)"
+    },
+    {
+      "nr": 43,
+      "gii_slug": "kvlg_1989",
+      "ort": "Standkommentar",
+      "einheit": null,
+      "kategorie": "zielFehlt",
+      "unterkategorie": "keine_inhaltsuebersicht",
+      "ziel": {
+        "enbez": "Inhaltsübersicht",
+        "absatz": null,
+        "satz": null
+      },
+      "rolle": "Positiv",
+      "status": "ZielFehltInVollstaendigemDokument",
+      "urteil": "Tp",
+      "begruendung": "Inhaltsübersicht im Live-Index: fehlt",
+      "aenderungsbefehl": "Art. 23 Nr. 1 G v. 12.12.2019 I 2652",
+      "zitat": "Änderung der Inhaltsübersicht durch Art. 23 Nr. 1 G v. 12.12.2019 I 2652 ist nicht ausführbar, da dieses G keine amtliche Inhaltsübersicht hat"
+    },
+    {
+      "nr": 44,
+      "gii_slug": "luftvstdv",
+      "ort": "Standkommentar",
+      "einheit": null,
+      "kategorie": "andere",
+      "unterkategorie": "bereits_in_kraft",
+      "ziel": null,
+      "rolle": "Keine",
+      "status": null,
+      "urteil": "NichtPruefbar",
+      "begruendung": "zeitlich: Ziel ist ein Artikel eines Änderungsgesetzes, nicht im Korpus",
+      "aenderungsbefehl": null,
+      "zitat": "Mittelbare Änderung durch Art. 154a Nr. 2 u. 3 Buchst. a G v. 20.11.2019 I 1626 ist nicht ausführbar, da das geänderte G v. 21.6.2019 I 846 zum Zeitpunkt des Inkrafttretens des mittelbaren Änderungsgesetzes bereits zum 1.11.2019 in Kraft getreten war"
+    },
+    {
+      "nr": 45,
+      "gii_slug": "membv",
+      "ort": "Fussnote",
+      "einheit": "Eingangsformel",
+      "kategorie": "andere",
+      "unterkategorie": "eingangsformel",
+      "ziel": null,
+      "rolle": "Keine",
+      "status": null,
+      "urteil": "NichtPruefbar",
+      "begruendung": "rechtsförmlich: Eingangsformel nicht änderbar",
+      "aenderungsbefehl": "Art. 6a Nr. 2 G v. 24.7.2026 I Nr. 228",
+      "zitat": "(+++ Änderung durch Art. 6a Nr. 2 G v. 24.7.2026 I Nr. 228 nicht ausführbar, da Eingangsformeln von Verordnungen nachträglich nicht geändert werden können (Handbuch der Rechtsförmlichkeit 4. Aufl. Rn. 634) +++)"
+    },
+    {
+      "nr": 46,
+      "gii_slug": "milomeldv",
+      "ort": "Fussnote",
+      "einheit": "§ 2",
+      "kategorie": "wortlautAbweichung",
+      "unterkategorie": "textliche_unstimmigkeit",
+      "ziel": {
+        "enbez": "§ 2",
+        "absatz": null,
+        "satz": null
+      },
+      "rolle": "Negativ",
+      "status": "ZielVorhanden",
+      "urteil": "Tn",
+      "begruendung": "§ 2 vorhanden; Fehler liegt im Wortlaut",
+      "aenderungsbefehl": "Art. 23 Abs. 3 G v. 22.12.2025 I Nr. 369",
+      "zitat": "(+++ Die Regelung zum gespaltenen Inkrafttreten der Änderungsanweisung aus Art. 19 Abs. 6 in Art. 23 Abs. 3 G v. 22.12.2025 I Nr. 369 ist wegen textlicher Unstimmigkeit nicht ausführbar +++)"
+    },
+    {
+      "nr": 47,
+      "gii_slug": "nwrg-dv",
+      "ort": "Standkommentar",
+      "einheit": null,
+      "kategorie": "zielFehlt",
+      "unterkategorie": "keine_inhaltsuebersicht",
+      "ziel": {
+        "enbez": "Inhaltsübersicht",
+        "absatz": null,
+        "satz": null
+      },
+      "rolle": "Positiv",
+      "status": "ZielFehltInVollstaendigemDokument",
+      "urteil": "Tp",
+      "begruendung": "Inhaltsübersicht im Live-Index: fehlt",
+      "aenderungsbefehl": "Art. 3 Nr. 2 V v. 1.9.2020 I 1977",
+      "zitat": "Änderung der Inhaltsübersicht durch Art. 3 Nr. 2 V v. 1.9.2020 I 1977 ist nicht ausführbar, da diese V keine amtliche Inhaltsübersicht hat"
+    },
+    {
+      "nr": 48,
+      "gii_slug": "owig_1968",
+      "ort": "Fussnote",
+      "einheit": "§ 110b",
+      "kategorie": "andere",
+      "unterkategorie": "bereits_in_kraft",
+      "ziel": null,
+      "rolle": "Keine",
+      "status": null,
+      "urteil": "NichtPruefbar",
+      "begruendung": "zeitlich: Ziel ist ein Artikel eines Änderungsgesetzes, nicht im Korpus",
+      "aenderungsbefehl": "Art. 6 Abs. 1 G v. 21.6.2019 I 846",
+      "zitat": "(+++ Hinweis: Die Änderung d. Art. 6 Abs. 1 G v. 21.6.2019 I 846 durch Art. 154a Nr. 3 Buchst. a G v. 20.11.2019 I 1626 (Verschiebung d. Inkrafttretens zum 1.11.2020) ist nicht ausführbar, da Art. 5 d. G v. 21.6.2019 I 846 zum Zeitpunkt d. Inkrafttretens d. G v. 20.11.2019 I 1626 bereits mWv 1.11.2019 in Kraft getreten war +++)"
+    },
+    {
+      "nr": 49,
+      "gii_slug": "pauswg",
+      "ort": "Fussnote",
+      "einheit": "§ 5",
+      "kategorie": "andere",
+      "unterkategorie": "bereits_in_kraft",
+      "ziel": null,
+      "rolle": "Keine",
+      "status": null,
+      "urteil": "NichtPruefbar",
+      "begruendung": "zeitlich: Ziel ist ein Artikel eines Änderungsgesetzes, nicht im Korpus",
+      "aenderungsbefehl": "Art. 6 Abs. 3 Nr. 2 G v. 21.6.2019 I 846",
+      "zitat": "(+++ Hinweis: Die Einfügung des Art. 6 Abs. 3 Nr. 2 G v. 21.6.2019 I 846 durch Art. 154a Nr. 3 Buchst. b G v. 20.11.2019 I 1626 (Neuregelung des Inkrafttretens d. Art. 3 G v. 21.6.2019 I 846 zum 1.11.2019) ist nicht ausführbar, da Art. 3 d. G v. 21.6.2019 I 846 zum Zeitpunkt d. Inkrafttretens d. G v. 20.11.2019 I 1626 bereits mWv 1.11.2019 in Kraft getreten war +++)"
+    },
+    {
+      "nr": 50,
+      "gii_slug": "pflaprv",
+      "ort": "Fussnote",
+      "einheit": "§ 45",
+      "kategorie": "absatzFehlt",
+      "unterkategorie": "satz_nicht_vorhanden",
+      "ziel": {
+        "enbez": "§ 45",
+        "absatz": "5",
+        "satz": "3 bis 5"
+      },
+      "rolle": "Positiv",
+      "status": "ZielVorhanden",
+      "urteil": "NichtPruefbar",
+      "begruendung": "Satzebene: Sätze werden nie geprüft (Absatzebene: vorhanden)",
+      "aenderungsbefehl": "Art. 4 Nr. 22 Buchst. c DBuchst. cc G v. 12.12.2023 I Nr. 359",
+      "zitat": "(+++ § 45 Abs. 5: Änderungsanweisung zu § 45 Abs. 5 Satz 3 bis 5 durch Art. 4 Nr. 22 Buchst. c DBuchst. cc G v. 12.12.2023 I Nr. 359 mWv 16.12.2023 nicht ausführbar, da Abs. 5 keine Sätze 3 bis 5 hat +++)"
+    },
+    {
+      "nr": 51,
+      "gii_slug": "pflaprv",
+      "ort": "Fussnote",
+      "einheit": "§ 45",
+      "kategorie": "wortlautAbweichung",
+      "unterkategorie": "bereits_umgesetzt",
+      "ziel": {
+        "enbez": "§ 45",
+        "absatz": "5",
+        "satz": "2"
+      },
+      "rolle": "Negativ",
+      "status": "ZielVorhanden",
+      "urteil": "Tn",
+      "begruendung": "§ 45 Abs. 5 Satz 2 vorhanden; Fehler liegt im Wortlaut",
+      "aenderungsbefehl": "Art. 4 Nr. 22 Buchst. c DBuchst. bb G v. 12.12.2023 I Nr. 359",
+      "zitat": "(+++ § 45 Abs. 5 Satz 2: IdF d. Art. 4 Nr. 22 Buchst. c DBuchst. bb G v. 12.12.2023 I Nr. 359 mWv 16.12.2023; Änderung durch Art. 4 Nr. 22 Buchst. d G v. 12.12.2023 I Nr. 359 mWv 16.12.2023 nicht ausführbar, da diese bereits mit Art. 4 Nr. 22 Buchst. c DBuchst. bb G v. 12.12.2023 I Nr. 359 mWv 16.12.2023 umgesetzt wurde +++)"
+    },
+    {
+      "nr": 52,
+      "gii_slug": "prodsg2011v_1",
+      "ort": "Fussnote",
+      "einheit": "§ 7",
+      "kategorie": "wortlautAbweichung",
+      "unterkategorie": "textliche_unstimmigkeit",
+      "ziel": {
+        "enbez": "§ 7",
+        "absatz": "2",
+        "satz": "2"
+      },
+      "rolle": "Negativ",
+      "status": "ZielVorhanden",
+      "urteil": "Tn",
+      "begruendung": "§ 7 Abs. 2 Satz 2 vorhanden; Fehler liegt im Wortlaut",
+      "aenderungsbefehl": "Art. 1 Nr. 3 V v. 2.3.2026 I Nr. 54",
+      "zitat": "(+++ § 7 Abs. 2 Satz 2: Änderungsanweisung d. Art. 1 Nr. 3 V v. 2.3.2026 I Nr. 54 mWv 30.5.2026 aufgrund textlicher Unstimmigkeit nicht ausführbar +++)"
+    },
+    {
+      "nr": 53,
+      "gii_slug": "resg",
+      "ort": "Standkommentar",
+      "einheit": null,
+      "kategorie": "zielFehlt",
+      "unterkategorie": "keine_inhaltsuebersicht",
+      "ziel": {
+        "enbez": "Inhaltsübersicht",
+        "absatz": null,
+        "satz": null
+      },
+      "rolle": "Positiv",
+      "status": "ZielFehltInVollstaendigemDokument",
+      "urteil": "Tp",
+      "begruendung": "Inhaltsübersicht im Live-Index: fehlt",
+      "aenderungsbefehl": "Art. 2 Nr. 1 G v. 20.8.2021 I 3930",
+      "zitat": "Änderung der Inhaltsübersicht durch Art. 2 Nr. 1 G v. 20.8.2021 I 3930 ist nicht ausführbar, da dieses G keine amtliche Inhaltsübersicht hat"
+    },
+    {
+      "nr": 54,
+      "gii_slug": "schufv",
+      "ort": "Standkommentar",
+      "einheit": null,
+      "kategorie": "andere",
+      "unterkategorie": "bereits_in_kraft",
+      "ziel": null,
+      "rolle": "Keine",
+      "status": null,
+      "urteil": "NichtPruefbar",
+      "begruendung": "zeitlich: Ziel ist ein Artikel eines Änderungsgesetzes, nicht im Korpus",
+      "aenderungsbefehl": "Art. 154a Nr. 3 Buchst. a G v. 20.11.2019 I 1626",
+      "zitat": "Mittelbare Änderung durch Art. 154a Nr. 3 Buchst. a G v. 20.11.2019 I 1626 ist nicht ausführbar, da das geänderte G v. 21.6.2019 I 846 zum Zeitpunkt des Inkrafttretens des mittelbaren Änderungsgesetzes bereits zum 1.11.2019 in Kraft getreten war"
+    },
+    {
+      "nr": 55,
+      "gii_slug": "schufv",
+      "ort": "Fussnote",
+      "einheit": "§ 7",
+      "kategorie": "andere",
+      "unterkategorie": "bereits_in_kraft",
+      "ziel": null,
+      "rolle": "Keine",
+      "status": null,
+      "urteil": "NichtPruefbar",
+      "begruendung": "zeitlich: Ziel ist ein Artikel eines Änderungsgesetzes, nicht im Korpus",
+      "aenderungsbefehl": "Art. 6 Abs. 1 G v. 21.6.2019 I 846",
+      "zitat": "(+++ Hinweis: Die Änderung d. Art. 6 Abs. 1 G v. 21.6.2019 I 846 (Verschiebung d. Inkrafttretens zum 1.11.2020) durch Art. 154a Nr. 3 Buchst. a G v. 20.11.2019 I 1626 mWv 26.11.2019 ist nicht ausführbar, da Art. 5 d. G v. 21.6.2019 I 846 zum Zeitpunkt d. Inkrafttretens d. G v. 20.11.2019 I 1626 bereits mWv 1.11.2019 in Kraft getreten war +++)"
+    },
+    {
+      "nr": 56,
+      "gii_slug": "seefischg",
+      "ort": "Fussnote",
+      "einheit": "§ 14b",
+      "kategorie": "andere",
+      "unterkategorie": "bereits_in_kraft",
+      "ziel": null,
+      "rolle": "Keine",
+      "status": null,
+      "urteil": "NichtPruefbar",
+      "begruendung": "zeitlich: Ziel ist ein Artikel eines Änderungsgesetzes, nicht im Korpus",
+      "aenderungsbefehl": "Art. 6 Abs. 1 G v. 21.6.2019 I 846",
+      "zitat": "(+++ Hinweis: Die Änderung d. Art. 6 Abs. 1 G v. 21.6.2019 I 846 durch Art. 154a Nr. 3 Buchst. a G v. 20.11.2019 I 1626 (Verschiebung d. Inkrafttretens auf d. 1.11.2020) ist nicht ausführbar, da Art. 5 d. G v. 21.6.2019 I 846 zum Zeitpunkt d. Inkrafttretens d. G v. 20.11.2019 I 1626 bereits mWv 1.11.2019 in Kraft getreten war +++)"
+    },
+    {
+      "nr": 57,
+      "gii_slug": "sg",
+      "ort": "Fussnote",
+      "einheit": "§ 29",
+      "kategorie": "wortlautAbweichung",
+      "unterkategorie": "textliche_unstimmigkeit",
+      "ziel": {
+        "enbez": "§ 29",
+        "absatz": null,
+        "satz": null
+      },
+      "rolle": "Negativ",
+      "status": "ZielVorhanden",
+      "urteil": "Tn",
+      "begruendung": "§ 29 vorhanden; Fehler liegt im Wortlaut",
+      "aenderungsbefehl": "Art. 64 Nr. 1 G v. 20.11.2019 I 1626",
+      "zitat": "(+++ Hinweis: § 29 wird gem. Art. 64 Nr. 1 G v. 20.11.2019 I 1626 mWv 26.11.2019 wie folgt geändert: Absatz 1 Satz 1 wird durch die folgenden Sätze ersetzt: „Über jeden Soldaten ist eine Personalakte zu führen. Sie ist vertraulich zu behandeln und durch technische und organisatorische Maßnahmen nach den Artikeln 24, 25 und 32 der Verordnung (EU) 2016/679 des Europäischen Parlaments und des Rates vom 27. April 2016 zum Schutz natürlicher Personen bei der Verarbeitung personenbezogener Daten, zum freien Datenverkehr und zur Aufhebung der Richtlinie 95/46/EG (Datenschutz-Grundverordnung) (ABl. L 119 vom 4.5.2016, S. 1;L 314 vom 22.11.2016, S. 72; L 127 vom 23.5.2018, S. 2) in der jeweils geltenden Fassung vor unbefugter Einsichtnahme zu schützen.“ In Absatz 1 wird in dem neuen Satz 6 das Wort „verwendet“ durch das Wort „verarbeitet“ ersetzt. In Absatz 1 wird der neue Satz 7 aufgehoben. In Absatz 2 werden die Wörter „erheben und verwenden“ durch das Wort „verarbeiten“ ersetzt. In Absatz 3 werden die Sätze 3 bis 5 durch die folgenden Sätze ersetzt: „Den mit Angelegenheiten der Innenrevision beauftragten Beschäftigten ist Einsicht in die Personalakte zu gewähren, soweit sie die zur Erfüllung ihrer Aufgaben erforderlichen Erkenntnisse nicht durch eine in sonstiger Weise erteilte Auskunft aus der Personalakte gewinnen können. Jede Einsichtnahme nach Satz 3 ist zu dokumentieren.“ In Absatz 3 Satz 10 wird das Wort „Betroffenen“ durch die Wörter „betroffenen Personen“ ersetzt. In Absatz 4 wird Satz 4 wie folgt gefasst: „Die personenbezogenen Daten sind zu anonymisieren, sobald dies nach dem Forschungszweck möglich ist; § 27 Absatz 3 Satz 2 und 3 des Bundesdatenschutzgesetzes gilt entsprechend.“ Die Absätze 7 und 8 werden durch folgenden Absatz 7 ersetzt: „(7) § 110 des Bundesbeamtengesetzes gilt entsprechend.“ Absatz 9 wird Absatz 8. Die Änderungsanweisungen sind wegen textlicher Unstimmigkeit nicht ausführbar! +++)"
+    },
+    {
+      "nr": 58,
+      "gii_slug": "sgb_1",
+      "ort": "Standkommentar",
+      "einheit": null,
+      "kategorie": "andere",
+      "unterkategorie": "bereits_in_kraft",
+      "ziel": null,
+      "rolle": "Keine",
+      "status": null,
+      "urteil": "NichtPruefbar",
+      "begruendung": "zeitlich: Ziel ist ein Artikel eines Änderungsgesetzes, nicht im Korpus",
+      "aenderungsbefehl": "Art. 154a Nr. 3 Buchst. a G v. 20.11.2019 I 1626",
+      "zitat": "Mittelbare Änderung durch Art. 154a Nr. 3 Buchst. a G v. 20.11.2019 I 1626 ist nicht ausführbar, da das geänderte G v. 21.6.2019 I 846 zum Zeitpunkt des Inkrafttretens des mittelbaren Änderungsgesetzes bereits zum 1.11.2019 in Kraft getreten war"
+    },
+    {
+      "nr": 59,
+      "gii_slug": "sgb_10",
+      "ort": "Fussnote",
+      "einheit": "§ 75",
+      "kategorie": "wortlautAbweichung",
+      "unterkategorie": "textliche_unstimmigkeit",
+      "ziel": {
+        "enbez": "§ 75",
+        "absatz": "2",
+        "satz": null
+      },
+      "rolle": "Negativ",
+      "status": "ZielVorhanden",
+      "urteil": "Tn",
+      "begruendung": "§ 75 Abs. 2 vorhanden; Fehler liegt im Wortlaut",
+      "aenderungsbefehl": "Art. 38 Nr. 4 G v. 12.12.2019 I 2652",
+      "zitat": "(+++ § 75 Abs. 2: Änderungsanweisung durch Art. 38 Nr. 4 G v. 12.12.2019 I 2652 mWv 1.1.2020 wegen textlicher Unstimmigkeit nicht ausführbar +++)"
+    },
+    {
+      "nr": 60,
+      "gii_slug": "sgb_10",
+      "ort": "Fussnote",
+      "einheit": "§ 77",
+      "kategorie": "wortlautAbweichung",
+      "unterkategorie": "textliche_unstimmigkeit",
+      "ziel": {
+        "enbez": "§ 77",
+        "absatz": null,
+        "satz": null
+      },
+      "rolle": "Negativ",
+      "status": "ZielVorhanden",
+      "urteil": "Tn",
+      "begruendung": "§ 77 vorhanden; Fehler liegt im Wortlaut",
+      "aenderungsbefehl": "Art. 38 Nr. 4 G v. 12.12.2019 I 2652",
+      "zitat": "(+++ § 77: Änderungsanweisungen durch Art. 38 Nr. 4 G v. 12.12.2019 I 2652 mWv 1.1.2020 wegen textlicher Unstimmigkeit nicht ausführbar +++)"
+    },
+    {
+      "nr": 61,
+      "gii_slug": "sgb_5",
+      "ort": "Fussnote",
+      "einheit": "Inhaltsübersicht",
+      "kategorie": "wortlautAbweichung",
+      "unterkategorie": "textliche_unstimmigkeit",
+      "ziel": {
+        "enbez": "Inhaltsübersicht",
+        "absatz": null,
+        "satz": null
+      },
+      "rolle": "Negativ",
+      "status": "ZielVorhanden",
+      "urteil": "Tn",
+      "begruendung": "Inhaltsübersicht vorhanden; Fehler liegt im Wortlaut",
+      "aenderungsbefehl": "Art. 32 Nr. 1 G v. 12.12.2019 I 2652",
+      "zitat": "(+++ Änderungsanweisung durch Art. 32 Nr. 1 G v. 12.12.2019 I 2652 mWv 1.1.2024 wegen textlicher Unstimmigkeit nicht ausführbar +++)"
+    },
+    {
+      "nr": 62,
+      "gii_slug": "sgb_5",
+      "ort": "Fussnote",
+      "einheit": "Inhaltsübersicht",
+      "kategorie": "wortlautAbweichung",
+      "unterkategorie": "textliche_unstimmigkeit",
+      "ziel": {
+        "enbez": "Inhaltsübersicht",
+        "absatz": null,
+        "satz": null
+      },
+      "rolle": "Negativ",
+      "status": "ZielVorhanden",
+      "urteil": "Tn",
+      "begruendung": "Inhaltsübersicht vorhanden; Fehler liegt im Wortlaut",
+      "aenderungsbefehl": "Art. 5 Nr. 1 Buchst. a G v. 12.6.2020 I 1248",
+      "zitat": "(+++ Änderungsanweisung durch Art. 5 Nr. 1 Buchst. a G v. 12.6.2020 I 1248 mWv 24.6.2020 wegen textlicher Unstimmigkeit nicht ausführbar +++)"
+    },
+    {
+      "nr": 63,
+      "gii_slug": "sgb_5",
+      "ort": "Fussnote",
+      "einheit": "Inhaltsübersicht",
+      "kategorie": "wortlautAbweichung",
+      "unterkategorie": "sinngemaess_konsolidiert",
+      "ziel": {
+        "enbez": "Inhaltsübersicht",
+        "absatz": null,
+        "satz": null
+      },
+      "rolle": "Negativ",
+      "status": "ZielVorhanden",
+      "urteil": "Tn",
+      "begruendung": "Inhaltsübersicht vorhanden; Fehler liegt im Wortlaut",
+      "aenderungsbefehl": "Art. 5 Nr. 1 Buchst. b G v. 12.6.2020 I 1248",
+      "zitat": "(+++ Änderungsanweisung durch Art. 5 Nr. 1 Buchst. b G v. 12.6.2020 I 1248 mWv 24.6.2020 wegen textlicher Unstimmigkeit nicht ausführbar, wurde sinngemäß konsolidiert +++)"
+    },
+    {
+      "nr": 64,
+      "gii_slug": "sgb_5",
+      "ort": "Fussnote",
+      "einheit": "§ 39a",
+      "kategorie": "wortlautAbweichung",
+      "unterkategorie": "sinngemaess_konsolidiert",
+      "ziel": {
+        "enbez": "§ 39a",
+        "absatz": "2",
+        "satz": "12"
+      },
+      "rolle": "Negativ",
+      "status": "ZielVorhanden",
+      "urteil": "Tn",
+      "begruendung": "§ 39a Abs. 2 Satz 12 vorhanden; Fehler liegt im Wortlaut",
+      "aenderungsbefehl": "Art. 1 Nr. 3 Buchst. b DBuchst. ee G v. 1.12.2015 I 2114",
+      "zitat": "(+++ § 39a Abs. 2 Satz 12 (früher Abs. 2 Satz 11): Eingef. durch Art. 1 Nr. 3 Buchst. b DBuchst. ee G v. 1.12.2015 I 2114 mWv 8.12.2015; die nicht ausführbare Änderungsanweisung d. Art. 1 Nr. 18 Buchst. b G v. 6.5.2019 I 646 mWv 11.5.2019 wurde sinngemäß konsolidiert +++)"
+    },
+    {
+      "nr": 65,
+      "gii_slug": "sgb_5",
+      "ort": "Fussnote",
+      "einheit": "§ 92b",
+      "kategorie": "wortlautAbweichung",
+      "unterkategorie": "textliche_unstimmigkeit",
+      "ziel": {
+        "enbez": "§ 92b",
+        "absatz": "4",
+        "satz": null
+      },
+      "rolle": "Negativ",
+      "status": "ZielVorhanden",
+      "urteil": "Tn",
+      "begruendung": "§ 92b Abs. 4 vorhanden; Fehler liegt im Wortlaut",
+      "aenderungsbefehl": "Art. 1 Nr. 16 Buchst. c G v. 9.12.2019 I 2562",
+      "zitat": "(+++ § 92b Abs. 4: Früher Abs. 3 jetzt Abs. 4 gem. Art. 1 Nr. 16 Buchst. c G v. 9.12.2019 I 2562 mWv 1.1.2020; Änderungsanweisung durch Art. 32 Nr. 14 G v. 12.12.2019 I 2652 mWv 1.1.2020 wegen textlicher Unstimmigkeit nicht ausführbar +++)"
+    },
+    {
+      "nr": 66,
+      "gii_slug": "sgb_5",
+      "ort": "Fussnote",
+      "einheit": "§ 232a",
+      "kategorie": "absatzFehlt",
+      "unterkategorie": "absatz_aufgehoben",
+      "ziel": {
+        "enbez": "§ 232a",
+        "absatz": "1a",
+        "satz": null
+      },
+      "rolle": "Positiv",
+      "status": "ZielAufgehoben",
+      "urteil": "Tp",
+      "begruendung": "§ 232a Abs. 1a im Live-Index: aufgehoben",
+      "aenderungsbefehl": "Art. 1 Nr. 21 G v. 7.11.2022 I 1990",
+      "zitat": "(+++ § 232a Abs. 1a Satz 1: Abs. 1a aufgeh. durch Art. 1 Nr. 21 G v. 7.11.2022 I 1990 mWv 12.11.2022, Änderungsanweisung d. Art. 12 Abs. 9 Nr. 5 G v. 16.12.2022 I 2328 mWv 1.1.2023 somit nicht ausführbar +++)"
+    },
+    {
+      "nr": 67,
+      "gii_slug": "sgb_5",
+      "ort": "Fussnote",
+      "einheit": "§ 251",
+      "kategorie": "absatzFehlt",
+      "unterkategorie": "satz_nicht_vorhanden",
+      "ziel": {
+        "enbez": "§ 251",
+        "absatz": "5",
+        "satz": "8"
+      },
+      "rolle": "Positiv",
+      "status": "ZielVorhanden",
+      "urteil": "NichtPruefbar",
+      "begruendung": "Satzebene: Sätze werden nie geprüft (Absatzebene: vorhanden)",
+      "aenderungsbefehl": "Art. 123 Nr. 27 Buchst. c G v. 20.11.2019 I 1626",
+      "zitat": "(+++ § 251: Änderungsanweisung zu Abs. 5 Satz 8 durch Art. 123 Nr. 27 Buchst. c G v. 20.11.2019 I 1626 mWv 26.11.2019 nicht ausführbar, da Abs. 5 aufgrund der Änderungsanweisung des Art. 123 Nr. 27 Buchst. b G v. 20.11.2019 I 1626 mWv 26.11.2019 keinen Satz 8 hat +++)"
+    },
+    {
+      "nr": 68,
+      "gii_slug": "sgb_5",
+      "ort": "Fussnote",
+      "einheit": "§ 293",
+      "kategorie": "wortlautAbweichung",
+      "unterkategorie": "sinngemaess_konsolidiert",
+      "ziel": {
+        "enbez": "§ 293",
+        "absatz": null,
+        "satz": null
+      },
+      "rolle": "Negativ",
+      "status": "ZielVorhanden",
+      "urteil": "Tn",
+      "begruendung": "§ 293 vorhanden; Fehler liegt im Wortlaut",
+      "aenderungsbefehl": "Art. 1 Nr. 22a Buchst. d G v. 22.3.2024 I Nr. 101",
+      "zitat": "(+++ Die Änderungsanweisung d. Art. 1 Nr. 22a Buchst. d G v. 22.3.2024 I Nr. 101 mWv 26.3.2024 ist nicht ausführbar und wurde sinngemäß im neuen Satz 13 konsolidiert +++)"
+    },
+    {
+      "nr": 69,
+      "gii_slug": "sgb_5",
+      "ort": "Fussnote",
+      "einheit": "§ 303b",
+      "kategorie": "wortlautAbweichung",
+      "unterkategorie": "textliche_unstimmigkeit",
+      "ziel": {
+        "enbez": "§ 303b",
+        "absatz": "1",
+        "satz": "1 u. 2"
+      },
+      "rolle": "Negativ",
+      "status": "DatenlageOffen",
+      "urteil": "NichtPruefbar",
+      "begruendung": "Datenlage offen",
+      "aenderungsbefehl": "Art. 32 Nr. 14 G v. 12.12.2019 I 2652",
+      "zitat": "(+++ § 303b Abs. 1 Satz 1 u. 2: Änderungsanweisung durch Art. 32 Nr. 14 G v. 12.12.2019 I 2652 mWv 1.1.2020 wegen textlicher Unstimmigkeit nicht ausführbar +++)"
+    },
+    {
+      "nr": 70,
+      "gii_slug": "sgb_5",
+      "ort": "Fussnote",
+      "einheit": "§ 303b",
+      "kategorie": "wortlautAbweichung",
+      "unterkategorie": "textliche_unstimmigkeit",
+      "ziel": {
+        "enbez": "§ 303b",
+        "absatz": "2",
+        "satz": null
+      },
+      "rolle": "Negativ",
+      "status": "DatenlageOffen",
+      "urteil": "NichtPruefbar",
+      "begruendung": "Datenlage offen",
+      "aenderungsbefehl": "Art. 32 Nr. 14 G v. 12.12.2019 I 2652",
+      "zitat": "(+++ § 303b Abs. 2: Änderungsanweisung durch Art. 32 Nr. 14 G v. 12.12.2019 I 2652 mWv 1.1.2020 wegen textlicher Unstimmigkeit nicht ausführbar +++)"
+    },
+    {
+      "nr": 71,
+      "gii_slug": "sgb_5",
+      "ort": "Fussnote",
+      "einheit": "§ 303b",
+      "kategorie": "wortlautAbweichung",
+      "unterkategorie": "textliche_unstimmigkeit",
+      "ziel": {
+        "enbez": "§ 303b",
+        "absatz": "3",
+        "satz": "1 u. 2"
+      },
+      "rolle": "Negativ",
+      "status": "DatenlageOffen",
+      "urteil": "NichtPruefbar",
+      "begruendung": "Datenlage offen",
+      "aenderungsbefehl": "Art. 32 Nr. 14 G v. 12.12.2019 I 2652",
+      "zitat": "(+++ § 303b Abs. 3 Satz 1 u. 2: Änderungsanweisung durch Art. 32 Nr. 14 G v. 12.12.2019 I 2652 mWv 1.1.2020 wegen textlicher Unstimmigkeit nicht ausführbar +++)"
+    },
+    {
+      "nr": 72,
+      "gii_slug": "sgb_5",
+      "ort": "Fussnote",
+      "einheit": "§ 303b",
+      "kategorie": "wortlautAbweichung",
+      "unterkategorie": "textliche_unstimmigkeit",
+      "ziel": {
+        "enbez": "§ 303b",
+        "absatz": "4",
+        "satz": null
+      },
+      "rolle": "Negativ",
+      "status": "DatenlageOffen",
+      "urteil": "NichtPruefbar",
+      "begruendung": "Datenlage offen",
+      "aenderungsbefehl": "Art. 32 Nr. 14 G v. 12.12.2019 I 2652",
+      "zitat": "(+++ § 303b Abs. 4: Änderungsanweisung durch Art. 32 Nr. 14 G v. 12.12.2019 I 2652 mWv 1.1.2020 wegen textlicher Unstimmigkeit nicht ausführbar +++)"
+    },
+    {
+      "nr": 73,
+      "gii_slug": "sgb_5",
+      "ort": "Fussnote",
+      "einheit": "§ 303d",
+      "kategorie": "wortlautAbweichung",
+      "unterkategorie": "textliche_unstimmigkeit",
+      "ziel": {
+        "enbez": "§ 303d",
+        "absatz": "1",
+        "satz": null
+      },
+      "rolle": "Negativ",
+      "status": "ZielVorhanden",
+      "urteil": "Tn",
+      "begruendung": "§ 303d Abs. 1 vorhanden; Fehler liegt im Wortlaut",
+      "aenderungsbefehl": "Art. 32 Nr. 14 G v. 12.12.2019 I 2652",
+      "zitat": "(+++ § 303d Abs. 1: Änderungsanweisung durch Art. 32 Nr. 14 G v. 12.12.2019 I 2652 mWv 1.1.2020 wegen textlicher Unstimmigkeit nicht ausführbar +++)"
+    },
+    {
+      "nr": 74,
+      "gii_slug": "sgb_5",
+      "ort": "Fussnote",
+      "einheit": "§ 304",
+      "kategorie": "wortlautAbweichung",
+      "unterkategorie": "sinngemaess_konsolidiert",
+      "ziel": {
+        "enbez": "§ 304",
+        "absatz": "1",
+        "satz": "1"
+      },
+      "rolle": "Negativ",
+      "status": "ZielVorhanden",
+      "urteil": "Tn",
+      "begruendung": "§ 304 Abs. 1 Satz 1 vorhanden; Fehler liegt im Wortlaut",
+      "aenderungsbefehl": "Art. 1 Nr. 40 Buchst. b G v. 9.12.2019 I 2562",
+      "zitat": "(+++ § 304 Abs. 1 Satz 1 Nr. 2: Die nicht ausführbare Änderungsanweisung d. Art. 1 Nr. 40 Buchst. b G v. 9.12.2019 I 2562 mWv 19.12.2019 wurde sinngemäß konsolidiert +++)"
+    },
+    {
+      "nr": 75,
+      "gii_slug": "sgb_5",
+      "ort": "Fussnote",
+      "einheit": "Anlage 2",
+      "kategorie": "wortlautAbweichung",
+      "unterkategorie": "textliche_unstimmigkeit",
+      "ziel": {
+        "enbez": "Anlage 2",
+        "absatz": null,
+        "satz": null
+      },
+      "rolle": "Negativ",
+      "status": "ZielVorhanden",
+      "urteil": "Tn",
+      "begruendung": "Anlage 2 vorhanden; Fehler liegt im Wortlaut",
+      "aenderungsbefehl": "Art. 1 Nr. 94 Buchst. b DBuchst. bb G v. 22.3.2024 I Nr. 101",
+      "zitat": "(+++ Anlage 2 (früher Anlage) Nr. 2.2 Tabelle Zeile 6 Spalte 2 Kategorie 2: Änderungsanweisung d. Art. 1 Nr. 94 Buchst. b DBuchst. bb G v. 22.3.2024 I Nr. 101 mWv 26.3.2024 aufgrund textlicher Unstimmigkeit nicht ausführbar +++)"
+    },
+    {
+      "nr": 76,
+      "gii_slug": "sgb_6",
+      "ort": "Fussnote",
+      "einheit": "§ 148",
+      "kategorie": "wortlautAbweichung",
+      "unterkategorie": "textliche_unstimmigkeit",
+      "ziel": {
+        "enbez": "§ 148",
+        "absatz": "3",
+        "satz": "1"
+      },
+      "rolle": "Negativ",
+      "status": "ZielVorhanden",
+      "urteil": "Tn",
+      "begruendung": "§ 148 Abs. 3 Satz 1 vorhanden; Fehler liegt im Wortlaut",
+      "aenderungsbefehl": "Art. 7a Nr. 1 G v. 20.12.2022 I 2759",
+      "zitat": "(+++ § 148 Abs. 3 Satz 1 Nr. 12: Änderungsanweisung d. Art. 7a Nr. 1 G v. 20.12.2022 I 2759 mWv 1.1.2025 ist aufgrund textlicher Unstimmigkeit nicht ausführbar +++)"
+    },
+    {
+      "nr": 77,
+      "gii_slug": "sgb_9_2018",
+      "ort": "Fussnote",
+      "einheit": "§ 22",
+      "kategorie": "absatzFehlt",
+      "unterkategorie": "absatz_nicht_vorhanden",
+      "ziel": {
+        "enbez": "§ 22",
+        "absatz": "5",
+        "satz": null
+      },
+      "rolle": "Positiv",
+      "status": "ZielFehltInVollstaendigemDokument",
+      "urteil": "Tp",
+      "begruendung": "§ 22 Abs. 5 im Live-Index: fehlt",
+      "aenderungsbefehl": "Art. 13 G v. 4.5.2021 I 882",
+      "zitat": "(+++ § 22: Die Änderungsanweisung gem. Art. 13 G v. 4.5.2021 I 882 mWv 1.1.2023 ist nicht ausführbar, da § 22 keinen Abs. 5 hat; Art. 13 aufgeh. durch Art. 15 Nr. 1 G v. 24.6.2022 I 959 mWv 1.1.2023 +++)"
+    },
+    {
+      "nr": 78,
+      "gii_slug": "sgg",
+      "ort": "Standkommentar",
+      "einheit": null,
+      "kategorie": "andere",
+      "unterkategorie": "bereits_in_kraft",
+      "ziel": null,
+      "rolle": "Keine",
+      "status": null,
+      "urteil": "NichtPruefbar",
+      "begruendung": "zeitlich: Ziel ist ein Artikel eines Änderungsgesetzes, nicht im Korpus",
+      "aenderungsbefehl": "Art. 154a Nr. 3 Buchst. a G v. 20.11.2019 I 1626",
+      "zitat": "Mittelbare Änderung durch Art. 154a Nr. 3 Buchst. a G v. 20.11.2019 I 1626 ist nicht ausführbar, da das geänderte G v. 21.6.2019 I 846 zum Zeitpunkt des Inkrafttretens des mittelbaren Änderungsgesetzes bereits zum 1.11.2019 in Kraft getreten war"
+    },
+    {
+      "nr": 79,
+      "gii_slug": "sgg",
+      "ort": "Fussnote",
+      "einheit": "§ 65c",
+      "kategorie": "andere",
+      "unterkategorie": "bereits_in_kraft",
+      "ziel": null,
+      "rolle": "Keine",
+      "status": null,
+      "urteil": "NichtPruefbar",
+      "begruendung": "zeitlich: Ziel ist ein Artikel eines Änderungsgesetzes, nicht im Korpus",
+      "aenderungsbefehl": "Art. 6 Abs. 1 G v. 21.6.2019 I 846",
+      "zitat": "(+++ Hinweis: Die Änderung d. Art. 6 Abs. 1 G v. 21.6.2019 I 846 (Verschiebung d. Inkrafttretens zum 1.11.2020) durch Art. 154a Nr. 3 Buchst. a G v. 20.11.2019 I 1626 mWv 26.11.2019 ist nicht ausführbar, da Art. 5 d. G v. 21.6.2019 I 846 zum Zeitpunkt d. Inkrafttretens d. G v. 20.11.2019 I 1626 bereits mWv 1.11.2019 in Kraft getreten war +++)"
+    },
+    {
+      "nr": 80,
+      "gii_slug": "stpo",
+      "ort": "Standkommentar",
+      "einheit": null,
+      "kategorie": "andere",
+      "unterkategorie": "bereits_in_kraft",
+      "ziel": null,
+      "rolle": "Keine",
+      "status": null,
+      "urteil": "NichtPruefbar",
+      "begruendung": "zeitlich: Ziel ist ein Artikel eines Änderungsgesetzes, nicht im Korpus",
+      "aenderungsbefehl": "Art. 154a Nr. 3 Buchst. a G v. 20.11.2019 I 1626",
+      "zitat": "Mittelbare Änderung durch Art. 154a Nr. 3 Buchst. a G v. 20.11.2019 I 1626 ist nicht ausführbar, da das geänderte G v. 21.6.2019 I 846 zum Zeitpunkt des Inkrafttretens des mittelbaren Änderungsgesetzes bereits zum 1.11.2019 in Kraft getreten war"
+    },
+    {
+      "nr": 81,
+      "gii_slug": "stpo",
+      "ort": "Fussnote",
+      "einheit": "§ 32c",
+      "kategorie": "andere",
+      "unterkategorie": "bereits_in_kraft",
+      "ziel": null,
+      "rolle": "Keine",
+      "status": null,
+      "urteil": "NichtPruefbar",
+      "begruendung": "zeitlich: Ziel ist ein Artikel eines Änderungsgesetzes, nicht im Korpus",
+      "aenderungsbefehl": "Art. 6 Abs. 1 G v. 21.6.2019 I 846",
+      "zitat": "(+++ Hinweis: Die Änderung d. Art. 6 Abs. 1 G v. 21.6.2019 I 846 (Verschiebung d. Inkrafttretens zum 1.11.2020) durch Art. 154a Nr. 3 Buchst. a G v. 20.11.2019 I 1626 mWv 26.11.2019 ist nicht ausführbar, da Art. 5 d. G v. 21.6.2019 I 846 zum Zeitpunkt d. Inkrafttretens d. G v. 20.11.2019 I 1626 bereits mWv 1.11.2019 in Kraft getreten war +++)"
+    },
+    {
+      "nr": 82,
+      "gii_slug": "stvg",
+      "ort": "Standkommentar",
+      "einheit": null,
+      "kategorie": "andere",
+      "unterkategorie": "bereits_in_kraft",
+      "ziel": null,
+      "rolle": "Keine",
+      "status": null,
+      "urteil": "NichtPruefbar",
+      "begruendung": "zeitlich: Ziel ist ein Artikel eines Änderungsgesetzes, nicht im Korpus",
+      "aenderungsbefehl": "Art. 154a Nr. 3 Buchst. a G v. 20.11.2019 I 1626",
+      "zitat": "Mittelbare Änderung durch Art. 154a Nr. 3 Buchst. a G v. 20.11.2019 I 1626 (Nr. 41) ist nicht ausführbar, da das geänderte G v. 21.6.2019 I 846 zum Zeitpunkt des Inkrafttretens des mittelbaren Änderungsgesetzes bereits zum 1.11.2019 in Kraft getreten war"
+    },
+    {
+      "nr": 83,
+      "gii_slug": "stvg",
+      "ort": "Fussnote",
+      "einheit": "§ 30",
+      "kategorie": "andere",
+      "unterkategorie": "bereits_in_kraft",
+      "ziel": null,
+      "rolle": "Keine",
+      "status": null,
+      "urteil": "NichtPruefbar",
+      "begruendung": "zeitlich: Ziel ist ein Artikel eines Änderungsgesetzes, nicht im Korpus",
+      "aenderungsbefehl": "Art. 6 Abs. 1 G v. 21.6.2019 I 846",
+      "zitat": "(+++ Hinweis: Die Änderung d. Art. 6 Abs. 1 G v. 21.6.2019 I 846 durch Art. 154a Nr. 3 Buchst. a G v. 20.11.2019 I 1626 (Verschiebung d. Inkrafttretens zum 1.11.2020) ist nicht ausführbar, da Art. 5 d. G v. 21.6.2019 I 846 zum Zeitpunkt d. Inkrafttretens d. G v. 20.11.2019 I 1626 bereits mWv 1.11.2019 in Kraft getreten war +++)"
+    },
+    {
+      "nr": 84,
+      "gii_slug": "sv_v",
+      "ort": "Fussnote",
+      "einheit": "§ 4",
+      "kategorie": "wortlautAbweichung",
+      "unterkategorie": "textliche_unstimmigkeit",
+      "ziel": {
+        "enbez": "§ 4",
+        "absatz": null,
+        "satz": null
+      },
+      "rolle": "Negativ",
+      "status": "ZielVorhanden",
+      "urteil": "Tn",
+      "begruendung": "§ 4 vorhanden; Fehler liegt im Wortlaut",
+      "aenderungsbefehl": null,
+      "zitat": "Aufgrund textlicher Unstimmigkeit ist die Ändungsanweisung nicht ausführbar!"
+    },
+    {
+      "nr": 85,
+      "gii_slug": "vibbestv",
+      "ort": "Standkommentar",
+      "einheit": null,
+      "kategorie": "andere",
+      "unterkategorie": "bereits_in_kraft",
+      "ziel": null,
+      "rolle": "Keine",
+      "status": null,
+      "urteil": "NichtPruefbar",
+      "begruendung": "zeitlich: Ziel ist ein Artikel eines Änderungsgesetzes, nicht im Korpus",
+      "aenderungsbefehl": "Art. 154a Nr. 3 Buchst. a G v. 20.11.2019 I 1626",
+      "zitat": "Mittelbare Änderung durch Art. 154a Nr. 3 Buchst. a G v. 20.11.2019 I 1626 ist nicht ausführbar, da das geänderte G v. 21.6.2019 I 846 zum Zeitpunkt des Inkrafttretens des mittelbaren Änderungsgesetzes bereits zum 1.11.2019 in Kraft getreten war."
+    },
+    {
+      "nr": 86,
+      "gii_slug": "vibbestv",
+      "ort": "Fussnote",
+      "einheit": "§ 2",
+      "kategorie": "andere",
+      "unterkategorie": "bereits_in_kraft",
+      "ziel": null,
+      "rolle": "Keine",
+      "status": null,
+      "urteil": "NichtPruefbar",
+      "begruendung": "zeitlich: Ziel ist ein Artikel eines Änderungsgesetzes, nicht im Korpus",
+      "aenderungsbefehl": "Art. 6 Abs. 1 G v. 21.6.2019 I 846",
+      "zitat": "(+++ Hinweis: Die Änderung d. Art. 6 Abs. 1 G v. 21.6.2019 I 846 durch Art. 154a Nr. 3 Buchst. a G v. 20.11.2019 I 1626 (Verschiebung d. Inkrafttretens zum 1.11.2020) ist nicht ausführbar, da Art. 5 d. G v. 21.6.2019 I 846 zum Zeitpunkt d. Inkrafttretens d. G v. 20.11.2019 I 1626 bereits mWv 1.11.2019 in Kraft getreten war +++)"
+    },
+    {
+      "nr": 87,
+      "gii_slug": "vwgo",
+      "ort": "Standkommentar",
+      "einheit": null,
+      "kategorie": "andere",
+      "unterkategorie": "bereits_in_kraft",
+      "ziel": null,
+      "rolle": "Keine",
+      "status": null,
+      "urteil": "NichtPruefbar",
+      "begruendung": "zeitlich: Ziel ist ein Artikel eines Änderungsgesetzes, nicht im Korpus",
+      "aenderungsbefehl": "Art. 154a Nr. 3 Buchst. a G v. 20.11.2019 I 1626",
+      "zitat": "Mittelbare Änderung durch Art. 154a Nr. 3 Buchst. a G v. 20.11.2019 I 1626 ist nicht ausführbar, da das geänderte G v. 21.6.2019 I 846 zum Zeitpunkt des Inkrafttretens des mittelbaren Änderungsgesetzes bereits zum 1.11.2019 in Kraft getreten war"
+    },
+    {
+      "nr": 88,
+      "gii_slug": "vwgo",
+      "ort": "Fussnote",
+      "einheit": "§ 55c",
+      "kategorie": "andere",
+      "unterkategorie": "bereits_in_kraft",
+      "ziel": null,
+      "rolle": "Keine",
+      "status": null,
+      "urteil": "NichtPruefbar",
+      "begruendung": "zeitlich: Ziel ist ein Artikel eines Änderungsgesetzes, nicht im Korpus",
+      "aenderungsbefehl": "Art. 6 Abs. 1 G v. 21.6.2019 I 846",
+      "zitat": "(+++ Hinweis: Die Änderung d. Art. 6 Abs. 1 G v. 21.6.2019 I 846 (Verschiebung d. Inkrafttretens zum 1.11.2020) durch Art. 154a Nr. 3 Buchst. a G v. 20.11.2019 I 1626 mWv 26.11.2019 ist nicht ausführbar, da Art. 5 d. G v. 21.6.2019 I 846 zum Zeitpunkt d. Inkrafttretens d. G v. 20.11.2019 I 1626 bereits mWv 1.11.2019 in Kraft getreten war +++)"
+    },
+    {
+      "nr": 89,
+      "gii_slug": "vwvfg",
+      "ort": "Standkommentar",
+      "einheit": null,
+      "kategorie": "andere",
+      "unterkategorie": "bereits_in_kraft",
+      "ziel": null,
+      "rolle": "Keine",
+      "status": null,
+      "urteil": "NichtPruefbar",
+      "begruendung": "zeitlich: Ziel ist ein Artikel eines Änderungsgesetzes, nicht im Korpus",
+      "aenderungsbefehl": "Art. 154a Nr. 3 Buchst. a G v. 20.11.2019 I 1626",
+      "zitat": "Mittelbare Änderung durch Art. 154a Nr. 3 Buchst. a G v. 20.11.2019 I 1626 ist nicht ausführbar, da das geänderte G v. 21.6.2019 I 846 zum Zeitpunkt des Inkrafttretens des mittelbaren Änderungsgesetzes bereits zum 1.11.2019 in Kraft getreten war"
+    },
+    {
+      "nr": 90,
+      "gii_slug": "vwvfg",
+      "ort": "Fussnote",
+      "einheit": "§ 3a",
+      "kategorie": "andere",
+      "unterkategorie": "bereits_in_kraft",
+      "ziel": null,
+      "rolle": "Keine",
+      "status": null,
+      "urteil": "NichtPruefbar",
+      "begruendung": "zeitlich: Ziel ist ein Artikel eines Änderungsgesetzes, nicht im Korpus",
+      "aenderungsbefehl": "Art. 6 Abs. 1 G v. 21.6.2019 I 846",
+      "zitat": "(+++ Hinweis: Die Änderung d. Art. 6 Abs. 1 G v. 21.6.2019 I 846 durch Art. 154a Nr. 3 Buchst. a G v. 20.11.2019 I 1626 (Verschiebung d. Inkrafttretens zum 1.11.2020) ist nicht ausführbar, da Art. 5 d. G v. 21.6.2019 I 846 zum Zeitpunkt d. Inkrafttretens d. G v. 20.11.2019 I 1626 bereits mWv 1.11.2019 in Kraft getreten war +++)"
+    },
+    {
+      "nr": 91,
+      "gii_slug": "zpo",
+      "ort": "Standkommentar",
+      "einheit": null,
+      "kategorie": "andere",
+      "unterkategorie": "bereits_in_kraft",
+      "ziel": null,
+      "rolle": "Keine",
+      "status": null,
+      "urteil": "NichtPruefbar",
+      "begruendung": "zeitlich: Ziel ist ein Artikel eines Änderungsgesetzes, nicht im Korpus",
+      "aenderungsbefehl": "Art. 154a Nr. 3 Buchst. a G v. 20.11.2019 I 1626",
+      "zitat": "Mittelbare Änderung durch Art. 154a Nr. 3 Buchst. a G v. 20.11.2019 I 1626 ist nicht ausführbar, da das geänderte G v. 21.6.2019 I 846 zum Zeitpunkt des Inkrafttretens des mittelbaren Änderungsgesetzes bereits zum 1.11.2019 in Kraft getreten war"
+    },
+    {
+      "nr": 92,
+      "gii_slug": "zpo",
+      "ort": "Fussnote",
+      "einheit": "§ 130c",
+      "kategorie": "andere",
+      "unterkategorie": "bereits_in_kraft",
+      "ziel": null,
+      "rolle": "Keine",
+      "status": null,
+      "urteil": "NichtPruefbar",
+      "begruendung": "zeitlich: Ziel ist ein Artikel eines Änderungsgesetzes, nicht im Korpus",
+      "aenderungsbefehl": "Art. 6 Abs. 1 G v. 21.6.2019 I 846",
+      "zitat": "(+++ Hinweis: Die Änderung d. Art. 6 Abs. 1 G v. 21.6.2019 I 846 (Verschiebung d. Inkrafttretens zum 1.11.2020) durch Art. 154a Nr. 3 Buchst. a G v. 20.11.2019 I 1626 mWv 26.11.2019 ist nicht ausführbar, da Art. 5 d. G v. 21.6.2019 I 846 zum Zeitpunkt d. Inkrafttretens d. G v. 20.11.2019 I 1626 bereits mWv 1.11.2019 in Kraft getreten war +++)"
+    },
+    {
+      "nr": 93,
+      "gii_slug": "zpo",
+      "ort": "Fussnote",
+      "einheit": "§ 702",
+      "kategorie": "andere",
+      "unterkategorie": "bereits_in_kraft",
+      "ziel": null,
+      "rolle": "Keine",
+      "status": null,
+      "urteil": "NichtPruefbar",
+      "begruendung": "zeitlich: Ziel ist ein Artikel eines Änderungsgesetzes, nicht im Korpus",
+      "aenderungsbefehl": "Art. 6 Abs. 1 G v. 21.6.2019 I 846",
+      "zitat": "(+++ Hinweis: Die Änderung d. Art. 6 Abs. 1 G v. 21.6.2019 I 846 (Verschiebung d. Inkrafttretens zum 1.11.2020) durch Art. 154a Nr. 3 Buchst. a G v. 20.11.2019 I 1626 mWv 26.11.2019 ist nicht ausführbar, da Art. 5 d. G v. 21.6.2019 I 846 zum Zeitpunkt d. Inkrafttretens d. G v. 20.11.2019 I 1626 bereits mWv 1.11.2019 in Kraft getreten war +++)"
+    },
+    {
+      "nr": 94,
+      "gii_slug": "zpo",
+      "ort": "Fussnote",
+      "einheit": "§ 814",
+      "kategorie": "andere",
+      "unterkategorie": "bereits_in_kraft",
+      "ziel": null,
+      "rolle": "Keine",
+      "status": null,
+      "urteil": "NichtPruefbar",
+      "begruendung": "zeitlich: Ziel ist ein Artikel eines Änderungsgesetzes, nicht im Korpus",
+      "aenderungsbefehl": "Art. 6 Abs. 1 G v. 21.6.2019 I 846",
+      "zitat": "(+++ Hinweis: Die Änderung d. Art. 6 Abs. 1 G v. 21.6.2019 I 846 (Verschiebung d. Inkrafttretens zum 1.11.2020) durch Art. 154a Nr. 3 Buchst. a G v. 20.11.2019 I 1626 mWv 26.11.2019 ist nicht ausführbar, da Art. 5 d. G v. 21.6.2019 I 846 zum Zeitpunkt d. Inkrafttretens d. G v. 20.11.2019 I 1626 bereits mWv 1.11.2019 in Kraft getreten war +++)"
+    }
+  ],
+  "dauer_ms": {
+    "gesamt": 558,
+    "goldlabels": 3,
+    "hdr_692": 2,
+    "laden_parsen": 551
+  }
+}
