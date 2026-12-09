@@ -1,0 +1,344 @@
+{
+  "werkzeug": "leanrecht 0.1.0",
+  "drucksache": "BR-Drs. 692/26",
+  "hinweis": "Arbeitsmodell nach Plan B v2: Artikelzuordnung, Inkrafttreten und Wortlaut sind modelliert und NICHT gegen den Originaltext der Drucksache geprüft. Der Text von § 50a GwG ist ein Platzhalter; geprüft wird nur die Verweisstruktur.",
+  "stichtag": "Tag nach der Verkündung",
+  "zitierende_stelle": "AO 1977 § 31b Abs. 3a",
+  "zitat": "(3a) Die Finanzbehörden übermitteln einer Koordinierenden Stelle eines Landes nach § 50c des Geldwäschegesetzes auf Ersuchen Name und Anschrift der bei ihnen geführten Steuerpflichtigen im Sinne des § 2 Absatz 1 Nummer 13, 14 oder Nummer 16 des Geldwäschegesetzes nach Maßgabe des § 55 Absatz 3b des Geldwäschegesetzes, geordnet nach Wirtschaftszweigen und Betriebsgrößenklassen. Sammelersuchen sind zulässig. Die von den Finanzbehörden an die zuständigen Koordinierenden Stellen nach § 50c des Geldwäschegesetzes übermittelten Daten können von diesen an die zuständigen Aufsichtsbehörden nach § 50 Nummer 9 des Geldwäschegesetzes zur Erfüllung ihrer Aufgaben nach dem Geldwäschegesetz weitergegeben werden.",
+  "byte_span": [
+    172307,
+    173046
+  ],
+  "ao": {
+    "gii_slug": "ao_1977",
+    "datei": "data/gii/xml/ao_1977/BJNR006130976.xml",
+    "sha256": "01215acde0a41fa75fe49924f03ef2d69f217f69e699f48668562076d0c8c597",
+    "bytes": 1064577,
+    "fassung_stand": "Neuf: Neugefasst durch Bek. v. 23.1.2025 I Nr. 24;",
+    "vollstaendig": true,
+    "einheiten": 506
+  },
+  "gwg": {
+    "gii_slug": "gwg_2017",
+    "datei": "data/gii/xml/gwg_2017/BJNR182210017.xml",
+    "sha256": "e6c3dda080da5cbf6a3b3657feb8184380c09542c154e3bad8828dc2230f3d2f",
+    "bytes": 392868,
+    "fassung_stand": "Stand: Zuletzt geändert durch Art. 12 Abs. 4 G v. 29.6.2026 I Nr. 197",
+    "vollstaendig": true,
+    "einheiten": 76
+  },
+  "teilimport": {
+    "gii_slug": "gwg_2017",
+    "datei": "data/gii/xml/gwg_2017/BJNR182210017.xml [abgeschnitten bei Byte 304235]",
+    "sha256": "f6ee7d4fea7f46126b7bf380ad351f57998cc58e6727d720c1928629845ea212",
+    "bytes": 304235,
+    "fassung_stand": "Stand: Zuletzt geändert durch Art. 12 Abs. 4 G v. 29.6.2026 I Nr. 197",
+    "vollstaendig": false,
+    "einheiten": 63
+  },
+  "szenarien": [
+    {
+      "name": "ist_stand",
+      "beschreibung": "Geltende Fassung: AO § 31b Abs. 3a gegen den vollständigen GwG-Index",
+      "artikel": [],
+      "batch": null,
+      "gwg_vollstaendig": true,
+      "ergebnisse": [
+        {
+          "verweis": "AO 1977 § 31b Abs. 3a",
+          "ziel": "§ 50c Geldwäschegesetzes",
+          "fundtext": "§ 50c des Geldwäschegesetzes",
+          "status": "ZielFehltInVollstaendigemDokument"
+        },
+        {
+          "verweis": "AO 1977 § 31b Abs. 3a",
+          "ziel": "§ 2 Abs. 1 Nr. 13 Geldwäschegesetzes",
+          "fundtext": "§ 2 Absatz 1 Nummer 13, 14 oder Nummer 16 des Geldwäschegesetzes",
+          "status": "ZielVorhanden"
+        },
+        {
+          "verweis": "AO 1977 § 31b Abs. 3a",
+          "ziel": "§ 2 Abs. 1 Nr. 14 Geldwäschegesetzes",
+          "fundtext": "§ 2 Absatz 1 Nummer 13, 14 oder Nummer 16 des Geldwäschegesetzes",
+          "status": "ZielVorhanden"
+        },
+        {
+          "verweis": "AO 1977 § 31b Abs. 3a",
+          "ziel": "§ 2 Abs. 1 Nr. 16 Geldwäschegesetzes",
+          "fundtext": "§ 2 Absatz 1 Nummer 13, 14 oder Nummer 16 des Geldwäschegesetzes",
+          "status": "ZielVorhanden"
+        },
+        {
+          "verweis": "AO 1977 § 31b Abs. 3a",
+          "ziel": "§ 55 Abs. 3b Geldwäschegesetzes",
+          "fundtext": "§ 55 Absatz 3b des Geldwäschegesetzes",
+          "status": "ZielVorhanden"
+        },
+        {
+          "verweis": "AO 1977 § 31b Abs. 3a",
+          "ziel": "§ 50 Nr. 9 Geldwäschegesetzes",
+          "fundtext": "§ 50 Nummer 9 des Geldwäschegesetzes",
+          "status": "ZielVorhanden"
+        }
+      ],
+      "ohne_vollstaendigkeitsschutz": []
+    },
+    {
+      "name": "naiv_nur_art10",
+      "beschreibung": "Nur Art. 10 angewendet (AO-Verweis umgestellt, GwG § 50a noch nicht eingefügt)",
+      "artikel": [
+        "Art. 10"
+      ],
+      "batch": {
+        "angewendet": [
+          "Art. 10"
+        ],
+        "unentscheidbar": [],
+        "nicht_wirksam": []
+      },
+      "gwg_vollstaendig": true,
+      "ergebnisse": [
+        {
+          "verweis": "AO 1977 § 31b Abs. 3a",
+          "ziel": "§ 50a Geldwäschegesetzes",
+          "fundtext": "§ 50a des Geldwäschegesetzes",
+          "status": "ZielFehltInVollstaendigemDokument"
+        },
+        {
+          "verweis": "AO 1977 § 31b Abs. 3a",
+          "ziel": "§ 2 Abs. 1 Nr. 13 Geldwäschegesetzes",
+          "fundtext": "§ 2 Absatz 1 Nummer 13, 14 oder Nummer 16 des Geldwäschegesetzes",
+          "status": "ZielVorhanden"
+        },
+        {
+          "verweis": "AO 1977 § 31b Abs. 3a",
+          "ziel": "§ 2 Abs. 1 Nr. 14 Geldwäschegesetzes",
+          "fundtext": "§ 2 Absatz 1 Nummer 13, 14 oder Nummer 16 des Geldwäschegesetzes",
+          "status": "ZielVorhanden"
+        },
+        {
+          "verweis": "AO 1977 § 31b Abs. 3a",
+          "ziel": "§ 2 Abs. 1 Nr. 16 Geldwäschegesetzes",
+          "fundtext": "§ 2 Absatz 1 Nummer 13, 14 oder Nummer 16 des Geldwäschegesetzes",
+          "status": "ZielVorhanden"
+        },
+        {
+          "verweis": "AO 1977 § 31b Abs. 3a",
+          "ziel": "§ 55 Abs. 3b Geldwäschegesetzes",
+          "fundtext": "§ 55 Absatz 3b des Geldwäschegesetzes",
+          "status": "ZielVorhanden"
+        },
+        {
+          "verweis": "AO 1977 § 31b Abs. 3a",
+          "ziel": "§ 50 Nr. 9 Geldwäschegesetzes",
+          "fundtext": "§ 50 Nummer 9 des Geldwäschegesetzes",
+          "status": "ZielVorhanden"
+        }
+      ],
+      "ohne_vollstaendigkeitsschutz": []
+    },
+    {
+      "name": "atomar_art10_art19_art26",
+      "beschreibung": "Stichtags-atomar: Art. 10 und Art. 19 gemeinsam, Art. 26 ereignisabhängig (unentscheidbar)",
+      "artikel": [
+        "Art. 10",
+        "Art. 19",
+        "Art. 26"
+      ],
+      "batch": {
+        "angewendet": [
+          "Art. 10",
+          "Art. 19"
+        ],
+        "unentscheidbar": [
+          "Art. 26"
+        ],
+        "nicht_wirksam": []
+      },
+      "gwg_vollstaendig": true,
+      "ergebnisse": [
+        {
+          "verweis": "AO 1977 § 31b Abs. 3a",
+          "ziel": "§ 50a Geldwäschegesetzes",
+          "fundtext": "§ 50a des Geldwäschegesetzes",
+          "status": "ZielVorhanden"
+        },
+        {
+          "verweis": "AO 1977 § 31b Abs. 3a",
+          "ziel": "§ 2 Abs. 1 Nr. 13 Geldwäschegesetzes",
+          "fundtext": "§ 2 Absatz 1 Nummer 13, 14 oder Nummer 16 des Geldwäschegesetzes",
+          "status": "ZielVorhanden"
+        },
+        {
+          "verweis": "AO 1977 § 31b Abs. 3a",
+          "ziel": "§ 2 Abs. 1 Nr. 14 Geldwäschegesetzes",
+          "fundtext": "§ 2 Absatz 1 Nummer 13, 14 oder Nummer 16 des Geldwäschegesetzes",
+          "status": "ZielVorhanden"
+        },
+        {
+          "verweis": "AO 1977 § 31b Abs. 3a",
+          "ziel": "§ 2 Abs. 1 Nr. 16 Geldwäschegesetzes",
+          "fundtext": "§ 2 Absatz 1 Nummer 13, 14 oder Nummer 16 des Geldwäschegesetzes",
+          "status": "ZielVorhanden"
+        },
+        {
+          "verweis": "AO 1977 § 31b Abs. 3a",
+          "ziel": "§ 55 Abs. 3b Geldwäschegesetzes",
+          "fundtext": "§ 55 Absatz 3b des Geldwäschegesetzes",
+          "status": "ZielVorhanden"
+        },
+        {
+          "verweis": "AO 1977 § 31b Abs. 3a",
+          "ziel": "§ 50 Nr. 9 Geldwäschegesetzes",
+          "fundtext": "§ 50 Nummer 9 des Geldwäschegesetzes",
+          "status": "ZielVorhanden"
+        }
+      ],
+      "ohne_vollstaendigkeitsschutz": []
+    },
+    {
+      "name": "atomar_umgekehrte_reihenfolge",
+      "beschreibung": "Gleicher Stichtag in umgekehrter Artikelreihenfolge (Ergebnis muss identisch sein)",
+      "artikel": [
+        "Art. 26",
+        "Art. 19",
+        "Art. 10"
+      ],
+      "batch": {
+        "angewendet": [
+          "Art. 19",
+          "Art. 10"
+        ],
+        "unentscheidbar": [
+          "Art. 26"
+        ],
+        "nicht_wirksam": []
+      },
+      "gwg_vollstaendig": true,
+      "ergebnisse": [
+        {
+          "verweis": "AO 1977 § 31b Abs. 3a",
+          "ziel": "§ 50a Geldwäschegesetzes",
+          "fundtext": "§ 50a des Geldwäschegesetzes",
+          "status": "ZielVorhanden"
+        },
+        {
+          "verweis": "AO 1977 § 31b Abs. 3a",
+          "ziel": "§ 2 Abs. 1 Nr. 13 Geldwäschegesetzes",
+          "fundtext": "§ 2 Absatz 1 Nummer 13, 14 oder Nummer 16 des Geldwäschegesetzes",
+          "status": "ZielVorhanden"
+        },
+        {
+          "verweis": "AO 1977 § 31b Abs. 3a",
+          "ziel": "§ 2 Abs. 1 Nr. 14 Geldwäschegesetzes",
+          "fundtext": "§ 2 Absatz 1 Nummer 13, 14 oder Nummer 16 des Geldwäschegesetzes",
+          "status": "ZielVorhanden"
+        },
+        {
+          "verweis": "AO 1977 § 31b Abs. 3a",
+          "ziel": "§ 2 Abs. 1 Nr. 16 Geldwäschegesetzes",
+          "fundtext": "§ 2 Absatz 1 Nummer 13, 14 oder Nummer 16 des Geldwäschegesetzes",
+          "status": "ZielVorhanden"
+        },
+        {
+          "verweis": "AO 1977 § 31b Abs. 3a",
+          "ziel": "§ 55 Abs. 3b Geldwäschegesetzes",
+          "fundtext": "§ 55 Absatz 3b des Geldwäschegesetzes",
+          "status": "ZielVorhanden"
+        },
+        {
+          "verweis": "AO 1977 § 31b Abs. 3a",
+          "ziel": "§ 50 Nr. 9 Geldwäschegesetzes",
+          "fundtext": "§ 50 Nummer 9 des Geldwäschegesetzes",
+          "status": "ZielVorhanden"
+        }
+      ],
+      "ohne_vollstaendigkeitsschutz": []
+    },
+    {
+      "name": "teilimport",
+      "beschreibung": "Abgeschnittener GwG-Import (63 von 76 Einheiten, Grund: XML unvollständig/fehlerhaft: the root node was opened but never closed): Vollständigkeitsschutz",
+      "artikel": [],
+      "batch": null,
+      "gwg_vollstaendig": false,
+      "ergebnisse": [
+        {
+          "verweis": "AO 1977 § 31b Abs. 3a",
+          "ziel": "§ 50c Geldwäschegesetzes",
+          "fundtext": "§ 50c des Geldwäschegesetzes",
+          "status": "DatenlageOffen"
+        },
+        {
+          "verweis": "AO 1977 § 31b Abs. 3a",
+          "ziel": "§ 2 Abs. 1 Nr. 13 Geldwäschegesetzes",
+          "fundtext": "§ 2 Absatz 1 Nummer 13, 14 oder Nummer 16 des Geldwäschegesetzes",
+          "status": "DatenlageOffen"
+        },
+        {
+          "verweis": "AO 1977 § 31b Abs. 3a",
+          "ziel": "§ 2 Abs. 1 Nr. 14 Geldwäschegesetzes",
+          "fundtext": "§ 2 Absatz 1 Nummer 13, 14 oder Nummer 16 des Geldwäschegesetzes",
+          "status": "DatenlageOffen"
+        },
+        {
+          "verweis": "AO 1977 § 31b Abs. 3a",
+          "ziel": "§ 2 Abs. 1 Nr. 16 Geldwäschegesetzes",
+          "fundtext": "§ 2 Absatz 1 Nummer 13, 14 oder Nummer 16 des Geldwäschegesetzes",
+          "status": "DatenlageOffen"
+        },
+        {
+          "verweis": "AO 1977 § 31b Abs. 3a",
+          "ziel": "§ 55 Abs. 3b Geldwäschegesetzes",
+          "fundtext": "§ 55 Absatz 3b des Geldwäschegesetzes",
+          "status": "DatenlageOffen"
+        },
+        {
+          "verweis": "AO 1977 § 31b Abs. 3a",
+          "ziel": "§ 50 Nr. 9 Geldwäschegesetzes",
+          "fundtext": "§ 50 Nummer 9 des Geldwäschegesetzes",
+          "status": "DatenlageOffen"
+        }
+      ],
+      "ohne_vollstaendigkeitsschutz": [
+        {
+          "verweis": "AO 1977 § 31b Abs. 3a",
+          "ziel": "§ 50c Geldwäschegesetzes",
+          "fundtext": "§ 50c des Geldwäschegesetzes",
+          "status": "ZielFehltInVollstaendigemDokument"
+        },
+        {
+          "verweis": "AO 1977 § 31b Abs. 3a",
+          "ziel": "§ 2 Abs. 1 Nr. 13 Geldwäschegesetzes",
+          "fundtext": "§ 2 Absatz 1 Nummer 13, 14 oder Nummer 16 des Geldwäschegesetzes",
+          "status": "ZielVorhanden"
+        },
+        {
+          "verweis": "AO 1977 § 31b Abs. 3a",
+          "ziel": "§ 2 Abs. 1 Nr. 14 Geldwäschegesetzes",
+          "fundtext": "§ 2 Absatz 1 Nummer 13, 14 oder Nummer 16 des Geldwäschegesetzes",
+          "status": "ZielVorhanden"
+        },
+        {
+          "verweis": "AO 1977 § 31b Abs. 3a",
+          "ziel": "§ 2 Abs. 1 Nr. 16 Geldwäschegesetzes",
+          "fundtext": "§ 2 Absatz 1 Nummer 13, 14 oder Nummer 16 des Geldwäschegesetzes",
+          "status": "ZielVorhanden"
+        },
+        {
+          "verweis": "AO 1977 § 31b Abs. 3a",
+          "ziel": "§ 55 Abs. 3b Geldwäschegesetzes",
+          "fundtext": "§ 55 Absatz 3b des Geldwäschegesetzes",
+          "status": "ZielFehltInVollstaendigemDokument"
+        },
+        {
+          "verweis": "AO 1977 § 31b Abs. 3a",
+          "ziel": "§ 50 Nr. 9 Geldwäschegesetzes",
+          "fundtext": "§ 50 Nummer 9 des Geldwäschegesetzes",
+          "status": "ZielFehltInVollstaendigemDokument"
+        }
+      ]
+    }
+  ],
+  "zertifikat": "LeanRecht.Certs.Anchor_AO31b3a_GwG50c",
+  "dauer_ms": 57
+}
