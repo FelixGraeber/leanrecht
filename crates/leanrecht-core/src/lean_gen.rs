@@ -496,7 +496,7 @@ pub fn all_certs_schreiben(lean_dir: &Path) -> Result<Vec<String>> {
         .collect();
     module.sort();
     let mut s = String::from(
-        "-- leanrecht:generated (AllCerts) — von `leanrecht anchor-check`/`scan-sanctions` erzeugt\nimport LeanRecht.Kernel\n",
+        "-- leanrecht:generated (AllCerts) — von `leanrecht anchor-check`/`scan-sanctions`/`ci-lint` erzeugt\nimport LeanRecht.Kernel\n",
     );
     for m in &module {
         let _ = writeln!(s, "import {m}");
