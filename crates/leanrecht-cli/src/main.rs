@@ -80,6 +80,24 @@ enum Cmd {
         #[arg(long, default_value = "results/hdr_bench.json")]
         out: PathBuf,
     },
+    /// Phase 2: Entwurf (HdR-Prosa oder JSON) gegen alle Gesetze prüfen, stichtagsweise.
+    /// Exit-Code 1, wenn der Entwurf neue Fehler einführt.
+    CiLint {
+        #[arg(long, default_value = "data/gii")]
+        data_dir: PathBuf,
+        #[arg(long)]
+        bill: PathBuf,
+        #[arg(long, default_value = "lean")]
+        lean_dir: PathBuf,
+        #[arg(long, default_value = "results/ci_report.json")]
+        out: PathBuf,
+        /// Kein Lean-Zertifikat schreiben.
+        #[arg(long)]
+        ohne_zertifikat: bool,
+        /// Rückwärtsprüfung ohne Namensvorfilter (Kontrolllauf, langsamer).
+        #[arg(long)]
+        ohne_vorfilter: bool,
+    },
     /// Korpusstatistik und Parse-Zeiten.
     Stats {
         #[arg(long, default_value = "data/gii")]
@@ -322,6 +340,99 @@ fn main() -> Result<()> {
             );
             println!("Dauer: {:?}", bericht.dauer_ms);
             println!("Bericht: {}", out.display());
+        }
+        Cmd::CiLint {
+            data_dir,
+            bill,
+            lean_dir,
+            out,
+            ohne_zertifikat,
+            ohne_vorfilter,
+        } => {
+            use leanrecht_core::cilint;
+            let t0 = Instant::now();
+            let k = Korpus::laden(&data_dir)?;
+            let laden = t0.elapsed().as_millis();
+            let t = Instant::now();
+            let (g, info) = cilint::entwurf_laden(&bill, &k.registry)?;
+            let kompilieren = t.elapsed().as_millis();
+            let mut lauf = cilint::lint(&k, g, info, !ohne_vorfilter);
+            if !ohne_zertifikat {
+                let t = Instant::now();
+                let z = cilint::zertifikat(&lauf, &lean_dir)?;
+                lauf.bericht
+                    .dauer_ms
+                    .insert("zertifikat", t.elapsed().as_millis());
+                lauf.bericht.zertifikat = Some(z);
+            }
+            let b = &mut lauf.bericht;
+            b.dauer_ms.insert("laden_parsen", laden);
+            b.dauer_ms.insert("entwurf", kompilieren);
+            b.dauer_ms.insert("gesamt", t0.elapsed().as_millis());
+            json_schreiben(&out, b)?;
+            let e = &b.entwurf;
+            println!(
+                "Entwurf {} ({}, sha256={}): {} Artikel, {} Befehle, {} nicht unterstützt",
+                e.drucksache,
+                e.format,
+                &e.sha256[..16],
+                e.artikel,
+                e.befehle,
+                e.nicht_unterstuetzt
+            );
+            let r = &b.rueckwaertsindex;
+            println!(
+                "Rückwärtsindex: {} Zielgesetze, {} Nadeln, {}/{} Einheiten gescannt, {} Verweise",
+                r.zielgesetze.len(),
+                r.nadeln,
+                r.einheiten_gescannt,
+                r.einheiten,
+                r.verweise
+            );
+            for s in &b.stichtage {
+                println!(
+                    "  Stichtag {}: {} Artikel, {} Befehle, {} Einheiten | vorwärts {}→{} | rückwärts {} Verweise aus {} Gesetzen | behoben {} neu {}",
+                    s.stichtag,
+                    s.artikel.len(),
+                    s.befehle,
+                    s.geaenderte_einheiten.len(),
+                    s.vorwaerts_verweise_vorher,
+                    s.vorwaerts_verweise_nachher,
+                    s.rueckwaerts_verweise,
+                    s.rueckwaerts_gesetze,
+                    s.behoben,
+                    s.neu
+                );
+            }
+            let z = &b.zusammenfassung;
+            println!(
+                "behobene_bestandsfehler {} | neu_eingefuehrte_fehler {} | unentscheidbar {} → {}",
+                z.behobene_bestandsfehler, z.neu_eingefuehrte_fehler, z.unentscheidbar, z.ergebnis
+            );
+            for f in b
+                .behobene_bestandsfehler
+                .iter()
+                .chain(&b.neu_eingefuehrte_fehler)
+                .take(12)
+            {
+                println!(
+                    "    [{:?}] {} → {} ({:?} → {:?}) {:?}",
+                    f.richtung, f.quelle, f.ziel, f.status_vorher, f.status_nachher, f.ursache
+                );
+            }
+            for u in &b.unentscheidbar {
+                println!(
+                    "    unentscheidbar {} ({}): {:?}",
+                    u.bezeichnung, u.art, u.artikel_im_entwurf
+                );
+            }
+            if let Some(z) = &b.zertifikat {
+                println!("Zertifikat: {z}");
+            }
+            println!("Dauer: {:?} | Bericht: {}", b.dauer_ms, out.display());
+            if b.zusammenfassung.neu_eingefuehrte_fehler > 0 {
+                std::process::exit(1);
+            }
         }
         Cmd::HdrBench {
             data_dir,
