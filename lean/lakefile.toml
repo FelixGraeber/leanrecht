@@ -1,0 +1,7 @@
+name = "leanrecht"
+defaultTargets = ["LeanRecht"]
+
+[[lean_lib]]
+name = "LeanRecht"
+roots = ["LeanRecht"]
+globs = ["LeanRecht", "LeanRecht.+"]
