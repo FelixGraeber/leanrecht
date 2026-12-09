@@ -4,7 +4,19 @@ import LeanRecht.Kernel
 /-!
 # Anker: AO § 31b Abs. 3a → GwG § 50c (BR-Drs. 692/26)
 
-Hinweis: Arbeitsmodell nach Plan B v2: Artikelzuordnung, Inkrafttreten und Wortlaut sind modelliert und NICHT gegen den Originaltext der Drucksache geprüft. Der Text von § 50a GwG ist ein Platzhalter; geprüft wird nur die Verweisstruktur.
+Gesetz für mehr Gerechtigkeit durch die Stärkung der Zollverwaltung und die Bekämpfung der Finanzkriminalität (Gesetzesbeschluss des Deutschen Bundestages vom 12. November 2026)
+
+Quelle: https://dserver.bundestag.de/brd/2026/0692-26.pdf (SHA-256 `6810cb23dc066047737877eac7b67894a398979d10c016793c853c287fe68380`, abgerufen 2026-12-09)
+
+Hinweis: Wortlaut von Art. 10 (S. 68), Art. 19 Nr. 30 (S. 104) und Art. 26 (S. 206–207) wörtlich aus der amtlichen PDF übernommen. Modelliert sind nur die Befehle, die AO § 31b Abs. 3a und GwG § 50a betreffen; die übrigen Nummern von Art. 19, die weitere Änderung von AO § 31b durch Art. 11 (Grundtermin 1. Januar 2027) und alle übrigen Artikel sind nicht modelliert. Art. 9, Art. 13 und Art. 23 Abs. 9 tragen nur ihren Inkrafttretenszeitpunkt nach Art. 26.
+
+Inkrafttreten (Art. 26, S. 206–207):
+* (1) Dieses Gesetz tritt vorbehaltlich der Absätze 2 bis 6 am 1. Januar 2027 in Kraft.
+* (2) Die Artikel 10, 17, 19 und 23 Absatz 10 treten am Tag nach der Verkündung in Kraft.
+* (3) Artikel 13 Nummer 1 Buchstabe b tritt an dem Tag in Kraft, an dem die Generalzolldirektion ihre innerorganisatorische Zielstruktur eingenommen hat. Das Bundesministerium der Finanzen gibt diesen Tag im Bundesanzeiger bekannt.
+* (4) Artikel 13 Nummer 2 bis 4 tritt am 1. Januar 2028 in Kraft.
+* (5) Artikel 23 Absatz 9 tritt an dem Tag in Kraft, an dem die technischen Voraussetzungen zur Speicherung der Daten nach § 3 Absatz 1 Nummer 11 und § 29 Nummer 4 des AZR-Gesetzes im Ausländerzentralregister vorliegen. Das Bundesministerium des Innern gibt den Tag des Inkrafttretens im Bundesgesetzblatt bekannt.
+* (6) Artikel 9 tritt am Tag der Inbetriebnahme des Europäischen Reiseinformations- und -genehmigungssystems, das durch Beschluss der Kommission gemäß Artikel 88 Absatz 1 der Verordnung (EU) 2018/1240 festgelegt wird, in Kraft. Das Bundesministerium des Innern gibt den Tag des Inkrafttretens im Bundesgesetzblatt bekannt.
 
 * Zitierende Stelle: `data/gii/xml/ao_1977/BJNR006130976.xml` (SHA-256 `01215acde0a41fa75fe49924f03ef2d69f217f69e699f48668562076d0c8c597`), Bytes [172307, 173046)
 * Wortlaut: „(3a) Die Finanzbehörden übermitteln einer Koordinierenden Stelle eines Landes nach § 50c des Geldwäschegesetzes auf Ersuchen Name und Anschrift der bei ihnen geführten Steuerpflichtigen im Sinne des § 2 Absatz 1 Nummer 13, 14 oder Nummer 16 des Geldwäschegesetzes nach Maßgabe des § 55 Absatz 3b des Geldwäschegesetzes, geordnet nach Wirtschaftszweigen und Betriebsgrößenklassen. Sammelersuchen sind zulässig. Die von den Finanzbehörden an die zuständigen Koordinierenden Stellen nach § 50c des Geldwäschegesetzes übermittelten Daten können von diesen an die zuständigen Aufsichtsbehörden nach § 50 Nummer 9 des Geldwäschegesetzes zur Erfüllung ihrer Aufgaben nach dem Geldwäschegesetz weitergegeben werden.“
@@ -293,45 +305,101 @@ def v5 : Verweis :=
 def stand : Rechtsstand :=
   { dokumente := [gwgIst], verweise := [v0, v1, v2, v3, v4, v5] }
 
+def art9 : Aenderungsartikel :=
+  { bezeichnung := "Art. 9", zielSlug := "schwarzarbg_2004", inkrafttreten := .ereignisabhaengig "Tag der Inbetriebnahme des Europäischen Reiseinformations- und -genehmigungssystems (Beschluss der Kommission gemäß Artikel 88 Absatz 1 der Verordnung (EU) 2018/1240); Bekanntgabe durch das Bundesministerium des Innern im Bundesgesetzblatt",
+    ops := [.eventDependentUndecidable "Weitere Änderung des Schwarzarbeitsbekämpfungsgesetzes (Wortlaut nicht modelliert)"] }
+
 def art10 : Aenderungsartikel :=
   { bezeichnung := "Art. 10", zielSlug := "ao_1977", inkrafttreten := .stichtag "Tag nach der Verkündung",
-    ops := [.replaceWords "§ 31b" (some "3a") "§ 50c" "§ 50a"] }
+    ops := [.replaceAbsatz "§ 31b" { label := "3a" }
+        [{ quelle := { bjnrDoknr := "BJNR006130976", giiSlug := "ao_1977", eli := none, jurabk := "AO 1977", fassungStand := "Neuf: Neugefasst durch Bek. v. 23.1.2025 I Nr. 24;", sourceSha256 := "01215acde0a41fa75fe49924f03ef2d69f217f69e699f48668562076d0c8c597", einheit := "§ 31b", pfad := { absatz := (some "3a") }, byteSpan := (0, 0) },
+              zitat := "(3a) Die Finanzbehörden übermitteln einer Aufsichtsbehörde der Länder nach § 50 Nummer 9 des Geldwäschegesetzes oder einer Koordinierenden Stelle eines Landes nach § 50a des Geldwäschegesetzes auf Ersuchen Name und Anschrift der bei ihnen geführten Steuerpflichtigen im Sinne des § 2 Abs…",
+              zielSlug := "gwg_2017", zielEinheit := "§ 50", zielPfad := { nummer := (some "9") },
+              zielEbene := .externBund, zeitbindung := .dynamisch, funktion := .sonstig },
+         { quelle := { bjnrDoknr := "BJNR006130976", giiSlug := "ao_1977", eli := none, jurabk := "AO 1977", fassungStand := "Neuf: Neugefasst durch Bek. v. 23.1.2025 I Nr. 24;", sourceSha256 := "01215acde0a41fa75fe49924f03ef2d69f217f69e699f48668562076d0c8c597", einheit := "§ 31b", pfad := { absatz := (some "3a") }, byteSpan := (0, 0) },
+              zitat := "(3a) Die Finanzbehörden übermitteln einer Aufsichtsbehörde der Länder nach § 50 Nummer 9 des Geldwäschegesetzes oder einer Koordinierenden Stelle eines Landes nach § 50a des Geldwäschegesetzes auf Ersuchen Name und Anschrift der bei ihnen geführten Steuerpflichtigen im Sinne des § 2 Absatz 1 Nummer 13, 14 oder 16 des Geldwäschegesetzes nach Maßgabe des § 55 Absatz …",
+              zielSlug := "gwg_2017", zielEinheit := "§ 50a", zielPfad := {},
+              zielEbene := .externBund, zeitbindung := .dynamisch, funktion := .sonstig },
+         { quelle := { bjnrDoknr := "BJNR006130976", giiSlug := "ao_1977", eli := none, jurabk := "AO 1977", fassungStand := "Neuf: Neugefasst durch Bek. v. 23.1.2025 I Nr. 24;", sourceSha256 := "01215acde0a41fa75fe49924f03ef2d69f217f69e699f48668562076d0c8c597", einheit := "§ 31b", pfad := { absatz := (some "3a") }, byteSpan := (0, 0) },
+              zitat := "…gesetzes oder einer Koordinierenden Stelle eines Landes nach § 50a des Geldwäschegesetzes auf Ersuchen Name und Anschrift der bei ihnen geführten Steuerpflichtigen im Sinne des § 2 Absatz 1 Nummer 13, 14 oder 16 des Geldwäschegesetzes nach Maßgabe des § 55 Absatz 3b des Geldwäschegesetzes, geordnet nach Wirtschaftszweigen und Betriebsgrößenklassen. Sammelersuchen sind zulässig. Die von den Finanzbehörden…",
+              zielSlug := "gwg_2017", zielEinheit := "§ 2", zielPfad := { absatz := (some "1"), nummer := (some "13") },
+              zielEbene := .externBund, zeitbindung := .dynamisch, funktion := .rueckverweisung },
+         { quelle := { bjnrDoknr := "BJNR006130976", giiSlug := "ao_1977", eli := none, jurabk := "AO 1977", fassungStand := "Neuf: Neugefasst durch Bek. v. 23.1.2025 I Nr. 24;", sourceSha256 := "01215acde0a41fa75fe49924f03ef2d69f217f69e699f48668562076d0c8c597", einheit := "§ 31b", pfad := { absatz := (some "3a") }, byteSpan := (0, 0) },
+              zitat := "…gesetzes oder einer Koordinierenden Stelle eines Landes nach § 50a des Geldwäschegesetzes auf Ersuchen Name und Anschrift der bei ihnen geführten Steuerpflichtigen im Sinne des § 2 Absatz 1 Nummer 13, 14 oder 16 des Geldwäschegesetzes nach Maßgabe des § 55 Absatz 3b des Geldwäschegesetzes, geordnet nach Wirtschaftszweigen und Betriebsgrößenklassen. Sammelersuchen sind zulässig. Die von den Finanzbehörden…",
+              zielSlug := "gwg_2017", zielEinheit := "§ 2", zielPfad := { absatz := (some "1"), nummer := (some "14") },
+              zielEbene := .externBund, zeitbindung := .dynamisch, funktion := .rueckverweisung },
+         { quelle := { bjnrDoknr := "BJNR006130976", giiSlug := "ao_1977", eli := none, jurabk := "AO 1977", fassungStand := "Neuf: Neugefasst durch Bek. v. 23.1.2025 I Nr. 24;", sourceSha256 := "01215acde0a41fa75fe49924f03ef2d69f217f69e699f48668562076d0c8c597", einheit := "§ 31b", pfad := { absatz := (some "3a") }, byteSpan := (0, 0) },
+              zitat := "…gesetzes oder einer Koordinierenden Stelle eines Landes nach § 50a des Geldwäschegesetzes auf Ersuchen Name und Anschrift der bei ihnen geführten Steuerpflichtigen im Sinne des § 2 Absatz 1 Nummer 13, 14 oder 16 des Geldwäschegesetzes nach Maßgabe des § 55 Absatz 3b des Geldwäschegesetzes, geordnet nach Wirtschaftszweigen und Betriebsgrößenklassen. Sammelersuchen sind zulässig. Die von den Finanzbehörden…",
+              zielSlug := "gwg_2017", zielEinheit := "§ 2", zielPfad := { absatz := (some "1"), nummer := (some "16") },
+              zielEbene := .externBund, zeitbindung := .dynamisch, funktion := .rueckverweisung },
+         { quelle := { bjnrDoknr := "BJNR006130976", giiSlug := "ao_1977", eli := none, jurabk := "AO 1977", fassungStand := "Neuf: Neugefasst durch Bek. v. 23.1.2025 I Nr. 24;", sourceSha256 := "01215acde0a41fa75fe49924f03ef2d69f217f69e699f48668562076d0c8c597", einheit := "§ 31b", pfad := { absatz := (some "3a") }, byteSpan := (0, 0) },
+              zitat := "…schegesetzes auf Ersuchen Name und Anschrift der bei ihnen geführten Steuerpflichtigen im Sinne des § 2 Absatz 1 Nummer 13, 14 oder 16 des Geldwäschegesetzes nach Maßgabe des § 55 Absatz 3b des Geldwäschegesetzes, geordnet nach Wirtschaftszweigen und Betriebsgrößenklassen. Sammelersuchen sind zulässig. Die von den Finanzbehörden an die zuständigen Koordinierenden Stellen nach § 50a d…",
+              zielSlug := "gwg_2017", zielEinheit := "§ 55", zielPfad := { absatz := (some "3b") },
+              zielEbene := .externBund, zeitbindung := .dynamisch, funktion := .sonstig }]] }
+
+def art13_nr_1_buchst_b : Aenderungsartikel :=
+  { bezeichnung := "Art. 13 Nr. 1 Buchst. b", zielSlug := "bbesg", inkrafttreten := .ereignisabhaengig "Tag, an dem die Generalzolldirektion ihre innerorganisatorische Zielstruktur eingenommen hat; Bekanntgabe durch das Bundesministerium der Finanzen im Bundesanzeiger",
+    ops := [.eventDependentUndecidable "Änderung des Bundesbesoldungsgesetzes (Wortlaut nicht modelliert)"] }
+
+def art13_nr_2_4 : Aenderungsartikel :=
+  { bezeichnung := "Art. 13 Nr. 2–4", zielSlug := "bbesg", inkrafttreten := .stichtag "1. Januar 2028",
+    ops := [] }
 
 def art19 : Aenderungsartikel :=
   { bezeichnung := "Art. 19", zielSlug := "gwg_2017", inkrafttreten := .stichtag "Tag nach der Verkündung",
     ops := [.insertParagraf { enbez := "§ 50a", gliederungBekannt := true, absaetze := [
         { label := "1" },
-        { label := "2" }] }] }
+        { label := "2", nummern := [
+          { label := "1" },
+          { label := "2" },
+          { label := "3" }] },
+        { label := "3" }] }] }
 
-def art26 : Aenderungsartikel :=
-  { bezeichnung := "Art. 26", zielSlug := "gwg_2017", inkrafttreten := .ereignisabhaengig "an dem Tag, an dem die Voraussetzungen nach Bekanntmachung des Bundesministeriums der Finanzen im Bundesgesetzblatt vorliegen",
-    ops := [.eventDependentUndecidable "Folgeänderung, deren Inkrafttreten von einem bekanntzumachenden Ereignis abhängt"] }
+def art23_abs_9 : Aenderungsartikel :=
+  { bezeichnung := "Art. 23 Abs. 9", zielSlug := "azrg-dv", inkrafttreten := .ereignisabhaengig "Tag, an dem die technischen Voraussetzungen zur Speicherung der Daten nach § 3 Absatz 1 Nummer 11 und § 29 Nummer 4 des AZR-Gesetzes im Ausländerzentralregister vorliegen; Bekanntgabe durch das Bundesministerium des Innern im Bundesgesetzblatt",
+    ops := [.eventDependentUndecidable "Änderung der AZRG-Durchführungsverordnung (Wortlaut nicht modelliert)"] }
+
+def alle : List Aenderungsartikel := [art9, art10, art13_nr_1_buchst_b, art13_nr_2_4, art19, art23_abs_9]
+
+def alleUmgekehrt : List Aenderungsartikel := [art23_abs_9, art19, art13_nr_2_4, art13_nr_1_buchst_b, art10, art9]
 
 set_option maxRecDepth 200000 in
 /-- Geltende Fassung: der Verweis auf § 50c GwG geht ins Leere. -/
 theorem ist_stand : pruefeAlle stand = [.zielFehltInVollstaendigemDokument, .zielVorhanden, .zielVorhanden, .zielVorhanden, .zielVorhanden, .zielVorhanden] := by decide
 
 set_option maxRecDepth 200000 in
-/-- Art. 10 allein: der umgestellte Verweis zeigt auf das noch fehlende § 50a GwG. -/
-theorem naiv_nur_art10 : pruefeAlle (anwendeBatch stand [art10] tag) = [.zielFehltInVollstaendigemDokument, .zielVorhanden, .zielVorhanden, .zielVorhanden, .zielVorhanden, .zielVorhanden] := by decide
+/-- Art. 10 allein: AO § 31b Abs. 3a nennt danach § 50a statt § 50c GwG; § 50a fehlt
+noch, bis Art. 19 es am selben Stichtag einfügt. -/
+theorem naiv_nur_art10 :
+    "§ 50c" ∈ zieleVon stand "ao_1977" "§ 31b" (some "3a") ∧
+    "§ 50a" ∉ zieleVon stand "ao_1977" "§ 31b" (some "3a") ∧
+    "§ 50a" ∈ zieleVon (anwendeBatch stand [art10] tag) "ao_1977" "§ 31b" (some "3a") ∧
+    "§ 50c" ∉ zieleVon (anwendeBatch stand [art10] tag) "ao_1977" "§ 31b" (some "3a") ∧
+    statusFuer (anwendeBatch stand [art10] tag) "§ 50a" = [.zielFehltInVollstaendigemDokument] ∧
+    statusFuer (anwendeBatch stand [art10, art19] tag) "§ 50a" = [.zielVorhanden] ∧
+    pruefeAlle (anwendeBatch stand [art10] tag) = [.zielVorhanden, .zielFehltInVollstaendigemDokument, .zielVorhanden, .zielVorhanden, .zielVorhanden, .zielVorhanden] := by decide
 
 set_option maxRecDepth 200000 in
-/-- Stichtags-atomar (Art. 10 + Art. 19; Art. 26 nicht angewendet): alle Ziele vorhanden. -/
-theorem atomar : pruefeAlle (anwendeBatch stand [art10, art19, art26] tag) = [.zielVorhanden, .zielVorhanden, .zielVorhanden, .zielVorhanden, .zielVorhanden, .zielVorhanden] := by decide
+/-- Stichtags-atomar (Art. 26 Abs. 2): Art. 10 und Art. 19 gemeinsam – alle Ziele vorhanden. -/
+theorem atomar : pruefeAlle (anwendeBatch stand [art10, art19] tag) = [.zielVorhanden, .zielVorhanden, .zielVorhanden, .zielVorhanden, .zielVorhanden, .zielVorhanden] := by decide
+
+set_option maxRecDepth 200000 in
+/-- Alle modellierten Artikel am Stichtag (ereignisabhängige bleiben unangewendet). -/
+theorem stichtag_alle : pruefeAlle (anwendeBatch stand alle tag) = [.zielVorhanden, .zielVorhanden, .zielVorhanden, .zielVorhanden, .zielVorhanden, .zielVorhanden] := by decide
 
 set_option maxRecDepth 200000 in
 theorem atomar_reihenfolgeunabhaengig :
-    pruefeAlle (anwendeBatch stand [art26, art19, art10] tag) =
-      pruefeAlle (anwendeBatch stand [art10, art19, art26] tag) := by decide
+    pruefeAlle (anwendeBatch stand alleUmgekehrt tag) =
+      pruefeAlle (anwendeBatch stand alle tag) := by decide
 
-theorem art26_unentscheidbar : unentscheidbareArtikel [art10, art19, art26] tag = ["Art. 26"] := by decide
+theorem ereignisabhaengig_unentscheidbar : unentscheidbareArtikel alle tag = ["Art. 9", "Art. 13 Nr. 1 Buchst. b", "Art. 23 Abs. 9"] := by decide
 
-theorem art26_allein_wirkungslos : anwendeBatch stand [art26] tag = stand :=
-  anwendeBatch_ereignis_noop stand [art26] tag (by
+theorem ereignisabhaengige_wirkungslos : anwendeBatch stand [art9, art13_nr_1_buchst_b, art23_abs_9] tag = stand :=
+  anwendeBatch_ereignis_noop stand [art9, art13_nr_1_buchst_b, art23_abs_9] tag (by
     intro a h
-    simp only [List.mem_singleton] at h
-    subst h
-    exact ⟨_, rfl⟩)
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at h
+    rcases h with h | h | h
+    all_goals (subst h; exact ⟨_, rfl⟩))
 
 set_option maxRecDepth 200000 in
 /-- Teilimport: ohne Vollständigkeitsnachweis bleibt jeder Verweis offen. -/
