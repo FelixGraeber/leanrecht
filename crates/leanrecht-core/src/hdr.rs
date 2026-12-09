@@ -30,23 +30,29 @@ fn re(p: &str) -> Regex {
 const AUSLASSUNG: &str = "[…]";
 /// The promulgation-relative Stichtag every CI run applies first.
 pub const VERKUENDUNG: &str = "Tag nach der Verkündung";
-const MONATE: &str = "Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember";
+const MONATE: &str =
+    "Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember";
 
 static DRUCKSACHE_KOPF: LazyLock<Regex> = LazyLock::new(|| re(r"^Drucksache \d+/\d+$"));
 static SEITENZAHL: LazyLock<Regex> = LazyLock::new(|| re(r"^–\s*(\d+)\s*–$"));
 static ARTIKEL_KOPF: LazyLock<Regex> = LazyLock::new(|| re(r"^Artikel (\d+[a-z]?)$"));
-static NUMMER_LABEL: LazyLock<Regex> = LazyLock::new(|| re(r"^(\d{1,3})([a-z]{0,2})\.(?:\s+(.*))?$"));
+static NUMMER_LABEL: LazyLock<Regex> =
+    LazyLock::new(|| re(r"^(\d{1,3})([a-z]{0,2})\.(?:\s+(.*))?$"));
 static BUCHST_LABEL: LazyLock<Regex> = LazyLock::new(|| re(r"^([a-z]{1,3})\)(?:\s+(.*))?$"));
 static ABSATZ_LABEL: LazyLock<Regex> = LazyLock::new(|| re(r"^\((\d{1,3}[a-z]?)\)\s"));
 static MONAT_START: LazyLock<Regex> = LazyLock::new(|| re(&format!(r"^(?:{MONATE})\b")));
 static AENDERUNG_TITEL: LazyLock<Regex> = LazyLock::new(|| {
-    re(r"^(?:(?:Weitere|Erneute|Nochmalige|Zweite|Dritte|Vierte|Fünfte) )?Änderung (?:des|der) (.+)$")
+    re(
+        r"^(?:(?:Weitere|Erneute|Nochmalige|Zweite|Dritte|Vierte|Fünfte) )?Änderung (?:des|der) (.+)$",
+    )
 });
 static INKRAFT_TITEL: LazyLock<Regex> = LazyLock::new(|| re(r"^Inkrafttreten\b"));
 static WIE_FOLGT_GEAENDERT: LazyLock<Regex> =
     LazyLock::new(|| re(r"(?:wird|werden) wie folgt geändert:$"));
 static EINGANG_NAME: LazyLock<Regex> = LazyLock::new(|| {
-    re(r"^(?:\(\d+[a-z]?\) )?(?:Das|Die|Der) (.+?)(?: vom \d| in der Fassung|, (?:das|die|der) | \(|$)")
+    re(
+        r"^(?:\(\d+[a-z]?\) )?(?:Das|Die|Der) (.+?)(?: vom \d| in der Fassung|, (?:das|die|der) | \(|$)",
+    )
 });
 
 // ---------------------------------------------------------------------------------------------
@@ -266,7 +272,10 @@ fn label_schluessel(e: Ebene, l: &str) -> (u32, String) {
             let d: String = l.chars().take_while(|c| c.is_ascii_digit()).collect();
             (d.parse().unwrap_or(0), l[d.len()..].to_string())
         }
-        _ => (l.chars().next().map(|c| c as u32).unwrap_or(0), String::new()),
+        _ => (
+            l.chars().next().map(|c| c as u32).unwrap_or(0),
+            String::new(),
+        ),
     }
 }
 
@@ -312,7 +321,11 @@ fn punkte(zeilen: &[Zeile]) -> (Vec<Zeile>, Vec<Punkt>, usize) {
             frei = true;
             continue;
         }
-        let label = if tiefe == 0 { label_lesen(&z.text) } else { None };
+        let label = if tiefe == 0 {
+            label_lesen(&z.text)
+        } else {
+            None
+        };
         let label = label.filter(|(e, l, _)| {
             let i = *e as usize;
             let eltern_ok = i == 0 || stapel.iter().any(|p| (p.ebene as usize) + 1 == i);
@@ -434,7 +447,10 @@ impl Stelle {
             s.push_str(&self.einheiten.join(trenner));
         }
         for (k, v) in [
-            ("Abs.", (!self.absaetze.is_empty()).then(|| self.absaetze.join(", "))),
+            (
+                "Abs.",
+                (!self.absaetze.is_empty()).then(|| self.absaetze.join(", ")),
+            ),
             ("Satz", self.satz.clone()),
             ("Nr.", self.nummer.clone()),
             ("Buchst.", self.buchstabe.clone()),
@@ -448,14 +464,16 @@ impl Stelle {
 }
 
 static T_EINHEIT: LazyLock<Regex> = LazyLock::new(|| re(r"^§ (\d+[a-z]*)"));
-static T_EINHEITEN: LazyLock<Regex> = LazyLock::new(|| {
-    re(r"^§§ (\d+[a-z]*(?:, \d+[a-z]*)*(?: und \d+[a-z]*)?)")
-});
+static T_EINHEITEN: LazyLock<Regex> =
+    LazyLock::new(|| re(r"^§§ (\d+[a-z]*(?:, \d+[a-z]*)*(?: und \d+[a-z]*)?)"));
 static T_EINHEITEN_BIS: LazyLock<Regex> = LazyLock::new(|| re(r"^§§ (\d+[a-z]*) bis (\d+[a-z]*)"));
 static T_ARTIKEL: LazyLock<Regex> = LazyLock::new(|| re(r"^Artikel (\d+[a-z]*)"));
-static T_ANLAGE: LazyLock<Regex> = LazyLock::new(|| re(r"^(?:der |die |dem )?(Anlage(?: \d+[a-z]*)?)"));
+static T_ANLAGE: LazyLock<Regex> =
+    LazyLock::new(|| re(r"^(?:der |die |dem )?(Anlage(?: \d+[a-z]*)?)"));
 static T_SONDER: LazyLock<Regex> = LazyLock::new(|| {
-    re(r"^(?:der |die |dem )?(Inhaltsübersicht|Überschrift|Eingangsformel|Schlussformel|Satzteil vor der Aufzählung|Satzteil nach der Aufzählung)")
+    re(
+        r"^(?:der |die |dem )?(Inhaltsübersicht|Überschrift|Eingangsformel|Schlussformel|Satzteil vor der Aufzählung|Satzteil nach der Aufzählung)",
+    )
 });
 static T_ABSATZ: LazyLock<Regex> = LazyLock::new(|| re(r"^(?:der |dem )?Absatz (\d+[a-z]*)"));
 static T_ABSAETZE: LazyLock<Regex> = LazyLock::new(|| {
@@ -468,7 +486,9 @@ static T_NUMMER: LazyLock<Regex> = LazyLock::new(|| {
     re(r"^(?:der |die |den )?(?:Nummer|Nummern) (\d+[a-z]*(?:(?:, | und | bis )\d+[a-z]*)*)")
 });
 static T_BUCHSTABE: LazyLock<Regex> = LazyLock::new(|| {
-    re(r"^(?:dem |der )?(?:Buchstabe|Buchstaben|Doppelbuchstabe|Dreifachbuchstabe) ([a-z]+(?:(?:, | und | bis )[a-z]+)*)")
+    re(
+        r"^(?:dem |der )?(?:Buchstabe|Buchstaben|Doppelbuchstabe|Dreifachbuchstabe) ([a-z]+(?:(?:, | und | bis )[a-z]+)*)",
+    )
 });
 
 fn liste(s: &str) -> Vec<String> {
@@ -547,42 +567,63 @@ fn stelle_lesen(s: &str) -> (Stelle, &str) {
 // ---------------------------------------------------------------------------------------------
 
 static W_ERSETZT: LazyLock<Regex> = LazyLock::new(|| {
-    re(r"„([^“]*)“,? (?:jeweils )?durch (?:die |das |den |ein |eine )?(?:[A-Za-zäöüß]+ (?:und (?:die |das |den )?[A-Za-zäöüß]+ )?)?„([^“]*)“")
+    re(
+        r"„([^“]*)“,? (?:jeweils )?durch (?:die |das |den |ein |eine )?(?:[A-Za-zäöüß]+ (?:und (?:die |das |den )?[A-Za-zäöüß]+ )?)?„([^“]*)“",
+    )
 });
 static W_ERSETZT_ENDE: LazyLock<Regex> = LazyLock::new(|| re(r"“ (?:jeweils )?ersetzt\.?$"));
 static W_GESTRICHEN: LazyLock<Regex> = LazyLock::new(|| {
-    re(r"^(?:wird|werden) (?:jeweils )?(?:die |das |der )?(?:[A-Za-zäöüß]+ (?:und (?:die |das |der )?[A-Za-zäöüß]+ )?)?„([^“]*)“ (?:jeweils )?(?:gestrichen|aufgehoben)\.?$")
+    re(
+        r"^(?:wird|werden) (?:jeweils )?(?:die |das |der )?(?:[A-Za-zäöüß]+ (?:und (?:die |das |der )?[A-Za-zäöüß]+ )?)?„([^“]*)“ (?:jeweils )?(?:gestrichen|aufgehoben)\.?$",
+    )
 });
 static W_EINGEFUEGT: LazyLock<Regex> = LazyLock::new(|| {
-    re(r"^(?:wird|werden) (?:jeweils )?(nach|vor) (?:der |dem |den |die )?(?:[A-Za-zäöüß]+ )?„([^“]*)“ (?:jeweils )?(?:(ein Komma und |ein Semikolon und )?(?:die |das |der |den )?(?:[A-Za-zäöüß]+ )?)?„([^“]*)“ eingefügt\.?$")
+    re(
+        r"^(?:wird|werden) (?:jeweils )?(nach|vor) (?:der |dem |den |die )?(?:[A-Za-zäöüß]+ )?„([^“]*)“ (?:jeweils )?(?:(ein Komma und |ein Semikolon und )?(?:die |das |der |den )?(?:[A-Za-zäöüß]+ )?)?„([^“]*)“ eingefügt\.?$",
+    )
 });
 static B_ABSATZ_ERSETZT: LazyLock<Regex> = LazyLock::new(|| {
-    re(r"^(?:wird|werden) (?:durch (?:den folgenden|folgenden) Absatz (\d+[a-z]*) ersetzt|wie folgt gefasst):")
+    re(
+        r"^(?:wird|werden) (?:durch (?:den folgenden|folgenden) Absatz (\d+[a-z]*) ersetzt|wie folgt gefasst):",
+    )
 });
 static B_EINHEIT_ERSETZT: LazyLock<Regex> = LazyLock::new(|| {
-    re(r"^(?:wird|werden) (?:durch (?:den folgenden|folgenden) (?:§|Artikel) (\d+[a-z]*) ersetzt|wie folgt gefasst):")
+    re(
+        r"^(?:wird|werden) (?:durch (?:den folgenden|folgenden) (?:§|Artikel) (\d+[a-z]*) ersetzt|wie folgt gefasst):",
+    )
 });
-static B_AUFGEHOBEN: LazyLock<Regex> =
-    LazyLock::new(|| re(r"^(?:wird|werden) (?:aufgehoben|gestrichen)\.$|^(?:entfällt|entfallen)\.$"));
+static B_AUFGEHOBEN: LazyLock<Regex> = LazyLock::new(|| {
+    re(r"^(?:wird|werden) (?:aufgehoben|gestrichen)\.$|^(?:entfällt|entfallen)\.$")
+});
 static B_IN_ABSATZ_AUFGEHOBEN: LazyLock<Regex> = LazyLock::new(|| {
-    re(r"^(?:wird|werden) (?:der |die )?(?:Absatz|Absätze) (\d+[a-z]*(?:, \d+[a-z]*)*(?: und \d+[a-z]*)?) (?:aufgehoben|gestrichen)\.$")
+    re(
+        r"^(?:wird|werden) (?:der |die )?(?:Absatz|Absätze) (\d+[a-z]*(?:, \d+[a-z]*)*(?: und \d+[a-z]*)?) (?:aufgehoben|gestrichen)\.$",
+    )
 });
 static B_NACH_EINGEFUEGT: LazyLock<Regex> = LazyLock::new(|| {
-    re(r"^Nach (.+?) (?:wird|werden) (?:der folgende|folgender|die folgenden|folgende) (.+?) eingefügt:")
+    re(
+        r"^Nach (.+?) (?:wird|werden) (?:der folgende|folgender|die folgenden|folgende) (.+?) eingefügt:",
+    )
 });
 static B_ABSATZ_ANGEFUEGT: LazyLock<Regex> = LazyLock::new(|| {
     re(r"^(?:wird|werden) (?:der folgende|folgender) Absatz (\d+[a-z]*) angefügt:")
 });
-static B_FOLGENDER_ABSATZ_ANGEFUEGT: LazyLock<Regex> = LazyLock::new(|| {
-    re(r"^(?:Der folgende|Folgender) Absatz (\d+[a-z]*) wird angefügt:")
-});
+static B_FOLGENDER_ABSATZ_ANGEFUEGT: LazyLock<Regex> =
+    LazyLock::new(|| re(r"^(?:Der folgende|Folgender) Absatz (\d+[a-z]*) wird angefügt:"));
 static B_SATZEBENE: LazyLock<Regex> = LazyLock::new(|| {
-    re(r"\b(?:Satz|Sätze|Halbsatz|Halbsätze)\b[^„]*(?:ersetzt|eingefügt|angefügt|gefasst|aufgehoben|gestrichen)")
+    re(
+        r"\b(?:Satz|Sätze|Halbsatz|Halbsätze)\b[^„]*(?:ersetzt|eingefügt|angefügt|gefasst|aufgehoben|gestrichen)",
+    )
 });
 static B_NUMMERNEBENE: LazyLock<Regex> = LazyLock::new(|| {
-    re(r"\b(?:Nummer|Nummern|Buchstabe|Buchstaben)\b[^„]*(?:ersetzt|eingefügt|angefügt|gefasst|aufgehoben|gestrichen)")
+    re(
+        r"\b(?:Nummer|Nummern|Buchstabe|Buchstaben)\b[^„]*(?:ersetzt|eingefügt|angefügt|gefasst|aufgehoben|gestrichen)",
+    )
 });
-static EINHEIT_KOPF: LazyLock<Regex> = LazyLock::new(|| re(r"^(?:§|Artikel) (\d+[a-z]*)(?:\s+(.*))?$"));
+static B_UMNUMMERIERT: LazyLock<Regex> =
+    LazyLock::new(|| re(r"^(?:wird|werden) (?:Absatz|Absätze|§|§§|Nummer|Artikel) [\d a-z,]+\.$"));
+static EINHEIT_KOPF: LazyLock<Regex> =
+    LazyLock::new(|| re(r"^(?:§|Artikel) (\d+[a-z]*)(?:\s+(.*))?$"));
 static EINHEIT_KOPF_ALLEIN: LazyLock<Regex> = LazyLock::new(|| re(r"^(?:§|Artikel) \d+[a-z]*$"));
 
 /// A compiled command with its provenance.
@@ -625,7 +666,11 @@ fn einheiten_aus_block(zeilen: &[String]) -> Vec<(String, Option<String>, String
     for w in starts.windows(2) {
         let (a, b) = (w[0], w[1]);
         let c = EINHEIT_KOPF.captures(&zeilen[a]).unwrap();
-        let praefix = if zeilen[a].starts_with('§') { "§" } else { "Art." };
+        let praefix = if zeilen[a].starts_with('§') {
+            "§"
+        } else {
+            "Art."
+        };
         let enbez = format!("{praefix} {}", &c[1]);
         let koerper = &zeilen[a + 1..b];
         let (titel, text) = match c.get(2).map(|m| m.as_str().trim()) {
@@ -698,7 +743,10 @@ fn befehl(kopf: &str, bloecke: &[Vec<String>], ctx: &Stelle) -> Vec<PatchOp> {
             }];
         }
         if was.contains("Satz") || was.contains("Sätze") {
-            return nicht(raw, "Satzebene wird nicht modelliert (Sätze werden nie geprüft)");
+            return nicht(
+                raw,
+                "Satzebene wird nicht modelliert (Sätze werden nie geprüft)",
+            );
         }
         if was.contains("Nummer") || was.contains("Buchstabe") {
             return nicht(raw, "Nummern-/Buchstabenebene wird nicht modelliert");
@@ -742,7 +790,10 @@ fn befehl(kopf: &str, bloecke: &[Vec<String>], ctx: &Stelle) -> Vec<PatchOp> {
             .map(|c| (c[1].to_string(), c[2].to_string()))
             .collect();
         let Some((enbez, absatz)) = wort_ziel() else {
-            return nicht(raw, format!("Wortersetzung an mehreren Fundstellen ({ort})"));
+            return nicht(
+                raw,
+                format!("Wortersetzung an mehreren Fundstellen ({ort})"),
+            );
         };
         if paare.is_empty() {
             return nicht(raw, "Wortersetzung ohne lesbares Wortpaar");
@@ -797,7 +848,10 @@ fn befehl(kopf: &str, bloecke: &[Vec<String>], ctx: &Stelle) -> Vec<PatchOp> {
     }
     if B_AUFGEHOBEN.is_match(rest) {
         if st.satz.is_some() {
-            return nicht(raw, "Satzebene wird nicht modelliert (Sätze werden nie geprüft)");
+            return nicht(
+                raw,
+                "Satzebene wird nicht modelliert (Sätze werden nie geprüft)",
+            );
         }
         if st.nummer.is_some() || st.buchstabe.is_some() {
             return nicht(raw, "Nummern-/Buchstabenebene wird nicht modelliert");
@@ -816,7 +870,10 @@ fn befehl(kopf: &str, bloecke: &[Vec<String>], ctx: &Stelle) -> Vec<PatchOp> {
                 .collect();
         }
         if st.bereich {
-            return nicht(raw, "Aufhebung eines Bereichs (§§ … bis …) wird nicht expandiert");
+            return nicht(
+                raw,
+                "Aufhebung eines Bereichs (§§ … bis …) wird nicht expandiert",
+            );
         }
         return st
             .einheiten
@@ -838,8 +895,14 @@ fn befehl(kopf: &str, bloecke: &[Vec<String>], ctx: &Stelle) -> Vec<PatchOp> {
             text: block_text(block),
         }];
     }
-    if st.satz.is_some() && B_SATZEBENE.is_match(kopf) {
-        return nicht(raw, "Satzebene wird nicht modelliert (Sätze werden nie geprüft)");
+    if B_UMNUMMERIERT.is_match(rest) {
+        return nicht(raw, "Umnummerierung wird nicht modelliert");
+    }
+    if B_SATZEBENE.is_match(rest) || (st.satz.is_some() && B_SATZEBENE.is_match(kopf)) {
+        return nicht(
+            raw,
+            "Satzebene wird nicht modelliert (Sätze werden nie geprüft)",
+        );
     }
     if (st.nummer.is_some() || st.buchstabe.is_some()) && B_NUMMERNEBENE.is_match(kopf) {
         return nicht(raw, "Nummern-/Buchstabenebene wird nicht modelliert");
@@ -849,7 +912,10 @@ fn befehl(kopf: &str, bloecke: &[Vec<String>], ctx: &Stelle) -> Vec<PatchOp> {
     {
         let (Some(enbez), Some(absatz), Some(block)) = (st.enbez(), st.absatz(), bloecke.first())
         else {
-            return nicht(raw, format!("Absatzersetzung an mehreren Fundstellen ({ort})"));
+            return nicht(
+                raw,
+                format!("Absatzersetzung an mehreren Fundstellen ({ort})"),
+            );
         };
         if c.get(1).is_some_and(|neu| neu.as_str() != absatz) {
             return nicht(raw, "Absatz wird durch Absatz mit anderer Nummer ersetzt");
@@ -870,8 +936,15 @@ fn befehl(kopf: &str, bloecke: &[Vec<String>], ctx: &Stelle) -> Vec<PatchOp> {
         let [(neu_enbez, titel, text)] = es.as_slice() else {
             return nicht(raw, "ersetzter Wortlaut enthält nicht genau eine Einheit");
         };
-        if neu_enbez != enbez || c.get(1).is_some_and(|n| format!("§ {}", n.as_str()) != *enbez && format!("Art. {}", n.as_str()) != *enbez) {
-            return nicht(raw, "Einheit wird durch Einheit mit anderer Bezeichnung ersetzt");
+        if neu_enbez != enbez
+            || c.get(1).is_some_and(|n| {
+                format!("§ {}", n.as_str()) != *enbez && format!("Art. {}", n.as_str()) != *enbez
+            })
+        {
+            return nicht(
+                raw,
+                "Einheit wird durch Einheit mit anderer Bezeichnung ersetzt",
+            );
         }
         return vec![PatchOp::ReplaceParagraf {
             enbez: enbez.to_string(),
@@ -884,14 +957,10 @@ fn befehl(kopf: &str, bloecke: &[Vec<String>], ctx: &Stelle) -> Vec<PatchOp> {
 
 /// Walks the command tree; context-setting items ("… wird wie folgt geändert:") pass their
 /// location to their children.
-fn baum(
-    p: &Punkt,
-    pfad: &str,
-    ctx: &Stelle,
-    artikel: &str,
-    out: &mut Vec<(String, HdrBefehl)>,
-) {
-    let pfad = format!("{pfad} {} {}", p.ebene.kurz(), p.label).trim().to_string();
+fn baum(p: &Punkt, pfad: &str, ctx: &Stelle, artikel: &str, out: &mut Vec<(String, HdrBefehl)>) {
+    let pfad = format!("{pfad} {} {}", p.ebene.kurz(), p.label)
+        .trim()
+        .to_string();
     let kopf = verbinde(&p.zeilen);
     if !p.kinder.is_empty() {
         let neu = if WIE_FOLGT_GEAENDERT.is_match(&kopf) {
@@ -948,6 +1017,53 @@ fn blatt(
     }
 }
 
+/// Splits an unlabelled run of commands into sentences: at a top-level full stop, and after a
+/// quoted block that a colon introduced ("… ersetzt: „…“ In Absatz 2 …").
+fn befehlssaetze(text: &str) -> Vec<String> {
+    let mut out = Vec::new();
+    let mut aktuell = String::new();
+    let mut tiefe = 0;
+    let mut abschliessen = |a: &mut String| {
+        let t = clean_ws(a);
+        if t.chars().filter(|c| c.is_alphabetic()).count() > 2 {
+            out.push(t);
+        }
+        a.clear();
+    };
+    for c in text.chars() {
+        aktuell.push(c);
+        match c {
+            '„' => tiefe += 1,
+            '“' if tiefe > 0 => {
+                tiefe -= 1;
+                let kopf = aktuell.split('„').next().unwrap_or("").trim_end();
+                if tiefe == 0 && kopf.ends_with(':') {
+                    abschliessen(&mut aktuell);
+                }
+            }
+            '.' | '!' if tiefe == 0 => abschliessen(&mut aktuell),
+            _ => {}
+        }
+    }
+    abschliessen(&mut aktuell);
+    out
+}
+
+/// Compiles an unlabelled run of commands as GII editor notes quote them ("Absatz 1 wird …. In
+/// Absatz 2 werden …."); `kontext` is the location they refer to ("§ 29").
+pub fn kompiliere_befehlsfolge(text: &str, kontext: &str, artikel: &str) -> Vec<HdrBefehl> {
+    let (ctx, _) = stelle_lesen(kontext);
+    let mut out = Vec::new();
+    for (i, satz) in befehlssaetze(text).into_iter().enumerate() {
+        let z = [Zeile {
+            text: satz,
+            seite: None,
+        }];
+        blatt(&z, &format!("Satz {}", i + 1), &ctx, artikel, &mut out);
+    }
+    out.into_iter().map(|(_, b)| b).collect()
+}
+
 // ---------------------------------------------------------------------------------------------
 // Target law
 // ---------------------------------------------------------------------------------------------
@@ -995,7 +1111,9 @@ fn ziel_aufloesen(titel: &str, eingang: &str, reg: &GesetzRegistry) -> (Option<S
 /// "In § 11 des Gesetzes vom …, das zuletzt durch … geändert worden ist, wird …": the command
 /// without the law designation.
 fn ohne_bezeichnung(satz: &str, name: &str) -> Option<String> {
-    let i = satz.find(&format!("des {name}")).or_else(|| satz.find(&format!("der {name}")))?;
+    let i = satz
+        .find(&format!("des {name}"))
+        .or_else(|| satz.find(&format!("der {name}")))?;
     let nach = &satz[i..];
     let ende = if let Some(j) = nach.find("geändert worden ist,") {
         j + "geändert worden ist,".len()
@@ -1016,10 +1134,14 @@ static IM_UEBRIGEN: LazyLock<Regex> =
 static IK_VERKUENDUNG: LazyLock<Regex> =
     LazyLock::new(|| re(r"^(?:vorbehaltlich [^.]*? )?am Tag nach der Verkündung in Kraft"));
 static IK_DATUM: LazyLock<Regex> = LazyLock::new(|| {
-    re(&format!(r"^(?:vorbehaltlich [^.]*? )?(?:am|mit Wirkung vom) (\d{{1,2}}\. (?:{MONATE}) \d{{4}}) in Kraft"))
+    re(&format!(
+        r"^(?:vorbehaltlich [^.]*? )?(?:am|mit Wirkung vom) (\d{{1,2}}\. (?:{MONATE}) \d{{4}}) in Kraft"
+    ))
 });
 static IK_RELATIV: LazyLock<Regex> = LazyLock::new(|| {
-    re(r"^(?:vorbehaltlich [^.]*? )?am ((?:ersten|letzten) Tag des (?:[a-zäöü]+ )?auf die Verkündung folgenden (?:Kalendermonats|Kalendervierteljahres|Kalenderjahres|Monats|Quartals)) in Kraft")
+    re(
+        r"^(?:vorbehaltlich [^.]*? )?am ((?:ersten|letzten) Tag des (?:[a-zäöü]+ )?auf die Verkündung folgenden (?:Kalendermonats|Kalendervierteljahres|Kalenderjahres|Monats|Quartals)) in Kraft",
+    )
 });
 static IK_AN_DEM_TAG: LazyLock<Regex> =
     LazyLock::new(|| re(r"^an dem Tag in Kraft, an dem (.+?)\.(?: [A-ZÄÖÜ]|$)"));
@@ -1027,10 +1149,14 @@ static IK_TAG_DER: LazyLock<Regex> = LazyLock::new(|| {
     re(r"^am (Tag (?:der|des) .+?)(?:, (?:das|der|die) durch (.+?) festgelegt wird,)? in Kraft")
 });
 static IK_BEKANNTGABE: LazyLock<Regex> = LazyLock::new(|| {
-    re(r"(Das|Der|Die) ([^.]+?) gibt (?:diesen Tag|den Tag des Inkrafttretens|den Tag|das Datum)(?: des Inkrafttretens)? (?:im|in dem) (Bundesgesetzblatt|Bundesanzeiger) bekannt")
+    re(
+        r"(Das|Der|Die) ([^.]+?) gibt (?:diesen Tag|den Tag des Inkrafttretens|den Tag|das Datum)(?: des Inkrafttretens)? (?:im|in dem) (Bundesgesetzblatt|Bundesanzeiger) bekannt",
+    )
 });
 static IK_BEZUG: LazyLock<Regex> = LazyLock::new(|| {
-    re(r"^(\d+[a-z]?)?(?: Absatz (\d+[a-z]?))?(?: Nummer (\d+[a-z]?)(?: bis (\d+[a-z]?))?)?(?: Buchstabe ([a-z]+))?$")
+    re(
+        r"^(\d+[a-z]?)?(?: Absatz (\d+[a-z]?))?(?: Nummer (\d+[a-z]?)(?: bis (\d+[a-z]?))?)?(?: Buchstabe ([a-z]+))?$",
+    )
 });
 
 /// How a date was written (for the report; [`Inkrafttreten`] carries the value).
@@ -1141,7 +1267,10 @@ fn termin(praedikat: &str, wortlaut: &str) -> (TerminArt, Inkrafttreten) {
                     &b[3]
                 ));
             }
-            (TerminArt::Ereignisabhaengig, Inkrafttreten::Ereignisabhaengig(e))
+            (
+                TerminArt::Ereignisabhaengig,
+                Inkrafttreten::Ereignisabhaengig(e),
+            )
         }
         None => (
             TerminArt::NichtErkannt,
@@ -1227,7 +1356,9 @@ struct Bezug {
 
 fn bezug_lesen(b: &str) -> Option<Bezug> {
     static B: LazyLock<Regex> = LazyLock::new(|| {
-        re(r"^Art\. (\d+[a-z]?)(?: Abs\. (\d+[a-z]?))?(?: Nr\. (\d+[a-z]?)(?:–(\d+[a-z]?))?)?(?: Buchst\. ([a-z]+))?$")
+        re(
+            r"^Art\. (\d+[a-z]?)(?: Abs\. (\d+[a-z]?))?(?: Nr\. (\d+[a-z]?)(?:–(\d+[a-z]?))?)?(?: Buchst\. ([a-z]+))?$",
+        )
     });
     let c = B.captures(b)?;
     let zahl = |s: &str| -> u32 {
@@ -1543,7 +1674,14 @@ pub fn kompiliere(text: &str, reg: &GesetzRegistry) -> Result<HdrErgebnis> {
     for (ort, slug, b) in &befehle {
         let (bezeichnung, ink) = match &vorschrift {
             Some(v) => match regel_fuer(v, ort) {
-                Some((regel, Some(bez))) if bezug_lesen(bez).is_some_and(|x| x.absatz.is_some() || x.nummern.is_some() || x.nummer_label.is_some() || x.buchstabe.is_some()) => {
+                Some((regel, Some(bez)))
+                    if bezug_lesen(bez).is_some_and(|x| {
+                        x.absatz.is_some()
+                            || x.nummern.is_some()
+                            || x.nummer_label.is_some()
+                            || x.buchstabe.is_some()
+                    }) =>
+                {
                     (bez.to_string(), regel.inkrafttreten.clone())
                 }
                 Some((regel, _)) => (b.artikel.clone(), regel.inkrafttreten.clone()),
@@ -1602,7 +1740,9 @@ pub fn kompiliere(text: &str, reg: &GesetzRegistry) -> Result<HdrErgebnis> {
             befehle.len(),
             n_nicht,
             auslassungen,
-            m("Auszug").map(|a| format!(" Auszug: {a}")).unwrap_or_default()
+            m("Auszug")
+                .map(|a| format!(" Auszug: {a}"))
+                .unwrap_or_default()
         ),
         stichtag,
         inkrafttretensvorschrift: vorschrift,
@@ -1618,9 +1758,13 @@ pub fn kompiliere(text: &str, reg: &GesetzRegistry) -> Result<HdrErgebnis> {
 }
 
 /// Reads and compiles a bill file; returns the result and the file's SHA-256.
-pub fn kompiliere_datei(pfad: &std::path::Path, reg: &GesetzRegistry) -> Result<(HdrErgebnis, String)> {
+pub fn kompiliere_datei(
+    pfad: &std::path::Path,
+    reg: &GesetzRegistry,
+) -> Result<(HdrErgebnis, String)> {
     let bytes = std::fs::read(pfad).with_context(|| format!("{}", pfad.display()))?;
-    let text = std::str::from_utf8(&bytes).with_context(|| format!("{} ist kein UTF-8", pfad.display()))?;
+    let text = std::str::from_utf8(&bytes)
+        .with_context(|| format!("{} ist kein UTF-8", pfad.display()))?;
     Ok((kompiliere(text, reg)?, sha256_hex(&bytes)))
 }
 
@@ -1678,7 +1822,12 @@ mod tests {
         let mut r = GesetzRegistry::default();
         r.add_index(&doc("testg", "TestG", "Testgesetz", ""));
         r.add_index(&doc("ao_1977", "AO", "Abgabenordnung", ""));
-        r.add_index(&doc("schwarzarbg_2004", "SchwarzArbG", "Schwarzarbeitsbekämpfungsgesetz", ""));
+        r.add_index(&doc(
+            "schwarzarbg_2004",
+            "SchwarzArbG",
+            "Schwarzarbeitsbekämpfungsgesetz",
+            "",
+        ));
         r
     }
 
@@ -1778,7 +1927,12 @@ Inkrafttreten
                 .collect()
         };
         let a1 = ops("Art. 1");
-        assert_eq!(a1[0], PatchOp::RepealParagraf { enbez: "§ 3".into() });
+        assert_eq!(
+            a1[0],
+            PatchOp::RepealParagraf {
+                enbez: "§ 3".into()
+            }
+        );
         assert_eq!(
             a1[1],
             PatchOp::ReplaceWords {
@@ -1788,8 +1942,10 @@ Inkrafttreten
                 neu: "§ 5 Absatz 1 oder 2".into()
             }
         );
-        assert!(matches!(&a1[2], PatchOp::NichtUnterstuetzt { raw_text, grund }
-            if raw_text == "Nummer 6 wird gestrichen." && grund.contains("Nummern")));
+        assert!(
+            matches!(&a1[2], PatchOp::NichtUnterstuetzt { raw_text, grund }
+            if raw_text == "Nummer 6 wird gestrichen." && grund.contains("Nummern"))
+        );
         assert_eq!(
             a1[3],
             PatchOp::RepealAbsatz {
@@ -1839,8 +1995,12 @@ Inkrafttreten
                 text: "Ganz neu.".into()
             }
         );
-        assert!(matches!(&a1[9], PatchOp::NichtUnterstuetzt { grund, .. } if grund.contains("Überschrift")));
-        assert!(matches!(&a1[10], PatchOp::NichtUnterstuetzt { grund, .. } if grund.contains("Satzebene")));
+        assert!(
+            matches!(&a1[9], PatchOp::NichtUnterstuetzt { grund, .. } if grund.contains("Überschrift"))
+        );
+        assert!(
+            matches!(&a1[10], PatchOp::NichtUnterstuetzt { grund, .. } if grund.contains("Satzebene"))
+        );
         assert_eq!(
             a1[11],
             PatchOp::InsertAbsatz {
@@ -1859,7 +2019,9 @@ Inkrafttreten
                 neu: "Bund und Länder".into()
             }
         );
-        assert!(matches!(&a1[13], PatchOp::NichtUnterstuetzt { grund, .. } if grund.contains("nicht erkannt")));
+        assert!(
+            matches!(&a1[13], PatchOp::NichtUnterstuetzt { grund, .. } if grund.contains("nicht erkannt"))
+        );
         assert_eq!(a1.len(), 14, "{a1:#?}");
         // Art. 1 Nr. 2 Buchst. b has its own date (Art. 4 Abs. 2).
         let b = ops("Art. 1 Nr. 2 Buchst. b");
@@ -1890,7 +2052,13 @@ Inkrafttreten
                 neu: "Absatz 2b".into()
             }]
         );
-        let art = |b: &str| e.gesetz.artikel.iter().find(|a| a.bezeichnung == b).unwrap();
+        let art = |b: &str| {
+            e.gesetz
+                .artikel
+                .iter()
+                .find(|a| a.bezeichnung == b)
+                .unwrap()
+        };
         assert_eq!(art("Art. 1").ziel_slug, "testg");
         assert_eq!(art("Art. 2").ziel_slug, "ao_1977");
         assert_eq!(art("Art. 3").ziel_slug, "schwarzarbg_2004");
@@ -1918,7 +2086,11 @@ Inkrafttreten
             ]
         );
         assert_eq!(e.gesetz.stichtag, "Tag nach der Verkündung");
-        let b = e.befehle.iter().find(|b| b.gliederung == "Nr. 2 Buchst. a Doppelbuchst. aa").unwrap();
+        let b = e
+            .befehle
+            .iter()
+            .find(|b| b.gliederung == "Nr. 2 Buchst. a Doppelbuchst. aa")
+            .unwrap();
         assert_eq!(b.kontext, "§ 8 Abs. 2");
         assert_eq!(b.seite, Some(3));
         assert_eq!(e.nicht_unterstuetzt().count(), 4);
@@ -1938,8 +2110,35 @@ Inkrafttreten
         // A law that is not in the corpus: every command stays visible, none is applied.
         let v = "Artikel 1\nÄnderung des Unbekanntengesetzes\n§ 1 wird aufgehoben.\nArtikel 2\nInkrafttreten\nDieses Gesetz tritt am Tag nach der Verkündung in Kraft.";
         let e = kompiliere(v, &reg()).unwrap();
-        assert!(matches!(&e.gesetz.artikel[0].ops[0], PatchOp::NichtUnterstuetzt { grund, .. } if grund.contains("nicht im Korpus")));
+        assert!(
+            matches!(&e.gesetz.artikel[0].ops[0], PatchOp::NichtUnterstuetzt { grund, .. } if grund.contains("nicht im Korpus"))
+        );
         assert_eq!(e.gesetz.artikel[0].ziel_slug, "");
+    }
+
+    #[test]
+    fn unlabelled_command_runs_from_editor_notes() {
+        let t = "Absatz 1 Satz 1 wird durch die folgenden Sätze ersetzt: „Satz eins. Satz zwei.“ In Absatz 1 wird in dem neuen Satz 6 das Wort „verwendet“ durch das Wort „verarbeitet“ ersetzt. In Absatz 3 werden die Sätze 3 bis 5 durch die folgenden Sätze ersetzt: „A. B.“ Die Absätze 7 und 8 werden durch folgenden Absatz 7 ersetzt: „(7) Neu.“ Absatz 9 wird Absatz 8.";
+        let b = kompiliere_befehlsfolge(t, "§ 29", "Hinweis");
+        let ops: Vec<&PatchOp> = b.iter().map(|b| &b.op).collect();
+        assert_eq!(ops.len(), 5, "{ops:#?}");
+        let grund = |i: usize| match ops[i] {
+            PatchOp::NichtUnterstuetzt { grund, .. } => grund.clone(),
+            o => panic!("{o:?}"),
+        };
+        assert!(grund(0).contains("Satzebene"));
+        assert_eq!(
+            ops[1],
+            &PatchOp::ReplaceWords {
+                enbez: "§ 29".into(),
+                absatz: Some("1".into()),
+                alt: "verwendet".into(),
+                neu: "verarbeitet".into()
+            }
+        );
+        assert!(grund(2).contains("Satzebene"));
+        assert!(grund(3).contains("mehreren Fundstellen"));
+        assert!(grund(4).contains("Umnummerierung"));
     }
 
     #[test]
@@ -1948,7 +2147,11 @@ Inkrafttreten
         assert!(label_lesen("1. Januar 2027 in Kraft").is_none());
         assert_eq!(
             label_lesen("bb) Nummer 6 wird gestrichen."),
-            Some((Ebene::Doppel, "bb".into(), Some("Nummer 6 wird gestrichen.".into())))
+            Some((
+                Ebene::Doppel,
+                "bb".into(),
+                Some("Nummer 6 wird gestrichen.".into())
+            ))
         );
         assert!(label_lesen("ab) x").is_none());
         assert!(folgt(Ebene::Nummer, Some("6"), "6a"));
@@ -1959,7 +2162,10 @@ Inkrafttreten
             bezuege("Die Artikel 10, 17, 19 und 23 Absatz 10").unwrap(),
             vec!["Art. 10", "Art. 17", "Art. 19", "Art. 23 Abs. 10"]
         );
-        assert_eq!(bezuege("Artikel 13 Nummer 2 bis 4").unwrap(), vec!["Art. 13 Nr. 2–4"]);
+        assert_eq!(
+            bezuege("Artikel 13 Nummer 2 bis 4").unwrap(),
+            vec!["Art. 13 Nr. 2–4"]
+        );
         assert_eq!(
             bezuege("Artikel 2 Nummer 3 und 5").unwrap(),
             vec!["Art. 2 Nr. 3", "Art. 2 Nr. 5"]

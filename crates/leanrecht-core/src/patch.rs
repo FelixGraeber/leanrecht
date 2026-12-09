@@ -419,7 +419,9 @@ pub fn anwende_op(idx: &mut NormIndex, op: &PatchOp) -> Result<()> {
                 .iter_mut()
                 .find(|a| &a.label == absatz)
                 .with_context(|| {
-                    format!("{enbez} Abs. {absatz} nicht vorhanden: Änderungsbefehl nicht ausführbar")
+                    format!(
+                        "{enbez} Abs. {absatz} nicht vorhanden: Änderungsbefehl nicht ausführbar"
+                    )
                 })?;
             if a.status == EinheitStatus::Weggefallen {
                 bail!("{enbez} Abs. {absatz} ist aufgehoben: Änderungsbefehl nicht ausführbar");
@@ -440,21 +442,24 @@ pub fn anwende_op(idx: &mut NormIndex, op: &PatchOp) -> Result<()> {
             // A repealed paragraph's number may be reused; a live one may not.
             if let Some(i) = e.gliederung.iter().position(|a| &a.label == absatz) {
                 if e.gliederung[i].status != EinheitStatus::Weggefallen {
-                    bail!("{enbez} Abs. {absatz} besteht bereits: Änderungsbefehl nicht ausführbar");
+                    bail!(
+                        "{enbez} Abs. {absatz} besteht bereits: Änderungsbefehl nicht ausführbar"
+                    );
                 }
                 e.gliederung[i] = neu;
             } else {
                 let pos = match nach {
                     None => e.gliederung.len(),
-                    Some(l) => {
-                        e.gliederung
-                            .iter()
-                            .position(|a| &a.label == l)
-                            .with_context(|| {
-                                format!("{enbez} Abs. {l} nicht vorhanden: Änderungsbefehl nicht ausführbar")
-                            })?
-                            + 1
-                    }
+                    Some(l) => e
+                        .gliederung
+                        .iter()
+                        .position(|a| &a.label == l)
+                        .with_context(|| {
+                            format!(
+                                "{enbez} Abs. {l} nicht vorhanden: Änderungsbefehl nicht ausführbar"
+                            )
+                        })?
+                        + 1,
                 };
                 e.gliederung.insert(pos, neu);
             }
@@ -682,8 +687,14 @@ mod tests {
             &mut idx,
         )
         .unwrap();
-        assert_eq!(pruefe_pfad(&idx, "§ 31b", &p("3a")), PruefStatus::ZielAufgehoben);
-        assert_eq!(pruefe_pfad(&idx, "§ 31b", &p("1")), PruefStatus::ZielVorhanden);
+        assert_eq!(
+            pruefe_pfad(&idx, "§ 31b", &p("3a")),
+            PruefStatus::ZielAufgehoben
+        );
+        assert_eq!(
+            pruefe_pfad(&idx, "§ 31b", &p("1")),
+            PruefStatus::ZielVorhanden
+        );
         // Repealing twice, or a paragraph that does not exist, is not executable.
         for a in ["3a", "9"] {
             let e = op(
@@ -707,8 +718,14 @@ mod tests {
         assert!(op(ins("1a", Some("7")), &mut idx).is_err());
         op(ins("1a", Some("1")), &mut idx).unwrap();
         op(ins("3a", None), &mut idx).unwrap();
-        assert_eq!(idx.einheit("§ 31b").unwrap().absaetze, vec!["1", "1a", "3a"]);
-        assert_eq!(pruefe_pfad(&idx, "§ 31b", &p("3a")), PruefStatus::ZielVorhanden);
+        assert_eq!(
+            idx.einheit("§ 31b").unwrap().absaetze,
+            vec!["1", "1a", "3a"]
+        );
+        assert_eq!(
+            pruefe_pfad(&idx, "§ 31b", &p("3a")),
+            PruefStatus::ZielVorhanden
+        );
         // Replacing a unit requires it to exist and live.
         let ersetze = |enbez: &str| PatchOp::ReplaceParagraf {
             enbez: enbez.into(),
