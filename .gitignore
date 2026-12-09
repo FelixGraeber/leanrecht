@@ -1,0 +1,12 @@
+/target
+/lean/.lake
+/data/gii/zips
+/data/gii/xml
+/data/cache
+*.olean
+*.ilean
+*.trace
+.DS_Store
+/data/gii/gii-toc.xml
+/data/gii/manifest.json
+/data/gii/manifest.jsonl
