@@ -1,0 +1,1772 @@
+{
+  "schema": "leanrecht.meldungen/1",
+  "werkzeug": "leanrecht 0.1.0",
+  "stand": "2026-12-09",
+  "hinweis": "Entwurf zur Prüfung vor Versand — kein automatischer Versand.",
+  "meldungen": 18,
+  "befunde": 25,
+  "nach_status": {
+    "ImEntwurf": 1,
+    "Offen": 17
+  },
+  "nach_ministerium": {
+    "BMF": [
+      "ao-31b-3a",
+      "wphg-120-8-122",
+      "boersg-50-2-22",
+      "energiestv-111-1-1"
+    ],
+    "BMG": [
+      "notsang-28-1-2"
+    ],
+    "BMI": [
+      "awaffv-34-11"
+    ],
+    "BMLEH": [
+      "tierschnutztv-44-1-44b",
+      "tier-lmhv-24-3-2",
+      "bmtierssch-41-2-11",
+      "weinv-53-15"
+    ],
+    "BMUKN": [
+      "battdg-60-1-2"
+    ],
+    "BMV": [
+      "luftvg-58-1-6",
+      "eigv-41-2-5",
+      "schsihafv-42",
+      "tspv-24-5-10"
+    ],
+    "BMWE": [
+      "gewo-144-2-1b",
+      "enefg-19-1-3",
+      "pangv-20-1"
+    ]
+  },
+  "gegenprobe": {
+    "bestanden": 18
+  },
+  "eintraege": [
+    {
+      "id": "ao-31b-3a",
+      "datei": "ao-31b-3a.md",
+      "fall": "AO § 31b Abs. 3a → GwG § 50c",
+      "gesetz": "AO",
+      "gii_slug": "ao_1977",
+      "runde": "Anker",
+      "ministerium": {
+        "kurz": "BMF",
+        "name": "Bundesministerium der Finanzen",
+        "vormals": null
+      },
+      "normgeber": "Bundestag (Gesetz); federführend BMF",
+      "status": "ImEntwurf",
+      "status_quelle": "Gesetzentwurf repariert den Befund",
+      "status_datum": null,
+      "befund_ids": [],
+      "fundstellen": [
+        {
+          "befund_id": null,
+          "quelle_slug": "ao_1977",
+          "stelle": "AO 1977 § 31b Abs. 3a",
+          "ziel_einheit": "§ 50c",
+          "ziel": "§ 50c GwG",
+          "ziel_detail": "GwG (vollständig importiert) enthält keinen § 50c",
+          "status": "zielFehltInVollstaendigemDokument",
+          "wortlaut": "(3a) Die Finanzbehörden übermitteln einer Koordinierenden Stelle eines Landes nach § 50c des Geldwäschegesetzes auf Ersuchen Name und Anschrift der bei ihnen geführten Steuerpflichtigen im Sinne des § 2 Absatz 1 Nummer 13, 14 oder Nummer 16 des Geldwäschegesetzes nach Maßgabe des § 55 Absatz 3b des Geldwäschegesetzes, geordnet nach Wirtschaftszweigen und Betriebsgrößenklassen. Sammelersuchen sind zulässig. Die von den Finanzbehörden an die zuständigen Koordinierenden Stellen nach § 50c des Geldwäschegesetzes übermittelten Daten können von diesen an die zuständigen Aufsichtsbehörden nach § 50 Nummer 9 des Geldwäschegesetzes zur Erfüllung ihrer Aufgaben nach dem Geldwäschegesetz weitergegeben werden.",
+          "quelldatei": "data/gii/xml/ao_1977/BJNR006130976.xml",
+          "sha256": "01215acde0a41fa75fe49924f03ef2d69f217f69e699f48668562076d0c8c597",
+          "byte_span": [
+            172307,
+            173046
+          ],
+          "fassung": "Neuf: Neugefasst durch Bek. v. 23.1.2025 I Nr. 24;",
+          "span_geprueft": true
+        }
+      ],
+      "begruendung": "AO § 31b Abs. 3a nennt zweimal eine Koordinierende Stelle „nach § 50c des Geldwäschegesetzes“; das vollständig importierte GwG enthält keinen § 50c. BR-Drs. 692/26 fasst Abs. 3a neu (Art. 10, S. 68) und fügt GwG § 50a ein (Art. 19 Nr. 30, S. 104). Beide gelten ab dem Tag nach der Verkündung; nur gemeinsam angewendet löst der neue Verweis auf (Stichtags-Atomarität, in Lean bewiesen).",
+      "belege": [
+        {
+          "titel": "AO § 31b (geltende Fassung)",
+          "url": "https://www.gesetze-im-internet.de/ao_1977/__31b.html",
+          "art": "gii"
+        },
+        {
+          "titel": "GwG (geltende Fassung, ohne § 50c)",
+          "url": "https://www.gesetze-im-internet.de/gwg_2017/BJNR182210017.html",
+          "art": "gii"
+        },
+        {
+          "titel": "BR-Drs. 692/26, Art. 10 (S. 68): Neufassung AO § 31b Abs. 3a",
+          "url": "https://dserver.bundestag.de/brd/2026/0692-26.pdf#page=70",
+          "art": "amtlich"
+        },
+        {
+          "titel": "BR-Drs. 692/26, Art. 19 Nr. 30 (S. 104): GwG § 50a",
+          "url": "https://dserver.bundestag.de/brd/2026/0692-26.pdf#page=106",
+          "art": "amtlich"
+        }
+      ],
+      "lean": [
+        {
+          "datei": "lean/LeanRecht/Certs/Anchor_AO31b3a_GwG50c.lean",
+          "modul": "LeanRecht.Certs.Anchor_AO31b3a_GwG50c",
+          "saetze": [
+            "LeanRecht.Certs.Anchor_AO31b3a_GwG50c.ist_stand : pruefeAlle stand = [.zielFehltInVollstaendigemDokument, .zielVorhanden, .zielVorhanden, .zielVorhanden, .zielVorhanden, .zielVorhanden]",
+            "LeanRecht.Certs.Anchor_AO31b3a_GwG50c.atomar : pruefeAlle (anwendeBatch stand [art10, art19] tag) = [.zielVorhanden, .zielVorhanden, .zielVorhanden, .zielVorhanden, .zielVorhanden, .zielVorhanden]",
+            "LeanRecht.Certs.Anchor_AO31b3a_GwG50c.stichtag_alle : pruefeAlle (anwendeBatch stand alle tag) = [.zielVorhanden, .zielVorhanden, .zielVorhanden, .zielVorhanden, .zielVorhanden, .zielVorhanden]",
+            "LeanRecht.Certs.Anchor_AO31b3a_GwG50c.ereignisabhaengig_unentscheidbar : unentscheidbareArtikel alle tag = [\"Art. 9\", \"Art. 13 Nr. 1 Buchst. b\", \"Art. 23 Abs. 9\"]",
+            "LeanRecht.Certs.Anchor_AO31b3a_GwG50c.ereignisabhaengige_wirkungslos : anwendeBatch stand [art9, art13_nr_1_buchst_b, art23_abs_9] tag = stand",
+            "LeanRecht.Certs.Anchor_AO31b3a_GwG50c.teilimport : pruefeAlle { stand with dokumente"
+          ]
+        },
+        {
+          "datei": "lean/LeanRecht/Certs/CI_BR_Drs_692_26_4199d73b.lean",
+          "modul": "LeanRecht.Certs.CI_BR_Drs_692_26_4199d73b",
+          "saetze": [
+            "LeanRecht.Certs.CI_BR_Drs_692_26_4199d73b.stichtag1_unentscheidbar : unentscheidbareArtikel alle tag1 = [\"Art. 26 Abs. 3\", \"Art. 26 Abs. 5\", \"Art. 26 Abs. 6\"]",
+            "LeanRecht.Certs.CI_BR_Drs_692_26_4199d73b.unentscheidbare_wirkungslos : anwendeBatch stand0 [offen_art_26_abs_3, offen_art_26_abs_5, offen_art_26_abs_6] tag1 = stand0"
+          ]
+        }
+      ],
+      "reparatur": "# leanrecht HdR-Fixture (Wortlaut aus amtlicher PDF, nicht von Hand bearbeitet)\n# Drucksache: BR-Drs. 692/26\n# Titel: Gesetz für mehr Gerechtigkeit durch die Stärkung der Zollverwaltung und die Bekämpfung der Finanzkriminalität (Gesetzesbeschluss des Deutschen Bundestages vom 12. November 2026)\n# Quelle: https://dserver.bundestag.de/brd/2026/0692-26.pdf\n# Quelle-SHA256: 6810cb23dc066047737877eac7b67894a398979d10c016793c853c287fe68380\n# Abgerufen: 2026-12-09\n# Extraktion: pdftotext 26.12.0 (Poppler) ohne -layout; Zeilen 35–40, 4047–4061, 5665–5666, 5677–5679, 6429–6430, 6437–6456, 14538–14539, 14596–14611; Seitenvorschübe entfernt\n# Auszug: Gesetzestitel, Art. 10 (S. 68), Art. 19 Eingangssatz (S. 92) und Nr. 30 (S. 104), Art. 26 (S. 206–207); Auslassungen als Zeile „[…]“\n\nDrucksache 692/26\nGesetz für mehr Gerechtigkeit durch die Stärkung der Zollverwaltung und\ndie Bekämpfung der Finanzkriminalität\nVom ...\n\nDer Bundestag hat mit Zustimmung des Bundesrates das folgende Gesetz beschlossen:\n\n[…]\n\nDrucksache 692/26\n– 68 –\n\nArtikel 10\nÄnderung der Abgabenordnung\nDie Abgabenordnung in der Fassung der Bekanntmachung vom 23. Januar 2025 (BGBl. 2025 I Nr. 24), die\nzuletzt durch Artikel 6 des Gesetzes vom 22. Oktober 2026 (BGBl. 2026 I Nr. 320) geändert worden ist, wird wie\nfolgt geändert:\n§ 31b Absatz 3a wird durch den folgenden Absatz 3a ersetzt:\n„(3a) Die Finanzbehörden übermitteln einer Aufsichtsbehörde der Länder nach § 50 Nummer 9 des Geldwäschegesetzes oder einer Koordinierenden Stelle eines Landes nach § 50a des Geldwäschegesetzes auf Ersuchen\nName und Anschrift der bei ihnen geführten Steuerpflichtigen im Sinne des § 2 Absatz 1 Nummer 13, 14 oder 16\ndes Geldwäschegesetzes nach Maßgabe des § 55 Absatz 3b des Geldwäschegesetzes, geordnet nach Wirtschaftszweigen und Betriebsgrößenklassen. Sammelersuchen sind zulässig. Die von den Finanzbehörden an die zuständigen Koordinierenden Stellen nach § 50a des Geldwäschegesetzes übermittelten Daten können von diesen an die\nzuständigen Aufsichtsbehörden nach § 50 Nummer 9 des Geldwäschegesetzes zur Erfüllung ihrer Aufgaben nach\ndem Geldwäschegesetz weitergegeben werden.“\n\nDrucksache 692/26\n– 92 –\n\nArtikel 19\nÄnderung des Geldwäschegesetzes\nDas Geldwäschegesetz vom 23. Juni 2017 (BGBl. I S. 1822), das zuletzt durch Artikel 12 Absatz 4 des Gesetzes vom 29. Juni 2026 (BGBl. 2026 I Nr. 197) geändert worden ist, wird wie folgt geändert:\n\n[…]\n\nDrucksache 692/26\n– 104 –\n30. Nach § 50 wird der folgende § 50a eingefügt:\n\n„§ 50a\nKoordinierende Stellen von Bund und Ländern\n(1) Die Länder unterhalten eine zentrale Stelle zur Koordinierung der strategischen und risikobasierten\nAusrichtung der Verhinderung und Bekämpfung von Geldwäsche und Terrorismusfinanzierung der zuständigen Stellen des jeweiligen Landes (Koordinierende Stelle).\n(2) Die Koordinierenden Stellen der Länder haben insbesondere folgende Aufgaben:\n1.\n\nSicherstellung eines laufenden Informationsaustauschs auf Landesebene zwischen den betroffenen Ressorts aus den Bereichen Strafverfolgung, Finanzverwaltung und Aufsicht zur Verhinderung und Bekämpfung von Geldwäsche und Terrorismusfinanzierung,\n\n2.\n\nZusammenarbeit mit den für die Verhinderung und Bekämpfung von Geldwäsche und Terrorismusfinanzierung zuständigen Behörden und Gremien,\n\n3.\n\nUnterstützung der jeweils zuständigen Stellen nach § 50 Nummer 9 bei der Bestimmung der Verpflichteten nach § 2 Absatz 1 Nummer 13, 14 und 16 durch Datenabrufe nach § 55 Absatz 3b und Übermittlung dieser Daten zur Aufsichtswahrnehmung nach § 51.\n\n(3) Das Bundesministerium der Finanzen unterhält eine Koordinierende Stelle Bund, die die Koordinierenden Stellen der Länder bei der Aufgabenwahrnehmung nach den Absätzen 1 und 2 unterstützt.“\n\n[…]\n\nDrucksache 692/26\n– 206 –\n\nArtikel 26\nInkrafttreten\n(1) Dieses Gesetz tritt vorbehaltlich der Absätze 2 bis 6 am 1. Januar 2027 in Kraft.\n(2) Die Artikel 10, 17, 19 und 23 Absatz 10 treten am Tag nach der Verkündung in Kraft.\n\nDrucksache 692/26\n– 207 –\n(3) Artikel 13 Nummer 1 Buchstabe b tritt an dem Tag in Kraft, an dem die Generalzolldirektion ihre\ninnerorganisatorische Zielstruktur eingenommen hat. Das Bundesministerium der Finanzen gibt diesen Tag im\nBundesanzeiger bekannt.\n(4) Artikel 13 Nummer 2 bis 4 tritt am 1. Januar 2028 in Kraft.\n(5) Artikel 23 Absatz 9 tritt an dem Tag in Kraft, an dem die technischen Voraussetzungen zur Speicherung\nder Daten nach § 3 Absatz 1 Nummer 11 und § 29 Nummer 4 des AZR-Gesetzes im Ausländerzentralregister\nvorliegen. Das Bundesministerium des Innern gibt den Tag des Inkrafttretens im Bundesgesetzblatt bekannt.\n(6) Artikel 9 tritt am Tag der Inbetriebnahme des Europäischen Reiseinformations- und -genehmigungssystems, das durch Beschluss der Kommission gemäß Artikel 88 Absatz 1 der Verordnung (EU) 2018/1240 festgelegt wird, in Kraft. Das Bundesministerium des Innern gibt den Tag des Inkrafttretens im Bundesgesetzblatt\nbekannt.\n",
+      "reparatur_quelle": "BR-Drs. 692/26 (Gesetzesbeschluss, amtliche PDF; fixtures/br_drs_692_26_hdr.txt)",
+      "erlaeuterung": "Die Reparatur liegt bereits im Gesetzgebungsverfahren: BR-Drs. 692/26 fasst § 31b Absatz 3a neu (Art. 10, S. 68) und fügt GwG § 50a ein (Art. 19 Nr. 30, S. 104). Beide Artikel treten am Tag nach der Verkündung in Kraft und lösen den Verweis nur gemeinsam auf (Stichtags-Atomarität, Lean-Satz im CI-Zertifikat). Eine eigene Meldung ist nicht nötig, solange der Beschluss nicht scheitert oder Art. 10 und Art. 19 getrennt werden.",
+      "pruefhinweis": "Falls Art. 10 oder Art. 19 Nr. 30 im weiteren Verfahren entfällt, bleibt der Verweis auf den nicht existierenden § 50c GwG bestehen; dann Meldung an das BMF.",
+      "gegenprobe": {
+        "entwurf_sha256": "22b8618c911a8154f36b641966b22882094f9d14eda9967688b8eb53e1d84747",
+        "befehle": 2,
+        "nicht_unterstuetzt": 0,
+        "behobene_bestandsfehler": 1,
+        "befund_verweise_behoben": 1,
+        "befund_verweise": 1,
+        "neu_eingefuehrte_fehler": 0,
+        "unentscheidbar": 3,
+        "ergebnis": "bestanden",
+        "hinweise": []
+      }
+    },
+    {
+      "id": "wphg-120-8-122",
+      "datei": "wphg-120-8-122.md",
+      "fall": "WpHG § 120 Abs. 8 Nr. 122 → BörsG § 26e",
+      "gesetz": "WpHG",
+      "gii_slug": "wphg",
+      "runde": "R1",
+      "ministerium": {
+        "kurz": "BMF",
+        "name": "Bundesministerium der Finanzen",
+        "vormals": null
+      },
+      "normgeber": "Bundestag (Gesetz); federführend BMF",
+      "status": "Offen",
+      "status_quelle": "Scanner meldet den Befund weiterhin",
+      "status_datum": null,
+      "befund_ids": [
+        "wphg:§ 120 Abs. 8 Nr. 122->b_rsg_2007:§ 26e#ExternBezugsnormGebrochen"
+      ],
+      "fundstellen": [
+        {
+          "befund_id": "wphg:§ 120 Abs. 8 Nr. 122->b_rsg_2007:§ 26e#ExternBezugsnormGebrochen",
+          "quelle_slug": "wphg",
+          "stelle": "WpHG § 120 Abs. 8 Nr. 122",
+          "ziel_einheit": "§ 26e",
+          "ziel": "§ 26e",
+          "ziel_detail": "BörsG 2007 § 26e ist weggefallen",
+          "status": "zielAufgehoben",
+          "wortlaut": "als Betreiber eines Ausführungsplatzes, vorbehaltlich der Regelung zu § 26e des Börsengesetzes, entgegen § 82 Absatz 11, auch in Verbindung mit einer delegierten Verordnung nach Artikel 27 Absatz 9 sowie einem technischen Regulierungsstandard nach Artikel 27 Absatz 10 Buchstabe a der Richtlinie 2014/65/EU, eine Veröffentlichung nicht mindestens einmal jährlich vornimmt,",
+          "quelldatei": "data/gii/xml/wphg/BJNR174910994.xml",
+          "sha256": "cd641063971978af37ea15ffc2f5dadd424ca99ae8039976069f0c4c235313c8",
+          "byte_span": [
+            616839,
+            617263
+          ],
+          "fassung": "Neuf: Neugefasst durch Bek. v. 9.9.1998 I 2708;",
+          "span_geprueft": true
+        }
+      ],
+      "begruendung": "Die Bußgeldnorm enthält weiterhin den Vorbehalt „vorbehaltlich der Regelung zu § 26e des Börsengesetzes“; § 26e BörsG ist seit 10.02.2026 aufgehoben. Die vom Scanner gefundene Aussetzung (§ 53 BörsG) endete bereits am 27.02.2023 und trägt nicht mehr. Zusätzlich zeigt die eigentliche Pflichtverweisung auf WpHG § 82 Abs. 11, während § 82 mit Abs. 9 endet.",
+      "belege": [
+        {
+          "titel": "WpHG § 120",
+          "url": "https://www.gesetze-im-internet.de/wphg/__120.html",
+          "art": "gii"
+        },
+        {
+          "titel": "BörsG § 26e (weggefallen)",
+          "url": "https://www.gesetze-im-internet.de/b_rsg_2007/__26e.html",
+          "art": "gii"
+        },
+        {
+          "titel": "BörsG § 53 (Aussetzung bis 27.02.2023)",
+          "url": "https://www.gesetze-im-internet.de/b_rsg_2007/__53.html",
+          "art": "gii"
+        },
+        {
+          "titel": "Aufhebungsdatum § 26e BörsG (buzer.de)",
+          "url": "https://www.buzer.de/26e_BoersG.htm",
+          "art": "sekundaer"
+        }
+      ],
+      "lean": [
+        {
+          "datei": "lean/LeanRecht/Certs/B_wphg_120_Abs_8_Nr_122_b_rsg_2007_26e_ExternBezugsnormGebroch_c48b88cb.lean",
+          "modul": "LeanRecht.Certs.B_wphg_120_Abs_8_Nr_122_b_rsg_2007_26e_ExternBezugsnormGebroch_c48b88cb",
+          "saetze": [
+            "LeanRecht.Certs.B_wphg_120_Abs_8_Nr_122_b_rsg_2007_26e_ExternBezugsnormGebroch_c48b88cb.befund : pruefeVerweisIn zielIndex verweis = .zielAufgehoben",
+            "LeanRecht.Certs.B_wphg_120_Abs_8_Nr_122_b_rsg_2007_26e_ExternBezugsnormGebroch_c48b88cb.zertifikat_gilt : pruefeVerweisIn zielIndex zertifikat.verweis = zertifikat.status"
+          ]
+        }
+      ],
+      "reparatur": "Artikel 1\nÄnderung des Wertpapierhandelsgesetzes\nIn § 120 Absatz 8 Nummer 122 des Wertpapierhandelsgesetzes in der Fassung der Bekanntmachung vom 9. September 1998 (BGBl. I S. 2708), das zuletzt durch Artikel 11 des Gesetzes vom 26. Mai 2026 (BGBl. 2026 I Nr. 156) geändert worden ist, wird die Angabe „, vorbehaltlich der Regelung zu § 26e des Börsengesetzes,“ gestrichen.\n\nArtikel 2\nInkrafttreten\nDieses Gesetz tritt am Tag nach der Verkündung in Kraft.\n",
+      "reparatur_quelle": "leanrecht-Entwurf nach HdR (4. Aufl.), maschinell gegengeprüft",
+      "erlaeuterung": "Der Vorbehalt verweist auf § 26e BörsG, der seit 10.02.2026 aufgehoben ist; die Aussetzung nach § 53 BörsG endete am 27.02.2023. Der Vorbehalt ist gegenstandslos und wird ersatzlos gestrichen; der Bußgeldtatbestand selbst bleibt unverändert.",
+      "pruefhinweis": "Gesondert zu klären: Die Pflichtverweisung „§ 82 Absatz 11“ zeigt ins Leere (§ 82 endet mit Absatz 9). Die richtige Zielvorschrift ist nicht belegt; dafür wird bewusst kein Befehl vorgeschlagen.",
+      "gegenprobe": {
+        "entwurf_sha256": "df2cb038148f9f0f9708efacf6197457c56997f2f1477b9d138793ea817745fe",
+        "befehle": 1,
+        "nicht_unterstuetzt": 0,
+        "behobene_bestandsfehler": 1,
+        "befund_verweise_behoben": 1,
+        "befund_verweise": 1,
+        "neu_eingefuehrte_fehler": 0,
+        "unentscheidbar": 0,
+        "ergebnis": "bestanden",
+        "hinweise": []
+      }
+    },
+    {
+      "id": "boersg-50-2-22",
+      "datei": "boersg-50-2-22.md",
+      "fall": "BörsG § 50 Abs. 2 Nr. 22 → § 26e S. 1",
+      "gesetz": "BörsG",
+      "gii_slug": "b_rsg_2007",
+      "runde": "Referenz",
+      "ministerium": {
+        "kurz": "BMF",
+        "name": "Bundesministerium der Finanzen",
+        "vormals": null
+      },
+      "normgeber": "Bundestag (Gesetz); federführend BMF",
+      "status": "Offen",
+      "status_quelle": "Scanner meldet den Befund weiterhin",
+      "status_datum": null,
+      "befund_ids": [
+        "b_rsg_2007:§ 50 Abs. 2 Nr. 22->b_rsg_2007:§ 26e Satz 1#IntraBezugsnormGebrochen"
+      ],
+      "fundstellen": [
+        {
+          "befund_id": "b_rsg_2007:§ 50 Abs. 2 Nr. 22->b_rsg_2007:§ 26e Satz 1#IntraBezugsnormGebrochen",
+          "quelle_slug": "b_rsg_2007",
+          "stelle": "BörsG 2007 § 50 Abs. 2 Nr. 22",
+          "ziel_einheit": "§ 26e",
+          "ziel": "§ 26e Satz 1",
+          "ziel_detail": "BörsG 2007 § 26e ist weggefallen",
+          "status": "zielAufgehoben",
+          "wortlaut": "als Börsenträger entgegen § 26e Satz 1 die dort genannte Veröffentlichung nicht mindestens einmal jährlich vornimmt,",
+          "quelldatei": "data/gii/xml/b_rsg_2007/BJNR135100007.xml",
+          "sha256": "0f04580da25b8e91778e85dc68ad7a75b12fe4fcbda88df80464dfd2979aa7e9",
+          "byte_span": [
+            221046,
+            221213
+          ],
+          "fassung": "Stand: Zuletzt geändert durch Art. 21 G v. 4.2.2026 I Nr. 33",
+          "span_geprueft": true
+        }
+      ],
+      "begruendung": "Nr. 22 ahndet weiterhin Verstöße „entgegen § 26e Satz 1“; § 26e ist weggefallen (seit 10.02.2026, vgl. Runde 1 zu WpHG § 120). Die Übergangsregel § 53 („findet bis zum 27. Februar 2023 keine Anwendung“) ist abgelaufen und erklärt den Verweis nicht.",
+      "belege": [
+        {
+          "titel": "BörsG § 50",
+          "url": "https://www.gesetze-im-internet.de/b_rsg_2007/__50.html",
+          "art": "gii"
+        },
+        {
+          "titel": "BörsG § 26e (weggefallen)",
+          "url": "https://www.gesetze-im-internet.de/b_rsg_2007/__26e.html",
+          "art": "gii"
+        },
+        {
+          "titel": "BörsG § 53",
+          "url": "https://www.gesetze-im-internet.de/b_rsg_2007/__53.html",
+          "art": "gii"
+        }
+      ],
+      "lean": [
+        {
+          "datei": "lean/LeanRecht/Certs/B_b_rsg_2007_50_Abs_2_Nr_22_b_rsg_2007_26e_Satz_1_IntraBezugsn_04a23f66.lean",
+          "modul": "LeanRecht.Certs.B_b_rsg_2007_50_Abs_2_Nr_22_b_rsg_2007_26e_Satz_1_IntraBezugsn_04a23f66",
+          "saetze": [
+            "LeanRecht.Certs.B_b_rsg_2007_50_Abs_2_Nr_22_b_rsg_2007_26e_Satz_1_IntraBezugsn_04a23f66.befund : pruefeVerweisIn zielIndex verweis = .zielAufgehoben",
+            "LeanRecht.Certs.B_b_rsg_2007_50_Abs_2_Nr_22_b_rsg_2007_26e_Satz_1_IntraBezugsn_04a23f66.zertifikat_gilt : pruefeVerweisIn zielIndex zertifikat.verweis = zertifikat.status"
+          ]
+        }
+      ],
+      "reparatur": "Artikel 1\nÄnderung des Börsengesetzes\n§ 50 Absatz 2 Nummer 22 des Börsengesetzes vom 16. Juli 2007 (BGBl. I S. 1330, 1351), das zuletzt durch Artikel 21 des Gesetzes vom 4. Februar 2026 (BGBl. 2026 I Nr. 33) geändert worden ist, wird aufgehoben.\n\nArtikel 2\nInkrafttreten\nDieses Gesetz tritt am Tag nach der Verkündung in Kraft.\n",
+      "reparatur_quelle": "leanrecht-Entwurf nach HdR (4. Aufl.), maschinell gegengeprüft",
+      "erlaeuterung": "Nummer 22 ahndet ausschließlich Verstöße gegen § 26e Satz 1, der aufgehoben ist. Ohne Bezugsnorm hat der Tatbestand keinen Anwendungsbereich; die Nummer wird aufgehoben (bleibt als „(weggefallen)“ stehen, keine Umnummerierung).",
+      "pruefhinweis": null,
+      "gegenprobe": {
+        "entwurf_sha256": "fd8e9e1c8ffce3092058d052cf21aaa2bb5bf1b4d4a5dd34c08d8e1d3089cef1",
+        "befehle": 1,
+        "nicht_unterstuetzt": 0,
+        "behobene_bestandsfehler": 1,
+        "befund_verweise_behoben": 1,
+        "befund_verweise": 1,
+        "neu_eingefuehrte_fehler": 0,
+        "unentscheidbar": 0,
+        "ergebnis": "bestanden",
+        "hinweise": []
+      }
+    },
+    {
+      "id": "awaffv-34-11",
+      "datei": "awaffv-34-11.md",
+      "fall": "AWaffV § 34 Nr. 11 → § 12 Abs. 2 S. 2",
+      "gesetz": "AWaffV",
+      "gii_slug": "awaffv",
+      "runde": "Referenz",
+      "ministerium": {
+        "kurz": "BMI",
+        "name": "Bundesministerium des Innern",
+        "vormals": null
+      },
+      "normgeber": "Bundesministerium des Innern (Verordnung, Eingangsformel)",
+      "status": "Offen",
+      "status_quelle": "Scanner meldet den Befund weiterhin",
+      "status_datum": null,
+      "befund_ids": [
+        "awaffv:§ 34 Nr. 11->awaffv:§ 12 Abs. 2 Satz 2#IntraBezugsnormGebrochen"
+      ],
+      "fundstellen": [
+        {
+          "befund_id": "awaffv:§ 34 Nr. 11->awaffv:§ 12 Abs. 2 Satz 2#IntraBezugsnormGebrochen",
+          "quelle_slug": "awaffv",
+          "stelle": "AWaffV § 34 Nr. 11",
+          "ziel_einheit": "§ 12",
+          "ziel": "§ 12 Abs. 2 Satz 2",
+          "ziel_detail": "AWaffV § 12 ist weggefallen",
+          "status": "zielAufgehoben",
+          "wortlaut": "entgegen § 12 Abs. 2 Satz 2 eine Schießstätte betreibt oder benutzt,",
+          "quelldatei": "data/gii/xml/awaffv/BJNR212300003.xml",
+          "sha256": "292f3c24a478c77d556a5cf1be1a0393993efe6fdf1bb54d02883a107ac6563c",
+          "byte_span": [
+            126625,
+            126742
+          ],
+          "fassung": "Stand: Zuletzt geändert durch Art. 1 V v. 11.7.2025 I Nr. 162",
+          "span_geprueft": true
+        }
+      ],
+      "begruendung": "§ 12 AWaffV ist weggefallen; § 34 Nr. 11 ahndet weiterhin, wer „entgegen § 12 Abs. 2 Satz 2 eine Schießstätte betreibt oder benutzt“. Die Kette zur Ermächtigung (WaffG § 53 Abs. 1 Nr. 23) ist intakt, gebrochen ist nur die Bezugsnorm.",
+      "belege": [
+        {
+          "titel": "AWaffV § 34",
+          "url": "https://www.gesetze-im-internet.de/awaffv/__34.html",
+          "art": "gii"
+        },
+        {
+          "titel": "AWaffV § 12 (weggefallen)",
+          "url": "https://www.gesetze-im-internet.de/awaffv/__12.html",
+          "art": "gii"
+        }
+      ],
+      "lean": [
+        {
+          "datei": "lean/LeanRecht/Certs/B_awaffv_34_Nr_11_awaffv_12_Abs_2_Satz_2_IntraBezugsnormGebroc_ddf99d78.lean",
+          "modul": "LeanRecht.Certs.B_awaffv_34_Nr_11_awaffv_12_Abs_2_Satz_2_IntraBezugsnormGebroc_ddf99d78",
+          "saetze": [
+            "LeanRecht.Certs.B_awaffv_34_Nr_11_awaffv_12_Abs_2_Satz_2_IntraBezugsnormGebroc_ddf99d78.befund : pruefeVerweisIn zielIndex verweis = .zielAufgehoben",
+            "LeanRecht.Certs.B_awaffv_34_Nr_11_awaffv_12_Abs_2_Satz_2_IntraBezugsnormGebroc_ddf99d78.zertifikat_gilt : pruefeVerweisIn zielIndex zertifikat.verweis = zertifikat.status",
+            "LeanRecht.Certs.B_awaffv_34_Nr_11_awaffv_12_Abs_2_Satz_2_IntraBezugsnormGebroc_ddf99d78.rueckverweis_status : pruefeVerweisIn gesetzIndex rueckverweis = .zielVorhanden",
+            "LeanRecht.Certs.B_awaffv_34_Nr_11_awaffv_12_Abs_2_Satz_2_IntraBezugsnormGebroc_ddf99d78.klausel : klauselAnZiel gesetzIndex rueckverweis = true",
+            "LeanRecht.Certs.B_awaffv_34_Nr_11_awaffv_12_Abs_2_Satz_2_IntraBezugsnormGebroc_ddf99d78.kette_status : pruefeSanktionsKette kette = (.bezugsnormGebrochen .zielAufgehoben)"
+          ]
+        }
+      ],
+      "reparatur": "Artikel 1\nÄnderung der Allgemeinen Waffengesetz-Verordnung\n§ 34 Nummer 11 der Allgemeinen Waffengesetz-Verordnung vom 27. Oktober 2003 (BGBl. I S. 2123), die zuletzt durch Artikel 1 der Verordnung vom 11. Juli 2025 (BGBl. 2025 I Nr. 162) geändert worden ist, wird aufgehoben.\n\nArtikel 2\nInkrafttreten\nDiese Verordnung tritt am Tag nach der Verkündung in Kraft.\n",
+      "reparatur_quelle": "leanrecht-Entwurf nach HdR (4. Aufl.), maschinell gegengeprüft",
+      "erlaeuterung": "§ 12 ist weggefallen; Nummer 11 knüpft allein an § 12 Absatz 2 Satz 2 an und läuft leer. Die Kette zur Ermächtigung (§ 53 Absatz 1 Nummer 23 WaffG) bleibt für die übrigen Nummern intakt.",
+      "pruefhinweis": "Soll das Betreiben oder Benutzen einer Schießstätte weiter bußgeldbewehrt sein, ist statt der Aufhebung die heute einschlägige Pflicht als Bezugsnorm einzusetzen.",
+      "gegenprobe": {
+        "entwurf_sha256": "56835f7931d79fc6aec5b84bd48a068c56f35747693e011cea47444790968629",
+        "befehle": 1,
+        "nicht_unterstuetzt": 0,
+        "behobene_bestandsfehler": 1,
+        "befund_verweise_behoben": 1,
+        "befund_verweise": 1,
+        "neu_eingefuehrte_fehler": 0,
+        "unentscheidbar": 0,
+        "ergebnis": "bestanden",
+        "hinweise": []
+      }
+    },
+    {
+      "id": "tierschnutztv-44-1-44b",
+      "datei": "tierschnutztv-44-1-44b.md",
+      "fall": "TierSchNutztV § 44 Abs. 1 Nr. 44b → § 35 Abs. 7",
+      "gesetz": "TierSchNutztV",
+      "gii_slug": "tierschnutztv",
+      "runde": "Referenz",
+      "ministerium": {
+        "kurz": "BMLEH",
+        "name": "Bundesministerium für Landwirtschaft, Ernährung und Heimat",
+        "vormals": "BMEL"
+      },
+      "normgeber": "BMLEH (Verordnung)",
+      "status": "Offen",
+      "status_quelle": "Scanner meldet den Befund weiterhin",
+      "status_datum": null,
+      "befund_ids": [
+        "tierschnutztv:§ 44 Abs. 1 Nr. 44b->tierschnutztv:§ 35 Abs. 7#IntraBezugsnormGebrochen"
+      ],
+      "fundstellen": [
+        {
+          "befund_id": "tierschnutztv:§ 44 Abs. 1 Nr. 44b->tierschnutztv:§ 35 Abs. 7#IntraBezugsnormGebrochen",
+          "quelle_slug": "tierschnutztv",
+          "stelle": "TierSchNutztV § 44 Abs. 1 Nr. 44b",
+          "ziel_einheit": "§ 35",
+          "ziel": "§ 35 Abs. 7",
+          "ziel_detail": "TierSchNutztV § 35 hat: (1) Nr. 1,1a,2,3,4,5,6,7,8; (2); (3); (4) Nr. 1,2,3,4; (5)",
+          "status": "zielFehltInVollstaendigemDokument",
+          "wortlaut": "entgegen § 35 Absatz 7 nicht sicherstellt, dass eine dort genannte Person in den dort genannten Kenntnissen und Fertigkeiten angewiesen und angeleitet wird,",
+          "quelldatei": "data/gii/xml/tierschnutztv/BJNR275800001.xml",
+          "sha256": "027d713cfe336b1f4ecfa5f00609d31074a36c64b9605141e3f43f28642ef16b",
+          "byte_span": [
+            138678,
+            138881
+          ],
+          "fassung": "Neuf: Neugefasst durch Bek. v. 22.8.2006 I 2043;",
+          "span_geprueft": true
+        }
+      ],
+      "begruendung": "§ 35 TierSchNutztV hat nur die Absätze 1 bis 5; Nr. 44b zitiert „entgegen § 35 Absatz 7“. Das Dokument ist vollständig importiert, daher ist das Fehlen beweisbar.",
+      "belege": [
+        {
+          "titel": "TierSchNutztV § 44",
+          "url": "https://www.gesetze-im-internet.de/tierschnutztv/__44.html",
+          "art": "gii"
+        },
+        {
+          "titel": "TierSchNutztV § 35 (Abs. 1–5)",
+          "url": "https://www.gesetze-im-internet.de/tierschnutztv/__35.html",
+          "art": "gii"
+        }
+      ],
+      "lean": [
+        {
+          "datei": "lean/LeanRecht/Certs/B_tierschnutztv_44_Abs_1_Nr_44b_tierschnutztv_35_Abs_7_IntraBe_a916c84b.lean",
+          "modul": "LeanRecht.Certs.B_tierschnutztv_44_Abs_1_Nr_44b_tierschnutztv_35_Abs_7_IntraBe_a916c84b",
+          "saetze": [
+            "LeanRecht.Certs.B_tierschnutztv_44_Abs_1_Nr_44b_tierschnutztv_35_Abs_7_IntraBe_a916c84b.befund : pruefeVerweisIn zielIndex verweis = .zielFehltInVollstaendigemDokument",
+            "LeanRecht.Certs.B_tierschnutztv_44_Abs_1_Nr_44b_tierschnutztv_35_Abs_7_IntraBe_a916c84b.zertifikat_gilt : pruefeVerweisIn zielIndex zertifikat.verweis = zertifikat.status",
+            "LeanRecht.Certs.B_tierschnutztv_44_Abs_1_Nr_44b_tierschnutztv_35_Abs_7_IntraBe_a916c84b.rueckverweis_status : pruefeVerweisIn gesetzIndex rueckverweis = .zielVorhanden",
+            "LeanRecht.Certs.B_tierschnutztv_44_Abs_1_Nr_44b_tierschnutztv_35_Abs_7_IntraBe_a916c84b.klausel : klauselAnZiel gesetzIndex rueckverweis = true",
+            "LeanRecht.Certs.B_tierschnutztv_44_Abs_1_Nr_44b_tierschnutztv_35_Abs_7_IntraBe_a916c84b.kette_status : pruefeSanktionsKette kette = (.bezugsnormGebrochen .zielFehltInVollstaendigemDokument)"
+          ]
+        }
+      ],
+      "reparatur": "Artikel 1\nÄnderung der Tierschutz-Nutztierhaltungsverordnung\n§ 44 Absatz 1 Nummer 44b der Tierschutz-Nutztierhaltungsverordnung in der Fassung der Bekanntmachung vom 22. August 2006 (BGBl. I S. 2043), die zuletzt durch Artikel 1a der Verordnung vom 29. Januar 2021 (BGBl. I S. 146) geändert worden ist, wird aufgehoben.\n\nArtikel 2\nInkrafttreten\nDiese Verordnung tritt am Tag nach der Verkündung in Kraft.\n",
+      "reparatur_quelle": "leanrecht-Entwurf nach HdR (4. Aufl.), maschinell gegengeprüft",
+      "erlaeuterung": "§ 35 hat nur die Absätze 1 bis 5; keiner enthält eine Pflicht zur Anweisung und Anleitung von Personen. Der Tatbestand hat keine Bezugsnorm und wird aufgehoben.",
+      "pruefhinweis": "Ist die Anweisungspflicht an anderer Stelle geregelt, ist diese statt der Aufhebung als Bezugsnorm einzusetzen.",
+      "gegenprobe": {
+        "entwurf_sha256": "6aba0efd581121e0c038345338d30d5dc286dd8a11c62cc249e28c1a3ae3a946",
+        "befehle": 1,
+        "nicht_unterstuetzt": 0,
+        "behobene_bestandsfehler": 1,
+        "befund_verweise_behoben": 1,
+        "befund_verweise": 1,
+        "neu_eingefuehrte_fehler": 0,
+        "unentscheidbar": 0,
+        "ergebnis": "bestanden",
+        "hinweise": []
+      }
+    },
+    {
+      "id": "gewo-144-2-1b",
+      "datei": "gewo-144-2-1b.md",
+      "fall": "GewO § 144 Abs. 2 Nr. 1b → § 38 Abs. 3",
+      "gesetz": "GewO",
+      "gii_slug": "gewo",
+      "runde": "R1",
+      "ministerium": {
+        "kurz": "BMWE",
+        "name": "Bundesministerium für Wirtschaft und Energie",
+        "vormals": "BMWK"
+      },
+      "normgeber": "Bundestag (Gesetz); federführend BMWE",
+      "status": "Offen",
+      "status_quelle": "Scanner meldet den Befund weiterhin",
+      "status_datum": null,
+      "befund_ids": [
+        "gewo:§ 144 Abs. 2 Nr. 1b->gewo:§ 38 Abs. 3#ErmaechtigungGebrochen"
+      ],
+      "fundstellen": [
+        {
+          "befund_id": "gewo:§ 144 Abs. 2 Nr. 1b->gewo:§ 38 Abs. 3#ErmaechtigungGebrochen",
+          "quelle_slug": "gewo",
+          "stelle": "GewO § 144 Abs. 2 Nr. 1b",
+          "ziel_einheit": "§ 38",
+          "ziel": "§ 38 Abs. 3",
+          "ziel_detail": "GewO § 38 hat: (1) Nr. 1,2,3,4,5,6; (2); (3) weggefallen; (4)",
+          "status": "zielAufgehoben",
+          "wortlaut": "einer Rechtsverordnung nach § 33g Nr. 2, § 34 Abs. 2, § 34a Abs. 2, § 34b Abs. 8, § 34e Absatz 1 Satz 1 Nummer 2, 4 oder 7, Absatz 2 oder 3 oder § 38 Abs. 3 oder einer vollziehbaren Anordnung auf Grund einer solchen Rechtsverordnung zuwiderhandelt, soweit die Rechtsverordnung für einen bestimmten Tatbestand auf diese Bußgeldvorschrift verweist,",
+          "quelldatei": "data/gii/xml/gewo/BJNR002450869.xml",
+          "sha256": "7fc53f8e2dedec00f9f43c8b71e0d043615d0e2be20463c56d5b360846f64bdb",
+          "byte_span": [
+            358443,
+            358843
+          ],
+          "fassung": "Neuf: Neugefasst durch Bek. v. 22.2.1999 I 202",
+          "span_geprueft": true
+        }
+      ],
+      "begruendung": "§ 144 Abs. 2 Nr. 1b zählt die Verordnungsermächtigung § 38 Abs. 3 weiterhin auf; § 38 Abs. 3 ist ausdrücklich weggefallen. Der vom Scanner gefundene Herausgeberhinweis betrifft ausschließlich Abs. 1 und 2. Nachgewiesen ist der veraltete Verweis in einer von mehreren Alternativen.",
+      "belege": [
+        {
+          "titel": "GewO § 144",
+          "url": "https://www.gesetze-im-internet.de/gewo/__144.html",
+          "art": "gii"
+        },
+        {
+          "titel": "GewO § 38 samt Fußnote",
+          "url": "https://www.gesetze-im-internet.de/gewo/__38.html",
+          "art": "gii"
+        }
+      ],
+      "lean": [
+        {
+          "datei": "lean/LeanRecht/Certs/B_gewo_144_Abs_2_Nr_1b_gewo_38_Abs_3_ErmaechtigungGebrochen_d06b519e.lean",
+          "modul": "LeanRecht.Certs.B_gewo_144_Abs_2_Nr_1b_gewo_38_Abs_3_ErmaechtigungGebrochen_d06b519e",
+          "saetze": [
+            "LeanRecht.Certs.B_gewo_144_Abs_2_Nr_1b_gewo_38_Abs_3_ErmaechtigungGebrochen_d06b519e.befund : pruefeVerweisIn zielIndex verweis = .zielAufgehoben",
+            "LeanRecht.Certs.B_gewo_144_Abs_2_Nr_1b_gewo_38_Abs_3_ErmaechtigungGebrochen_d06b519e.zertifikat_gilt : pruefeVerweisIn zielIndex zertifikat.verweis = zertifikat.status"
+          ]
+        }
+      ],
+      "reparatur": "Artikel 1\nÄnderung der Gewerbeordnung\nIn § 144 Absatz 2 Nummer 1b der Gewerbeordnung in der Fassung der Bekanntmachung vom 22. Februar 1999 (BGBl. I S. 202), die zuletzt durch Artikel 1 des Gesetzes vom 20. Juli 2026 (BGBl. 2026 I Nr. 215) geändert worden ist, wird die Angabe „§ 34b Abs. 8, § 34e“ durch die Angabe „§ 34b Abs. 8 oder § 34e“ und die Angabe „oder 3 oder § 38 Abs. 3“ durch die Angabe „oder 3“ ersetzt.\n\nArtikel 2\nInkrafttreten\nDieses Gesetz tritt am Tag nach der Verkündung in Kraft.\n",
+      "reparatur_quelle": "leanrecht-Entwurf nach HdR (4. Aufl.), maschinell gegengeprüft",
+      "erlaeuterung": "§ 38 Absatz 3 (Verordnungsermächtigung) ist weggefallen. Die Alternative wird gestrichen; das „oder“ der Aufzählung rückt vor das letzte verbleibende Glied.",
+      "pruefhinweis": null,
+      "gegenprobe": {
+        "entwurf_sha256": "a5cc136202d393f85b290e352eae713d231ff82710bfa03dcd23d94e083a9806",
+        "befehle": 2,
+        "nicht_unterstuetzt": 0,
+        "behobene_bestandsfehler": 1,
+        "befund_verweise_behoben": 1,
+        "befund_verweise": 1,
+        "neu_eingefuehrte_fehler": 0,
+        "unentscheidbar": 0,
+        "ergebnis": "bestanden",
+        "hinweise": []
+      }
+    },
+    {
+      "id": "enefg-19-1-3",
+      "datei": "enefg-19-1-3.md",
+      "fall": "EnEfG § 19 Abs. 1 Nr. 3 → § 9 Abs. 2 S. 1",
+      "gesetz": "EnEfG",
+      "gii_slug": "enefg",
+      "runde": "R1",
+      "ministerium": {
+        "kurz": "BMWE",
+        "name": "Bundesministerium für Wirtschaft und Energie",
+        "vormals": "BMWK"
+      },
+      "normgeber": "Bundestag (Gesetz); federführend BMWE",
+      "status": "Offen",
+      "status_quelle": "Scanner meldet den Befund weiterhin",
+      "status_datum": null,
+      "befund_ids": [
+        "enefg:§ 19 Abs. 1 Nr. 3->enefg:§ 9 Abs. 2 Satz 1#IntraBezugsnormGebrochen"
+      ],
+      "fundstellen": [
+        {
+          "befund_id": "enefg:§ 19 Abs. 1 Nr. 3->enefg:§ 9 Abs. 2 Satz 1#IntraBezugsnormGebrochen",
+          "quelle_slug": "enefg",
+          "stelle": "EnEfG § 19 Abs. 1 Nr. 3",
+          "ziel_einheit": "§ 9",
+          "ziel": "§ 9 Abs. 2 Satz 1",
+          "ziel_detail": "EnEfG § 9 hat: ungezählt Nr. 1,2,3",
+          "status": "zielFehltInVollstaendigemDokument",
+          "wortlaut": "entgegen § 9 Absatz 2 Satz 1 einen Umsetzungsplan nicht, nicht richtig, nicht vollständig oder nicht rechtzeitig bestätigen lässt,",
+          "quelldatei": "data/gii/xml/enefg/BJNR1350B0023.xml",
+          "sha256": "d8da24fa6c8cf6cf3a8d125e2cb9322e4f6ef40254fa01077fb8ede486085391",
+          "byte_span": [
+            62427,
+            62593
+          ],
+          "fassung": "builddate 20260506175431",
+          "span_geprueft": true
+        }
+      ],
+      "begruendung": "§ 9 EnEfG enthält die Bestätigungspflicht, aber keinen Abs. 2. Auch die amtliche Verkündung läuft nach der Aufzählung ohne Absatznummer weiter; ein XML-Importfehler ist damit ausgeschlossen.",
+      "belege": [
+        {
+          "titel": "EnEfG § 19",
+          "url": "https://www.gesetze-im-internet.de/enefg/__19.html",
+          "art": "gii"
+        },
+        {
+          "titel": "EnEfG § 9",
+          "url": "https://www.gesetze-im-internet.de/enefg/__9.html",
+          "art": "gii"
+        },
+        {
+          "titel": "BGBl. 2023 I Nr. 309, S. 8",
+          "url": "https://www.recht.bund.de/bgbl/1/2023/309/regelungstext.pdf?__blob=publicationFile#page=8",
+          "art": "amtlich"
+        }
+      ],
+      "lean": [
+        {
+          "datei": "lean/LeanRecht/Certs/B_enefg_19_Abs_1_Nr_3_enefg_9_Abs_2_Satz_1_IntraBezugsnormGebr_5e39e293.lean",
+          "modul": "LeanRecht.Certs.B_enefg_19_Abs_1_Nr_3_enefg_9_Abs_2_Satz_1_IntraBezugsnormGebr_5e39e293",
+          "saetze": [
+            "LeanRecht.Certs.B_enefg_19_Abs_1_Nr_3_enefg_9_Abs_2_Satz_1_IntraBezugsnormGebr_5e39e293.befund : pruefeVerweisIn zielIndex verweis = .zielFehltInVollstaendigemDokument",
+            "LeanRecht.Certs.B_enefg_19_Abs_1_Nr_3_enefg_9_Abs_2_Satz_1_IntraBezugsnormGebr_5e39e293.zertifikat_gilt : pruefeVerweisIn zielIndex zertifikat.verweis = zertifikat.status"
+          ]
+        }
+      ],
+      "reparatur": "Artikel 1\nÄnderung des Energieeffizienzgesetzes\nIn § 19 Absatz 1 Nummer 3 des Energieeffizienzgesetzes vom 13. November 2023 (BGBl. 2023 I Nr. 309), wird die Angabe „§ 9 Absatz 2 Satz 1“ durch die Angabe „§ 9 Satz 5“ ersetzt.\n\nArtikel 2\nInkrafttreten\nDieses Gesetz tritt am Tag nach der Verkündung in Kraft.\n",
+      "reparatur_quelle": "leanrecht-Entwurf nach HdR (4. Aufl.), maschinell gegengeprüft",
+      "erlaeuterung": "§ 9 hat keine Absatznummern. Die Pflicht, sich die Umsetzungspläne bestätigen zu lassen, steht im fünften Satz („Unternehmen sind verpflichtet, sich die Vollständigkeit und Richtigkeit … bestätigen zu lassen.“).",
+      "pruefhinweis": "Satzzählung vor Versand am amtlichen Wortlaut gegenzählen: Satz 1 (Erstellungspflicht mit Aufzählung Nummer 1 bis 3), Satz 2 (Wirtschaftlichkeit), Satz 3 (Nutzungsdauer), Satz 4 (Fristbeginn), Satz 5 (Bestätigungspflicht).",
+      "gegenprobe": {
+        "entwurf_sha256": "7f251001eee27ee27d2e943aa2c62e62a4f6297fb18206681ddc09ed68b2077d",
+        "befehle": 1,
+        "nicht_unterstuetzt": 0,
+        "behobene_bestandsfehler": 1,
+        "befund_verweise_behoben": 1,
+        "befund_verweise": 1,
+        "neu_eingefuehrte_fehler": 0,
+        "unentscheidbar": 0,
+        "ergebnis": "bestanden",
+        "hinweise": []
+      }
+    },
+    {
+      "id": "luftvg-58-1-6",
+      "datei": "luftvg-58-1-6.md",
+      "fall": "LuftVG § 58 Abs. 1 Nr. 6 → § 21 Abs. 4 S. 1",
+      "gesetz": "LuftVG",
+      "gii_slug": "luftvg",
+      "runde": "R1",
+      "ministerium": {
+        "kurz": "BMV",
+        "name": "Bundesministerium für Verkehr",
+        "vormals": "BMDV"
+      },
+      "normgeber": "Bundestag (Gesetz); federführend BMV",
+      "status": "Offen",
+      "status_quelle": "Scanner meldet den Befund weiterhin",
+      "status_datum": null,
+      "befund_ids": [
+        "luftvg:§ 58 Abs. 1 Nr. 6->luftvg:§ 21 Abs. 4 Satz 1#IntraBezugsnormGebrochen"
+      ],
+      "fundstellen": [
+        {
+          "befund_id": "luftvg:§ 58 Abs. 1 Nr. 6->luftvg:§ 21 Abs. 4 Satz 1#IntraBezugsnormGebrochen",
+          "quelle_slug": "luftvg",
+          "stelle": "LuftVG § 58 Abs. 1 Nr. 6",
+          "ziel_einheit": "§ 21",
+          "ziel": "§ 21 Abs. 4 Satz 1",
+          "ziel_detail": "LuftVG § 21 hat: (1); (2); (3); (4) weggefallen",
+          "status": "zielAufgehoben",
+          "wortlaut": "entgegen § 21 Abs. 1 oder 4 Satz 1 oder § 21a ohne die erforderliche Genehmigung Fluglinienverkehr betreibt,",
+          "quelldatei": "data/gii/xml/luftvg/BJNR006810922.xml",
+          "sha256": "3f2367ca48ec6a495d74dcf06eccc67fe871e47a98663f1039c1fff856c8c2b2",
+          "byte_span": [
+            266881,
+            267037
+          ],
+          "fassung": "Neuf: Neugefasst durch Bek. v. 10.5.2007 I 698;",
+          "span_geprueft": true
+        }
+      ],
+      "begruendung": "Die Bußgeldnorm nennt ausdrücklich die Alternative „4 Satz 1“; § 21 Abs. 4 ist als weggefallen ausgewiesen. Die weiteren Alternativen in Nr. 6 sind von diesem Befund unberührt.",
+      "belege": [
+        {
+          "titel": "LuftVG § 58",
+          "url": "https://www.gesetze-im-internet.de/luftvg/__58.html",
+          "art": "gii"
+        },
+        {
+          "titel": "LuftVG § 21",
+          "url": "https://www.gesetze-im-internet.de/luftvg/__21.html",
+          "art": "gii"
+        }
+      ],
+      "lean": [
+        {
+          "datei": "lean/LeanRecht/Certs/B_luftvg_58_Abs_1_Nr_6_luftvg_21_Abs_4_Satz_1_IntraBezugsnormG_4185dbc9.lean",
+          "modul": "LeanRecht.Certs.B_luftvg_58_Abs_1_Nr_6_luftvg_21_Abs_4_Satz_1_IntraBezugsnormG_4185dbc9",
+          "saetze": [
+            "LeanRecht.Certs.B_luftvg_58_Abs_1_Nr_6_luftvg_21_Abs_4_Satz_1_IntraBezugsnormG_4185dbc9.befund : pruefeVerweisIn zielIndex verweis = .zielAufgehoben",
+            "LeanRecht.Certs.B_luftvg_58_Abs_1_Nr_6_luftvg_21_Abs_4_Satz_1_IntraBezugsnormG_4185dbc9.zertifikat_gilt : pruefeVerweisIn zielIndex zertifikat.verweis = zertifikat.status"
+          ]
+        }
+      ],
+      "reparatur": "Artikel 1\nÄnderung des Luftverkehrsgesetzes\nIn § 58 Absatz 1 Nummer 6 des Luftverkehrsgesetzes in der Fassung der Bekanntmachung vom 10. Mai 2007 (BGBl. I S. 698), das zuletzt durch Artikel 1 des Gesetzes vom 3. Dezember 2026 (BGBl. 2026 I Nr. 368) geändert worden ist, wird die Angabe „§ 21 Abs. 1 oder 4 Satz 1“ durch die Angabe „§ 21 Abs. 1“ ersetzt.\n\nArtikel 2\nInkrafttreten\nDieses Gesetz tritt am Tag nach der Verkündung in Kraft.\n",
+      "reparatur_quelle": "leanrecht-Entwurf nach HdR (4. Aufl.), maschinell gegengeprüft",
+      "erlaeuterung": "§ 21 Absatz 4 ist weggefallen. Die Alternative „4 Satz 1“ wird gestrichen; die übrigen Alternativen der Nummer 6 bleiben unberührt.",
+      "pruefhinweis": null,
+      "gegenprobe": {
+        "entwurf_sha256": "22eedd605dcd59790409daf1043b20974c3df264d5cc5a6b15a4fbd0be24693e",
+        "befehle": 1,
+        "nicht_unterstuetzt": 0,
+        "behobene_bestandsfehler": 1,
+        "befund_verweise_behoben": 1,
+        "befund_verweise": 1,
+        "neu_eingefuehrte_fehler": 0,
+        "unentscheidbar": 0,
+        "ergebnis": "bestanden",
+        "hinweise": []
+      }
+    },
+    {
+      "id": "notsang-28-1-2",
+      "datei": "notsang-28-1-2.md",
+      "fall": "NotSanG § 28 Abs. 1 Nr. 2 → § 30 Abs. 2",
+      "gesetz": "NotSanG",
+      "gii_slug": "notsang",
+      "runde": "R1",
+      "ministerium": {
+        "kurz": "BMG",
+        "name": "Bundesministerium für Gesundheit",
+        "vormals": null
+      },
+      "normgeber": "Bundestag (Gesetz); federführend BMG",
+      "status": "Offen",
+      "status_quelle": "Scanner meldet den Befund weiterhin",
+      "status_datum": null,
+      "befund_ids": [
+        "notsang:§ 28 Abs. 1 Nr. 2->notsang:§ 30 Abs. 2#IntraBezugsnormGebrochen"
+      ],
+      "fundstellen": [
+        {
+          "befund_id": "notsang:§ 28 Abs. 1 Nr. 2->notsang:§ 30 Abs. 2#IntraBezugsnormGebrochen",
+          "quelle_slug": "notsang",
+          "stelle": "NotSanG § 28 Abs. 1 Nr. 2",
+          "ziel_einheit": "§ 30",
+          "ziel": "§ 30 Abs. 2",
+          "ziel_detail": "NotSanG § 30 hat: ungezählt",
+          "status": "zielFehltInVollstaendigemDokument",
+          "wortlaut": "entgegen § 30 Absatz 2 die Berufsbezeichnung „Rettungsassistentin“ oder „Rettungsassistent“",
+          "quelldatei": "data/gii/xml/notsang/BJNR134810013.xml",
+          "sha256": "fb77496061aa8f9406850221cb92392d86986f359646fef85a93caa1ba9b40f3",
+          "byte_span": [
+            61048,
+            61180
+          ],
+          "fassung": "Stand: Zuletzt geändert Art. 7c G v. 19.7.2023 I Nr. 197",
+          "span_geprueft": true
+        }
+      ],
+      "begruendung": "Schon die Verkündung nennt „Absatz 2“. § 30 besteht aus einem unnummerierten Absatz mit zwei Sätzen; das einschlägige Verbot steht in Satz 2. Die Verwechslung steht im Gesetz selbst.",
+      "belege": [
+        {
+          "titel": "NotSanG § 28",
+          "url": "https://www.gesetze-im-internet.de/notsang/__28.html",
+          "art": "gii"
+        },
+        {
+          "titel": "NotSanG § 30",
+          "url": "https://www.gesetze-im-internet.de/notsang/__30.html",
+          "art": "gii"
+        },
+        {
+          "titel": "BGBl. 2013 I S. 1355–1356 (Dokumentenarchiv Landtag NRW)",
+          "url": "https://www.landtag.nrw.de/portal/WWW/dokumentenarchiv/Dokument/XBCBGI1325.pdf?von=01348#page=84",
+          "art": "amtlich"
+        }
+      ],
+      "lean": [
+        {
+          "datei": "lean/LeanRecht/Certs/B_notsang_28_Abs_1_Nr_2_notsang_30_Abs_2_IntraBezugsnormGebroc_0aa7ce70.lean",
+          "modul": "LeanRecht.Certs.B_notsang_28_Abs_1_Nr_2_notsang_30_Abs_2_IntraBezugsnormGebroc_0aa7ce70",
+          "saetze": [
+            "LeanRecht.Certs.B_notsang_28_Abs_1_Nr_2_notsang_30_Abs_2_IntraBezugsnormGebroc_0aa7ce70.befund : pruefeVerweisIn zielIndex verweis = .zielFehltInVollstaendigemDokument",
+            "LeanRecht.Certs.B_notsang_28_Abs_1_Nr_2_notsang_30_Abs_2_IntraBezugsnormGebroc_0aa7ce70.zertifikat_gilt : pruefeVerweisIn zielIndex zertifikat.verweis = zertifikat.status"
+          ]
+        }
+      ],
+      "reparatur": "Artikel 1\nÄnderung des Notfallsanitätergesetzes\nIn § 28 Absatz 1 Nummer 2 des Notfallsanitätergesetzes vom 22. Mai 2013 (BGBl. I S. 1348), das zuletzt durch Artikel 7c des Gesetzes vom 19. Juli 2023 (BGBl. 2023 I Nr. 197) geändert worden ist, wird die Angabe „§ 30 Absatz 2“ durch die Angabe „§ 30 Satz 2“ ersetzt.\n\nArtikel 2\nInkrafttreten\nDieses Gesetz tritt am Tag nach der Verkündung in Kraft.\n",
+      "reparatur_quelle": "leanrecht-Entwurf nach HdR (4. Aufl.), maschinell gegengeprüft",
+      "erlaeuterung": "§ 30 besteht aus einem unnummerierten Absatz mit zwei Sätzen; das Verbot, die Berufsbezeichnung zu führen, steht in Satz 2. Der Fehler steht schon in der Verkündungsfassung (BGBl. 2013 I S. 1348).",
+      "pruefhinweis": null,
+      "gegenprobe": {
+        "entwurf_sha256": "ba8056ab941b1a5cf42d76bc880eb705460ad1ab65790c79ac4433f1fc274363",
+        "befehle": 1,
+        "nicht_unterstuetzt": 0,
+        "behobene_bestandsfehler": 1,
+        "befund_verweise_behoben": 1,
+        "befund_verweise": 1,
+        "neu_eingefuehrte_fehler": 0,
+        "unentscheidbar": 0,
+        "ergebnis": "bestanden",
+        "hinweise": []
+      }
+    },
+    {
+      "id": "battdg-60-1-2",
+      "datei": "battdg-60-1-2.md",
+      "fall": "BattDG § 60 Abs. 1 Nr. 2 → § 4 Abs. 3 Nr. 3",
+      "gesetz": "BattDG",
+      "gii_slug": "battdg",
+      "runde": "R2",
+      "ministerium": {
+        "kurz": "BMUKN",
+        "name": "Bundesministerium für Umwelt, Klimaschutz, Naturschutz und nukleare Sicherheit",
+        "vormals": "BMUV"
+      },
+      "normgeber": "Bundestag (Gesetz); federführend BMUKN",
+      "status": "Offen",
+      "status_quelle": "Scanner meldet den Befund weiterhin",
+      "status_datum": null,
+      "befund_ids": [
+        "battdg:§ 60 Abs. 1 Nr. 2->battdg:§ 4 Abs. 3 Nr. 3#IntraBezugsnormGebrochen"
+      ],
+      "fundstellen": [
+        {
+          "befund_id": "battdg:§ 60 Abs. 1 Nr. 2->battdg:§ 4 Abs. 3 Nr. 3#IntraBezugsnormGebrochen",
+          "quelle_slug": "battdg",
+          "stelle": "BattDG § 60 Abs. 1 Nr. 2",
+          "ziel_einheit": "§ 4",
+          "ziel": "§ 4 Abs. 3 Nr. 3",
+          "ziel_detail": "BattDG § 4 hat: (1); (2); (3) Nr. 1,2",
+          "status": "zielFehltInVollstaendigemDokument",
+          "wortlaut": "entgegen § 4 Absatz 3 Nummer 3 die Lagerhaltung, Verpackung, Adressierung oder den Versand einer Batterie vornimmt,",
+          "quelldatei": "data/gii/xml/battdg/BJNR0E90B0025.xml",
+          "sha256": "cb6064987b9f259f78421ff0265f33a402c70da1bc0ea66c1b6b69d525c393f6",
+          "byte_span": [
+            158420,
+            158569
+          ],
+          "fassung": "Stand: Geändert durch Art. 2 G v. 25.11.2025 I Nr. 286",
+          "span_geprueft": true
+        }
+      ],
+      "begruendung": "§ 4 Abs. 3 endet bei Nr. 2; genau dort steht das in § 60 beschriebene Verbot für Fulfilment-Dienstleister. Im Gesetzgebungsverfahren wurde die dazwischenliegende Regel für Online-Plattformen gestrichen, der Bußgeldtatbestand blieb unangepasst. Die vom Scanner gefundene Übergangsvorschrift § 64 Abs. 10 betrifft Registrierungsanträge, nicht § 4 Abs. 3.",
+      "belege": [
+        {
+          "titel": "BattDG (geltende Fassung)",
+          "url": "https://www.gesetze-im-internet.de/battdg/BJNR0E90B0025.html",
+          "art": "gii"
+        },
+        {
+          "titel": "Ausschussunterlagen zum BattDG, S. 114",
+          "url": "https://www.bundestag.de/resource/blob/1116500/006_ak.pdf#page=114",
+          "art": "amtlich"
+        }
+      ],
+      "lean": [
+        {
+          "datei": "lean/LeanRecht/Certs/B_battdg_60_Abs_1_Nr_2_battdg_4_Abs_3_Nr_3_IntraBezugsnormGebr_d38a54ca.lean",
+          "modul": "LeanRecht.Certs.B_battdg_60_Abs_1_Nr_2_battdg_4_Abs_3_Nr_3_IntraBezugsnormGebr_d38a54ca",
+          "saetze": [
+            "LeanRecht.Certs.B_battdg_60_Abs_1_Nr_2_battdg_4_Abs_3_Nr_3_IntraBezugsnormGebr_d38a54ca.befund : pruefeVerweisIn zielIndex verweis = .zielFehltInVollstaendigemDokument",
+            "LeanRecht.Certs.B_battdg_60_Abs_1_Nr_2_battdg_4_Abs_3_Nr_3_IntraBezugsnormGebr_d38a54ca.zertifikat_gilt : pruefeVerweisIn zielIndex zertifikat.verweis = zertifikat.status"
+          ]
+        }
+      ],
+      "reparatur": "Artikel 1\nÄnderung des Batterierecht-Durchführungsgesetzes\nIn § 60 Absatz 1 Nummer 2 des Batterierecht-Durchführungsgesetzes vom 30. September 2025 (BGBl. 2025 I Nr. 233), das durch Artikel 2 des Gesetzes vom 25. November 2025 (BGBl. 2025 I Nr. 286) geändert worden ist, wird die Angabe „§ 4 Absatz 3 Nummer 3“ durch die Angabe „§ 4 Absatz 3 Nummer 2“ ersetzt.\n\nArtikel 2\nInkrafttreten\nDieses Gesetz tritt am Tag nach der Verkündung in Kraft.\n",
+      "reparatur_quelle": "leanrecht-Entwurf nach HdR (4. Aufl.), maschinell gegengeprüft",
+      "erlaeuterung": "§ 4 Absatz 3 endet bei Nummer 2; dort steht das Verbot für Fulfilment-Dienstleister, das § 60 Absatz 1 Nummer 2 beschreibt. Im Verfahren entfiel die frühere Nummer 2 (Online-Plattformen), der Bußgeldtatbestand wurde nicht nachgezogen.",
+      "pruefhinweis": null,
+      "gegenprobe": {
+        "entwurf_sha256": "c8b713618ff1d636f1dc7a382ca1f838ff164f14076b88df81399100e83140bb",
+        "befehle": 1,
+        "nicht_unterstuetzt": 0,
+        "behobene_bestandsfehler": 1,
+        "befund_verweise_behoben": 1,
+        "befund_verweise": 1,
+        "neu_eingefuehrte_fehler": 0,
+        "unentscheidbar": 0,
+        "ergebnis": "bestanden",
+        "hinweise": []
+      }
+    },
+    {
+      "id": "eigv-41-2-5",
+      "datei": "eigv-41-2-5.md",
+      "fall": "EIGV § 41 Abs. 2 Nr. 5 → § 38 Abs. 3 S. 1",
+      "gesetz": "EIGV",
+      "gii_slug": "eigv",
+      "runde": "R2",
+      "ministerium": {
+        "kurz": "BMV",
+        "name": "Bundesministerium für Verkehr",
+        "vormals": "BMDV"
+      },
+      "normgeber": "BMV (Verordnung)",
+      "status": "Offen",
+      "status_quelle": "Scanner meldet den Befund weiterhin",
+      "status_datum": null,
+      "befund_ids": [
+        "eigv:§ 41 Abs. 2 Nr. 5->eigv:§ 38 Abs. 3 Satz 1#IntraBezugsnormGebrochen"
+      ],
+      "fundstellen": [
+        {
+          "befund_id": "eigv:§ 41 Abs. 2 Nr. 5->eigv:§ 38 Abs. 3 Satz 1#IntraBezugsnormGebrochen",
+          "quelle_slug": "eigv",
+          "stelle": "EIGV § 41 Abs. 2 Nr. 5",
+          "ziel_einheit": "§ 38",
+          "ziel": "§ 38 Abs. 3 Satz 1",
+          "ziel_detail": "EIGV § 38 ist weggefallen",
+          "status": "zielAufgehoben",
+          "wortlaut": "entgegen § 38 Absatz 3 Satz 1 eine Änderung nicht, nicht richtig, nicht vollständig, nicht in der vorgeschriebenen Weise oder nicht rechtzeitig einträgt.",
+          "quelldatei": "data/gii/xml/eigv/BJNR127010018.xml",
+          "sha256": "a6cc40f7278c757d0ed9bc5deaeaf5e27cba53e7c1a1d2502536bad766c327b2",
+          "byte_span": [
+            138346,
+            138549
+          ],
+          "fassung": "Stand: Geändert durch Art. 2 V v. 17.6.2020 I 1298",
+          "span_geprueft": true
+        }
+      ],
+      "begruendung": "§ 38 ist weggefallen; § 38a Abs. 2 Satz 2 regelt jetzt die elektronische Mitteilung einer Änderung. Die Übergangsvorschrift § 42 Abs. 1 betrifft § 38 Abs. 1 und eine Frist im Jahr 2020, nicht den Bußgeldtatbestand.",
+      "belege": [
+        {
+          "titel": "EIGV § 41",
+          "url": "https://www.gesetze-im-internet.de/eigv/__41.html",
+          "art": "gii"
+        },
+        {
+          "titel": "EIGV § 38a",
+          "url": "https://www.gesetze-im-internet.de/eigv/__38a.html",
+          "art": "gii"
+        }
+      ],
+      "lean": [
+        {
+          "datei": "lean/LeanRecht/Certs/B_eigv_41_Abs_2_Nr_5_eigv_38_Abs_3_Satz_1_IntraBezugsnormGebro_1ad7fd13.lean",
+          "modul": "LeanRecht.Certs.B_eigv_41_Abs_2_Nr_5_eigv_38_Abs_3_Satz_1_IntraBezugsnormGebro_1ad7fd13",
+          "saetze": [
+            "LeanRecht.Certs.B_eigv_41_Abs_2_Nr_5_eigv_38_Abs_3_Satz_1_IntraBezugsnormGebro_1ad7fd13.befund : pruefeVerweisIn zielIndex verweis = .zielAufgehoben",
+            "LeanRecht.Certs.B_eigv_41_Abs_2_Nr_5_eigv_38_Abs_3_Satz_1_IntraBezugsnormGebro_1ad7fd13.zertifikat_gilt : pruefeVerweisIn zielIndex zertifikat.verweis = zertifikat.status"
+          ]
+        }
+      ],
+      "reparatur": "Artikel 1\nÄnderung der Eisenbahn-Inbetriebnahmegenehmigungsverordnung\nIn § 41 Absatz 2 Nummer 5 der Eisenbahn-Inbetriebnahmegenehmigungsverordnung vom 26. Juli 2018 (BGBl. I S. 1270), die durch Artikel 2 der Verordnung vom 17. Juni 2020 (BGBl. I S. 1298) geändert worden ist, wird die Angabe „§ 38 Absatz 3 Satz 1“ durch die Angabe „§ 38a Absatz 2 Satz 2“ und die Angabe „rechtzeitig einträgt“ durch die Angabe „rechtzeitig mitteilt“ ersetzt.\n\nArtikel 2\nInkrafttreten\nDiese Verordnung tritt am Tag nach der Verkündung in Kraft.\n",
+      "reparatur_quelle": "leanrecht-Entwurf nach HdR (4. Aufl.), maschinell gegengeprüft",
+      "erlaeuterung": "§ 38 ist weggefallen. Die Pflicht des Halters, Änderungen der Registerangaben auf elektronischem Weg mitzuteilen, steht heute in § 38a Absatz 2 Satz 2; das Tatbestandsverb folgt der neuen Pflicht.",
+      "pruefhinweis": "§ 38a Absatz 2 Satz 2 nennt keine Frist; ob die Modalität „nicht rechtzeitig“ trägt, ist vor Versand zu prüfen.",
+      "gegenprobe": {
+        "entwurf_sha256": "849b16028d9cbad268a2bd0e1a9b78ca9a2fa51d46ba4ebb48b5b15025812925",
+        "befehle": 2,
+        "nicht_unterstuetzt": 0,
+        "behobene_bestandsfehler": 1,
+        "befund_verweise_behoben": 1,
+        "befund_verweise": 1,
+        "neu_eingefuehrte_fehler": 0,
+        "unentscheidbar": 0,
+        "ergebnis": "bestanden",
+        "hinweise": []
+      }
+    },
+    {
+      "id": "energiestv-111-1-1",
+      "datei": "energiestv-111-1-1.md",
+      "fall": "EnergieStV § 111 Abs. 1 Nr. 1 → § 15 Abs. 10 und § 19 Abs. 10",
+      "gesetz": "EnergieStV",
+      "gii_slug": "energiestv",
+      "runde": "R2",
+      "ministerium": {
+        "kurz": "BMF",
+        "name": "Bundesministerium der Finanzen",
+        "vormals": null
+      },
+      "normgeber": "BMF (Verordnung)",
+      "status": "Offen",
+      "status_quelle": "Scanner meldet den Befund weiterhin",
+      "status_datum": null,
+      "befund_ids": [
+        "energiestv:§ 111 Abs. 1 Nr. 1->energiestv:§ 15 Abs. 10#IntraBezugsnormGebrochen",
+        "energiestv:§ 111 Abs. 1 Nr. 1->energiestv:§ 19 Abs. 10#IntraBezugsnormGebrochen"
+      ],
+      "fundstellen": [
+        {
+          "befund_id": "energiestv:§ 111 Abs. 1 Nr. 1->energiestv:§ 15 Abs. 10#IntraBezugsnormGebrochen",
+          "quelle_slug": "energiestv",
+          "stelle": "EnergieStV § 111 Abs. 1 Nr. 1",
+          "ziel_einheit": "§ 15",
+          "ziel": "§ 15 Abs. 10",
+          "ziel_detail": "EnergieStV § 15 hat: (1); (2); (3); (4); (5); (6); (7); (8); (9); (10) weggefallen; (11)",
+          "status": "zielAufgehoben",
+          "wortlaut": "entgegen § 4 Abs. 3 Satz 1, auch in Verbindung mit § 4 Abs. 4, entgegen § 7 Abs. 1 Satz 3, Abs. 2 Satz 2 oder Abs. 4 Satz 1, jeweils auch in Verbindung mit § 8 Abs. 1, entgegen § 11 Absatz 4, § 15 Abs. 2 Satz 3, Abs. 4 Satz 2, Abs. 8, 9 Satz 1, Abs. 10 oder Abs. 11, jeweils auch in Verbindung mit § 109 Abs. 5 Satz 2, entgegen § 19 Abs. 2 Satz 3, Abs. 4 Satz 2 oder Abs. 9 Satz 1, jeweils auch in Verbindung mit § 22, entgegen § 19 Abs. 8 oder Abs. 10, jeweils auch in Verbindung mit § 21 Abs. 3 Satz 3 oder § 22, entgegen § 26 Absatz 6, § 27 Absatz 6, § 36 Absatz 4 Satz 1, auch in Verbindung mit § 36b Absatz 4, § 36c Absatz 4 oder § 38f Satz 1, entgegen § 37a Absatz 1, auch in Verbindung mit § 42a Satz 1, entgegen § 38 Absatz 5 Satz 1 oder Absatz 9, § 38a Absatz 5 Satz 1 oder Absatz 8, § 42 Absatz 7, § 51 Abs. 4, § 54 Absatz 8, auch in Verbindung mit § 73 Abs. 2 oder § 84 Abs. 2, § 56 Absatz 6 Satz 2 oder Absatz 8, jeweils auch in Verbindung mit § 85 Absatz 7, entgegen § 56 Absatz 10, § 61 Abs. 1 Satz 2, § 64 Abs. 5, § 67 Abs. 4, 6 oder Abs. 8 Satz 1, § 75 Abs. 4, 6 oder Abs. 8 Satz 1, § 79 Abs. 3 oder § 85 Abs. 4 oder Abs. 6 Satz 1 eine Anzeige nicht, nicht richtig, nicht vollständig, nicht in der vorgeschriebenen Weise oder nicht rechtzeitig erstattet,",
+          "quelldatei": "data/gii/xml/energiestv/BJNR175310006.xml",
+          "sha256": "7a3ceb0321cc9d60698f87bb46691bbc5f475528c65dcaf22b8cf312bf21e2f7",
+          "byte_span": [
+            425942,
+            427295
+          ],
+          "fassung": "Stand: Zuletzt geändert durch Art. 12 G v. 25.9.2026 I Nr. 275",
+          "span_geprueft": true
+        },
+        {
+          "befund_id": "energiestv:§ 111 Abs. 1 Nr. 1->energiestv:§ 19 Abs. 10#IntraBezugsnormGebrochen",
+          "quelle_slug": "energiestv",
+          "stelle": "EnergieStV § 111 Abs. 1 Nr. 1",
+          "ziel_einheit": "§ 19",
+          "ziel": "§ 19 Abs. 10",
+          "ziel_detail": "EnergieStV § 19 hat: (1); (2); (3); (4); (5); (6); (7); (8); (9); (10) weggefallen",
+          "status": "zielAufgehoben",
+          "wortlaut": "entgegen § 4 Abs. 3 Satz 1, auch in Verbindung mit § 4 Abs. 4, entgegen § 7 Abs. 1 Satz 3, Abs. 2 Satz 2 oder Abs. 4 Satz 1, jeweils auch in Verbindung mit § 8 Abs. 1, entgegen § 11 Absatz 4, § 15 Abs. 2 Satz 3, Abs. 4 Satz 2, Abs. 8, 9 Satz 1, Abs. 10 oder Abs. 11, jeweils auch in Verbindung mit § 109 Abs. 5 Satz 2, entgegen § 19 Abs. 2 Satz 3, Abs. 4 Satz 2 oder Abs. 9 Satz 1, jeweils auch in Verbindung mit § 22, entgegen § 19 Abs. 8 oder Abs. 10, jeweils auch in Verbindung mit § 21 Abs. 3 Satz 3 oder § 22, entgegen § 26 Absatz 6, § 27 Absatz 6, § 36 Absatz 4 Satz 1, auch in Verbindung mit § 36b Absatz 4, § 36c Absatz 4 oder § 38f Satz 1, entgegen § 37a Absatz 1, auch in Verbindung mit § 42a Satz 1, entgegen § 38 Absatz 5 Satz 1 oder Absatz 9, § 38a Absatz 5 Satz 1 oder Absatz 8, § 42 Absatz 7, § 51 Abs. 4, § 54 Absatz 8, auch in Verbindung mit § 73 Abs. 2 oder § 84 Abs. 2, § 56 Absatz 6 Satz 2 oder Absatz 8, jeweils auch in Verbindung mit § 85 Absatz 7, entgegen § 56 Absatz 10, § 61 Abs. 1 Satz 2, § 64 Abs. 5, § 67 Abs. 4, 6 oder Abs. 8 Satz 1, § 75 Abs. 4, 6 oder Abs. 8 Satz 1, § 79 Abs. 3 oder § 85 Abs. 4 oder Abs. 6 Satz 1 eine Anzeige nicht, nicht richtig, nicht vollständig, nicht in der vorgeschriebenen Weise oder nicht rechtzeitig erstattet,",
+          "quelldatei": "data/gii/xml/energiestv/BJNR175310006.xml",
+          "sha256": "7a3ceb0321cc9d60698f87bb46691bbc5f475528c65dcaf22b8cf312bf21e2f7",
+          "byte_span": [
+            425942,
+            427295
+          ],
+          "fassung": "Stand: Zuletzt geändert durch Art. 12 G v. 25.9.2026 I Nr. 275",
+          "span_geprueft": true
+        }
+      ],
+      "begruendung": "Beide Verweise stehen in der Aufzählung der Anzeigepflichten; beide Zielabsätze tragen im XML ausdrücklich den Vermerk „(10) (weggefallen)“. Betrifft eine andere Fundstelle als der Referenzfall Nr. 17.",
+      "belege": [
+        {
+          "titel": "EnergieStV § 111",
+          "url": "https://www.gesetze-im-internet.de/energiestv/__111.html",
+          "art": "gii"
+        },
+        {
+          "titel": "EnergieStV § 15",
+          "url": "https://www.gesetze-im-internet.de/energiestv/__15.html",
+          "art": "gii"
+        },
+        {
+          "titel": "EnergieStV § 19",
+          "url": "https://www.gesetze-im-internet.de/energiestv/__19.html",
+          "art": "gii"
+        }
+      ],
+      "lean": [
+        {
+          "datei": "lean/LeanRecht/Certs/B_energiestv_111_Abs_1_Nr_1_energiestv_15_Abs_10_IntraBezugsno_0761cbd1.lean",
+          "modul": "LeanRecht.Certs.B_energiestv_111_Abs_1_Nr_1_energiestv_15_Abs_10_IntraBezugsno_0761cbd1",
+          "saetze": [
+            "LeanRecht.Certs.B_energiestv_111_Abs_1_Nr_1_energiestv_15_Abs_10_IntraBezugsno_0761cbd1.befund : pruefeVerweisIn zielIndex verweis = .zielAufgehoben",
+            "LeanRecht.Certs.B_energiestv_111_Abs_1_Nr_1_energiestv_15_Abs_10_IntraBezugsno_0761cbd1.zertifikat_gilt : pruefeVerweisIn zielIndex zertifikat.verweis = zertifikat.status",
+            "LeanRecht.Certs.B_energiestv_111_Abs_1_Nr_1_energiestv_15_Abs_10_IntraBezugsno_0761cbd1.rueckverweis_status : pruefeVerweisIn gesetzIndex rueckverweis = .zielVorhanden",
+            "LeanRecht.Certs.B_energiestv_111_Abs_1_Nr_1_energiestv_15_Abs_10_IntraBezugsno_0761cbd1.klausel : klauselAnZiel gesetzIndex rueckverweis = true",
+            "LeanRecht.Certs.B_energiestv_111_Abs_1_Nr_1_energiestv_15_Abs_10_IntraBezugsno_0761cbd1.kette_status : pruefeSanktionsKette kette = (.bezugsnormGebrochen .zielAufgehoben)"
+          ]
+        },
+        {
+          "datei": "lean/LeanRecht/Certs/B_energiestv_111_Abs_1_Nr_1_energiestv_19_Abs_10_IntraBezugsno_656acbdb.lean",
+          "modul": "LeanRecht.Certs.B_energiestv_111_Abs_1_Nr_1_energiestv_19_Abs_10_IntraBezugsno_656acbdb",
+          "saetze": [
+            "LeanRecht.Certs.B_energiestv_111_Abs_1_Nr_1_energiestv_19_Abs_10_IntraBezugsno_656acbdb.befund : pruefeVerweisIn zielIndex verweis = .zielAufgehoben",
+            "LeanRecht.Certs.B_energiestv_111_Abs_1_Nr_1_energiestv_19_Abs_10_IntraBezugsno_656acbdb.zertifikat_gilt : pruefeVerweisIn zielIndex zertifikat.verweis = zertifikat.status",
+            "LeanRecht.Certs.B_energiestv_111_Abs_1_Nr_1_energiestv_19_Abs_10_IntraBezugsno_656acbdb.rueckverweis_status : pruefeVerweisIn gesetzIndex rueckverweis = .zielVorhanden",
+            "LeanRecht.Certs.B_energiestv_111_Abs_1_Nr_1_energiestv_19_Abs_10_IntraBezugsno_656acbdb.klausel : klauselAnZiel gesetzIndex rueckverweis = true",
+            "LeanRecht.Certs.B_energiestv_111_Abs_1_Nr_1_energiestv_19_Abs_10_IntraBezugsno_656acbdb.kette_status : pruefeSanktionsKette kette = (.bezugsnormGebrochen .zielAufgehoben)"
+          ]
+        }
+      ],
+      "reparatur": "Artikel 1\nÄnderung der Energiesteuer-Durchführungsverordnung\nIn § 111 Absatz 1 Nummer 1 der Energiesteuer-Durchführungsverordnung vom 31. Juli 2006 (BGBl. I S. 1753), die zuletzt durch Artikel 12 des Gesetzes vom 25. September 2026 (BGBl. 2026 I Nr. 275) geändert worden ist, wird die Angabe „Abs. 8, 9 Satz 1, Abs. 10 oder Abs. 11“ durch die Angabe „Abs. 8, 9 Satz 1 oder Abs. 11“ und die Angabe „§ 19 Abs. 8 oder Abs. 10, jeweils auch“ durch die Angabe „§ 19 Abs. 8, auch“ ersetzt.\n\nArtikel 2\nInkrafttreten\nDiese Verordnung tritt am Tag nach der Verkündung in Kraft.\n",
+      "reparatur_quelle": "leanrecht-Entwurf nach HdR (4. Aufl.), maschinell gegengeprüft",
+      "erlaeuterung": "§ 15 Absatz 10 und § 19 Absatz 10 sind jeweils „(weggefallen)“. Beide Alternativen werden gestrichen; bei § 19 entfällt mit der zweiten Alternative das „jeweils“.",
+      "pruefhinweis": null,
+      "gegenprobe": {
+        "entwurf_sha256": "4237e856c8fb0fb712533f27c24fae2724670fd7d104cf3fc97fe4d9a5db6437",
+        "befehle": 2,
+        "nicht_unterstuetzt": 0,
+        "behobene_bestandsfehler": 2,
+        "befund_verweise_behoben": 2,
+        "befund_verweise": 2,
+        "neu_eingefuehrte_fehler": 0,
+        "unentscheidbar": 0,
+        "ergebnis": "bestanden",
+        "hinweise": []
+      }
+    },
+    {
+      "id": "pangv-20-1",
+      "datei": "pangv-20-1.md",
+      "fall": "PAngV § 20 Nr. 1 → § 18",
+      "gesetz": "PAngV",
+      "gii_slug": "pangv_2022",
+      "runde": "R2",
+      "ministerium": {
+        "kurz": "BMWE",
+        "name": "Bundesministerium für Wirtschaft und Energie",
+        "vormals": "BMWK"
+      },
+      "normgeber": "BMWE (Verordnung; zuletzt durch Gesetz geändert)",
+      "status": "Offen",
+      "status_quelle": "Scanner meldet den Befund weiterhin",
+      "status_datum": null,
+      "befund_ids": [
+        "pangv_2022:§ 20 Nr. 1->pangv_2022:§ 18#IntraBezugsnormGebrochen"
+      ],
+      "fundstellen": [
+        {
+          "befund_id": "pangv_2022:§ 20 Nr. 1->pangv_2022:§ 18#IntraBezugsnormGebrochen",
+          "quelle_slug": "pangv_2022",
+          "stelle": "PAngV 2022 § 20 Nr. 1",
+          "ziel_einheit": "§ 18",
+          "ziel": "§ 18",
+          "ziel_detail": "PAngV 2022 § 18 ist weggefallen",
+          "status": "zielAufgehoben",
+          "wortlaut": "entgegen § 1 Absatz 3 Satz 1 Nummer 2, § 3 Absatz 1, auch in Verbindung mit Absatz 2 Satz 1 oder Absatz 3, entgegen § 4 Absatz 1 Satz 1 oder Absatz 2, § 6 Absatz 1 oder 2, § 7 Satz 1, § 10 Absatz 1 Satz 1, auch in Verbindung mit Satz 2, entgegen § 10 Absatz 2, 3 oder 4, § 11 Absatz 1, auch in Verbindung mit Absatz 3, entgegen § 13 Absatz 1 Satz 1 oder Absatz 4, § 14 Absatz 1, 2 oder 3, § 15 Absatz 1 Satz 1, § 17 Absatz 2 Satz 1, auch in Verbindung mit Absatz 3, oder entgegen § 18 eine Angabe oder Auszeichnung nicht, nicht richtig oder nicht vollständig macht,",
+          "quelldatei": "data/gii/xml/pangv_2022/BJNR492110021.xml",
+          "sha256": "45d7719009286003f2be9494143159f56fc129a24d480d4c72f493d0f1e8e43c",
+          "byte_span": [
+            44413,
+            45024
+          ],
+          "fassung": "Stand: Zuletzt geändert durch Art. 3 G v. 19.10.2026 I Nr. 314",
+          "span_geprueft": true
+        }
+      ],
+      "begruendung": "§ 18 wurde zum 20.11.2026 gestrichen. Das Änderungsgesetz passte § 20 Nr. 5 an; in Nr. 1 blieb „oder entgegen § 18“ stehen. Jüngster Fehler im Bestand.",
+      "belege": [
+        {
+          "titel": "Änderungsbefehl, Art. 8 Nr. 4–6 (EUR-Lex, nationale Umsetzung)",
+          "url": "https://eur-lex.europa.eu/legal-content/DE/TXT/PDF/?uri=CELEX%3A72023L2225DEU_202603294#page=28",
+          "art": "amtlich"
+        },
+        {
+          "titel": "PAngV (geltende Fassung)",
+          "url": "https://www.gesetze-im-internet.de/pangv_2022/BJNR492110021.html",
+          "art": "gii"
+        }
+      ],
+      "lean": [
+        {
+          "datei": "lean/LeanRecht/Certs/B_pangv_2022_20_Nr_1_pangv_2022_18_IntraBezugsnormGebrochen_a11de7e1.lean",
+          "modul": "LeanRecht.Certs.B_pangv_2022_20_Nr_1_pangv_2022_18_IntraBezugsnormGebrochen_a11de7e1",
+          "saetze": [
+            "LeanRecht.Certs.B_pangv_2022_20_Nr_1_pangv_2022_18_IntraBezugsnormGebrochen_a11de7e1.befund : pruefeVerweisIn zielIndex verweis = .zielAufgehoben",
+            "LeanRecht.Certs.B_pangv_2022_20_Nr_1_pangv_2022_18_IntraBezugsnormGebrochen_a11de7e1.zertifikat_gilt : pruefeVerweisIn zielIndex zertifikat.verweis = zertifikat.status",
+            "LeanRecht.Certs.B_pangv_2022_20_Nr_1_pangv_2022_18_IntraBezugsnormGebrochen_a11de7e1.rueckverweis_status : pruefeVerweisIn gesetzIndex rueckverweis = .zielVorhanden",
+            "LeanRecht.Certs.B_pangv_2022_20_Nr_1_pangv_2022_18_IntraBezugsnormGebrochen_a11de7e1.klausel : klauselAnZiel gesetzIndex rueckverweis = true",
+            "LeanRecht.Certs.B_pangv_2022_20_Nr_1_pangv_2022_18_IntraBezugsnormGebrochen_a11de7e1.kette_status : pruefeSanktionsKette kette = (.bezugsnormGebrochen .zielAufgehoben)"
+          ]
+        }
+      ],
+      "reparatur": "Artikel 1\nÄnderung der Preisangabenverordnung\n§ 20 Nummer 1 der Preisangabenverordnung vom 12. November 2021 (BGBl. I S. 4921), die zuletzt durch Artikel 3 des Gesetzes vom 19. Oktober 2026 (BGBl. 2026 I Nr. 314) geändert worden ist, wird wie folgt geändert:\n1. Die Angabe „§ 15 Absatz 1 Satz 1, § 17 Absatz 2 Satz 1“ wird durch die Angabe „§ 15 Absatz 1 Satz 1 oder § 17 Absatz 2 Satz 1“ ersetzt.\n2. Die Angabe „oder entgegen § 18“ wird gestrichen.\n\nArtikel 2\nInkrafttreten\nDiese Verordnung tritt am Tag nach der Verkündung in Kraft.\n",
+      "reparatur_quelle": "leanrecht-Entwurf nach HdR (4. Aufl.), maschinell gegengeprüft",
+      "erlaeuterung": "§ 18 ist zum 20.11.2026 gestrichen worden. Das Änderungsgesetz passte § 20 Nummer 5 an, in Nummer 1 blieb „oder entgegen § 18“ stehen. Die Alternative wird gestrichen, das „oder“ rückt vor das letzte verbleibende Glied.",
+      "pruefhinweis": null,
+      "gegenprobe": {
+        "entwurf_sha256": "3b7ee296d8af1635d1f9061a893d14e2476b62de496c08bf21afe69f2211ee71",
+        "befehle": 2,
+        "nicht_unterstuetzt": 0,
+        "behobene_bestandsfehler": 1,
+        "befund_verweise_behoben": 1,
+        "befund_verweise": 1,
+        "neu_eingefuehrte_fehler": 0,
+        "unentscheidbar": 0,
+        "ergebnis": "bestanden",
+        "hinweise": []
+      }
+    },
+    {
+      "id": "schsihafv-42",
+      "datei": "schsihafv-42.md",
+      "fall": "SchSiHafV § 42 Nr. 13, 21, 31, 33, 34 → §§ 26–29",
+      "gesetz": "SchSiHafV",
+      "gii_slug": "schsihafv",
+      "runde": "R2",
+      "ministerium": {
+        "kurz": "BMV",
+        "name": "Bundesministerium für Verkehr",
+        "vormals": "BMDV"
+      },
+      "normgeber": "Generaldirektion Wasserstraßen und Schifffahrt (Verordnung, Eingangsformel); Fachaufsicht BMV",
+      "status": "Offen",
+      "status_quelle": "Scanner meldet den Befund weiterhin",
+      "status_datum": null,
+      "befund_ids": [
+        "schsihafv:§ 42 Nr. 13->schsihafv:§ 26 Abs. 3 Satz 1#IntraBezugsnormGebrochen",
+        "schsihafv:§ 42 Nr. 13->schsihafv:§ 28 Abs. 3 Satz 1#IntraBezugsnormGebrochen",
+        "schsihafv:§ 42 Nr. 13->schsihafv:§ 29 Abs. 3 Satz 2#IntraBezugsnormGebrochen",
+        "schsihafv:§ 42 Nr. 21->schsihafv:§ 27 Abs. 5#IntraBezugsnormGebrochen",
+        "schsihafv:§ 42 Nr. 31->schsihafv:§ 27 Abs. 4#IntraBezugsnormGebrochen",
+        "schsihafv:§ 42 Nr. 33->schsihafv:§ 27 Abs. 6#IntraBezugsnormGebrochen",
+        "schsihafv:§ 42 Nr. 34->schsihafv:§ 29 Abs. 3 Satz 1#IntraBezugsnormGebrochen"
+      ],
+      "fundstellen": [
+        {
+          "befund_id": "schsihafv:§ 42 Nr. 13->schsihafv:§ 26 Abs. 3 Satz 1#IntraBezugsnormGebrochen",
+          "quelle_slug": "schsihafv",
+          "stelle": "SchSiHafV § 42 Nr. 13",
+          "ziel_einheit": "§ 26",
+          "ziel": "§ 26 Abs. 3 Satz 1",
+          "ziel_detail": "SchSiHafV § 26 ist weggefallen",
+          "status": "zielAufgehoben",
+          "wortlaut": "entgegen § 12 Absatz 1, § 26 Absatz 3 Satz 1, § 28 Absatz 3 Satz 1 oder § 29 Absatz 3 Satz 2 ein Fahrzeug oder ein Sportboot festmacht,",
+          "quelldatei": "data/gii/xml/schsihafv/BJNR601700017.xml",
+          "sha256": "87bda449e1e4c3b16ac908492ecd2d91c7cdb57504158d1dcadd064e0811a844",
+          "byte_span": [
+            50990,
+            51161
+          ],
+          "fassung": "Stand: Zuletzt geändert durch Art. 1 V v. 30.9.2019 BAnz AT 16.10.2019 V1",
+          "span_geprueft": true
+        },
+        {
+          "befund_id": "schsihafv:§ 42 Nr. 13->schsihafv:§ 28 Abs. 3 Satz 1#IntraBezugsnormGebrochen",
+          "quelle_slug": "schsihafv",
+          "stelle": "SchSiHafV § 42 Nr. 13",
+          "ziel_einheit": "§ 28",
+          "ziel": "§ 28 Abs. 3 Satz 1",
+          "ziel_detail": "SchSiHafV § 28 ist weggefallen",
+          "status": "zielAufgehoben",
+          "wortlaut": "entgegen § 12 Absatz 1, § 26 Absatz 3 Satz 1, § 28 Absatz 3 Satz 1 oder § 29 Absatz 3 Satz 2 ein Fahrzeug oder ein Sportboot festmacht,",
+          "quelldatei": "data/gii/xml/schsihafv/BJNR601700017.xml",
+          "sha256": "87bda449e1e4c3b16ac908492ecd2d91c7cdb57504158d1dcadd064e0811a844",
+          "byte_span": [
+            50990,
+            51161
+          ],
+          "fassung": "Stand: Zuletzt geändert durch Art. 1 V v. 30.9.2019 BAnz AT 16.10.2019 V1",
+          "span_geprueft": true
+        },
+        {
+          "befund_id": "schsihafv:§ 42 Nr. 13->schsihafv:§ 29 Abs. 3 Satz 2#IntraBezugsnormGebrochen",
+          "quelle_slug": "schsihafv",
+          "stelle": "SchSiHafV § 42 Nr. 13",
+          "ziel_einheit": "§ 29",
+          "ziel": "§ 29 Abs. 3 Satz 2",
+          "ziel_detail": "SchSiHafV § 29 ist weggefallen",
+          "status": "zielAufgehoben",
+          "wortlaut": "entgegen § 12 Absatz 1, § 26 Absatz 3 Satz 1, § 28 Absatz 3 Satz 1 oder § 29 Absatz 3 Satz 2 ein Fahrzeug oder ein Sportboot festmacht,",
+          "quelldatei": "data/gii/xml/schsihafv/BJNR601700017.xml",
+          "sha256": "87bda449e1e4c3b16ac908492ecd2d91c7cdb57504158d1dcadd064e0811a844",
+          "byte_span": [
+            50990,
+            51161
+          ],
+          "fassung": "Stand: Zuletzt geändert durch Art. 1 V v. 30.9.2019 BAnz AT 16.10.2019 V1",
+          "span_geprueft": true
+        },
+        {
+          "befund_id": "schsihafv:§ 42 Nr. 21->schsihafv:§ 27 Abs. 5#IntraBezugsnormGebrochen",
+          "quelle_slug": "schsihafv",
+          "stelle": "SchSiHafV § 42 Nr. 21",
+          "ziel_einheit": "§ 27",
+          "ziel": "§ 27 Abs. 5",
+          "ziel_detail": "SchSiHafV § 27 ist weggefallen",
+          "status": "zielAufgehoben",
+          "wortlaut": "entgegen § 18 Satz 1 oder § 27 Absatz 5 lädt, löscht oder eine Person anlandet,",
+          "quelldatei": "data/gii/xml/schsihafv/BJNR601700017.xml",
+          "sha256": "87bda449e1e4c3b16ac908492ecd2d91c7cdb57504158d1dcadd064e0811a844",
+          "byte_span": [
+            52065,
+            52180
+          ],
+          "fassung": "Stand: Zuletzt geändert durch Art. 1 V v. 30.9.2019 BAnz AT 16.10.2019 V1",
+          "span_geprueft": true
+        },
+        {
+          "befund_id": "schsihafv:§ 42 Nr. 31->schsihafv:§ 27 Abs. 4#IntraBezugsnormGebrochen",
+          "quelle_slug": "schsihafv",
+          "stelle": "SchSiHafV § 42 Nr. 31",
+          "ziel_einheit": "§ 27",
+          "ziel": "§ 27 Abs. 4",
+          "ziel_detail": "SchSiHafV § 27 ist weggefallen",
+          "status": "zielAufgehoben",
+          "wortlaut": "entgegen § 24 Absatz 3 oder § 27 Absatz 4 ein Fahrzeug nicht verholbereit hält,",
+          "quelldatei": "data/gii/xml/schsihafv/BJNR601700017.xml",
+          "sha256": "87bda449e1e4c3b16ac908492ecd2d91c7cdb57504158d1dcadd064e0811a844",
+          "byte_span": [
+            53246,
+            53360
+          ],
+          "fassung": "Stand: Zuletzt geändert durch Art. 1 V v. 30.9.2019 BAnz AT 16.10.2019 V1",
+          "span_geprueft": true
+        },
+        {
+          "befund_id": "schsihafv:§ 42 Nr. 33->schsihafv:§ 27 Abs. 6#IntraBezugsnormGebrochen",
+          "quelle_slug": "schsihafv",
+          "stelle": "SchSiHafV § 42 Nr. 33",
+          "ziel_einheit": "§ 27",
+          "ziel": "§ 27 Abs. 6",
+          "ziel_detail": "SchSiHafV § 27 ist weggefallen",
+          "status": "zielAufgehoben",
+          "wortlaut": "entgegen § 27 Absatz 6 eine Ladung umschlägt,",
+          "quelldatei": "data/gii/xml/schsihafv/BJNR601700017.xml",
+          "sha256": "87bda449e1e4c3b16ac908492ecd2d91c7cdb57504158d1dcadd064e0811a844",
+          "byte_span": [
+            53474,
+            53553
+          ],
+          "fassung": "Stand: Zuletzt geändert durch Art. 1 V v. 30.9.2019 BAnz AT 16.10.2019 V1",
+          "span_geprueft": true
+        },
+        {
+          "befund_id": "schsihafv:§ 42 Nr. 34->schsihafv:§ 29 Abs. 3 Satz 1#IntraBezugsnormGebrochen",
+          "quelle_slug": "schsihafv",
+          "stelle": "SchSiHafV § 42 Nr. 34",
+          "ziel_einheit": "§ 29",
+          "ziel": "§ 29 Abs. 3 Satz 1",
+          "ziel_detail": "SchSiHafV § 29 ist weggefallen",
+          "status": "zielAufgehoben",
+          "wortlaut": "entgegen § 29 Absatz 3 Satz 1 den dort genannten Hafen anläuft,",
+          "quelldatei": "data/gii/xml/schsihafv/BJNR601700017.xml",
+          "sha256": "87bda449e1e4c3b16ac908492ecd2d91c7cdb57504158d1dcadd064e0811a844",
+          "byte_span": [
+            53565,
+            53662
+          ],
+          "fassung": "Stand: Zuletzt geändert durch Art. 1 V v. 30.9.2019 BAnz AT 16.10.2019 V1",
+          "span_geprueft": true
+        }
+      ],
+      "begruendung": "Nr. 13 nennt § 26 Abs. 3 S. 1, § 28 Abs. 3 S. 1 und § 29 Abs. 3 S. 2; Nr. 21, 31 und 33 nennen § 27 Abs. 5, 4 bzw. 6; Nr. 34 nennt § 29 Abs. 3 S. 1. Alle sieben Ziele sind aufgehoben. Die Hafenregelungen änderten sich 2019; für Brunsbüttel und Kiel-Holtenau dokumentiert die WSV die Entwidmung.",
+      "belege": [
+        {
+          "titel": "SchSiHafV (geltender Wortlaut)",
+          "url": "https://www.gesetze-im-internet.de/schsihafv/BJNR601700017.html",
+          "art": "gii"
+        },
+        {
+          "titel": "WSV (ELWIS) zur Entwidmung",
+          "url": "https://www.elwis.de/DE/dynamisch/Bfs/print:300560",
+          "art": "amtlich"
+        },
+        {
+          "titel": "Änderung für Helgoland und Wittdün 2019 (buzer.de)",
+          "url": "https://www.buzer.de/gesetz/12374/v228579-2019-11-01.htm",
+          "art": "sekundaer"
+        }
+      ],
+      "lean": [
+        {
+          "datei": "lean/LeanRecht/Certs/B_schsihafv_42_Nr_13_schsihafv_26_Abs_3_Satz_1_IntraBezugsnorm_71b690cc.lean",
+          "modul": "LeanRecht.Certs.B_schsihafv_42_Nr_13_schsihafv_26_Abs_3_Satz_1_IntraBezugsnorm_71b690cc",
+          "saetze": [
+            "LeanRecht.Certs.B_schsihafv_42_Nr_13_schsihafv_26_Abs_3_Satz_1_IntraBezugsnorm_71b690cc.befund : pruefeVerweisIn zielIndex verweis = .zielAufgehoben",
+            "LeanRecht.Certs.B_schsihafv_42_Nr_13_schsihafv_26_Abs_3_Satz_1_IntraBezugsnorm_71b690cc.zertifikat_gilt : pruefeVerweisIn zielIndex zertifikat.verweis = zertifikat.status",
+            "LeanRecht.Certs.B_schsihafv_42_Nr_13_schsihafv_26_Abs_3_Satz_1_IntraBezugsnorm_71b690cc.rueckverweis_status : pruefeVerweisIn gesetzIndex rueckverweis = .zielVorhanden",
+            "LeanRecht.Certs.B_schsihafv_42_Nr_13_schsihafv_26_Abs_3_Satz_1_IntraBezugsnorm_71b690cc.klausel : klauselAnZiel gesetzIndex rueckverweis = true",
+            "LeanRecht.Certs.B_schsihafv_42_Nr_13_schsihafv_26_Abs_3_Satz_1_IntraBezugsnorm_71b690cc.kette_status : pruefeSanktionsKette kette = (.bezugsnormGebrochen .zielAufgehoben)"
+          ]
+        },
+        {
+          "datei": "lean/LeanRecht/Certs/B_schsihafv_42_Nr_13_schsihafv_28_Abs_3_Satz_1_IntraBezugsnorm_bf3619d1.lean",
+          "modul": "LeanRecht.Certs.B_schsihafv_42_Nr_13_schsihafv_28_Abs_3_Satz_1_IntraBezugsnorm_bf3619d1",
+          "saetze": [
+            "LeanRecht.Certs.B_schsihafv_42_Nr_13_schsihafv_28_Abs_3_Satz_1_IntraBezugsnorm_bf3619d1.befund : pruefeVerweisIn zielIndex verweis = .zielAufgehoben",
+            "LeanRecht.Certs.B_schsihafv_42_Nr_13_schsihafv_28_Abs_3_Satz_1_IntraBezugsnorm_bf3619d1.zertifikat_gilt : pruefeVerweisIn zielIndex zertifikat.verweis = zertifikat.status",
+            "LeanRecht.Certs.B_schsihafv_42_Nr_13_schsihafv_28_Abs_3_Satz_1_IntraBezugsnorm_bf3619d1.rueckverweis_status : pruefeVerweisIn gesetzIndex rueckverweis = .zielVorhanden",
+            "LeanRecht.Certs.B_schsihafv_42_Nr_13_schsihafv_28_Abs_3_Satz_1_IntraBezugsnorm_bf3619d1.klausel : klauselAnZiel gesetzIndex rueckverweis = true",
+            "LeanRecht.Certs.B_schsihafv_42_Nr_13_schsihafv_28_Abs_3_Satz_1_IntraBezugsnorm_bf3619d1.kette_status : pruefeSanktionsKette kette = (.bezugsnormGebrochen .zielAufgehoben)"
+          ]
+        },
+        {
+          "datei": "lean/LeanRecht/Certs/B_schsihafv_42_Nr_13_schsihafv_29_Abs_3_Satz_2_IntraBezugsnorm_ea815905.lean",
+          "modul": "LeanRecht.Certs.B_schsihafv_42_Nr_13_schsihafv_29_Abs_3_Satz_2_IntraBezugsnorm_ea815905",
+          "saetze": [
+            "LeanRecht.Certs.B_schsihafv_42_Nr_13_schsihafv_29_Abs_3_Satz_2_IntraBezugsnorm_ea815905.befund : pruefeVerweisIn zielIndex verweis = .zielAufgehoben",
+            "LeanRecht.Certs.B_schsihafv_42_Nr_13_schsihafv_29_Abs_3_Satz_2_IntraBezugsnorm_ea815905.zertifikat_gilt : pruefeVerweisIn zielIndex zertifikat.verweis = zertifikat.status",
+            "LeanRecht.Certs.B_schsihafv_42_Nr_13_schsihafv_29_Abs_3_Satz_2_IntraBezugsnorm_ea815905.rueckverweis_status : pruefeVerweisIn gesetzIndex rueckverweis = .zielVorhanden",
+            "LeanRecht.Certs.B_schsihafv_42_Nr_13_schsihafv_29_Abs_3_Satz_2_IntraBezugsnorm_ea815905.klausel : klauselAnZiel gesetzIndex rueckverweis = true",
+            "LeanRecht.Certs.B_schsihafv_42_Nr_13_schsihafv_29_Abs_3_Satz_2_IntraBezugsnorm_ea815905.kette_status : pruefeSanktionsKette kette = (.bezugsnormGebrochen .zielAufgehoben)"
+          ]
+        },
+        {
+          "datei": "lean/LeanRecht/Certs/B_schsihafv_42_Nr_21_schsihafv_27_Abs_5_IntraBezugsnormGebroch_368205d2.lean",
+          "modul": "LeanRecht.Certs.B_schsihafv_42_Nr_21_schsihafv_27_Abs_5_IntraBezugsnormGebroch_368205d2",
+          "saetze": [
+            "LeanRecht.Certs.B_schsihafv_42_Nr_21_schsihafv_27_Abs_5_IntraBezugsnormGebroch_368205d2.befund : pruefeVerweisIn zielIndex verweis = .zielAufgehoben",
+            "LeanRecht.Certs.B_schsihafv_42_Nr_21_schsihafv_27_Abs_5_IntraBezugsnormGebroch_368205d2.zertifikat_gilt : pruefeVerweisIn zielIndex zertifikat.verweis = zertifikat.status",
+            "LeanRecht.Certs.B_schsihafv_42_Nr_21_schsihafv_27_Abs_5_IntraBezugsnormGebroch_368205d2.rueckverweis_status : pruefeVerweisIn gesetzIndex rueckverweis = .zielVorhanden",
+            "LeanRecht.Certs.B_schsihafv_42_Nr_21_schsihafv_27_Abs_5_IntraBezugsnormGebroch_368205d2.klausel : klauselAnZiel gesetzIndex rueckverweis = true",
+            "LeanRecht.Certs.B_schsihafv_42_Nr_21_schsihafv_27_Abs_5_IntraBezugsnormGebroch_368205d2.kette_status : pruefeSanktionsKette kette = (.bezugsnormGebrochen .zielAufgehoben)"
+          ]
+        },
+        {
+          "datei": "lean/LeanRecht/Certs/B_schsihafv_42_Nr_31_schsihafv_27_Abs_4_IntraBezugsnormGebroch_9e11ea84.lean",
+          "modul": "LeanRecht.Certs.B_schsihafv_42_Nr_31_schsihafv_27_Abs_4_IntraBezugsnormGebroch_9e11ea84",
+          "saetze": [
+            "LeanRecht.Certs.B_schsihafv_42_Nr_31_schsihafv_27_Abs_4_IntraBezugsnormGebroch_9e11ea84.befund : pruefeVerweisIn zielIndex verweis = .zielAufgehoben",
+            "LeanRecht.Certs.B_schsihafv_42_Nr_31_schsihafv_27_Abs_4_IntraBezugsnormGebroch_9e11ea84.zertifikat_gilt : pruefeVerweisIn zielIndex zertifikat.verweis = zertifikat.status",
+            "LeanRecht.Certs.B_schsihafv_42_Nr_31_schsihafv_27_Abs_4_IntraBezugsnormGebroch_9e11ea84.rueckverweis_status : pruefeVerweisIn gesetzIndex rueckverweis = .zielVorhanden",
+            "LeanRecht.Certs.B_schsihafv_42_Nr_31_schsihafv_27_Abs_4_IntraBezugsnormGebroch_9e11ea84.klausel : klauselAnZiel gesetzIndex rueckverweis = true",
+            "LeanRecht.Certs.B_schsihafv_42_Nr_31_schsihafv_27_Abs_4_IntraBezugsnormGebroch_9e11ea84.kette_status : pruefeSanktionsKette kette = (.bezugsnormGebrochen .zielAufgehoben)"
+          ]
+        },
+        {
+          "datei": "lean/LeanRecht/Certs/B_schsihafv_42_Nr_33_schsihafv_27_Abs_6_IntraBezugsnormGebroch_a2771647.lean",
+          "modul": "LeanRecht.Certs.B_schsihafv_42_Nr_33_schsihafv_27_Abs_6_IntraBezugsnormGebroch_a2771647",
+          "saetze": [
+            "LeanRecht.Certs.B_schsihafv_42_Nr_33_schsihafv_27_Abs_6_IntraBezugsnormGebroch_a2771647.befund : pruefeVerweisIn zielIndex verweis = .zielAufgehoben",
+            "LeanRecht.Certs.B_schsihafv_42_Nr_33_schsihafv_27_Abs_6_IntraBezugsnormGebroch_a2771647.zertifikat_gilt : pruefeVerweisIn zielIndex zertifikat.verweis = zertifikat.status",
+            "LeanRecht.Certs.B_schsihafv_42_Nr_33_schsihafv_27_Abs_6_IntraBezugsnormGebroch_a2771647.rueckverweis_status : pruefeVerweisIn gesetzIndex rueckverweis = .zielVorhanden",
+            "LeanRecht.Certs.B_schsihafv_42_Nr_33_schsihafv_27_Abs_6_IntraBezugsnormGebroch_a2771647.klausel : klauselAnZiel gesetzIndex rueckverweis = true",
+            "LeanRecht.Certs.B_schsihafv_42_Nr_33_schsihafv_27_Abs_6_IntraBezugsnormGebroch_a2771647.kette_status : pruefeSanktionsKette kette = (.bezugsnormGebrochen .zielAufgehoben)"
+          ]
+        },
+        {
+          "datei": "lean/LeanRecht/Certs/B_schsihafv_42_Nr_34_schsihafv_29_Abs_3_Satz_1_IntraBezugsnorm_89ee4136.lean",
+          "modul": "LeanRecht.Certs.B_schsihafv_42_Nr_34_schsihafv_29_Abs_3_Satz_1_IntraBezugsnorm_89ee4136",
+          "saetze": [
+            "LeanRecht.Certs.B_schsihafv_42_Nr_34_schsihafv_29_Abs_3_Satz_1_IntraBezugsnorm_89ee4136.befund : pruefeVerweisIn zielIndex verweis = .zielAufgehoben",
+            "LeanRecht.Certs.B_schsihafv_42_Nr_34_schsihafv_29_Abs_3_Satz_1_IntraBezugsnorm_89ee4136.zertifikat_gilt : pruefeVerweisIn zielIndex zertifikat.verweis = zertifikat.status",
+            "LeanRecht.Certs.B_schsihafv_42_Nr_34_schsihafv_29_Abs_3_Satz_1_IntraBezugsnorm_89ee4136.rueckverweis_status : pruefeVerweisIn gesetzIndex rueckverweis = .zielVorhanden",
+            "LeanRecht.Certs.B_schsihafv_42_Nr_34_schsihafv_29_Abs_3_Satz_1_IntraBezugsnorm_89ee4136.klausel : klauselAnZiel gesetzIndex rueckverweis = true",
+            "LeanRecht.Certs.B_schsihafv_42_Nr_34_schsihafv_29_Abs_3_Satz_1_IntraBezugsnorm_89ee4136.kette_status : pruefeSanktionsKette kette = (.bezugsnormGebrochen .zielAufgehoben)"
+          ]
+        }
+      ],
+      "reparatur": "Artikel 1\nÄnderung der Schutz- und Sicherheitshafenverordnung\n§ 42 der Schutz- und Sicherheitshafenverordnung vom 6. Januar 2017 (BAnz AT 17.01.2017 V1), die zuletzt durch Artikel 1 der Verordnung vom 30. September 2019 (BAnz AT 16.10.2019 V1) geändert worden ist, wird wie folgt geändert:\n1. In Nummer 13 wird die Angabe „, § 26 Absatz 3 Satz 1, § 28 Absatz 3 Satz 1 oder § 29 Absatz 3 Satz 2“ gestrichen.\n2. In Nummer 21 wird die Angabe „oder § 27 Absatz 5“ gestrichen.\n3. In Nummer 31 wird die Angabe „oder § 27 Absatz 4“ gestrichen.\n4. Die Nummern 33 und 34 werden aufgehoben.\n\nArtikel 2\nInkrafttreten\nDiese Verordnung tritt am Tag nach der Verkündung in Kraft.\n",
+      "reparatur_quelle": "leanrecht-Entwurf nach HdR (4. Aufl.), maschinell gegengeprüft",
+      "erlaeuterung": "Alle sieben Bezugsnormen (§ 26 Abs. 3, § 27 Abs. 4–6, § 28 Abs. 3, § 29 Abs. 3) sind aufgehoben; die Hafenregelungen änderten sich 2019 (Entwidmung Brunsbüttel und Kiel-Holtenau). Tote Alternativen werden gestrichen; Nummer 33 und 34 knüpfen nur an aufgehobene Pflichten an und werden aufgehoben.",
+      "pruefhinweis": null,
+      "gegenprobe": {
+        "entwurf_sha256": "92fc5cef362562cbdf5b9f04877317a682238ad099e67a7bf1cabc6dc27acc1e",
+        "befehle": 5,
+        "nicht_unterstuetzt": 0,
+        "behobene_bestandsfehler": 7,
+        "befund_verweise_behoben": 7,
+        "befund_verweise": 7,
+        "neu_eingefuehrte_fehler": 0,
+        "unentscheidbar": 0,
+        "ergebnis": "bestanden",
+        "hinweise": []
+      }
+    },
+    {
+      "id": "tier-lmhv-24-3-2",
+      "datei": "tier-lmhv-24-3-2.md",
+      "fall": "Tier-LMHV § 24 Abs. 3 Nr. 2 → § 12 Abs. 2 S. 1",
+      "gesetz": "Tier-LMHV",
+      "gii_slug": "tier-lmhv",
+      "runde": "R2",
+      "ministerium": {
+        "kurz": "BMLEH",
+        "name": "Bundesministerium für Landwirtschaft, Ernährung und Heimat",
+        "vormals": "BMEL"
+      },
+      "normgeber": "BMLEH (Verordnung)",
+      "status": "Offen",
+      "status_quelle": "Scanner meldet den Befund weiterhin",
+      "status_datum": null,
+      "befund_ids": [
+        "tier-lmhv:§ 24 Abs. 3 Nr. 2->tier-lmhv:§ 12 Abs. 2 Satz 1#IntraBezugsnormGebrochen"
+      ],
+      "fundstellen": [
+        {
+          "befund_id": "tier-lmhv:§ 24 Abs. 3 Nr. 2->tier-lmhv:§ 12 Abs. 2 Satz 1#IntraBezugsnormGebrochen",
+          "quelle_slug": "tier-lmhv",
+          "stelle": "Tier-LMHV § 24 Abs. 3 Nr. 2",
+          "ziel_einheit": "§ 12",
+          "ziel": "§ 12 Abs. 2 Satz 1",
+          "ziel_detail": "Tier-LMHV § 12 hat: ungezählt",
+          "status": "zielFehltInVollstaendigemDokument",
+          "wortlaut": "entgegen § 12 Absatz 2 Satz 1 Fleisch von Huftieren in den Verkehr bringt,",
+          "quelldatei": "data/gii/xml/tier-lmhv/BJNR182800007.xml",
+          "sha256": "79f45b8d69ab89215f6a12d16a114a2600ca82417bd822011bb41118d1619ec7",
+          "byte_span": [
+            67532,
+            67653
+          ],
+          "fassung": "Neuf: Neugefasst durch Bek. v. 18.4.2018 I 480, 619, 1844",
+          "span_geprueft": true
+        }
+      ],
+      "begruendung": "Der heutige § 12 besteht aus einem unnummerierten Absatz über den Begleitschein bei der Beförderung. Die frühere Fassung enthielt tatsächlich den zitierten Abs. 2 über das Inverkehrbringen von Fleisch.",
+      "belege": [
+        {
+          "titel": "Tier-LMHV § 24",
+          "url": "https://www.gesetze-im-internet.de/tier-lmhv/__24.html",
+          "art": "gii"
+        },
+        {
+          "titel": "Tier-LMHV § 12",
+          "url": "https://www.gesetze-im-internet.de/tier-lmhv/__12.html",
+          "art": "gii"
+        },
+        {
+          "titel": "Fassungsvergleich § 12 (buzer.de)",
+          "url": "https://www.buzer.de/gesetz/7852/al0-53749.htm",
+          "art": "sekundaer"
+        }
+      ],
+      "lean": [
+        {
+          "datei": "lean/LeanRecht/Certs/B_tier_lmhv_24_Abs_3_Nr_2_tier_lmhv_12_Abs_2_Satz_1_IntraBezug_b7e3486a.lean",
+          "modul": "LeanRecht.Certs.B_tier_lmhv_24_Abs_3_Nr_2_tier_lmhv_12_Abs_2_Satz_1_IntraBezug_b7e3486a",
+          "saetze": [
+            "LeanRecht.Certs.B_tier_lmhv_24_Abs_3_Nr_2_tier_lmhv_12_Abs_2_Satz_1_IntraBezug_b7e3486a.befund : pruefeVerweisIn zielIndex verweis = .zielFehltInVollstaendigemDokument",
+            "LeanRecht.Certs.B_tier_lmhv_24_Abs_3_Nr_2_tier_lmhv_12_Abs_2_Satz_1_IntraBezug_b7e3486a.zertifikat_gilt : pruefeVerweisIn zielIndex zertifikat.verweis = zertifikat.status",
+            "LeanRecht.Certs.B_tier_lmhv_24_Abs_3_Nr_2_tier_lmhv_12_Abs_2_Satz_1_IntraBezug_b7e3486a.rueckverweis_status : pruefeVerweisIn gesetzIndex rueckverweis = .zielVorhanden",
+            "LeanRecht.Certs.B_tier_lmhv_24_Abs_3_Nr_2_tier_lmhv_12_Abs_2_Satz_1_IntraBezug_b7e3486a.klausel : klauselAnZiel gesetzIndex rueckverweis = true",
+            "LeanRecht.Certs.B_tier_lmhv_24_Abs_3_Nr_2_tier_lmhv_12_Abs_2_Satz_1_IntraBezug_b7e3486a.kette_status : pruefeSanktionsKette kette = (.bezugsnormGebrochen .zielFehltInVollstaendigemDokument)"
+          ]
+        }
+      ],
+      "reparatur": "Artikel 1\nÄnderung der Tierischen Lebensmittel-Hygieneverordnung\n§ 24 Absatz 3 Nummer 2 der Tierischen Lebensmittel-Hygieneverordnung in der Fassung der Bekanntmachung vom 18. April 2018 (BGBl. I S. 480, 619, 1844), die zuletzt durch Artikel 1 der Verordnung vom 11. April 2024 (BGBl. 2024 I Nr. 129) geändert worden ist, wird aufgehoben.\n\nArtikel 2\nInkrafttreten\nDiese Verordnung tritt am Tag nach der Verkündung in Kraft.\n",
+      "reparatur_quelle": "leanrecht-Entwurf nach HdR (4. Aufl.), maschinell gegengeprüft",
+      "erlaeuterung": "Der heutige § 12 regelt den Begleitschein bei der Beförderung und hat keinen Absatz 2. Die in Nummer 2 geahndete Pflicht zum Inverkehrbringen von Fleisch stand in einer früheren Fassung; der Tatbestand läuft leer.",
+      "pruefhinweis": null,
+      "gegenprobe": {
+        "entwurf_sha256": "dd36e1844f50ad35a40e231ba7d61bc4588ad9fc82396b677c8f7db7805f51fe",
+        "befehle": 1,
+        "nicht_unterstuetzt": 0,
+        "behobene_bestandsfehler": 1,
+        "befund_verweise_behoben": 1,
+        "befund_verweise": 1,
+        "neu_eingefuehrte_fehler": 0,
+        "unentscheidbar": 0,
+        "ergebnis": "bestanden",
+        "hinweise": []
+      }
+    },
+    {
+      "id": "bmtierssch-41-2-11",
+      "datei": "bmtierssch-41-2-11.md",
+      "fall": "BmTierSSchV § 41 Abs. 2 Nr. 11 → § 13 Abs. 5",
+      "gesetz": "BmTierSSchV",
+      "gii_slug": "tierseuchschbmv",
+      "runde": "R2",
+      "ministerium": {
+        "kurz": "BMLEH",
+        "name": "Bundesministerium für Landwirtschaft, Ernährung und Heimat",
+        "vormals": "BMEL"
+      },
+      "normgeber": "BMLEH (Verordnung)",
+      "status": "Offen",
+      "status_quelle": "Scanner meldet den Befund weiterhin",
+      "status_datum": null,
+      "befund_ids": [
+        "tierseuchschbmv:§ 41 Abs. 2 Nr. 11->tierseuchschbmv:§ 13 Abs. 5#IntraBezugsnormGebrochen"
+      ],
+      "fundstellen": [
+        {
+          "befund_id": "tierseuchschbmv:§ 41 Abs. 2 Nr. 11->tierseuchschbmv:§ 13 Abs. 5#IntraBezugsnormGebrochen",
+          "quelle_slug": "tierseuchschbmv",
+          "stelle": "TierSeuchSchBMV § 41 Abs. 2 Nr. 11",
+          "ziel_einheit": "§ 13",
+          "ziel": "§ 13 Abs. 5",
+          "ziel_detail": "TierSeuchSchBMV § 13 hat: (1); (2) Nr. 1,2; (3); (4); (5) weggefallen",
+          "status": "zielAufgehoben",
+          "wortlaut": "entgegen § 13 Absatz 5, auch in Verbindung mit § 23 Absatz 1, § 13a Absatz 1, auch in Verbindung mit § 23 Absatz 1 oder § 34a Absatz 1, oder § 14 Absatz 4, auch in Verbindung mit § 23 Absatz 3 oder Absatz 4, einen Hund, eine Katze, ein Frettchen, einen Affen, einen Halbaffen oder einen Fisch verbringt, einführt oder ausführt,",
+          "quelldatei": "data/gii/xml/tierseuchschbmv/BJNR024370992.xml",
+          "sha256": "ffd8128e64898df5c4fd2924894b0ea21df9b6610f735f2db4b3c09f39ae8c33",
+          "byte_span": [
+            136257,
+            136625
+          ],
+          "fassung": "Neuf: Neugefasst durch Bek. v. 6.4.2005 I 997;",
+          "span_geprueft": true
+        }
+      ],
+      "begruendung": "§ 41 nennt § 13 Abs. 5 ausdrücklich, auch in Verbindung mit § 23 Abs. 1. Im Ziel steht „(5) (weggefallen)“. Die weiteren Alternativen in Nr. 11 bleiben gesondert lesbar.",
+      "belege": [
+        {
+          "titel": "BmTierSSchV § 41",
+          "url": "https://www.gesetze-im-internet.de/tierseuchschbmv/__41.html",
+          "art": "gii"
+        },
+        {
+          "titel": "BmTierSSchV § 13",
+          "url": "https://www.gesetze-im-internet.de/tierseuchschbmv/__13.html",
+          "art": "gii"
+        }
+      ],
+      "lean": [
+        {
+          "datei": "lean/LeanRecht/Certs/B_tierseuchschbmv_41_Abs_2_Nr_11_tierseuchschbmv_13_Abs_5_Intr_11bc1b09.lean",
+          "modul": "LeanRecht.Certs.B_tierseuchschbmv_41_Abs_2_Nr_11_tierseuchschbmv_13_Abs_5_Intr_11bc1b09",
+          "saetze": [
+            "LeanRecht.Certs.B_tierseuchschbmv_41_Abs_2_Nr_11_tierseuchschbmv_13_Abs_5_Intr_11bc1b09.befund : pruefeVerweisIn zielIndex verweis = .zielAufgehoben",
+            "LeanRecht.Certs.B_tierseuchschbmv_41_Abs_2_Nr_11_tierseuchschbmv_13_Abs_5_Intr_11bc1b09.zertifikat_gilt : pruefeVerweisIn zielIndex zertifikat.verweis = zertifikat.status",
+            "LeanRecht.Certs.B_tierseuchschbmv_41_Abs_2_Nr_11_tierseuchschbmv_13_Abs_5_Intr_11bc1b09.rueckverweis_status : pruefeVerweisIn gesetzIndex rueckverweis = .zielVorhanden",
+            "LeanRecht.Certs.B_tierseuchschbmv_41_Abs_2_Nr_11_tierseuchschbmv_13_Abs_5_Intr_11bc1b09.klausel : klauselAnZiel gesetzIndex rueckverweis = true",
+            "LeanRecht.Certs.B_tierseuchschbmv_41_Abs_2_Nr_11_tierseuchschbmv_13_Abs_5_Intr_11bc1b09.kette_status : pruefeSanktionsKette kette = (.bezugsnormGebrochen .zielAufgehoben)"
+          ]
+        }
+      ],
+      "reparatur": "Artikel 1\nÄnderung der Binnenmarkt-Tierseuchenschutzverordnung\nIn § 41 Absatz 2 Nummer 11 der Binnenmarkt-Tierseuchenschutzverordnung in der Fassung der Bekanntmachung vom 6. April 2005 (BGBl. I S. 997), die zuletzt durch Artikel 2 des Gesetzes vom 8. Dezember 2024 (BGBl. 2024 I Nr. 405) geändert worden ist, wird die Angabe „§ 13 Absatz 5, auch in Verbindung mit § 23 Absatz 1, § 13a“ durch die Angabe „§ 13a“ ersetzt.\n\nArtikel 2\nInkrafttreten\nDiese Verordnung tritt am Tag nach der Verkündung in Kraft.\n",
+      "reparatur_quelle": "leanrecht-Entwurf nach HdR (4. Aufl.), maschinell gegengeprüft",
+      "erlaeuterung": "§ 13 Absatz 5 ist „(weggefallen)“. Die Alternative samt ihrer Verbindung mit § 23 Absatz 1 wird gestrichen; die übrigen Alternativen der Nummer 11 bleiben unverändert.",
+      "pruefhinweis": null,
+      "gegenprobe": {
+        "entwurf_sha256": "b5967987a745cbfb49f61f8266ce9ae9d078ace8bd65d6453195f6213f5aa51b",
+        "befehle": 1,
+        "nicht_unterstuetzt": 0,
+        "behobene_bestandsfehler": 1,
+        "befund_verweise_behoben": 1,
+        "befund_verweise": 1,
+        "neu_eingefuehrte_fehler": 0,
+        "unentscheidbar": 0,
+        "ergebnis": "bestanden",
+        "hinweise": []
+      }
+    },
+    {
+      "id": "tspv-24-5-10",
+      "datei": "tspv-24-5-10.md",
+      "fall": "TspV § 24 Abs. 5 Nr. 10 → § 23 Abs. 1 Nr. 1 Buchst. f",
+      "gesetz": "TspV",
+      "gii_slug": "tspv_2013",
+      "runde": "R2",
+      "ministerium": {
+        "kurz": "BMV",
+        "name": "Bundesministerium für Verkehr",
+        "vormals": "BMDV"
+      },
+      "normgeber": "Wasser- und Schifffahrtsdirektion Mitte (Verordnung, Eingangsformel), heute Generaldirektion Wasserstraßen und Schifffahrt; Fachaufsicht BMV",
+      "status": "Offen",
+      "status_quelle": "Scanner meldet den Befund weiterhin",
+      "status_datum": null,
+      "befund_ids": [
+        "tspv_2013:§ 24 Abs. 5 Nr. 10->tspv_2013:§ 23 Abs. 1 Nr. 1 Buchst. f#IntraBezugsnormGebrochen"
+      ],
+      "fundstellen": [
+        {
+          "befund_id": "tspv_2013:§ 24 Abs. 5 Nr. 10->tspv_2013:§ 23 Abs. 1 Nr. 1 Buchst. f#IntraBezugsnormGebrochen",
+          "quelle_slug": "tspv_2013",
+          "stelle": "TspV 2013 § 24 Abs. 5 Nr. 10",
+          "ziel_einheit": "§ 23",
+          "ziel": "§ 23 Abs. 1 Nr. 1 Buchst. f",
+          "ziel_detail": "TspV 2013 § 23 hat: (1) Nr. 1,2,3,4,5; (2); (3); (4) Nr. 1,2; (5); (6)",
+          "status": "zielFehltInVollstaendigemDokument",
+          "wortlaut": "entgegen § 23 Absatz 1 Nummer 1 Buchstabe f nicht sicherstellt, dass die Vorschriften über das Wasserskilaufen nach § 14 Absatz 1, 3 oder 4 eingehalten werden,",
+          "quelldatei": "data/gii/xml/tspv_2013/BJNR703310013.xml",
+          "sha256": "906cb814976ce68426192f33efd07ce0f329972ef59c1c3604ceb3ba34f15ce7",
+          "byte_span": [
+            49941,
+            50149
+          ],
+          "fassung": "Stand: Zuletzt geändert durch Art. 3 V v. 22.9.2022 I 1518",
+          "span_geprueft": true
+        }
+      ],
+      "begruendung": "Die Aufzählung in § 23 Abs. 1 Nr. 1 endet bei Buchstabe e; dort steht die Pflicht zum Wasserskilaufen, für die § 24 Buchstabe f nennt. Die amtliche WSV-Fassung bestätigt beide Buchstaben.",
+      "belege": [
+        {
+          "titel": "WSV-Fassung TspV, § 23",
+          "url": "https://www.elwis.de/DE/Schifffahrtsrecht/Verzeichnis-Rechtsverordnungen-Gesetze-Richtlinien/TspV.pdf?__blob=publicationFile&v=1#page=27",
+          "art": "amtlich"
+        },
+        {
+          "titel": "WSV-Fassung TspV, § 24",
+          "url": "https://www.elwis.de/DE/Schifffahrtsrecht/Verzeichnis-Rechtsverordnungen-Gesetze-Richtlinien/TspV.pdf?__blob=publicationFile&v=9#page=30",
+          "art": "amtlich"
+        },
+        {
+          "titel": "TspV § 24",
+          "url": "https://www.gesetze-im-internet.de/tspv_2013/__24.html",
+          "art": "gii"
+        }
+      ],
+      "lean": [
+        {
+          "datei": "lean/LeanRecht/Certs/B_tspv_2013_24_Abs_5_Nr_10_tspv_2013_23_Abs_1_Nr_1_Buchst_f_In_66f6c1b7.lean",
+          "modul": "LeanRecht.Certs.B_tspv_2013_24_Abs_5_Nr_10_tspv_2013_23_Abs_1_Nr_1_Buchst_f_In_66f6c1b7",
+          "saetze": [
+            "LeanRecht.Certs.B_tspv_2013_24_Abs_5_Nr_10_tspv_2013_23_Abs_1_Nr_1_Buchst_f_In_66f6c1b7.befund : pruefeVerweisIn zielIndex verweis = .zielFehltInVollstaendigemDokument",
+            "LeanRecht.Certs.B_tspv_2013_24_Abs_5_Nr_10_tspv_2013_23_Abs_1_Nr_1_Buchst_f_In_66f6c1b7.zertifikat_gilt : pruefeVerweisIn zielIndex zertifikat.verweis = zertifikat.status"
+          ]
+        }
+      ],
+      "reparatur": "Artikel 1\nÄnderung der Talsperrenverordnung\nIn § 24 Absatz 5 Nummer 10 der Talsperrenverordnung vom 15. März 2013 (VkBl. 2013 S. 331), die zuletzt durch Artikel 3 der Verordnung vom 22. September 2022 (BGBl. I S. 1518) geändert worden ist, wird die Angabe „Nummer 1 Buchstabe f“ durch die Angabe „Nummer 1 Buchstabe e“ ersetzt.\n\nArtikel 2\nInkrafttreten\nDiese Verordnung tritt am Tag nach der Verkündung in Kraft.\n",
+      "reparatur_quelle": "leanrecht-Entwurf nach HdR (4. Aufl.), maschinell gegengeprüft",
+      "erlaeuterung": "§ 23 Absatz 1 Nummer 1 endet bei Buchstabe e; dort steht die Pflicht zum Wasserskilaufen, die Nummer 10 beschreibt. Nummer 6 bis 9 zitieren die Buchstaben a bis d richtig.",
+      "pruefhinweis": null,
+      "gegenprobe": {
+        "entwurf_sha256": "4aaab6ddad3c1a51e479c8b5f0a3c7277bdef998c1906b98567f0f0f90e68fbd",
+        "befehle": 1,
+        "nicht_unterstuetzt": 0,
+        "behobene_bestandsfehler": 1,
+        "befund_verweise_behoben": 1,
+        "befund_verweise": 1,
+        "neu_eingefuehrte_fehler": 0,
+        "unentscheidbar": 0,
+        "ergebnis": "bestanden",
+        "hinweise": []
+      }
+    },
+    {
+      "id": "weinv-53-15",
+      "datei": "weinv-53-15.md",
+      "fall": "WeinV § 53 Nr. 15 → § 34c Abs. 3",
+      "gesetz": "WeinV",
+      "gii_slug": "weinv_1995",
+      "runde": "R2",
+      "ministerium": {
+        "kurz": "BMLEH",
+        "name": "Bundesministerium für Landwirtschaft, Ernährung und Heimat",
+        "vormals": "BMEL"
+      },
+      "normgeber": "BMLEH (Verordnung)",
+      "status": "Offen",
+      "status_quelle": "Scanner meldet den Befund weiterhin",
+      "status_datum": null,
+      "befund_ids": [
+        "weinv_1995:§ 53 Nr. 15->weinv_1995:§ 34c Abs. 3#IntraBezugsnormGebrochen"
+      ],
+      "fundstellen": [
+        {
+          "befund_id": "weinv_1995:§ 53 Nr. 15->weinv_1995:§ 34c Abs. 3#IntraBezugsnormGebrochen",
+          "quelle_slug": "weinv_1995",
+          "stelle": "WeinV 1995 § 53 Nr. 15",
+          "ziel_einheit": "§ 34c",
+          "ziel": "§ 34c Abs. 3",
+          "ziel_detail": "WeinV 1995 § 34c hat: (1); (2)",
+          "status": "zielFehltInVollstaendigemDokument",
+          "wortlaut": "entgegen § 34b, § 34c Absatz 1 oder 3 oder § 38 Absatz 4, 5 oder 6 eine Angabe, eine Bezeichnung oder einen Begriff verwendet oder gebraucht,",
+          "quelldatei": "data/gii/xml/weinv_1995/BJNR063010995.xml",
+          "sha256": "40da4d19c707ab0fa223a711e0481b3a22130c2392fc585ae6e0319a9050d59b",
+          "byte_span": [
+            159185,
+            159375
+          ],
+          "fassung": "Neuf: Neugefasst durch Bek. v. 21.4.2009 I 827;",
+          "span_geprueft": true
+        }
+      ],
+      "begruendung": "§ 53 Nr. 15 nennt ausdrücklich „§ 34c Absatz 1 oder 3“; die Neufassung des § 34c enthält nur Abs. 1 und 2.",
+      "belege": [
+        {
+          "titel": "WeinV § 53",
+          "url": "https://www.gesetze-im-internet.de/weinv_1995/__53.html",
+          "art": "gii"
+        },
+        {
+          "titel": "WeinV § 34c",
+          "url": "https://www.gesetze-im-internet.de/weinv_1995/__34c.html",
+          "art": "gii"
+        }
+      ],
+      "lean": [
+        {
+          "datei": "lean/LeanRecht/Certs/B_weinv_1995_53_Nr_15_weinv_1995_34c_Abs_3_IntraBezugsnormGebr_dded0afe.lean",
+          "modul": "LeanRecht.Certs.B_weinv_1995_53_Nr_15_weinv_1995_34c_Abs_3_IntraBezugsnormGebr_dded0afe",
+          "saetze": [
+            "LeanRecht.Certs.B_weinv_1995_53_Nr_15_weinv_1995_34c_Abs_3_IntraBezugsnormGebr_dded0afe.befund : pruefeVerweisIn zielIndex verweis = .zielFehltInVollstaendigemDokument",
+            "LeanRecht.Certs.B_weinv_1995_53_Nr_15_weinv_1995_34c_Abs_3_IntraBezugsnormGebr_dded0afe.zertifikat_gilt : pruefeVerweisIn zielIndex zertifikat.verweis = zertifikat.status",
+            "LeanRecht.Certs.B_weinv_1995_53_Nr_15_weinv_1995_34c_Abs_3_IntraBezugsnormGebr_dded0afe.rueckverweis_status : pruefeVerweisIn gesetzIndex rueckverweis = .datenlageOffen",
+            "LeanRecht.Certs.B_weinv_1995_53_Nr_15_weinv_1995_34c_Abs_3_IntraBezugsnormGebr_dded0afe.klausel : klauselAnZiel gesetzIndex rueckverweis = true",
+            "LeanRecht.Certs.B_weinv_1995_53_Nr_15_weinv_1995_34c_Abs_3_IntraBezugsnormGebr_dded0afe.kette_status : pruefeSanktionsKette kette = (.bezugsnormGebrochen .zielFehltInVollstaendigemDokument)"
+          ]
+        }
+      ],
+      "reparatur": "Artikel 1\nÄnderung der Weinverordnung\nIn § 53 Nummer 15 der Weinverordnung in der Fassung der Bekanntmachung vom 21. April 2009 (BGBl. I S. 827), die zuletzt durch Artikel 2 der Verordnung vom 24. August 2026 (BGBl. 2026 I Nr. 243) geändert worden ist, wird die Angabe „§ 34c Absatz 1 oder 3“ durch die Angabe „§ 34c Absatz 1“ ersetzt.\n\nArtikel 2\nInkrafttreten\nDiese Verordnung tritt am Tag nach der Verkündung in Kraft.\n",
+      "reparatur_quelle": "leanrecht-Entwurf nach HdR (4. Aufl.), maschinell gegengeprüft",
+      "erlaeuterung": "Die Neufassung des § 34c enthält nur die Absätze 1 und 2; die Alternative „3“ wird gestrichen.",
+      "pruefhinweis": "Entspricht der heutige § 34c Absatz 2 inhaltlich dem früheren Absatz 3, ist statt der Streichung „Absatz 1 oder 2“ einzusetzen.",
+      "gegenprobe": {
+        "entwurf_sha256": "82917f9df087cefe1d303f60d10d80e135f53eb428e0cdcd390a1644ba33eeae",
+        "befehle": 1,
+        "nicht_unterstuetzt": 0,
+        "behobene_bestandsfehler": 1,
+        "befund_verweise_behoben": 1,
+        "befund_verweise": 1,
+        "neu_eingefuehrte_fehler": 0,
+        "unentscheidbar": 0,
+        "ergebnis": "bestanden",
+        "hinweise": []
+      }
+    }
+  ]
+}

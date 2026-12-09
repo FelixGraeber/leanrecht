@@ -1,0 +1,1954 @@
+{
+  "schema": "leanrecht.dip_ci_live/1",
+  "werkzeug": "leanrecht 0.1.0",
+  "abruf": {
+    "modus": "live",
+    "url": "https://search.dip.bundestag.de/api/v1/drucksache-text?f.drucksachetyp=Gesetzentwurf&f.wahlperiode=21&f.zuordnung=BT&format=json",
+    "schluessel": "oeffentlich",
+    "seiten": 3,
+    "treffer_gesamt": 447,
+    "dokumente_geladen": 20,
+    "abgerufen_unix": 1796827828,
+    "dauer_ms": 494
+  },
+  "korpus_dokumente": 6153,
+  "hinweis": "Automatische Vorprüfung, keine Rechtsberatung. „befehl_nicht_ausfuehrbar“ heißt: der Änderungsbefehl passt nicht auf den heutigen GII-Text (falscher Befehl, GII-Verzug oder Aufbau auf einem anderen Entwurf). „fraglich“ heißt: ein nicht modellierter Befehl desselben Entwurfs berührt dieselbe Einheit und kann den Befund auflösen. Nur „gesichert“ ist ein Prüfhinweis; auch er ist vor einer Meldung von Hand zu prüfen.",
+  "zusammenfassung": {
+    "entwuerfe": 20,
+    "nach_status": {
+      "bestanden": 3,
+      "teilweise_unentscheidbar": 16,
+      "warnung_fehler": 1
+    },
+    "aenderungsgesetze": 20,
+    "erkannte_artikel": 83,
+    "erkannte_befehle": 637,
+    "nicht_unterstuetzte_befehle": 239,
+    "abdeckung": 0.625,
+    "behobene_bestandsfehler": 7,
+    "neu_eingefuehrte_fehler": 46,
+    "davon_verweisfehler": 34,
+    "davon_befehl_nicht_ausfuehrbar": 12,
+    "davon_fraglich": 45,
+    "davon_gesichert": 1,
+    "unentscheidbar": 164,
+    "gruende_nicht_unterstuetzt": {
+      "Befehl nicht erkannt": 24,
+      "Einfügung": 18,
+      "Einheit oder Wortlaut fehlt": 1,
+      "Inhaltsübersicht wird nicht modelliert": 35,
+      "Nummern-/Buchstabenebene wird nicht modelliert": 34,
+      "Satzebene wird nicht modelliert": 104,
+      "Umnummerierung von Einheiten, Nummern oder Buchstaben wird nicht modelliert": 9,
+      "Zielgesetz": 2,
+      "Überschrift wird nicht modelliert": 12
+    }
+  },
+  "entwuerfe": [
+    {
+      "dokumentnummer": "21/9617",
+      "dip_id": "293012",
+      "datum": "2026-12-08",
+      "titel": "Entwurf eines Gesetzes zur Demokratisierung der Wahl des Bundespräsidenten (Bundespräsidentenwahl-Demokratisierungsgesetz)",
+      "urheber": [
+        "Fraktion der AfD"
+      ],
+      "fundstelle_url": "https://dserver.bundestag.de/btd/21/096/2109617.pdf",
+      "dip_url": "https://search.dip.bundestag.de/api/v1/drucksache-text/293012",
+      "text_sha256": "0a6381703a78678aca4c5a1f020bfa11f217ea17723f61d5fb85596b1266ee99",
+      "gesetzestext_zeichen": 1645,
+      "erkannte_artikel": 3,
+      "aenderungsartikel": 2,
+      "zielgesetze": [
+        "bpr_swahlg"
+      ],
+      "zielgesetze_unaufgeloest": [
+        "Grundgesetzes"
+      ],
+      "erkannte_befehle": 2,
+      "nicht_unterstuetzte_befehle": 1,
+      "nicht_unterstuetzt_gruende": {
+        "Zielgesetz": 1
+      },
+      "nicht_unterstuetzt_beispiele": [
+        "Art. 1 : In Artikel 54 Absatz 1 Satz 1 werden die Wörter „ohne Aussprache “ gestrichen. — Zielgesetz „Grundgesetzes“ nicht im Korpus aufgelöst"
+      ],
+      "behobene_bestandsfehler": 0,
+      "neu_eingefuehrte_fehler": {
+        "gesamt": 0,
+        "verweisfehler": 0,
+        "befehl_nicht_ausfuehrbar": 0,
+        "fraglich": 0,
+        "gesichert": 0
+      },
+      "unentscheidbar": 1,
+      "stichtage": [
+        "Tag nach der Verkündung"
+      ],
+      "status": "teilweise_unentscheidbar",
+      "neu": [],
+      "behoben": [],
+      "unentscheidbar_details": [
+        "Art. 1 [befehl_nicht_unterstuetzt]: Zielgesetz „Grundgesetzes“ nicht im Korpus aufgelöst"
+      ],
+      "fixture": "data/dip/21_9617_hdr.txt",
+      "dauer_ms": 20
+    },
+    {
+      "dokumentnummer": "21/9616",
+      "dip_id": "293011",
+      "datum": "2026-12-08",
+      "titel": "Entwurf eines Gesetzes zur Stärkung des Schutzes von Beschäftigten im öffentlichen Personennahverkehr und im Eisenbahnverkehr",
+      "urheber": [
+        "Fraktion der AfD"
+      ],
+      "fundstelle_url": "https://dserver.bundestag.de/btd/21/096/2109616.pdf",
+      "dip_url": "https://search.dip.bundestag.de/api/v1/drucksache-text/293011",
+      "text_sha256": "8c9a266270c0fa219009274309a1411fb3cb6ca1747a8d0772ff87a7ce786020",
+      "gesetzestext_zeichen": 876,
+      "erkannte_artikel": 2,
+      "aenderungsartikel": 1,
+      "zielgesetze": [
+        "stgb"
+      ],
+      "zielgesetze_unaufgeloest": [],
+      "erkannte_befehle": 1,
+      "nicht_unterstuetzte_befehle": 0,
+      "nicht_unterstuetzt_gruende": {},
+      "nicht_unterstuetzt_beispiele": [],
+      "behobene_bestandsfehler": 0,
+      "neu_eingefuehrte_fehler": {
+        "gesamt": 0,
+        "verweisfehler": 0,
+        "befehl_nicht_ausfuehrbar": 0,
+        "fraglich": 0,
+        "gesichert": 0
+      },
+      "unentscheidbar": 0,
+      "stichtage": [
+        "Tag nach der Verkündung"
+      ],
+      "status": "bestanden",
+      "neu": [],
+      "behoben": [],
+      "unentscheidbar_details": [],
+      "fixture": "data/dip/21_9616_hdr.txt",
+      "dauer_ms": 36
+    },
+    {
+      "dokumentnummer": "21/9575",
+      "dip_id": "292955",
+      "datum": "2026-12-04",
+      "titel": "Entwurf eines Gesetzes zur Einführung einer Gasreserve zur Krisenvorsorge",
+      "urheber": [
+        "Bundesregierung"
+      ],
+      "fundstelle_url": "https://dserver.bundestag.de/btd/21/095/2109575.pdf",
+      "dip_url": "https://search.dip.bundestag.de/api/v1/drucksache-text/292955",
+      "text_sha256": "40f98e298cee5be98c1f8c64ea4cecf33496556cb08073631987882a8be8855f",
+      "gesetzestext_zeichen": 13719,
+      "erkannte_artikel": 3,
+      "aenderungsartikel": 2,
+      "zielgesetze": [
+        "enwg_2005",
+        "gasgvv"
+      ],
+      "zielgesetze_unaufgeloest": [],
+      "erkannte_befehle": 16,
+      "nicht_unterstuetzte_befehle": 2,
+      "nicht_unterstuetzt_gruende": {
+        "Inhaltsübersicht wird nicht modelliert": 1,
+        "Nummern-/Buchstabenebene wird nicht modelliert": 1
+      },
+      "nicht_unterstuetzt_beispiele": [
+        "Art. 1 Nr. 1: In der Inhaltsübersicht wird nach der Angabe zu § 35j die folgende Angabe eingefügt: „Teil 3b Gasreserve zur Krisenvorsorge § 35k Gasreserve, Grundsätze und erstmaliger Aufbau § 35l Einsatz und Wiederaufbau der Gasreserve § 35m Umlagefinanz — Inhaltsübersicht wird nicht modelliert (Ort: Inhaltsübersicht)",
+        "Art. 2 Nr. 2: Nach Buchstabe c wird der folgende Buchstabe d eingefügt: „d) die Umlage für die Gasreserve nach § 35m des Energiewirtschaftsgesetzes.“ — Nummern-/Buchstabenebene wird nicht modelliert"
+      ],
+      "behobene_bestandsfehler": 3,
+      "neu_eingefuehrte_fehler": {
+        "gesamt": 0,
+        "verweisfehler": 0,
+        "befehl_nicht_ausfuehrbar": 0,
+        "fraglich": 0,
+        "gesichert": 0
+      },
+      "unentscheidbar": 2,
+      "stichtage": [
+        "Tag nach der Verkündung"
+      ],
+      "status": "teilweise_unentscheidbar",
+      "neu": [],
+      "behoben": [
+        {
+          "fraglich": false,
+          "richtung": "Vorwaerts",
+          "stichtag": "Tag nach der Verkündung",
+          "quelle": "EnWG 2005 § 91 Abs. 1 Nr. 4",
+          "ziel": "§ 30 Abs. 4 enwg_2005",
+          "fundtext": "§ 28b Absatz 1 und 5, § 28f Absatz 1, § 28o Absatz 1 und 2, § 28p Absatz 1 und 5, der §§ 28q, 29, 30 Absatz 2 und 3, 35h Absatz 2, 4 und 7, der §§ 41c, 57 Absatz 2 Satz 2 und 4 sowie der §§ 57b, 65, 110 Absatz 2 und 4",
+          "ursache": [
+            "Art. 1"
+          ],
+          "hinweis": "Verweis entfällt mit der Neufassung; die Stelle zitiert jetzt § 5c Abs. 3 enwg_2005 (ZielVorhanden), § 5c Abs. 5 enwg_2005 (ZielVorhanden), § 5f Abs. 2 enwg_2005 (ZielVorhanden), § 7c enwg_2005 (ZielVorhanden), § 11a enwg_2005 (ZielVorhanden), § 11b enwg_2005 (ZielVorhanden), § 12a enwg_2005 (ZielVorhanden), § 12c enwg_2005 (ZielVorhanden), § 12d enwg_2005 (ZielVorhanden), § 12h Abs. 6 Satz 2 enwg_2005 (ZielVorhanden), § 13b enwg_2005 (ZielVorhanden), § 13f Abs. 1 Satz 4 enwg_2005 (ZielVorhanden), § 13g Abs. 6 Satz 4 enwg_2005 (ZielVorhanden), § 14 Abs. 2 enwg_2005 (ZielVorhanden), § 14c Abs. 2 enwg_2005 (ZielVorhanden), § 14c Abs. 4 enwg_2005 (ZielVorhanden), § 14e Abs. 5 enwg_2005 (ZielVorhanden), § 15a enwg_2005 (ZielVorhanden), § 15e enwg_2005 (ZielVorhanden), § 17d enwg_2005 (ZielVorhanden), § 19a Abs. 2 enwg_2005 (ZielVorhanden), § 20 enwg_2005 (ZielVorhanden), § 21 enwg_2005 (ZielVorhanden), § 21a enwg_2005 (ZielVorhanden), § 23a enwg_2005 (ZielVorhanden), § 28a Abs. 3 enwg_2005 (ZielVorhanden), § 28b Abs. 1 enwg_2005 (ZielVorhanden), § 28b Abs. 5 enwg_2005 (ZielVorhanden), § 28f Abs. 1 enwg_2005 (ZielVorhanden), § 28o Abs. 1 enwg_2005 (ZielVorhanden), § 28o Abs. 2 enwg_2005 (ZielVorhanden), § 28p Abs. 1 enwg_2005 (ZielVorhanden), § 28p Abs. 5 enwg_2005 (ZielVorhanden), § 28q enwg_2005 (ZielVorhanden), § 29 enwg_2005 (ZielVorhanden), § 30 Abs. 2 enwg_2005 (ZielVorhanden), § 30 Abs. 3 enwg_2005 (ZielVorhanden), § 35j Abs. 2 enwg_2005 (ZielVorhanden), § 35j Abs. 4 enwg_2005 (ZielVorhanden), § 35j Abs. 7 enwg_2005 (ZielVorhanden), § 41c enwg_2005 (ZielVorhanden), § 57 Abs. 2 Satz 2 enwg_2005 (ZielVorhanden), § 57 Abs. 2 Satz 4 enwg_2005 (ZielVorhanden), § 57b enwg_2005 (ZielVorhanden), § 65 enwg_2005 (ZielVorhanden), § 110 Abs. 2 enwg_2005 (ZielVorhanden), § 110 Abs. 4 enwg_2005 (ZielVorhanden), § 24 dieses Gesetzes (DatenlageOffen)"
+        },
+        {
+          "fraglich": false,
+          "richtung": "Vorwaerts",
+          "stichtag": "Tag nach der Verkündung",
+          "quelle": "EnWG 2005 § 91 Abs. 1 Nr. 4",
+          "ziel": "§ 30 Abs. 7 enwg_2005",
+          "fundtext": "§ 28b Absatz 1 und 5, § 28f Absatz 1, § 28o Absatz 1 und 2, § 28p Absatz 1 und 5, der §§ 28q, 29, 30 Absatz 2 und 3, 35h Absatz 2, 4 und 7, der §§ 41c, 57 Absatz 2 Satz 2 und 4 sowie der §§ 57b, 65, 110 Absatz 2 und 4",
+          "ursache": [
+            "Art. 1"
+          ],
+          "hinweis": "Verweis entfällt mit der Neufassung; die Stelle zitiert jetzt § 5c Abs. 3 enwg_2005 (ZielVorhanden), § 5c Abs. 5 enwg_2005 (ZielVorhanden), § 5f Abs. 2 enwg_2005 (ZielVorhanden), § 7c enwg_2005 (ZielVorhanden), § 11a enwg_2005 (ZielVorhanden), § 11b enwg_2005 (ZielVorhanden), § 12a enwg_2005 (ZielVorhanden), § 12c enwg_2005 (ZielVorhanden), § 12d enwg_2005 (ZielVorhanden), § 12h Abs. 6 Satz 2 enwg_2005 (ZielVorhanden), § 13b enwg_2005 (ZielVorhanden), § 13f Abs. 1 Satz 4 enwg_2005 (ZielVorhanden), § 13g Abs. 6 Satz 4 enwg_2005 (ZielVorhanden), § 14 Abs. 2 enwg_2005 (ZielVorhanden), § 14c Abs. 2 enwg_2005 (ZielVorhanden), § 14c Abs. 4 enwg_2005 (ZielVorhanden), § 14e Abs. 5 enwg_2005 (ZielVorhanden), § 15a enwg_2005 (ZielVorhanden), § 15e enwg_2005 (ZielVorhanden), § 17d enwg_2005 (ZielVorhanden), § 19a Abs. 2 enwg_2005 (ZielVorhanden), § 20 enwg_2005 (ZielVorhanden), § 21 enwg_2005 (ZielVorhanden), § 21a enwg_2005 (ZielVorhanden), § 23a enwg_2005 (ZielVorhanden), § 28a Abs. 3 enwg_2005 (ZielVorhanden), § 28b Abs. 1 enwg_2005 (ZielVorhanden), § 28b Abs. 5 enwg_2005 (ZielVorhanden), § 28f Abs. 1 enwg_2005 (ZielVorhanden), § 28o Abs. 1 enwg_2005 (ZielVorhanden), § 28o Abs. 2 enwg_2005 (ZielVorhanden), § 28p Abs. 1 enwg_2005 (ZielVorhanden), § 28p Abs. 5 enwg_2005 (ZielVorhanden), § 28q enwg_2005 (ZielVorhanden), § 29 enwg_2005 (ZielVorhanden), § 30 Abs. 2 enwg_2005 (ZielVorhanden), § 30 Abs. 3 enwg_2005 (ZielVorhanden), § 35j Abs. 2 enwg_2005 (ZielVorhanden), § 35j Abs. 4 enwg_2005 (ZielVorhanden), § 35j Abs. 7 enwg_2005 (ZielVorhanden), § 41c enwg_2005 (ZielVorhanden), § 57 Abs. 2 Satz 2 enwg_2005 (ZielVorhanden), § 57 Abs. 2 Satz 4 enwg_2005 (ZielVorhanden), § 57b enwg_2005 (ZielVorhanden), § 65 enwg_2005 (ZielVorhanden), § 110 Abs. 2 enwg_2005 (ZielVorhanden), § 110 Abs. 4 enwg_2005 (ZielVorhanden), § 24 dieses Gesetzes (DatenlageOffen)"
+        },
+        {
+          "fraglich": false,
+          "richtung": "Vorwaerts",
+          "stichtag": "Tag nach der Verkündung",
+          "quelle": "EnWG 2005 § 95 Abs. 1 Nr. 4c",
+          "ziel": "§ 35h Abs. 7 Satz 1 enwg_2005",
+          "fundtext": "§ 35h Absatz 7 Satz 1",
+          "ursache": [
+            "Art. 1"
+          ],
+          "hinweis": "Verweis entfällt mit der Neufassung; die Stelle zitiert jetzt § 35j Abs. 7 Satz 1 enwg_2005 (ZielVorhanden)"
+        }
+      ],
+      "unentscheidbar_details": [
+        "Art. 1 [befehl_nicht_unterstuetzt]: Inhaltsübersicht wird nicht modelliert (Ort: Inhaltsübersicht)",
+        "Art. 2 [befehl_nicht_unterstuetzt]: Nummern-/Buchstabenebene wird nicht modelliert"
+      ],
+      "fixture": "data/dip/21_9575_hdr.txt",
+      "dauer_ms": 61
+    },
+    {
+      "dokumentnummer": "21/9356",
+      "dip_id": "292676",
+      "datum": "2026-11-23",
+      "titel": "Entwurf eines Gesetzes zur Verringerung verjährungsbedingter Einnahmeausfälle bei Forderungen aus Ordnungsgeldverfahren gemäß § 335 des Handelsgesetzbuchs",
+      "urheber": [
+        "Fraktion der AfD"
+      ],
+      "fundstelle_url": "https://dserver.bundestag.de/btd/21/093/2109356.pdf",
+      "dip_url": "https://search.dip.bundestag.de/api/v1/drucksache-text/292676",
+      "text_sha256": "cce21e452c2944114b8664fc4df0813d03d053fc1831a06e82d0f2815ebe93bd",
+      "gesetzestext_zeichen": 865,
+      "erkannte_artikel": 2,
+      "aenderungsartikel": 1,
+      "zielgesetze": [
+        "hgb"
+      ],
+      "zielgesetze_unaufgeloest": [],
+      "erkannte_befehle": 2,
+      "nicht_unterstuetzte_befehle": 0,
+      "nicht_unterstuetzt_gruende": {},
+      "nicht_unterstuetzt_beispiele": [],
+      "behobene_bestandsfehler": 0,
+      "neu_eingefuehrte_fehler": {
+        "gesamt": 0,
+        "verweisfehler": 0,
+        "befehl_nicht_ausfuehrbar": 0,
+        "fraglich": 0,
+        "gesichert": 0
+      },
+      "unentscheidbar": 0,
+      "stichtage": [
+        "Tag nach der Verkündung"
+      ],
+      "status": "bestanden",
+      "neu": [],
+      "behoben": [],
+      "unentscheidbar_details": [],
+      "fixture": "data/dip/21_9356_hdr.txt",
+      "dauer_ms": 41
+    },
+    {
+      "dokumentnummer": "21/9355",
+      "dip_id": "292675",
+      "datum": "2026-11-23",
+      "titel": "Entwurf eines Gesetzes zur Rehabilitierung von Personen, die aufgrund von Verstößen gegen Verhaltenspflichten zur Verhinderung der Verbreitung der COVID-19-Krankheit wegen einer Straftat verurteilt oder nach dem Ordnungswidrigkeitengesetz mit einer Geldbuße belegt wurden (COVID-19-Rehabilitierungsgesetz)",
+      "urheber": [
+        "Fraktion der AfD"
+      ],
+      "fundstelle_url": "https://dserver.bundestag.de/btd/21/093/2109355.pdf",
+      "dip_url": "https://search.dip.bundestag.de/api/v1/drucksache-text/292675",
+      "text_sha256": "8e743262422cb7ca6c53585d9571bedde79327725edde6c48afda40661941ad0",
+      "gesetzestext_zeichen": 7391,
+      "erkannte_artikel": 2,
+      "aenderungsartikel": 1,
+      "zielgesetze": [
+        "stgb"
+      ],
+      "zielgesetze_unaufgeloest": [],
+      "erkannte_befehle": 1,
+      "nicht_unterstuetzte_befehle": 1,
+      "nicht_unterstuetzt_gruende": {
+        "Befehl nicht erkannt": 1
+      },
+      "nicht_unterstuetzt_beispiele": [
+        "Art. 1 : Aufhebung von Urteilen (1) Wer wegen eines Verstoßes gegen Verhaltenspflichten zur Verhinderung der Verbreitung der COVID- 19-Erkrankung als Täter oder Teilnehmer verurteilt wurde, wird rehabilitiert, indem mit diesem Gesetz die Urteile und — Befehl nicht erkannt (keine Fundstelle am Satzanfang)"
+      ],
+      "behobene_bestandsfehler": 0,
+      "neu_eingefuehrte_fehler": {
+        "gesamt": 0,
+        "verweisfehler": 0,
+        "befehl_nicht_ausfuehrbar": 0,
+        "fraglich": 0,
+        "gesichert": 0
+      },
+      "unentscheidbar": 1,
+      "stichtage": [
+        "Tag nach der Verkündung"
+      ],
+      "status": "teilweise_unentscheidbar",
+      "neu": [],
+      "behoben": [],
+      "unentscheidbar_details": [
+        "Art. 1 [befehl_nicht_unterstuetzt]: Befehl nicht erkannt (keine Fundstelle am Satzanfang)"
+      ],
+      "fixture": "data/dip/21_9355_hdr.txt",
+      "dauer_ms": 33
+    },
+    {
+      "dokumentnummer": "21/9354",
+      "dip_id": "292674",
+      "datum": "2026-11-23",
+      "titel": "Entwurf eines Gesetzes zur Einführung der Begründungspflicht bei Nichtannahme einer Verfassungsbeschwerde durch das Bundesverfassungsgericht",
+      "urheber": [
+        "Fraktion der AfD"
+      ],
+      "fundstelle_url": "https://dserver.bundestag.de/btd/21/093/2109354.pdf",
+      "dip_url": "https://search.dip.bundestag.de/api/v1/drucksache-text/292674",
+      "text_sha256": "694305ae3896ba014bdfd67a0d418273040d4dfdb8253f842a019877e6dc5296",
+      "gesetzestext_zeichen": 698,
+      "erkannte_artikel": 2,
+      "aenderungsartikel": 1,
+      "zielgesetze": [
+        "bverfgg"
+      ],
+      "zielgesetze_unaufgeloest": [],
+      "erkannte_befehle": 1,
+      "nicht_unterstuetzte_befehle": 0,
+      "nicht_unterstuetzt_gruende": {},
+      "nicht_unterstuetzt_beispiele": [],
+      "behobene_bestandsfehler": 0,
+      "neu_eingefuehrte_fehler": {
+        "gesamt": 0,
+        "verweisfehler": 0,
+        "befehl_nicht_ausfuehrbar": 0,
+        "fraglich": 0,
+        "gesichert": 0
+      },
+      "unentscheidbar": 1,
+      "stichtage": [],
+      "status": "teilweise_unentscheidbar",
+      "neu": [],
+      "behoben": [],
+      "unentscheidbar_details": [
+        "Art. 2 [inkrafttreten_nicht_erkannt]: am Tag nach seiner Verkündung in Kraft."
+      ],
+      "fixture": "data/dip/21_9354_hdr.txt",
+      "dauer_ms": 19
+    },
+    {
+      "dokumentnummer": "21/9353",
+      "dip_id": "292681",
+      "datum": "2026-11-23",
+      "titel": "Entwurf eines Gesetzes zur Sicherstellung der Qualifikation von Bundesministern",
+      "urheber": [
+        "Fraktion der AfD"
+      ],
+      "fundstelle_url": "https://dserver.bundestag.de/btd/21/093/2109353.pdf",
+      "dip_url": "https://search.dip.bundestag.de/api/v1/drucksache-text/292681",
+      "text_sha256": "088ec59b86ab8f4b44851b481b65afdad47a869b55b1f9fc35e92ee949b4ccbe",
+      "gesetzestext_zeichen": 1561,
+      "erkannte_artikel": 2,
+      "aenderungsartikel": 2,
+      "zielgesetze": [
+        "bming",
+        "gg"
+      ],
+      "zielgesetze_unaufgeloest": [],
+      "erkannte_befehle": 2,
+      "nicht_unterstuetzte_befehle": 2,
+      "nicht_unterstuetzt_gruende": {
+        "Einheit oder Wortlaut fehlt": 1,
+        "Satzebene wird nicht modelliert": 1
+      },
+      "nicht_unterstuetzt_beispiele": [
+        "Art. 1 : Dem Artikel 64 Absatz 1 werden die folgenden Sätze angefügt: „Die Bundesminister müssen fachlich geeignet und befähigt sein, ihr Amt auszuführen. Näheres regelt ein Gesetz.“ — Satzebene wird nicht modelliert (Sätze werden nie geprüft)",
+        "Art. 2 : Dem § 2 wird folgender Absatz 4 angefügt: „(4) Zum Bundesminister ernannt werden kann, wer 1. ein mit einem Mastergrad, einem Diplom oder einem gleichwertigen Abschluss abgeschlossenes Hochschulstudium oder 2. ein mit einem Bachelor oder ei — Einheit oder Wortlaut fehlt"
+      ],
+      "behobene_bestandsfehler": 0,
+      "neu_eingefuehrte_fehler": {
+        "gesamt": 0,
+        "verweisfehler": 0,
+        "befehl_nicht_ausfuehrbar": 0,
+        "fraglich": 0,
+        "gesichert": 0
+      },
+      "unentscheidbar": 2,
+      "stichtage": [],
+      "status": "teilweise_unentscheidbar",
+      "neu": [],
+      "behoben": [],
+      "unentscheidbar_details": [
+        "Art. 1 [inkrafttreten_nicht_erkannt]: keine Inkrafttretensvorschrift im Text",
+        "Art. 2 [inkrafttreten_nicht_erkannt]: keine Inkrafttretensvorschrift im Text"
+      ],
+      "fixture": "data/dip/21_9353_hdr.txt",
+      "dauer_ms": 17
+    },
+    {
+      "dokumentnummer": "21/9333",
+      "dip_id": "292671",
+      "datum": "2026-11-23",
+      "titel": "Entwurf eines Gesetzes zur Reform der Steuerberaterprüfung",
+      "urheber": [
+        "Bundesregierung"
+      ],
+      "fundstelle_url": "https://dserver.bundestag.de/btd/21/093/2109333.pdf",
+      "dip_url": "https://search.dip.bundestag.de/api/v1/drucksache-text/292671",
+      "text_sha256": "e10b6898271d21b9ffde6161cef331b54cc35b4ede836cf69584b27c31f6fbe4",
+      "gesetzestext_zeichen": 17120,
+      "erkannte_artikel": 2,
+      "aenderungsartikel": 1,
+      "zielgesetze": [
+        "stberg"
+      ],
+      "zielgesetze_unaufgeloest": [],
+      "erkannte_befehle": 25,
+      "nicht_unterstuetzte_befehle": 18,
+      "nicht_unterstuetzt_gruende": {
+        "Befehl nicht erkannt": 3,
+        "Einfügung": 1,
+        "Inhaltsübersicht wird nicht modelliert": 5,
+        "Nummern-/Buchstabenebene wird nicht modelliert": 4,
+        "Satzebene wird nicht modelliert": 4,
+        "Überschrift wird nicht modelliert": 1
+      },
+      "nicht_unterstuetzt_beispiele": [
+        "Art. 1 Nr. 1 Buchst. a: Die Angabe zum Ersten Unterabschnitt des Zweiten Abschnitts des Zweiten Teils wird durch die folgende Angabe ersetzt: „Erster Unterabschnitt Steuerberaterprüfung“. — Inhaltsübersicht wird nicht modelliert (Ort: Inhaltsübersicht)",
+        "Art. 1 Nr. 1 Buchst. b: Die Angabe zu den §§ 35 und 36 wird durch die folgende Angabe ersetzt: „§ 35 Zugang zum Beruf des Steuerberaters § 36 Voraussetzungen für die Zulassung zur Steuerberaterprüfung“. — Inhaltsübersicht wird nicht modelliert (Ort: Inhaltsübersicht)",
+        "Art. 1 Nr. 1 Buchst. c: Die Angabe zu § 37b wird gestrichen. — Inhaltsübersicht wird nicht modelliert (Ort: Inhaltsübersicht)",
+        "Art. 1 Nr. 1 Buchst. d: Die Angabe zu den §§ 38a bis 39a wird durch die folgende Angabe ersetzt: „§ 39 Zuständigkeiten bei der Steuerberaterprüfung § 39a Prüfungsausschüsse § 39b Rücknahme von Entscheidungen“. — Inhaltsübersicht wird nicht modelliert (Ort: Inhaltsübersicht)",
+        "Art. 1 Nr. 1 Buchst. e: Nach der Angabe zu § 157e1 wird die folgende Angabe eingefügt: „§ 157f Übergangsvorschrift zur Reform der Steuerberaterprüfung“. — Einfügung „Angabe“ nicht unterstützt",
+        "Art. 1 Nr. 1 Buchst. f: Die Angabe zu § 158 wird durch die folgende Angabe ersetzt: „§ 158 Durchführungsbestimmungen zu den Vorschriften über Steuerberater, Steuerbevollmächtigte und Berufsausübungsgesellschaften; Verordnungsermächtigung“. 1 In der Fassung, die da — Inhaltsübersicht wird nicht modelliert (Ort: Inhaltsübersicht)",
+        "Art. 1 Nr. 2: § 10 Absatz 1 Nummer 1 wird durch die folgende Nummer 1 ersetzt: „1. die Zulassung zur Steuerberaterprüfung, die Befreiung von der Steuerberaterprüfung, die Entscheidung über die Steuerberaterprüfung oder die Rücknahme einer dieser Entschei — Nummern-/Buchstabenebene wird nicht modelliert",
+        "Art. 1 Nr. 4: Die Überschrift des Ersten Unterabschnitts des Zweiten Abschnitts des Zweiten Teils wird durch die folgende Überschrift ersetzt: „Erster Unterabschnitt Steuerberaterprüfung“. — Überschrift wird nicht modelliert (Ort: Überschrift)",
+        "Art. 1 Nr. 5: Die §§ 35 bis 37 werden durch die folgenden §§ 35 bis 37 ersetzt: „§ 35 Zugang zum Beruf des Steuerberaters (1) Als Steuerberater darf nur bestellt werden, wer 1. die Steuerberaterprüfung nach § 37 bestanden hat, 2. die Prüfung in Sonderfäl — Befehl nicht erkannt (Ort: § 35 bis § 37)",
+        "Art. 1 Nr. 7 Buchst. a Doppelbuchst. aa: Nummer 1 wird durch die folgende Nummer 1 ersetzt: „1. Professoren, die an einer deutschen Hochschule mindestens zehn Jahre auf dem Gebiet der von den Bundes- oder Landesfinanzbehörden verwalteten Steuern als Professor tätig gewesen sind;“ — Nummern-/Buchstabenebene wird nicht modelliert",
+        "Art. 1 Nr. 7 Buchst. a Doppelbuchst. bb: In Nummer 3 Buchstabe b und Nummer 4 Buchstabe b wird jeweils die Angabe „überwiegend“ gestrichen. — Befehl nicht erkannt (Ort: § 38 Abs. 1 Nr. 3 Buchst. b)",
+        "Art. 1 Nr. 7 Buchst. b: Absatz 2 Satz 1 wird durch den folgenden Satz ersetzt: „Die Tätigkeiten nach Absatz 1 Nummer 1 bis 4 müssen sich in einem Umfang von mindestens 16 Wochenstunden auf das Gebiet der von den Bundes- und Landesfinanzbehörden verwalteten Steuern — Satzebene wird nicht modelliert (Sätze werden nie geprüft)",
+        "Art. 1 Nr. 8: Die §§ 38a bis 39a werden durch die folgenden §§ 39 bis 39b ersetzt: „§ 39 Zuständigkeiten bei der Steuerberaterprüfung (1) Soweit nichts anderes bestimmt ist, obliegt der zuständigen Steuerberaterkammer 1. die Zulassung zur Steuerberaterpr — Befehl nicht erkannt (Ort: § 38a bis § 39a)",
+        "Art. 1 Nr. 9 Buchst. a: Absatz 1 Satz 1 wird durch den folgenden Satz ersetzt: „Die Bestellung als Steuerberater erfolgt auf Antrag durch die zuständige Steuerberaterkammer.“ — Satzebene wird nicht modelliert (Sätze werden nie geprüft)",
+        "Art. 1 Nr. 9 Buchst. b: Absatz 2 Satz 2 Nummer 4 wird durch die folgende Nummer 4 ersetzt: „4. sich so verhalten hat, dass die Besorgnis begründet ist, er werde den Berufspflichten eines Steuerberaters nicht genügen.“ — Satzebene wird nicht modelliert (Sätze werden nie geprüft)",
+        "Art. 1 Nr. 9 Buchst. c: Absatz 3 Nummer 1 wird durch die folgende Nummer 1 ersetzt: „1. wenn eine bestandskräftige Rücknahme einer Entscheidung nach § 39b Absatz 1 Satz 1 erfolgt ist;“. — Nummern-/Buchstabenebene wird nicht modelliert",
+        "Art. 1 Nr. 10 Buchst. a: Satz 1 Nummer 4 wird durch die folgende Nummer 4 ersetzt: „4. bestandskräftige Rücknahme einer Entscheidung nach § 39b Absatz 1 Satz 1.“ — Satzebene wird nicht modelliert (Sätze werden nie geprüft)",
+        "Art. 1 Nr. 11: § 86b Absatz 2 Nummer 1 Buchstabe d wird durch den folgenden Buchstaben d ersetzt: „d) die Anschrift der beruflichen Niederlassung und die Anschriften weiterer Beratungsstellen,“. — Nummern-/Buchstabenebene wird nicht modelliert"
+      ],
+      "behobene_bestandsfehler": 0,
+      "neu_eingefuehrte_fehler": {
+        "gesamt": 4,
+        "verweisfehler": 4,
+        "befehl_nicht_ausfuehrbar": 0,
+        "fraglich": 4,
+        "gesichert": 0
+      },
+      "unentscheidbar": 18,
+      "stichtage": [
+        "Tag nach der Verkündung"
+      ],
+      "status": "teilweise_unentscheidbar",
+      "neu": [
+        {
+          "fraglich": true,
+          "richtung": "Vorwaerts",
+          "stichtag": "Tag nach der Verkündung",
+          "quelle": "StBerG § 157f",
+          "ziel": "§ 37 Abs. 4 stberg",
+          "fundtext": "§ 37 Absatz 4",
+          "ursache": [
+            "Art. 1"
+          ],
+          "hinweis": "neuer Verweis im Entwurfswortlaut; Ziel ZielFehltInVollstaendigemDokument"
+        },
+        {
+          "fraglich": true,
+          "richtung": "Vorwaerts",
+          "stichtag": "Tag nach der Verkündung",
+          "quelle": "StBerG § 164a Abs. 3",
+          "ziel": "§ 39b stberg",
+          "fundtext": "§§ 37, 37a und 39b",
+          "ursache": [
+            "Art. 1"
+          ],
+          "hinweis": "neuer Verweis im Entwurfswortlaut; Ziel ZielFehltInVollstaendigemDokument"
+        },
+        {
+          "fraglich": true,
+          "richtung": "Rueckwaerts",
+          "stichtag": "Tag nach der Verkündung",
+          "quelle": "StBerG § 38a Abs. 2",
+          "ziel": "§ 37b Abs. 1 stberg",
+          "fundtext": "§ 37b Abs. 1 bis 3",
+          "ursache": [
+            "Art. 1"
+          ],
+          "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+        },
+        {
+          "fraglich": true,
+          "richtung": "Rueckwaerts",
+          "stichtag": "Tag nach der Verkündung",
+          "quelle": "StBerG § 38a Abs. 2",
+          "ziel": "§ 37b Abs. 3 stberg",
+          "fundtext": "§ 37b Abs. 1 bis 3",
+          "ursache": [
+            "Art. 1"
+          ],
+          "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+        }
+      ],
+      "behoben": [],
+      "unentscheidbar_details": [
+        "Art. 1 [befehl_nicht_unterstuetzt]: Inhaltsübersicht wird nicht modelliert (Ort: Inhaltsübersicht)",
+        "Art. 1 [befehl_nicht_unterstuetzt]: Inhaltsübersicht wird nicht modelliert (Ort: Inhaltsübersicht)",
+        "Art. 1 [befehl_nicht_unterstuetzt]: Inhaltsübersicht wird nicht modelliert (Ort: Inhaltsübersicht)",
+        "Art. 1 [befehl_nicht_unterstuetzt]: Inhaltsübersicht wird nicht modelliert (Ort: Inhaltsübersicht)",
+        "Art. 1 [befehl_nicht_unterstuetzt]: Einfügung „Angabe“ nicht unterstützt",
+        "Art. 1 [befehl_nicht_unterstuetzt]: Inhaltsübersicht wird nicht modelliert (Ort: Inhaltsübersicht)",
+        "Art. 1 [befehl_nicht_unterstuetzt]: Nummern-/Buchstabenebene wird nicht modelliert",
+        "Art. 1 [befehl_nicht_unterstuetzt]: Überschrift wird nicht modelliert (Ort: Überschrift)",
+        "Art. 1 [befehl_nicht_unterstuetzt]: Befehl nicht erkannt (Ort: § 35 bis § 37)",
+        "Art. 1 [befehl_nicht_unterstuetzt]: Nummern-/Buchstabenebene wird nicht modelliert",
+        "Art. 1 [befehl_nicht_unterstuetzt]: Befehl nicht erkannt (Ort: § 38 Abs. 1 Nr. 3 Buchst. b)",
+        "Art. 1 [befehl_nicht_unterstuetzt]: Satzebene wird nicht modelliert (Sätze werden nie geprüft)",
+        "Art. 1 [befehl_nicht_unterstuetzt]: Befehl nicht erkannt (Ort: § 38a bis § 39a)",
+        "Art. 1 [befehl_nicht_unterstuetzt]: Satzebene wird nicht modelliert (Sätze werden nie geprüft)",
+        "Art. 1 [befehl_nicht_unterstuetzt]: Satzebene wird nicht modelliert (Sätze werden nie geprüft)",
+        "Art. 1 [befehl_nicht_unterstuetzt]: Nummern-/Buchstabenebene wird nicht modelliert",
+        "Art. 1 [befehl_nicht_unterstuetzt]: Satzebene wird nicht modelliert (Sätze werden nie geprüft)",
+        "Art. 1 [befehl_nicht_unterstuetzt]: Nummern-/Buchstabenebene wird nicht modelliert"
+      ],
+      "fixture": "data/dip/21_9333_hdr.txt",
+      "dauer_ms": 18
+    },
+    {
+      "dokumentnummer": "21/9277",
+      "dip_id": "292521",
+      "datum": "2026-11-18",
+      "titel": "Entwurf eines ... Strafrechtsänderungsgesetzes - Gesetz zur Stärkung des strafrechtlichen Schutzes kritischer Infrastrukturen",
+      "urheber": [
+        "Bundesrat"
+      ],
+      "fundstelle_url": "https://dserver.bundestag.de/btd/21/092/2109277.pdf",
+      "dip_url": "https://search.dip.bundestag.de/api/v1/drucksache-text/292521",
+      "text_sha256": "657054898e6aba8cdc4526763b8ca2a84d2916df64ea102daa33b7d5949b950d",
+      "gesetzestext_zeichen": 1731,
+      "erkannte_artikel": 3,
+      "aenderungsartikel": 2,
+      "zielgesetze": [
+        "stgb",
+        "str_ndg_4"
+      ],
+      "zielgesetze_unaufgeloest": [],
+      "erkannte_befehle": 2,
+      "nicht_unterstuetzte_befehle": 0,
+      "nicht_unterstuetzt_gruende": {},
+      "nicht_unterstuetzt_beispiele": [],
+      "behobene_bestandsfehler": 0,
+      "neu_eingefuehrte_fehler": {
+        "gesamt": 0,
+        "verweisfehler": 0,
+        "befehl_nicht_ausfuehrbar": 0,
+        "fraglich": 0,
+        "gesichert": 0
+      },
+      "unentscheidbar": 0,
+      "stichtage": [
+        "Tag nach der Verkündung"
+      ],
+      "status": "bestanden",
+      "neu": [],
+      "behoben": [],
+      "unentscheidbar_details": [],
+      "fixture": "data/dip/21_9277_hdr.txt",
+      "dauer_ms": 39
+    },
+    {
+      "dokumentnummer": "21/9073",
+      "dip_id": "292271",
+      "datum": "2026-11-10",
+      "titel": "Entwurf eines Gesetzes zum Verbot der Inanspruchnahme von Ersatzmutterschaft im In- und Ausland",
+      "urheber": [
+        "Fraktion der AfD"
+      ],
+      "fundstelle_url": "https://dserver.bundestag.de/btd/21/090/2109073.pdf",
+      "dip_url": "https://search.dip.bundestag.de/api/v1/drucksache-text/292271",
+      "text_sha256": "a341b6e4de8cc840afeecb109e4a8b4709db6efbe471982a6b2b44bd5d6b282b",
+      "gesetzestext_zeichen": 2713,
+      "erkannte_artikel": 3,
+      "aenderungsartikel": 2,
+      "zielgesetze": [
+        "advermig_1976",
+        "stgb"
+      ],
+      "zielgesetze_unaufgeloest": [],
+      "erkannte_befehle": 6,
+      "nicht_unterstuetzte_befehle": 1,
+      "nicht_unterstuetzt_gruende": {
+        "Nummern-/Buchstabenebene wird nicht modelliert": 1
+      },
+      "nicht_unterstuetzt_beispiele": [
+        "Art. 2 Nr. 2: Nach Nummer 17 wird die folgende Nummer 18 eingefügt: „18. Verstöße gegen das Verbot der Inanspruchnahme einer Ersatzmutterschaft (§ 14c des Adoptionsvermittlungsgesetzes), wenn der Täter zur Zeit der Tat Deutscher ist oder seine Lebensgrun — Nummern-/Buchstabenebene wird nicht modelliert"
+      ],
+      "behobene_bestandsfehler": 0,
+      "neu_eingefuehrte_fehler": {
+        "gesamt": 0,
+        "verweisfehler": 0,
+        "befehl_nicht_ausfuehrbar": 0,
+        "fraglich": 0,
+        "gesichert": 0
+      },
+      "unentscheidbar": 1,
+      "stichtage": [
+        "Tag nach der Verkündung"
+      ],
+      "status": "teilweise_unentscheidbar",
+      "neu": [],
+      "behoben": [],
+      "unentscheidbar_details": [
+        "Art. 2 [befehl_nicht_unterstuetzt]: Nummern-/Buchstabenebene wird nicht modelliert"
+      ],
+      "fixture": "data/dip/21_9073_hdr.txt",
+      "dauer_ms": 39
+    },
+    {
+      "dokumentnummer": "21/8942",
+      "dip_id": "292150",
+      "datum": "2026-11-04",
+      "titel": "Entwurf eines Gesetzes zur Änderung des Konsumcannabisgesetzes - Abbau bürokratischer Hürden für Nutzhanf",
+      "urheber": [
+        "Fraktion BÜNDNIS 90/DIE GRÜNEN"
+      ],
+      "fundstelle_url": "https://dserver.bundestag.de/btd/21/089/2108942.pdf",
+      "dip_url": "https://search.dip.bundestag.de/api/v1/drucksache-text/292150",
+      "text_sha256": "4d22f59a95eb92b1a050d4ee637574f106f30a73beb1e5a223b509d1270a0821",
+      "gesetzestext_zeichen": 4923,
+      "erkannte_artikel": 2,
+      "aenderungsartikel": 1,
+      "zielgesetze": [
+        "kcang"
+      ],
+      "zielgesetze_unaufgeloest": [],
+      "erkannte_befehle": 14,
+      "nicht_unterstuetzte_befehle": 3,
+      "nicht_unterstuetzt_gruende": {
+        "Inhaltsübersicht wird nicht modelliert": 1,
+        "Nummern-/Buchstabenebene wird nicht modelliert": 2
+      },
+      "nicht_unterstuetzt_beispiele": [
+        "Art. 1 Nr. 1: In der Inhaltsübersicht wird nach der Angabe zu § 32 die folgende Angabe eingefügt: „§ 32a Nutzhanf als Futterpflanze“. — Inhaltsübersicht wird nicht modelliert (Ort: Inhaltsübersicht)",
+        "Art. 1 Nr. 2: § 1 Nummer 9 wird durch die folgende Nummer 9 ersetzt: „9. Nutzhanf: Pflanzen, Blüten und sonstige Pflanzenteile der zur Gattung Cannabis gehörenden Pflanzen, wenn a) im Fall ihres Anbaus sie von Unternehmen der Landwirtschaft angebaut werd — Nummern-/Buchstabenebene wird nicht modelliert",
+        "Art. 1 Nr. 6 Buchst. c: Nach Nummer 37 wird die folgende Nummer 38 eingefügt: „38. entgegen §32a Blätter oder Blüten von Nutzhanf an Tiere verfüttert.“ — Nummern-/Buchstabenebene wird nicht modelliert"
+      ],
+      "behobene_bestandsfehler": 2,
+      "neu_eingefuehrte_fehler": {
+        "gesamt": 0,
+        "verweisfehler": 0,
+        "befehl_nicht_ausfuehrbar": 0,
+        "fraglich": 0,
+        "gesichert": 0
+      },
+      "unentscheidbar": 3,
+      "stichtage": [
+        "Tag nach der Verkündung"
+      ],
+      "status": "teilweise_unentscheidbar",
+      "neu": [],
+      "behoben": [
+        {
+          "fraglich": false,
+          "richtung": "Vorwaerts",
+          "stichtag": "Tag nach der Verkündung",
+          "quelle": "KCanG § 31 Abs. 2",
+          "ziel": "Art. 2 kcang",
+          "fundtext": "Artikel 5 Unterabsatz 1 und 2",
+          "ursache": [
+            "Art. 1"
+          ],
+          "hinweis": "Verweis entfällt mit der Neufassung der zitierenden Stelle"
+        },
+        {
+          "fraglich": false,
+          "richtung": "Vorwaerts",
+          "stichtag": "Tag nach der Verkündung",
+          "quelle": "KCanG § 31 Abs. 2",
+          "ziel": "Art. 5 kcang",
+          "fundtext": "Artikel 5 Unterabsatz 1 und 2",
+          "ursache": [
+            "Art. 1"
+          ],
+          "hinweis": "Verweis entfällt mit der Neufassung der zitierenden Stelle"
+        }
+      ],
+      "unentscheidbar_details": [
+        "Art. 1 [befehl_nicht_unterstuetzt]: Inhaltsübersicht wird nicht modelliert (Ort: Inhaltsübersicht)",
+        "Art. 1 [befehl_nicht_unterstuetzt]: Nummern-/Buchstabenebene wird nicht modelliert",
+        "Art. 1 [befehl_nicht_unterstuetzt]: Nummern-/Buchstabenebene wird nicht modelliert"
+      ],
+      "fixture": "data/dip/21_8942_hdr.txt",
+      "dauer_ms": 16
+    },
+    {
+      "dokumentnummer": "21/8869",
+      "dip_id": "292038",
+      "datum": "2026-11-02",
+      "titel": "Entwurf eines Gesetzes zur Neuordnung der Pflegeversicherung (Pflegeneuordnungsgesetz)",
+      "urheber": [
+        "Bundesregierung"
+      ],
+      "fundstelle_url": "https://dserver.bundestag.de/btd/21/088/2108869.pdf",
+      "dip_url": "https://search.dip.bundestag.de/api/v1/drucksache-text/292038",
+      "text_sha256": "c4c10c6909e81c18620ab703663af84a6ca52ca25ce0c8ea913b5944f911231a",
+      "gesetzestext_zeichen": 182688,
+      "erkannte_artikel": 11,
+      "aenderungsartikel": 10,
+      "zielgesetze": [
+        "dipav",
+        "heilvfv_2020",
+        "ksvg",
+        "pflbbetv",
+        "sgb_11",
+        "sgb_4",
+        "sgb_5",
+        "sgb_6"
+      ],
+      "zielgesetze_unaufgeloest": [],
+      "erkannte_befehle": 232,
+      "nicht_unterstuetzte_befehle": 77,
+      "nicht_unterstuetzt_gruende": {
+        "Befehl nicht erkannt": 8,
+        "Einfügung": 11,
+        "Inhaltsübersicht wird nicht modelliert": 11,
+        "Nummern-/Buchstabenebene wird nicht modelliert": 1,
+        "Satzebene wird nicht modelliert": 39,
+        "Umnummerierung von Einheiten, Nummern oder Buchstaben wird nicht modelliert": 2,
+        "Überschrift wird nicht modelliert": 5
+      },
+      "nicht_unterstuetzt_beispiele": [
+        "Art. 1 Nr. 1 Buchst. a: Die Angabe zu den §§ 2 bis 4 wird durch die folgende Angabe ersetzt: „§ 2 Vorrang der häuslichen Pflege und Art und Umfang der Leistungen § 3 Selbstbestimmung und Rechte der Pflegebedürftigen § 4 Eigenverantwortung der Pflegebedürftigen“. — Inhaltsübersicht wird nicht modelliert (Ort: Inhaltsübersicht)",
+        "Art. 1 Nr. 1 Buchst. b: Die Angabe zu den §§ 6 bis 7c wird durch die folgende Angabe ersetzt: „§ 6 Rechte und Pflichten der Pflegeeinrichtungen § 7 Aufgaben der Pflegekassen § 7a Pflege-Cockpit § 7b Aufklärung und Auskunft durch die Pflegekassen § 7c Pflegebegleit — Inhaltsübersicht wird nicht modelliert (Ort: Inhaltsübersicht)",
+        "Art. 1 Nr. 1 Buchst. c: Die Angabe zu § 8a wird durch die folgende Angabe ersetzt: „§ 8a Gemeinsame Empfehlungen zur pflegerischen Versorgung und zu ihrer Sicherstellung“. — Inhaltsübersicht wird nicht modelliert (Ort: Inhaltsübersicht)",
+        "Art. 1 Nr. 1 Buchst. d: Die Angabe zu den §§ 10 bis 12 wird durch die folgende Angabe ersetzt: „§ 10 Kompetenzzentrum Digitalisierung und Pflege § 11 Förderung von Innovation und Digitalisierung § 12 Förderung guter Versorgung“. — Inhaltsübersicht wird nicht modelliert (Ort: Inhaltsübersicht)",
+        "Art. 1 Nr. 1 Buchst. e: Nach der Angabe zu § 18e wird die folgende Angabe eingefügt: „§ 18f Beirat zur Weiterentwicklung des Pflegebedürftigkeitsbegriffs, des Begutachtungsinstrumentes und des Verfahrens zur Pflegebegutachtung“. — Einfügung „Angabe“ nicht unterstützt",
+        "Art. 1 Nr. 1 Buchst. f: Nach der Angabe zu § 35a wird die folgende Angabe eingefügt: „§ 35b Abtretung bei Kostenerstattung“. — Einfügung „Angabe“ nicht unterstützt",
+        "Art. 1 Nr. 1 Buchst. g: Die Angabe zu den §§ 39 und 39a wird durch die folgende Angabe ersetzt: „§ 39 Überbrückungsbudget § 39a Pflegesachleistungen in pflegerischen Akutsituationen“. — Inhaltsübersicht wird nicht modelliert (Ort: Inhaltsübersicht)",
+        "Art. 1 Nr. 1 Buchst. h: Nach der Angabe zu § 40b wird die folgende Angabe eingefügt: „§ 40c Ergänzende Unterstützung bei Nutzung von digitalen Pflegeanwendungen“. — Einfügung „Angabe“ nicht unterstützt",
+        "Art. 1 Nr. 1 Buchst. i: Die Angabe zum Dritten Titel des Dritten Abschnitts des Vierten Kapitels wird gestrichen. — Inhaltsübersicht wird nicht modelliert (Ort: Inhaltsübersicht)",
+        "Art. 1 Nr. 1 Buchst. j: Die Angabe zu § 42a wird gestrichen. — Inhaltsübersicht wird nicht modelliert (Ort: Inhaltsübersicht)",
+        "Art. 1 Nr. 1 Buchst. k: Die Angabe zu den §§ 45a und 45b wird durch die folgende Angabe ersetzt: „§ 45a Angebote zur Unterstützung im Alltag; Verordnungsermächtigung § 45b Sozialraumbudget“. — Inhaltsübersicht wird nicht modelliert (Ort: Inhaltsübersicht)",
+        "Art. 1 Nr. 1 Buchst. l: Nach der Angabe zu § 53d wird die folgende Angabe eingefügt: „§ 53e Datenbank des Medizinischen Dienstes Bund zu den Ergebnissen von Begutachtungen und Qualitätsprüfungen“. — Einfügung „Angabe“ nicht unterstützt",
+        "Art. 1 Nr. 1 Buchst. m: Nach der Angabe zu § 75 wird die folgende Angabe eingefügt: „§ 75a Praktische Erprobung innovativer Konzepte“. — Einfügung „Angabe“ nicht unterstützt",
+        "Art. 1 Nr. 1 Buchst. n: Nach der Angabe zu § 88a wird die folgende Angabe eingefügt: „§ 88b Erstattung von Vorhaltekosten bei Akut-Kurzzeitpflege“. — Einfügung „Angabe“ nicht unterstützt",
+        "Art. 1 Nr. 1 Buchst. o: Nach der Angabe zu § 113d wird die folgende Angabe eingefügt: „§ 113e Transformationsstellenanteile in vollstationären Pflegeeinrichtungen“. — Einfügung „Angabe“ nicht unterstützt",
+        "Art. 1 Nr. 1 Buchst. p: Die Angabe zu § 125 wird gestrichen. — Inhaltsübersicht wird nicht modelliert (Ort: Inhaltsübersicht)",
+        "Art. 1 Nr. 1 Buchst. q: Die Angabe zu § 125b wird gestrichen. — Inhaltsübersicht wird nicht modelliert (Ort: Inhaltsübersicht)",
+        "Art. 1 Nr. 1 Buchst. r: Die Angabe zum Ersten Abschnitt des Sechzehnten Kapitels wird durch die folgende Angabe ersetzt: „Erster Abschnitt Regelungen zur Rechtsanwendung im Übergangszeitraum, zur Überleitung in die Pflegegrade, zum Besitzstandsschutz für Leistunge — Inhaltsübersicht wird nicht modelliert (Ort: Inhaltsübersicht)",
+        "Art. 1 Nr. 1 Buchst. s: Nach der Angabe zu § 142a wird die folgende Angabe eingefügt: „§ 142b Übergangsregelung zur Anpassung der Schwellenwerte zum 1. Januar 2027 § 142c Übergangsregelung zu den Inhalten des Gutachtens nach § 18b Absatz 1 Satz 1 Nummer 3“. — Einfügung „Angabe“ nicht unterstützt",
+        "Art. 1 Nr. 3: Die §§ 2 bis 4 werden durch die folgenden §§ 2 bis 4 ersetzt: „§ 2 Vorrang der häuslichen Pflege und Art und Umfang der Leistungen (1) Die Leistungen der Pflegeversicherung sind Dienst-, Sach- und Geldleistungen für den Bedarf an körperbezo — Befehl nicht erkannt (Ort: § 2 bis § 4)",
+        "Art. 1 Nr. 7: Der bisherige § 7 wird zu § 7b und wird wie folgt geändert: — Umnummerierung von Einheiten, Nummern oder Buchstaben wird nicht modelliert",
+        "Art. 1 Nr. 7 Buchst. a: Die Überschrift wird durch die folgende Überschrift ersetzt: „§ 7b Aufklärung und Auskunft durch die Pflegekassen“. — Überschrift wird nicht modelliert (Ort: Überschrift)",
+        "Art. 1 Nr. 8: Die bisherigen §§ 7a und 7b werden durch die folgenden §§ 7c und 7d ersetzt: „§ 7c Pflegebegleitung (1) Ab dem 1. Januar 2029 haben Pflegebedürftige in häuslicher Pflege und ihre pflegenden An- und Zugehörigen Anspruch auf präventionsorient — Befehl nicht erkannt (Ort: § 7a, § 7b)",
+        "Art. 1 Nr. 9: Der bisherige § 7c wird zu § 7e und wird wie folgt geändert: — Umnummerierung von Einheiten, Nummern oder Buchstaben wird nicht modelliert",
+        "Art. 1 Nr. 9 Buchst. a: Die Überschrift wird durch die folgende Überschrift ersetzt: „§ 7e Pflegestützpunkte; Verordnungsermächtigung“. — Überschrift wird nicht modelliert (Ort: Überschrift)",
+        "Art. 1 Nr. 11 Buchst. a: Die Überschrift wird durch die folgende Überschrift ersetzt: „§ 8a Gemeinsame Empfehlungen zur pflegerischen Versorgung und zu ihrer Sicherstellung“. — Überschrift wird nicht modelliert (Ort: Überschrift)",
+        "Art. 1 Nr. 11 Buchst. b: Absatz 1 Satz 2 wird durch den folgenden Satz ersetzt: „Der Ausschuss soll zur Umsetzung der Pflegeversicherung, insbesondere zur Sicherstellung der pflegerischen Versorgung, einvernehmlich Empfehlungen abgeben, soweit landesrechtlich nicht — Satzebene wird nicht modelliert (Sätze werden nie geprüft)",
+        "Art. 1 Nr. 11 Buchst. c: Nach Absatz 4 Satz 1 wird der folgende Satz eingefügt: „Soweit landesrechtlich vorgesehen, sind dabei Indikatoren zu bestimmen für die Feststellung von strukturellen Versorgungsbedarfen auf Ebene der Kreise oder der kreisfreien Städte als G — Satzebene wird nicht modelliert (Sätze werden nie geprüft)",
+        "Art. 1 Nr. 13: Die §§ 10 bis 12 werden durch die folgenden §§ 10 bis 12 ersetzt: „§ 10 Kompetenzzentrum Digitalisierung und Pflege (1) Beim Spitzenverband Bund der Pflegekassen ist das Kompetenzzentrum Digitalisierung und Pflege eingerichtet und es hat in — Befehl nicht erkannt (Ort: § 10 bis § 12)",
+        "Art. 1 Nr. 15 Buchst. b: Nach Satz 3 wird der folgende Satz eingefügt: „In den Richtlinien nach § 17 Absatz 1 werden die Anforderungen an die Wahrscheinlichkeitsprognose und die dazu erforderlichen Ausführungen im Gutachten nach § 18b näher konkretisiert.“ — Satzebene wird nicht modelliert (Sätze werden nie geprüft)",
+        "Art. 1 Nr. 16 Buchst. a: Absatz 3 Satz 4 wird durch den folgenden Satz ersetzt: „Auf der Basis der erreichten Gesamtpunkte sind pflegebedürftige Personen in einen der nachfolgenden Pflegegrade einzuordnen: 1. ab 15 bis unter 30 Gesamtpunkten in den Pflegegrad 1: ge — Satzebene wird nicht modelliert (Sätze werden nie geprüft)",
+        "Art. 1 Nr. 17 Buchst. a: Nach Absatz 1 Satz 7 werden die folgenden Sätze eingefügt: „Werden Anpassungen der Richtlinien erforderlich, ist jeweils auch zu prüfen, inwieweit nach neuen pflegefachlichen oder medizinischen Erkenntnissen das Begutachtungsverfahren weite — Satzebene wird nicht modelliert (Sätze werden nie geprüft)",
+        "Art. 1 Nr. 18 Buchst. a: Absatz 1 Satz 4 wird durch die folgenden Sätze ersetzt: „Der Medizinische Dienst Bund regelt im Benehmen mit dem Spitzenverband Bund der Pflegekassen in den Richtlinien nach § 17 Absatz 1, welche Unterlagen zwingend zur Beauftragung der Fes — Satzebene wird nicht modelliert (Sätze werden nie geprüft)",
+        "Art. 1 Nr. 19 Buchst. a: Absatz 2 Satz 3 wird durch den folgenden Satz ersetzt: „Hinsichtlich der Grenzen der Mitwirkung des Versicherten und der Folgen fehlender Mitwirkung gelten die §§ 65 und 66 des Ersten Buches; der Versicherte ist vom Medizinischen Dienst frü — Satzebene wird nicht modelliert (Sätze werden nie geprüft)",
+        "Art. 1 Nr. 20 Buchst. a: Absatz 1 Satz 1 wird durch den folgenden Satz ersetzt: „Das Gutachten des Medizinischen Dienstes oder der von der Pflegekasse beauftragten Gutachterinnen oder Gutachter beinhaltet 1. die Feststellungen, die in der Begutachtung nach § 18a vo — Satzebene wird nicht modelliert (Sätze werden nie geprüft)",
+        "Art. 1 Nr. 20 Buchst. b: Nach Absatz 3 Satz 5 wird der folgende Satz eingefügt: „Ebenso werden in den Richtlinien nach § 17 Absatz 1 die Inhalte der Feststellungen und Empfehlungen nach Absatz 1 Satz 1 Nummer 3 konkretisiert; die Richtlinien sind diesbezüglich in r — Satzebene wird nicht modelliert (Sätze werden nie geprüft)",
+        "Art. 1 Nr. 23: § 28 Absatz 1 und 1a wird durch die folgenden Absätze 1 und 1a ersetzt: „(1) Die Pflegeversicherung gewährt folgende Leistungen: 1. Pflegebegleitung nach § 7c und Beratung nach § 37 Absatz 3 Satz 7, 2. Pflegesachleistung nach § 36, 3. Pfleg — Befehl nicht erkannt (Ort: § 28 Abs. 1)",
+        "Art. 1 Nr. 26: Nach § 33 Absatz 1 Satz 8 werden die folgenden Sätze eingefügt: „Für die Prognose des Medizinischen Dienstes nach Satz 5 reicht die argumentativ zu begründende, nicht unwesentliche Wahrscheinlichkeit, dass sich gesundheitlich bedingte Beein — Satzebene wird nicht modelliert (Sätze werden nie geprüft)",
+        "Art. 1 Nr. 29 Buchst. c: Absatz 4 Satz 2 wird durch den folgenden Satz ersetzt: „Häusliche Pflegehilfe wird durch geeignete Pflegekräfte erbracht, die entweder von der Pflegekasse oder bei ambulanten Pflegeeinrichtungen oder ambulanten Betreuungseinrichtungen, mit  — Satzebene wird nicht modelliert (Sätze werden nie geprüft)",
+        "Art. 1 Nr. 31: § 38 Satz 4 wird durch den folgenden Satz ersetzt: „Anteiliges Pflegegeld wird während der Inanspruchnahme von Pflegesachleistungen in pflegerischen Akutsituationen nach § 39a und während einer Kurzzeitpflege nach § 42 für bis zu acht Woche — Satzebene wird nicht modelliert (Sätze werden nie geprüft)"
+      ],
+      "behobene_bestandsfehler": 1,
+      "neu_eingefuehrte_fehler": {
+        "gesamt": 34,
+        "verweisfehler": 26,
+        "befehl_nicht_ausfuehrbar": 8,
+        "fraglich": 34,
+        "gesichert": 0
+      },
+      "unentscheidbar": 79,
+      "stichtage": [
+        "1. Januar 2027"
+      ],
+      "status": "teilweise_unentscheidbar",
+      "neu": [
+        {
+          "fraglich": true,
+          "richtung": "Befehl",
+          "stichtag": "1. Januar 2027",
+          "quelle": "Art. 1",
+          "ziel": "§ 7 Abs. 2",
+          "fundtext": "ReplaceWords { enbez: \"§ 7\", absatz: Some(\"2\"), alt: \"informieren\", neu: \"informieren, individuell zu beraten\" }",
+          "ursache": [
+            "Art. 1"
+          ],
+          "hinweis": "„informieren“ kommt in § 7 Abs. 2 nicht vor: Änderungsbefehl nicht ausführbar"
+        },
+        {
+          "fraglich": true,
+          "richtung": "Befehl",
+          "stichtag": "1. Januar 2027",
+          "quelle": "Art. 1",
+          "ziel": "§ 7 Abs. 2",
+          "fundtext": "ReplaceWords { enbez: \"§ 7\", absatz: Some(\"2\"), alt: \"Pflegeberatung nach § 7a, den nächstgelegenen Pflegestützpunkt nach § 7c\", neu: \"Pflegeberatung nach § 7a in der am 31. Dezember 2026 geltenden Fassung, den nächstgelegenen Pflegestützpu",
+          "ursache": [
+            "Art. 1"
+          ],
+          "hinweis": "„Pflegeberatung nach § 7a, den nächstgelegenen Pflegestützpunkt nach § 7c“ kommt in § 7 Abs. 2 nicht vor: Änderungsbefehl nicht ausführbar"
+        },
+        {
+          "fraglich": true,
+          "richtung": "Befehl",
+          "stichtag": "1. Januar 2027",
+          "quelle": "Art. 1",
+          "ziel": "§ 7 Abs. 3",
+          "fundtext": "ReplaceWords { enbez: \"§ 7\", absatz: Some(\"3\"), alt: \"§ 2 Absatz 2\", neu: \"§ 3\" }",
+          "ursache": [
+            "Art. 1"
+          ],
+          "hinweis": "„§ 2 Absatz 2“ kommt in § 7 Abs. 3 nicht vor: Änderungsbefehl nicht ausführbar"
+        },
+        {
+          "fraglich": true,
+          "richtung": "Befehl",
+          "stichtag": "1. Januar 2027",
+          "quelle": "Art. 1",
+          "ziel": "§ 8 Abs. 6",
+          "fundtext": "RepealAbsatz { enbez: \"§ 8\", absatz: \"6\" }",
+          "ursache": [
+            "Art. 1"
+          ],
+          "hinweis": "§ 8 Abs. 6 ist aufgehoben: Änderungsbefehl nicht ausführbar"
+        },
+        {
+          "fraglich": true,
+          "richtung": "Befehl",
+          "stichtag": "1. Januar 2027",
+          "quelle": "Art. 2",
+          "ziel": "§ 7b Abs. 2",
+          "fundtext": "ReplaceWords { enbez: \"§ 7b\", absatz: Some(\"2\"), alt: \"Pflegeberatung nach § 7a in der am 31. Dezember 2026 geltenden Fassung\", neu: \"Pflegebegleitung nach § 7c\" }",
+          "ursache": [
+            "Art. 2"
+          ],
+          "hinweis": "„Pflegeberatung nach § 7a in der am 31. Dezember 2026 geltenden Fassung“ kommt in § 7b Abs. 2 nicht vor: Änderungsbefehl nicht ausführbar"
+        },
+        {
+          "fraglich": true,
+          "richtung": "Befehl",
+          "stichtag": "1. Januar 2027",
+          "quelle": "Art. 2",
+          "ziel": "§ 7e Abs. 2",
+          "fundtext": "ReplaceWords { enbez: \"§ 7e\", absatz: Some(\"2\"), alt: \"einschließlich der Pflegeberatung nach § 7a in der am 31. Dezember 2026 geltenden Fassung in Verbindung mit den Richtlinien nach § 17 Absatz 1a in der am 31. Dezember 2026 geltenden Fas",
+          "ursache": [
+            "Art. 2"
+          ],
+          "hinweis": "§ 7e nicht in sgb_11: Änderungsbefehl nicht ausführbar"
+        },
+        {
+          "fraglich": true,
+          "richtung": "Befehl",
+          "stichtag": "1. Januar 2027",
+          "quelle": "Art. 2",
+          "ziel": "§ 46 Abs. 3",
+          "fundtext": "ReplaceWords { enbez: \"§ 46\", absatz: Some(\"3\"), alt: \"um die Hälfte der Aufwendungen der jeweiligen Pflegekasse für Pflegeberatung nach § 7a Absatz 4 Satz 5 in der am 31. Dezember 2026 geltenden Fassung\", neu: \"um 7 Prozent der Aufwendunge",
+          "ursache": [
+            "Art. 2"
+          ],
+          "hinweis": "„um die Hälfte der Aufwendungen der jeweiligen Pflegekasse für Pflegeberatung nach § 7a Absatz 4 Satz 5 in der am 31. Dezember 2026 geltenden Fassung“ kommt in § 46 Abs. 3 nicht vor: Änderungsbefehl nicht ausführbar"
+        },
+        {
+          "fraglich": true,
+          "richtung": "Befehl",
+          "stichtag": "1. Januar 2027",
+          "quelle": "Art. 2",
+          "ziel": "§ 94 Abs. 1",
+          "fundtext": "ReplaceWords { enbez: \"§ 94\", absatz: Some(\"1\"), alt: \"die Pflegeberatung (§ 7a in der am 31. Dezember 2026 geltenden Fassung), das Ausstellen von Beratungsgutscheinen (§ 7b in der am 31. Dezember 2026 geltenden Fassung)\", neu: \"die Pflegeb",
+          "ursache": [
+            "Art. 2"
+          ],
+          "hinweis": "„die Pflegeberatung (§ 7a in der am 31. Dezember 2026 geltenden Fassung), das Ausstellen von Beratungsgutscheinen (§ 7b in der am 31. Dezember 2026 geltenden Fassung)“ kommt in § 94 Abs. 1 nicht vor: Änderungsbefehl nicht ausführbar"
+        },
+        {
+          "fraglich": true,
+          "richtung": "Rueckwaerts",
+          "stichtag": "1. Januar 2027",
+          "quelle": "BBhV § 39 Abs. 1",
+          "ziel": "§ 43 Abs. 4 Elften Buches Sozialgesetzbuch",
+          "fundtext": "§ 43 Absatz 2 und 4 und § 43c des Elften Buches Sozialgesetzbuch",
+          "ursache": [
+            "Art. 1"
+          ],
+          "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielFehltInVollstaendigemDokument"
+        },
+        {
+          "fraglich": true,
+          "richtung": "Rueckwaerts",
+          "stichtag": "1. Januar 2027",
+          "quelle": "BBhV § 39 Abs. 2 Nr. 1",
+          "ziel": "§ 43 Abs. 4 Elften Buches Sozialgesetzbuch",
+          "fundtext": "§ 43 Absatz 1, 2 und 4 des Elften Buches Sozialgesetzbuch",
+          "ursache": [
+            "Art. 1"
+          ],
+          "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielFehltInVollstaendigemDokument"
+        },
+        {
+          "fraglich": true,
+          "richtung": "Rueckwaerts",
+          "stichtag": "1. Januar 2027",
+          "quelle": "BBhV § 39 Abs. 2 Nr. 2",
+          "ziel": "§ 43 Abs. 4 Elften Buches Sozialgesetzbuch",
+          "fundtext": "§ 43 Absatz 1, 2 und 4 des Elften Buches Sozialgesetzbuch",
+          "ursache": [
+            "Art. 1"
+          ],
+          "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielFehltInVollstaendigemDokument"
+        },
+        {
+          "fraglich": true,
+          "richtung": "Rueckwaerts",
+          "stichtag": "1. Januar 2027",
+          "quelle": "BBhV § 39 Abs. 2 Nr. 3",
+          "ziel": "§ 43 Abs. 4 Elften Buches Sozialgesetzbuch",
+          "fundtext": "§ 43 Absatz 1, 2 und 4 des Elften Buches Sozialgesetzbuch",
+          "ursache": [
+            "Art. 1"
+          ],
+          "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielFehltInVollstaendigemDokument"
+        },
+        {
+          "fraglich": true,
+          "richtung": "Rueckwaerts",
+          "stichtag": "1. Januar 2027",
+          "quelle": "SGB 11 Inhaltsübersicht",
+          "ziel": "§ 125 sgb_11",
+          "fundtext": "§ 125",
+          "ursache": [
+            "Art. 1"
+          ],
+          "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+        },
+        {
+          "fraglich": true,
+          "richtung": "Rueckwaerts",
+          "stichtag": "1. Januar 2027",
+          "quelle": "SGB 11 Inhaltsübersicht",
+          "ziel": "§ 125b sgb_11",
+          "fundtext": "§ 125b",
+          "ursache": [
+            "Art. 1"
+          ],
+          "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+        },
+        {
+          "fraglich": true,
+          "richtung": "Vorwaerts",
+          "stichtag": "1. Januar 2027",
+          "quelle": "SGB 11 § 111 Abs. 1",
+          "ziel": "§ 11 Abs. 10 sgb_11",
+          "fundtext": "§ 10 Absatz 2 Satz 2, § 11 Absatz 10, § 12 Absatz 5 Satz 1, § 88b Absatz 3 Satz 3, § 113 Absatz 1c und § 113b Absatz 11 Satz 4",
+          "ursache": [
+            "Art. 1"
+          ],
+          "hinweis": "neuer Verweis im Entwurfswortlaut; Ziel ZielFehltInVollstaendigemDokument"
+        },
+        {
+          "fraglich": true,
+          "richtung": "Vorwaerts",
+          "stichtag": "1. Januar 2027",
+          "quelle": "SGB 11 § 111 Abs. 1",
+          "ziel": "§ 12 Abs. 5 Satz 1 sgb_11",
+          "fundtext": "§ 10 Absatz 2 Satz 2, § 11 Absatz 10, § 12 Absatz 5 Satz 1, § 88b Absatz 3 Satz 3, § 113 Absatz 1c und § 113b Absatz 11 Satz 4",
+          "ursache": [
+            "Art. 1"
+          ],
+          "hinweis": "neuer Verweis im Entwurfswortlaut; Ziel ZielFehltInVollstaendigemDokument"
+        },
+        {
+          "fraglich": true,
+          "richtung": "Vorwaerts",
+          "stichtag": "1. Januar 2027",
+          "quelle": "SGB 11 § 113 Abs. 1c",
+          "ziel": "§ 12 Abs. 5 sgb_11",
+          "fundtext": "§ 12 Absatz 5 und 6",
+          "ursache": [
+            "Art. 1"
+          ],
+          "hinweis": "neuer Verweis im Entwurfswortlaut; Ziel ZielFehltInVollstaendigemDokument"
+        },
+        {
+          "fraglich": true,
+          "richtung": "Vorwaerts",
+          "stichtag": "1. Januar 2027",
+          "quelle": "SGB 11 § 113 Abs. 1c",
+          "ziel": "§ 12 Abs. 6 sgb_11",
+          "fundtext": "§ 12 Absatz 5 und 6",
+          "ursache": [
+            "Art. 1"
+          ],
+          "hinweis": "neuer Verweis im Entwurfswortlaut; Ziel ZielFehltInVollstaendigemDokument"
+        },
+        {
+          "fraglich": true,
+          "richtung": "Vorwaerts",
+          "stichtag": "1. Januar 2027",
+          "quelle": "SGB 11 § 142c",
+          "ziel": "§ 18b Abs. 1 Satz 1 Nr. 3 sgb_11",
+          "fundtext": "§ 18b Absatz 1 Satz 1 Nummer 3",
+          "ursache": [
+            "Art. 1"
+          ],
+          "hinweis": "neuer Verweis im Entwurfswortlaut; Ziel ZielFehltInVollstaendigemDokument"
+        },
+        {
+          "fraglich": true,
+          "richtung": "Rueckwaerts",
+          "stichtag": "1. Januar 2027",
+          "quelle": "SGB 11 § 35a",
+          "ziel": "§ 40 Abs. 2 sgb_11",
+          "fundtext": "§§ 36, 37 Abs. 1, §§ 38, 40 Abs. 2 und § 41",
+          "ursache": [
+            "Art. 1"
+          ],
+          "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+        },
+        {
+          "fraglich": true,
+          "richtung": "Rueckwaerts",
+          "stichtag": "1. Januar 2027",
+          "quelle": "SGB 11 § 46 Abs. 3",
+          "ziel": "§ 7a Abs. 4 Satz 5 sgb_11",
+          "fundtext": "§ 7a Abs. 4 Satz 5",
+          "ursache": [
+            "Art. 1"
+          ],
+          "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielFehltInVollstaendigemDokument"
+        },
+        {
+          "fraglich": true,
+          "richtung": "Vorwaerts",
+          "stichtag": "1. Januar 2027",
+          "quelle": "SGB 11 § 5 Abs. 1a Nr. 2",
+          "ziel": "§ 7d Abs. 2 Satz 1 sgb_11",
+          "fundtext": "§ 7d Absatz 2 Satz 1",
+          "ursache": [
+            "Art. 1",
+            "Art. 2"
+          ],
+          "hinweis": "neuer Verweis im Entwurfswortlaut; Ziel ZielFehltInVollstaendigemDokument"
+        },
+        {
+          "fraglich": true,
+          "richtung": "Vorwaerts",
+          "stichtag": "1. Januar 2027",
+          "quelle": "SGB 11 § 55c",
+          "ziel": "§ 242b Abs. 1 Satz 2 Fünften Buches",
+          "fundtext": "§ 242b Absatz 1 Satz 2 bis 6 und Absatz 2 bis 5 des Fünften Buches",
+          "ursache": [
+            "Art. 2"
+          ],
+          "hinweis": "neuer Verweis im Entwurfswortlaut; Ziel ZielAufgehoben"
+        },
+        {
+          "fraglich": true,
+          "richtung": "Vorwaerts",
+          "stichtag": "1. Januar 2027",
+          "quelle": "SGB 11 § 55c",
+          "ziel": "§ 242b Abs. 1 Satz 6 Fünften Buches",
+          "fundtext": "§ 242b Absatz 1 Satz 2 bis 6 und Absatz 2 bis 5 des Fünften Buches",
+          "ursache": [
+            "Art. 2"
+          ],
+          "hinweis": "neuer Verweis im Entwurfswortlaut; Ziel ZielAufgehoben"
+        },
+        {
+          "fraglich": true,
+          "richtung": "Vorwaerts",
+          "stichtag": "1. Januar 2027",
+          "quelle": "SGB 11 § 55c",
+          "ziel": "§ 242b Abs. 2 Fünften Buches",
+          "fundtext": "§ 242b Absatz 1 Satz 2 bis 6 und Absatz 2 bis 5 des Fünften Buches",
+          "ursache": [
+            "Art. 2"
+          ],
+          "hinweis": "neuer Verweis im Entwurfswortlaut; Ziel ZielAufgehoben"
+        },
+        {
+          "fraglich": true,
+          "richtung": "Vorwaerts",
+          "stichtag": "1. Januar 2027",
+          "quelle": "SGB 11 § 55c",
+          "ziel": "§ 242b Abs. 5 Fünften Buches",
+          "fundtext": "§ 242b Absatz 1 Satz 2 bis 6 und Absatz 2 bis 5 des Fünften Buches",
+          "ursache": [
+            "Art. 2"
+          ],
+          "hinweis": "neuer Verweis im Entwurfswortlaut; Ziel ZielAufgehoben"
+        },
+        {
+          "fraglich": true,
+          "richtung": "Vorwaerts",
+          "stichtag": "1. Januar 2027",
+          "quelle": "SGB 11 § 7 Abs. 1",
+          "ziel": "§ 7e sgb_11",
+          "fundtext": "§ 7e",
+          "ursache": [
+            "Art. 1",
+            "Art. 2"
+          ],
+          "hinweis": "neuer Verweis im Entwurfswortlaut; Ziel ZielFehltInVollstaendigemDokument"
+        },
+        {
+          "fraglich": true,
+          "richtung": "Rueckwaerts",
+          "stichtag": "1. Januar 2027",
+          "quelle": "SGB 11 § 7b Abs. 1",
+          "ziel": "§ 40 Abs. 2 sgb_11",
+          "fundtext": "§ 40 Absatz 2, den §§ 39 sowie 42",
+          "ursache": [
+            "Art. 1"
+          ],
+          "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+        },
+        {
+          "fraglich": true,
+          "richtung": "Rueckwaerts",
+          "stichtag": "1. Januar 2027",
+          "quelle": "SGB 11 § 7b Abs. 1 Nr. 2",
+          "ziel": "§ 7a Abs. 4 Satz 5 sgb_11",
+          "fundtext": "§ 7a Absatz 4 Satz 5",
+          "ursache": [
+            "Art. 1"
+          ],
+          "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielFehltInVollstaendigemDokument"
+        },
+        {
+          "fraglich": true,
+          "richtung": "Rueckwaerts",
+          "stichtag": "1. Januar 2027",
+          "quelle": "SGB 11 § 7b Abs. 2a",
+          "ziel": "§ 7a Abs. 6 sgb_11",
+          "fundtext": "§ 7a Absatz 6",
+          "ursache": [
+            "Art. 1"
+          ],
+          "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielFehltInVollstaendigemDokument"
+        },
+        {
+          "fraglich": true,
+          "richtung": "Vorwaerts",
+          "stichtag": "1. Januar 2027",
+          "quelle": "SGB 11 § 7c Abs. 1b",
+          "ziel": "§ 7d Abs. 6 sgb_11",
+          "fundtext": "§ 7d Absatz 6",
+          "ursache": [
+            "Art. 1"
+          ],
+          "hinweis": "neuer Verweis im Entwurfswortlaut; Ziel ZielFehltInVollstaendigemDokument"
+        },
+        {
+          "fraglich": true,
+          "richtung": "Vorwaerts",
+          "stichtag": "1. Januar 2027",
+          "quelle": "SGB 11 § 88b Abs. 1",
+          "ziel": "§ 39 Abs. 4 sgb_11",
+          "fundtext": "§ 39 Absatz 4",
+          "ursache": [
+            "Art. 1"
+          ],
+          "hinweis": "neuer Verweis im Entwurfswortlaut; Ziel ZielFehltInVollstaendigemDokument"
+        },
+        {
+          "fraglich": true,
+          "richtung": "Rueckwaerts",
+          "stichtag": "1. Januar 2027",
+          "quelle": "SGB 12 § 4 Abs. 1",
+          "ziel": "§ 7a Abs. 7 Elften Buches",
+          "fundtext": "§ 7a Absatz 7 des Elften Buches",
+          "ursache": [
+            "Art. 1"
+          ],
+          "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielFehltInVollstaendigemDokument"
+        },
+        {
+          "fraglich": true,
+          "richtung": "Rueckwaerts",
+          "stichtag": "1. Januar 2027",
+          "quelle": "SGB 5 § 355 Abs. 2b",
+          "ziel": "§ 125 Elften Buches",
+          "fundtext": "§ 125 des Elften Buches",
+          "ursache": [
+            "Art. 1"
+          ],
+          "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+        }
+      ],
+      "behoben": [
+        {
+          "fraglich": false,
+          "richtung": "Rueckwaerts",
+          "stichtag": "1. Januar 2027",
+          "quelle": "SGB 11 § 149 Abs. 1",
+          "ziel": "§ 42 Abs. 4 sgb_11",
+          "fundtext": "§ 42 Absatz 4",
+          "ursache": [
+            "Art. 1"
+          ],
+          "hinweis": "Ziel nach dem Stichtag: ZielVorhanden"
+        }
+      ],
+      "unentscheidbar_details": [
+        "Art. 11 Abs. 2 [inkrafttreten_nicht_erkannt]: (2) Artikel 2 Nummer 1 und 10 bis 12 sowie die Artikel 3 und 7 treten am 1. Januar 2028 in Kraft.",
+        "Art. 11 Abs. 3 [inkrafttreten_nicht_erkannt]: (3) Artikel 2 Nummer 2 bis 9 und 14 und 15 sowie Artikel 5 treten am 1. Januar 2029 in Kraft.",
+        "Art. 1 [befehl_nicht_unterstuetzt]: Inhaltsübersicht wird nicht modelliert (Ort: Inhaltsübersicht)",
+        "Art. 1 [befehl_nicht_unterstuetzt]: Inhaltsübersicht wird nicht modelliert (Ort: Inhaltsübersicht)",
+        "Art. 1 [befehl_nicht_unterstuetzt]: Inhaltsübersicht wird nicht modelliert (Ort: Inhaltsübersicht)",
+        "Art. 1 [befehl_nicht_unterstuetzt]: Inhaltsübersicht wird nicht modelliert (Ort: Inhaltsübersicht)",
+        "Art. 1 [befehl_nicht_unterstuetzt]: Einfügung „Angabe“ nicht unterstützt",
+        "Art. 1 [befehl_nicht_unterstuetzt]: Einfügung „Angabe“ nicht unterstützt",
+        "Art. 1 [befehl_nicht_unterstuetzt]: Inhaltsübersicht wird nicht modelliert (Ort: Inhaltsübersicht)",
+        "Art. 1 [befehl_nicht_unterstuetzt]: Einfügung „Angabe“ nicht unterstützt",
+        "Art. 1 [befehl_nicht_unterstuetzt]: Inhaltsübersicht wird nicht modelliert (Ort: Inhaltsübersicht)",
+        "Art. 1 [befehl_nicht_unterstuetzt]: Inhaltsübersicht wird nicht modelliert (Ort: Inhaltsübersicht)",
+        "Art. 1 [befehl_nicht_unterstuetzt]: Inhaltsübersicht wird nicht modelliert (Ort: Inhaltsübersicht)",
+        "Art. 1 [befehl_nicht_unterstuetzt]: Einfügung „Angabe“ nicht unterstützt",
+        "Art. 1 [befehl_nicht_unterstuetzt]: Einfügung „Angabe“ nicht unterstützt",
+        "Art. 1 [befehl_nicht_unterstuetzt]: Einfügung „Angabe“ nicht unterstützt",
+        "Art. 1 [befehl_nicht_unterstuetzt]: Einfügung „Angabe“ nicht unterstützt",
+        "Art. 1 [befehl_nicht_unterstuetzt]: Inhaltsübersicht wird nicht modelliert (Ort: Inhaltsübersicht)",
+        "Art. 1 [befehl_nicht_unterstuetzt]: Inhaltsübersicht wird nicht modelliert (Ort: Inhaltsübersicht)",
+        "Art. 1 [befehl_nicht_unterstuetzt]: Inhaltsübersicht wird nicht modelliert (Ort: Inhaltsübersicht)",
+        "Art. 1 [befehl_nicht_unterstuetzt]: Einfügung „Angabe“ nicht unterstützt",
+        "Art. 1 [befehl_nicht_unterstuetzt]: Befehl nicht erkannt (Ort: § 2 bis § 4)",
+        "Art. 1 [befehl_nicht_unterstuetzt]: Umnummerierung von Einheiten, Nummern oder Buchstaben wird nicht modelliert",
+        "Art. 1 [befehl_nicht_unterstuetzt]: Überschrift wird nicht modelliert (Ort: Überschrift)",
+        "Art. 1 [befehl_nicht_unterstuetzt]: Befehl nicht erkannt (Ort: § 7a, § 7b)",
+        "Art. 1 [befehl_nicht_unterstuetzt]: Umnummerierung von Einheiten, Nummern oder Buchstaben wird nicht modelliert",
+        "Art. 1 [befehl_nicht_unterstuetzt]: Überschrift wird nicht modelliert (Ort: Überschrift)",
+        "Art. 1 [befehl_nicht_unterstuetzt]: Überschrift wird nicht modelliert (Ort: Überschrift)",
+        "Art. 1 [befehl_nicht_unterstuetzt]: Satzebene wird nicht modelliert (Sätze werden nie geprüft)",
+        "Art. 1 [befehl_nicht_unterstuetzt]: Satzebene wird nicht modelliert (Sätze werden nie geprüft)",
+        "Art. 1 [befehl_nicht_unterstuetzt]: Befehl nicht erkannt (Ort: § 10 bis § 12)",
+        "Art. 1 [befehl_nicht_unterstuetzt]: Satzebene wird nicht modelliert (Sätze werden nie geprüft)",
+        "Art. 1 [befehl_nicht_unterstuetzt]: Satzebene wird nicht modelliert (Sätze werden nie geprüft)",
+        "Art. 1 [befehl_nicht_unterstuetzt]: Satzebene wird nicht modelliert (Sätze werden nie geprüft)",
+        "Art. 1 [befehl_nicht_unterstuetzt]: Satzebene wird nicht modelliert (Sätze werden nie geprüft)",
+        "Art. 1 [befehl_nicht_unterstuetzt]: Satzebene wird nicht modelliert (Sätze werden nie geprüft)",
+        "Art. 1 [befehl_nicht_unterstuetzt]: Satzebene wird nicht modelliert (Sätze werden nie geprüft)",
+        "Art. 1 [befehl_nicht_unterstuetzt]: Satzebene wird nicht modelliert (Sätze werden nie geprüft)",
+        "Art. 1 [befehl_nicht_unterstuetzt]: Befehl nicht erkannt (Ort: § 28 Abs. 1)",
+        "Art. 1 [befehl_nicht_unterstuetzt]: Satzebene wird nicht modelliert (Sätze werden nie geprüft)"
+      ],
+      "fixture": "data/dip/21_8869_hdr.txt",
+      "dauer_ms": 258
+    },
+    {
+      "dokumentnummer": "21/8868",
+      "dip_id": "292037",
+      "datum": "2026-11-02",
+      "titel": "Entwurf eines Gesetzes zur Änderung der Finanzierung der Infrastrukturgesellschaft für Autobahnen und andere Bundesfernstraßen",
+      "urheber": [
+        "Bundesregierung"
+      ],
+      "fundstelle_url": "https://dserver.bundestag.de/btd/21/088/2108868.pdf",
+      "dip_url": "https://search.dip.bundestag.de/api/v1/drucksache-text/292037",
+      "text_sha256": "a4b7384068b7870604daa2ea987c8288367f3a55b288634bb1407b27e6a06a61",
+      "gesetzestext_zeichen": 16127,
+      "erkannte_artikel": 5,
+      "aenderungsartikel": 4,
+      "zielgesetze": [
+        "bfstrmg",
+        "fstrbag",
+        "infrgg"
+      ],
+      "zielgesetze_unaufgeloest": [],
+      "erkannte_befehle": 27,
+      "nicht_unterstuetzte_befehle": 8,
+      "nicht_unterstuetzt_gruende": {
+        "Satzebene wird nicht modelliert": 6,
+        "Überschrift wird nicht modelliert": 2
+      },
+      "nicht_unterstuetzt_beispiele": [
+        "Art. 2 Nr. 4: Die Überschrift des Abschnitts 2 wird durch die folgende Überschrift ersetzt: „Abschnitt 2 Gegenstand, Aufgaben, Nutzziehungsrecht, Verordnungsermächtigung“. — Überschrift wird nicht modelliert (Ort: Überschrift)",
+        "Art. 2 Nr. 7: § 6 Satz 1 wird durch den folgenden Satz ersetzt: „Das Bundesministerium für Verkehr wird ermächtigt, die Gesellschaft privaten Rechts durch Rechtsverordnung ohne Zustimmung des Bundesrates mit den Befugnissen, die für die Planung, den Bau, — Satzebene wird nicht modelliert (Sätze werden nie geprüft)",
+        "Art. 2 Nr. 8 Buchst. d Doppelbuchst. bb: Satz 2 wird gestrichen. — Satzebene wird nicht modelliert (Sätze werden nie geprüft)",
+        "Art. 3 Nr. 2 Buchst. a: Die Überschrift wird durch die folgende Überschrift ersetzt: „§ 4 Mauterheber, Mautentrichtung und Mauterstattung“ — Überschrift wird nicht modelliert (Ort: Überschrift)",
+        "Art. 3 Nr. 2 Buchst. b: In Absatz 1 wird vor Satz 1 der folgende Satz eingefügt: „Das Bundesamt für Logistik und Mobilität ist die zuständige Behörde für die Erhebung der Maut.“ — Satzebene wird nicht modelliert (Sätze werden nie geprüft)",
+        "Art. 3 Nr. 2 Buchst. c: Nach Absatz 5 Satz 1 werden die folgenden Sätze eingefügt: „Zuständig für die Erstattung der Maut ist das Bundesamt für Logistik und Mobilität. Soweit für das Mautaufkommen, auf das sich das Erstattungsverfahren bezieht, die Gesellschaft pr — Satzebene wird nicht modelliert (Sätze werden nie geprüft)",
+        "Art. 3 Nr. 3: § 8 Absatz 2 Satz 1 wird durch den folgenden Satz ersetzt: „Kann im Verwaltungsverfahren über die nachträgliche Mauterhebung die tatsächliche Wegstrecke der Benutzung mautpflichtiger Straßen im Sinne des § 1 nicht festgestellt werden, wird  — Satzebene wird nicht modelliert (Sätze werden nie geprüft)",
+        "Art. 4 : § 2 Absatz 1 Satz 1 Nummer 5 wird durch die folgende Nummer 5 ersetzt: „5. die Wahrnehmung der Rechts- und Fachaufsicht über die Gesellschaft privaten Rechts im Sinne des Infrastrukturgesellschaftserrichtungsgesetzes, soweit diese auf Grund — Satzebene wird nicht modelliert (Sätze werden nie geprüft)"
+      ],
+      "behobene_bestandsfehler": 0,
+      "neu_eingefuehrte_fehler": {
+        "gesamt": 1,
+        "verweisfehler": 1,
+        "befehl_nicht_ausfuehrbar": 0,
+        "fraglich": 1,
+        "gesichert": 0
+      },
+      "unentscheidbar": 8,
+      "stichtage": [
+        "Tag nach der Verkündung"
+      ],
+      "status": "teilweise_unentscheidbar",
+      "neu": [
+        {
+          "fraglich": true,
+          "richtung": "Rueckwaerts",
+          "stichtag": "Tag nach der Verkündung",
+          "quelle": "FernstrÜG § 13",
+          "ziel": "§ 10 Abs. 1 Infrastrukturgesellschaftserrichtungsgesetzes",
+          "fundtext": "§ 10 Absatz 1 des Infrastrukturgesellschaftserrichtungsgesetzes",
+          "ursache": [
+            "Art. 2"
+          ],
+          "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+        }
+      ],
+      "behoben": [],
+      "unentscheidbar_details": [
+        "Art. 2 [befehl_nicht_unterstuetzt]: Überschrift wird nicht modelliert (Ort: Überschrift)",
+        "Art. 2 [befehl_nicht_unterstuetzt]: Satzebene wird nicht modelliert (Sätze werden nie geprüft)",
+        "Art. 2 [befehl_nicht_unterstuetzt]: Satzebene wird nicht modelliert (Sätze werden nie geprüft)",
+        "Art. 3 [befehl_nicht_unterstuetzt]: Überschrift wird nicht modelliert (Ort: Überschrift)",
+        "Art. 3 [befehl_nicht_unterstuetzt]: Satzebene wird nicht modelliert (Sätze werden nie geprüft)",
+        "Art. 3 [befehl_nicht_unterstuetzt]: Satzebene wird nicht modelliert (Sätze werden nie geprüft)",
+        "Art. 3 [befehl_nicht_unterstuetzt]: Satzebene wird nicht modelliert (Sätze werden nie geprüft)",
+        "Art. 4 [befehl_nicht_unterstuetzt]: Satzebene wird nicht modelliert (Sätze werden nie geprüft)"
+      ],
+      "fixture": "data/dip/21_8868_hdr.txt",
+      "dauer_ms": 32
+    },
+    {
+      "dokumentnummer": "21/8867",
+      "dip_id": "292047",
+      "datum": "2026-11-02",
+      "titel": "Entwurf eines Gesetzes zur Fortentwicklung von Kassenaufzeichnungen und zur Bekämpfung von Steuerhinterziehung sowie zur weiteren Digitalisierung handels- und steuerrechtlicher Aufzeichnungen",
+      "urheber": [
+        "Bundesregierung"
+      ],
+      "fundstelle_url": "https://dserver.bundestag.de/btd/21/088/2108867.pdf",
+      "dip_url": "https://search.dip.bundestag.de/api/v1/drucksache-text/292047",
+      "text_sha256": "ae4a95f72678948a90205359ed5e1981306b8dc0fafc0096c1d4cd9fcf50ea8e",
+      "gesetzestext_zeichen": 25751,
+      "erkannte_artikel": 15,
+      "aenderungsartikel": 14,
+      "zielgesetze": [
+        "ao_1977",
+        "aoeg_1977",
+        "bab-kabgv",
+        "berlinfg",
+        "estg",
+        "fvg_1971",
+        "fzulg",
+        "hgb",
+        "hgbeg",
+        "kassensichv",
+        "wopg"
+      ],
+      "zielgesetze_unaufgeloest": [
+        "Folgeänderungen"
+      ],
+      "erkannte_befehle": 52,
+      "nicht_unterstuetzte_befehle": 26,
+      "nicht_unterstuetzt_gruende": {
+        "Befehl nicht erkannt": 1,
+        "Einfügung": 1,
+        "Inhaltsübersicht wird nicht modelliert": 2,
+        "Nummern-/Buchstabenebene wird nicht modelliert": 5,
+        "Satzebene wird nicht modelliert": 13,
+        "Umnummerierung von Einheiten, Nummern oder Buchstaben wird nicht modelliert": 3,
+        "Zielgesetz": 1
+      },
+      "nicht_unterstuetzt_beispiele": [
+        "Art. 1 Nr. 1 Buchst. a: Die Angabe zu § 146b wird durch die folgende Angabe ersetzt: „§ 146b Kassenpflicht; Verordnungsermächtigung § 146c Inverkehrbringen von Manipulationsprogrammen für elektronische Aufzeichnungssysteme § 146d Kassen-Nachschau“. — Inhaltsübersicht wird nicht modelliert (Ort: Inhaltsübersicht)",
+        "Art. 1 Nr. 1 Buchst. b: Nach der Angabe zu § 374 wird die folgende Angabe eingefügt: „§ 374a Gewerbsmäßiges Inverkehrbringen oder Einsatz eines Manipulationsprogramms für elektronische Aufzeichnungssysteme“. — Einfügung „Angabe“ nicht unterstützt",
+        "Art. 1 Nr. 2 Buchst. c: Nach Buchstabe b wird der folgende Buchstabe c eingefügt: „c) ein Strafverfahren einer Straftat im Sinne des § 74c Absatz 1 Satz 1 Nummer 1 bis 3, 5 oder 6 des Gerichtsverfassungsgesetzes betreffen,“. — Nummern-/Buchstabenebene wird nicht modelliert",
+        "Art. 1 Nr. 3 Buchst. a: Absatz 1 Satz 4 wird durch den folgenden Satz ersetzt: „Das gilt nicht, wenn der Steuerpflichtige ein elektronisches Aufzeichnungssystem im Sinne des § 146a verwenden muss oder verwendet.“ — Satzebene wird nicht modelliert (Sätze werden nie geprüft)",
+        "Art. 1 Nr. 4 Buchst. a: Absatz 1 Satz 5 wird durch den folgenden Satz ersetzt: „Es ist verboten, Softwareprogramme oder Programmbestandteile, die dazu dienen, die digitalen Aufzeichnungen nach Satz 1 nachträglich zu manipulieren oder Daten nicht unmittelbar an die — Satzebene wird nicht modelliert (Sätze werden nie geprüft)",
+        "Art. 1 Nr. 6: Der bisherige § 146b wird zu § 146d und nach Absatz 1 wird der folgende Absatz 1a eingefügt: „(1a) Neben der nach den §§ 18 bis 21 zuständigen Finanzbehörde kann jede Finanzbehörde, in deren Bezirk der Steuerpflichtige ein elektronisches Au — Umnummerierung von Einheiten, Nummern oder Buchstaben wird nicht modelliert",
+        "Art. 1 Nr. 11 Buchst. a Doppelbuchst. bb: Nummer 6 wird durch die folgende Nummer 6 ersetzt: „6. entgegen § 146c Absatz 1 ein dort genanntes Aufzeichnungssystem, eine dort genannte Software oder eine dort genannte Sicherheitseinrichtung bewirbt oder in den Verkehr bringt,“. — Nummern-/Buchstabenebene wird nicht modelliert",
+        "Art. 1 Nr. 11 Buchst. b Doppelbuchst. aa: Nummer 1g wird zu Nummer 1f. — Umnummerierung von Einheiten, Nummern oder Buchstaben wird nicht modelliert",
+        "Art. 1 Nr. 11 Buchst. b Doppelbuchst. bb: Nach Nummer 1f wird die folgende Nummern 1g eingefügt: „1g. entgegen § 146a Absatz 2 Satz 1 einen Beleg nicht oder nicht rechtzeitig zur Verfügung stellt,“. — Nummern-/Buchstabenebene wird nicht modelliert",
+        "Art. 1 Nr. 13: § 393 Absatz 2 Satz 2 wird durch den folgenden Satz ersetzt: „Dies gilt nicht für 1. Straftaten, an deren Verfolgung ein zwingendes öffentliches Interesse (§ 30 Absatz 4 Nummer 5) besteht, 2. Straftaten im Sinne des § 74c Absatz 1 Satz 1 Nu — Satzebene wird nicht modelliert (Sätze werden nie geprüft)",
+        "Art. 1 Nr. 14: § 398 Satz 2 wird durch den folgenden Satz ersetzt: „Dies gilt für das Verfahren wegen einer Steuerhehlerei nach § 374, wegen einer Steuerstraftat nach § 374a und der Begünstigung einer Person, die eine der in § 375 Absatz 1 Nummer 1 bis 4  — Satzebene wird nicht modelliert (Sätze werden nie geprüft)",
+        "Art. 2 Nr. 1 Buchst. b: Absatz 4 Satz 2 wird durch die folgenden Sätze ersetzt: „Der Steuerpflichtige hat den Wechsel einer zertifizierten technischen Sicherheitseinrichtung entsprechend Satz 1 mitzuteilen. Die Mitteilungen nach den Sätzen 1 und 2 sind innerhalb e — Satzebene wird nicht modelliert (Sätze werden nie geprüft)",
+        "Art. 2 Nr. 2: § 379 Absatz 2 Nummer 1g wird durch die folgende Nummer 1g ersetzt: „1g. entgegen § 146a Absatz 2 einen Beleg nicht, nicht richtig oder nicht rechtzeitig bereitstellt,“. — Nummern-/Buchstabenebene wird nicht modelliert",
+        "Art. 3 Nr. 1: In der Inhaltsübersicht wird nach der Angabe zu § 146c die folgende Angabe eingefügt: „§ 146d Anforderungen an Mietwagen sowie Fahrzeuge im gebündelten Bedarfsverkehr § 146e Kassen-Nachschau“. — Inhaltsübersicht wird nicht modelliert (Ort: Inhaltsübersicht)",
+        "Art. 3 Nr. 3: § 146a Absatz 4 Satz 1 Nummer 2 wird durch die folgende Nummer 2 ersetzt: „2. die Wirtschafts-Identifikationsnummer des Steuerpflichtigen,“. — Satzebene wird nicht modelliert (Sätze werden nie geprüft)",
+        "Art. 3 Nr. 5: Der bisherige § 146d wird zu § 146e. — Umnummerierung von Einheiten, Nummern oder Buchstaben wird nicht modelliert",
+        "Art. 5 : § 257 Absatz 3 Satz 1 wird durch den folgenden Satz ersetzt: „Die in Absatz 1 aufgeführten Unterlagen können auch als Wiedergabe auf einem Bildträger oder auf anderen Datenträgern aufbewahrt werden, wenn dies den Grundsätzen ordnungsmäßiger — Satzebene wird nicht modelliert (Sätze werden nie geprüft)",
+        "Art. 6 : Nach dem … [einsetzen: letzter bei der Verkündung vorhandener Abschnitt mit Ordnungszahlwort] Abschnitt wird der folgende … [einsetzen: nächster bei der Verkündung freier Abschnitt mit Ordnungszahlwort] Abschnitt eingefügt: „… [einsetzen: n — Befehl nicht erkannt (keine Fundstelle am Satzanfang)",
+        "Art. 7 Abs. 2 Nr. 2: § 96 Absatz 7 Satz 1 wird durch den folgenden Satz ersetzt: „Für die Zulage gelten die folgenden Vorschriften der Abgabenordnung entsprechend: 1. die Strafvorschriften des § 370 Absatz 1 bis 4, der §§ 371 und 375 Absatz 1 und des § 376 sowi — Satzebene wird nicht modelliert (Sätze werden nie geprüft)",
+        "Art. 7 Abs. 2 Nr. 3: § 100 Absatz 5 Nummer 3 wird durch die folgende Nummer 3 ersetzt: „3. die §§ 195 bis 203 der Abgabenordnung, die Strafvorschriften des § 370 Absatz 1 bis 4, der §§ 371 und 375 Absatz 1 sowie des § 376, die Bußgeldvorschriften der §§ 378 und — Nummern-/Buchstabenebene wird nicht modelliert",
+        "Art. 7 Abs. 2 Nr. 4: § 108 Satz 1 wird durch den folgenden Satz ersetzt: „Für die Mobilitätsprämie gelten die folgenden Vorschriften der Abgabenordnung entsprechend: 1. die Strafvorschriften des § 370 Absatz 1 bis 4, der §§ 371 und 375 Absatz 1 und des § 376 so — Satzebene wird nicht modelliert (Sätze werden nie geprüft)",
+        "Art. 7 Abs. 3 : § 8 Absatz 2 Satz 1 wird durch den folgenden Satz ersetzt: „Für die Wohnungsbauprämie gelten die folgenden Vorschriften der Abgabenordnung entsprechend: 1. die Strafvorschriften des § 370 Absatz 1 bis 4, der §§ 371 und 375 Absatz 1 und des  — Satzebene wird nicht modelliert (Sätze werden nie geprüft)",
+        "Art. 7 Abs. 4 : § 14 Absatz 3 Satz 1 wird durch den folgenden Satz ersetzt: „Für die Arbeitnehmer-Sparzulage gelten die folgenden Vorschriften der Abgabenordnung entsprechend: 1. die Strafvorschriften des § 370 Absatz 1 bis 4, der §§ 371 und 375 Absatz 1 u — Zielgesetz „Folgeänderungen“ nicht im Korpus aufgelöst",
+        "Art. 7 Abs. 6 : § 13 Satz 1 wird durch den folgenden Satz ersetzt: „Für die Forschungszulage gelten die folgenden Vorschriften der Abgabenordnung entsprechend: 1. die Strafvorschriften des § 370 Absatz 1 bis 4, der §§ 371 und 375 Absatz 1 und des § 376 sow — Satzebene wird nicht modelliert (Sätze werden nie geprüft)",
+        "Art. 7 Abs. 7 : § 5 Absatz 1 Satz 1 Nummer 44a wird durch die folgende Nummer 44a ersetzt: „44a. die Durchführung des Bußgeldverfahrens in den Fällen des § 379 Absatz 2 Nummer 1e der Abgabenordnung sowie des § 379 Absatz 2 Nummer 1f der Abgabenordnung in d — Satzebene wird nicht modelliert (Sätze werden nie geprüft)",
+        "Art. 7 Abs. 8 Nr. 1: § 6 Satz 5 wird gestrichen. — Satzebene wird nicht modelliert (Sätze werden nie geprüft)"
+      ],
+      "behobene_bestandsfehler": 0,
+      "neu_eingefuehrte_fehler": {
+        "gesamt": 1,
+        "verweisfehler": 0,
+        "befehl_nicht_ausfuehrbar": 1,
+        "fraglich": 1,
+        "gesichert": 0
+      },
+      "unentscheidbar": 6,
+      "stichtage": [
+        "1. Januar 2028",
+        "1. Januar 2029"
+      ],
+      "status": "teilweise_unentscheidbar",
+      "neu": [
+        {
+          "fraglich": true,
+          "richtung": "Befehl",
+          "stichtag": "1. Januar 2029",
+          "quelle": "Art. 3",
+          "ziel": "§ 146 Abs. 2a",
+          "fundtext": "ReplaceWords { enbez: \"§ 146\", absatz: Some(\"2a\"), alt: \"146d\", neu: \"146e\" }",
+          "ursache": [
+            "Art. 3"
+          ],
+          "hinweis": "„146d“ kommt in § 146 Abs. 2a nicht vor: Änderungsbefehl nicht ausführbar"
+        }
+      ],
+      "behoben": [],
+      "unentscheidbar_details": [
+        "Art. 8 Abs. 1 [inkrafttreten_nicht_erkannt]: vorbehaltlich der Absätze 2 und 3 am ... [einsetzen: erster Tag des auf die Verkündung folgenden Quartals] in Kraft.",
+        "Art. 2 [befehl_nicht_unterstuetzt]: Satzebene wird nicht modelliert (Sätze werden nie geprüft)",
+        "Art. 2 [befehl_nicht_unterstuetzt]: Nummern-/Buchstabenebene wird nicht modelliert",
+        "Art. 3 [befehl_nicht_unterstuetzt]: Inhaltsübersicht wird nicht modelliert (Ort: Inhaltsübersicht)",
+        "Art. 3 [befehl_nicht_unterstuetzt]: Satzebene wird nicht modelliert (Sätze werden nie geprüft)",
+        "Art. 3 [befehl_nicht_unterstuetzt]: Umnummerierung von Einheiten, Nummern oder Buchstaben wird nicht modelliert"
+      ],
+      "fixture": "data/dip/21_8867_hdr.txt",
+      "dauer_ms": 94
+    },
+    {
+      "dokumentnummer": "21/8866",
+      "dip_id": "292036",
+      "datum": "2026-11-02",
+      "titel": "Entwurf eines Gesetzes zur Ablösung des Abfallverbringungsgesetzes und zur Änderung weiterer Rechtsvorschriften",
+      "urheber": [
+        "Bundesregierung"
+      ],
+      "fundstelle_url": "https://dserver.bundestag.de/btd/21/088/2108866.pdf",
+      "dip_url": "https://search.dip.bundestag.de/api/v1/drucksache-text/292036",
+      "text_sha256": "502a1337e26acbbdf3d8f11f593c61a0b63d264a1d0c4b571c4f5a4b7b8cc636",
+      "gesetzestext_zeichen": 44760,
+      "erkannte_artikel": 9,
+      "aenderungsartikel": 7,
+      "zielgesetze": [
+        "abfaev",
+        "elektrog_2015",
+        "krwg",
+        "nachwv_2007",
+        "pop-abfall-_berwv",
+        "ubregg",
+        "uschadg"
+      ],
+      "zielgesetze_unaufgeloest": [],
+      "erkannte_befehle": 17,
+      "nicht_unterstuetzte_befehle": 8,
+      "nicht_unterstuetzt_gruende": {
+        "Befehl nicht erkannt": 3,
+        "Nummern-/Buchstabenebene wird nicht modelliert": 3,
+        "Satzebene wird nicht modelliert": 2
+      },
+      "nicht_unterstuetzt_beispiele": [
+        "Art. 1 : (Abfallverbringungsgesetz – AbfVerbrG) § 1 Geltungsbereich Dieses Gesetz gilt für: 1. die Verbringung von Abfällen in das, aus dem oder durch das Bundesgebiet, 2. die Verbringung von Abfällen zwischen Orten im Bundesgebiet, die mit einer Du — Befehl nicht erkannt (keine Fundstelle am Satzanfang)",
+        "Art. 3 Nr. 2: In Anlage 1 wird Nummer 12 durch die folgende Nummer 12 ersetzt: „12. Grenzüberschreitende Verbringung von Abfällen in der, in die oder aus der Europäischen Union, für die eine Zustimmungspflicht oder ein Verbot im Sinne der Verordnung (EU) — Befehl nicht erkannt (Ort: Anlage 1)",
+        "Art. 7 Nr. 1: § 18 Absatz 1 Satz 2 Nummer 6 wird durch die folgende Nummer 6 ersetzt: „6. die möglichen Auswirkungen von illegalen Verbringungen von Altgeräten gemäß Artikel 3 Nummer 26 der Verordnung (EU) 2024/1157, insbesondere die möglichen Auswirkung — Satzebene wird nicht modelliert (Sätze werden nie geprüft)",
+        "Art. 7 Nr. 2 Buchst. a: Nummer 1 wird durch die folgende Nummer 1 ersetzt: „1. der Verordnung (EU) 2024/1157,“. — Nummern-/Buchstabenebene wird nicht modelliert",
+        "Art. 7 Nr. 2 Buchst. b: Nummer 3 wird durch die folgende Nummer 3 ersetzt: „3. dem Abfallverbringungsgesetz vom ... [einsetzen: Datum und Fundstelle des Artikels 1 dieses Gesetzes] in der jeweils geltenden Fassung.“ — Nummern-/Buchstabenebene wird nicht modelliert",
+        "Art. 7 Nr. 3: § 22 Absatz 5 Nummer 2 wird durch die folgende Nummer 2 ersetzt: „2. der Exporteur im Einklang mit der Verordnung (EU) 2024/1157 und der Verordnung (EG) Nr. 1418/2007 bewiesen hat, dass die Behandlung unter Bedingungen erfolgt ist, die den  — Nummern-/Buchstabenebene wird nicht modelliert",
+        "Art. 7 Nr. 4 Buchst. a: Absatz 4 Satz 2 wird gestrichen. — Satzebene wird nicht modelliert (Sätze werden nie geprüft)",
+        "Art. 7 Nr. 5: In Anlage 6 wird Nummer 2 Buchstabe b durch den folgenden Buchstaben b ersetzt: „b) gebrauchte Elektro- und Elektronikgeräte für die gewerbliche Nutzung zur Überholung oder Reparatur im Rahmen eines gültigen Vertrags mit der Absicht der Wie — Befehl nicht erkannt (Ort: Anlage 6)"
+      ],
+      "behobene_bestandsfehler": 0,
+      "neu_eingefuehrte_fehler": {
+        "gesamt": 1,
+        "verweisfehler": 0,
+        "befehl_nicht_ausfuehrbar": 1,
+        "fraglich": 0,
+        "gesichert": 1
+      },
+      "unentscheidbar": 8,
+      "stichtage": [
+        "Tag nach der Verkündung"
+      ],
+      "status": "warnung_fehler",
+      "neu": [
+        {
+          "fraglich": false,
+          "richtung": "Befehl",
+          "stichtag": "Tag nach der Verkündung",
+          "quelle": "Art. 6",
+          "ziel": "§ 1 Abs. 2",
+          "fundtext": "ReplaceWords { enbez: \"§ 1\", absatz: Some(\"2\"), alt: \"Verordnung (EG) Nr. 1013/2006 des Europäischen Parlaments und des Rates vom 14. Juni 2006 über die Verbringung von Abfällen (ABl. L 190 vom 12.7.2006, S. 1, L 318 vom 28.11.2008, S. 15; ",
+          "ursache": [
+            "Art. 6"
+          ],
+          "hinweis": "„Verordnung (EG) Nr. 1013/2006 des Europäischen Parlaments und des Rates vom 14. Juni 2006 über die Verbringung von Abfällen (ABl. L 190 vom 12.7.2006, S. 1, L 318 vom 28.11.2008, S. 15; L 334 vom 13.12.2013, S. 46; L 277 vom 22.10.2015, S. 61), die zuletzt durch die Verordnung (EU) 2015/2002 (ABl. L 294 vom 11.11.2015, S. 1) geändert worden ist, in der jeweils geltenden Fassung“ kommt in § 1 Abs. 2 nicht vor: Änderungsbefehl nicht ausführbar"
+        }
+      ],
+      "behoben": [],
+      "unentscheidbar_details": [
+        "Art. 1 [befehl_nicht_unterstuetzt]: Befehl nicht erkannt (keine Fundstelle am Satzanfang)",
+        "Art. 3 [befehl_nicht_unterstuetzt]: Befehl nicht erkannt (Ort: Anlage 1)",
+        "Art. 7 [befehl_nicht_unterstuetzt]: Satzebene wird nicht modelliert (Sätze werden nie geprüft)",
+        "Art. 7 [befehl_nicht_unterstuetzt]: Nummern-/Buchstabenebene wird nicht modelliert",
+        "Art. 7 [befehl_nicht_unterstuetzt]: Nummern-/Buchstabenebene wird nicht modelliert",
+        "Art. 7 [befehl_nicht_unterstuetzt]: Nummern-/Buchstabenebene wird nicht modelliert",
+        "Art. 7 [befehl_nicht_unterstuetzt]: Satzebene wird nicht modelliert (Sätze werden nie geprüft)",
+        "Art. 7 [befehl_nicht_unterstuetzt]: Befehl nicht erkannt (Ort: Anlage 6)"
+      ],
+      "fixture": "data/dip/21_8866_hdr.txt",
+      "dauer_ms": 53
+    },
+    {
+      "dokumentnummer": "21/8415",
+      "dip_id": "291424",
+      "datum": "2026-10-07",
+      "titel": "Entwurf eines Gesetzes zum Bürokratierückbau, zur Digitalisierung und zur weiteren Modernisierung des Strahlenschutzrechts",
+      "urheber": [
+        "Bundesregierung"
+      ],
+      "fundstelle_url": "https://dserver.bundestag.de/btd/21/084/2108415.pdf",
+      "dip_url": "https://search.dip.bundestag.de/api/v1/drucksache-text/291424",
+      "text_sha256": "ad9e173a71923771ce4ac3638758bfa598b330c2a985f38ce9956edf23fa1fc6",
+      "gesetzestext_zeichen": 67321,
+      "erkannte_artikel": 6,
+      "aenderungsartikel": 5,
+      "zielgesetze": [
+        "atkostv",
+        "strlschg",
+        "strlschv_2018"
+      ],
+      "zielgesetze_unaufgeloest": [],
+      "erkannte_befehle": 156,
+      "nicht_unterstuetzte_befehle": 67,
+      "nicht_unterstuetzt_gruende": {
+        "Befehl nicht erkannt": 4,
+        "Einfügung": 1,
+        "Inhaltsübersicht wird nicht modelliert": 13,
+        "Nummern-/Buchstabenebene wird nicht modelliert": 14,
+        "Satzebene wird nicht modelliert": 30,
+        "Umnummerierung von Einheiten, Nummern oder Buchstaben wird nicht modelliert": 3,
+        "Überschrift wird nicht modelliert": 2
+      },
+      "nicht_unterstuetzt_beispiele": [
+        "Art. 1 Nr. 1 Buchst. a: Die Angabe zu § 25 wird durch die folgende Angabe ersetzt: „§ 25 Genehmigungsbedürftige Beschäftigung in fremden Anlagen oder Einrichtungen oder im Zusammenhang mit dem Betrieb fremder Anlagen zur Erzeugung ionisierender Strahlung, Röntgene — Inhaltsübersicht wird nicht modelliert (Ort: Inhaltsübersicht)",
+        "Art. 1 Nr. 1 Buchst. b: Die Angabe zu § 26 wird durch die folgende Angabe ersetzt: „§ 26 (weggefallen)“. — Inhaltsübersicht wird nicht modelliert (Ort: Inhaltsübersicht)",
+        "Art. 1 Nr. 1 Buchst. c: Die Angabe zu § 171 wird durch die folgende Angabe ersetzt: „§ 171 Pflicht zur Beschäftigung mit Strahlenpass; Verordnungsermächtigung“. — Inhaltsübersicht wird nicht modelliert (Ort: Inhaltsübersicht)",
+        "Art. 1 Nr. 1 Buchst. d: Die Angabe zu § 182 wird durch die folgende Angabe ersetzt: „§ 182 Schriftform, elektronische Form, elektronische Kommunikation“. — Inhaltsübersicht wird nicht modelliert (Ort: Inhaltsübersicht)",
+        "Art. 1 Nr. 1 Buchst. e: Nach der Angabe zu § 182 wird die folgende Angabe eingefügt: „§ 182a Fiktion der Vollständigkeit der Unterlagen, Genehmigungsfiktion“. — Einfügung „Angabe“ nicht unterstützt",
+        "Art. 1 Nr. 1 Buchst. f: Die Angabe zur § 202 wird durch die folgende Angabe ersetzt: „§ 202 (weggefallen)“. — Inhaltsübersicht wird nicht modelliert (Ort: Inhaltsübersicht)",
+        "Art. 1 Nr. 1 Buchst. g: Die Angabe zu § 203 wird durch die folgende Angabe ersetzt: „§ 203 Anzeigebedürftige Beschäftigung im Zusammenhang mit dem Betrieb fremder Röntgeneinrichtungen und Störstrahler (§ 26 in der bis zum Ablauf des ... [einsetzen: Tag vor dem Ink — Inhaltsübersicht wird nicht modelliert (Ort: Inhaltsübersicht)",
+        "Art. 1 Nr. 1 Buchst. h: Die Angabe zu § 204 wird durch die folgende Angabe ersetzt: „§ 204 (weggefallen)“. — Inhaltsübersicht wird nicht modelliert (Ort: Inhaltsübersicht)",
+        "Art. 1 Nr. 2 Buchst. a: Absatz 2 Satz 1 wird durch den folgenden Satz ersetzt: „Anlagen zur Erzeugung ionisierender Strahlung: Vorrichtungen oder Geräte, die geeignet sind, Teilchen- oder Photonenstrahlung mit einer Teilchen- oder Photonenenergie von mindestens 5  — Satzebene wird nicht modelliert (Sätze werden nie geprüft)",
+        "Art. 1 Nr. 3: § 10 Absatz 1 Nummer 1 wird durch die folgende Nummer 1 ersetzt: „1. Beschleuniger-, Plasma- oder Fusionsanlage, in der je Sekunde mehr als 1012 Neutronen erzeugt werden können,“. — Nummern-/Buchstabenebene wird nicht modelliert",
+        "Art. 1 Nr. 4 Buchst. b Doppelbuchst. aa Dreifachbuchst. aaa: Nummer 3 wird durch die folgende Nummer 3 ersetzt: „3. gewährleistet ist, dass am Ort der technischen Durchführung ein Arzt anwesend ist, der durch einen Arzt mit der erforderlichen Fachkunde im Strahlenschutz für den teleradiologischen Bet — Nummern-/Buchstabenebene wird nicht modelliert",
+        "Art. 1 Nr. 4 Buchst. b Doppelbuchst. aa Dreifachbuchst. bbb: Nummer 4 Buchstabe b wird durch den folgenden Buchstaben b ersetzt: „b) das Stellen der rechtfertigenden Indikation und die Befundung der Untersuchung durch einen Arzt mit der erforderlichen Fachkunde im Strahlenschutz innerhalb eines für d — Nummern-/Buchstabenebene wird nicht modelliert",
+        "Art. 1 Nr. 4 Buchst. b Doppelbuchst. bb: Satz 4 wird gestrichen. — Satzebene wird nicht modelliert (Sätze werden nie geprüft)",
+        "Art. 1 Nr. 4 Buchst. c: Absatz 3 Satz 2 wird durch den folgenden Satz ersetzt: „Beantragt der jeweilige Antragsteller erstmals eine Genehmigung nach Satz 1 für eine bestimmte Art der Früherkennung, wird diese auf längstens fünf Jahre befristet.“ — Satzebene wird nicht modelliert (Sätze werden nie geprüft)",
+        "Art. 1 Nr. 9 Buchst. a Doppelbuchst. bb: Satz 2 wird durch den folgenden Satz ersetzt: „Der Anzeigende darf den Betrieb beginnen, wenn 1. die Frist nach § 20 Absatz 1 Satz 1 abgelaufen ist oder die Behörde eine Mitteilung nach § 20 Absatz 1 Satz 2 gemacht hat, 2. die zuständige Be — Satzebene wird nicht modelliert (Sätze werden nie geprüft)",
+        "Art. 1 Nr. 9 Buchst. b Doppelbuchst. bb: Die Nummern 2 bis 7 werden zu den Nummern 1 bis 6. — Umnummerierung von Einheiten, Nummern oder Buchstaben wird nicht modelliert",
+        "Art. 1 Nr. 9 Buchst. c Doppelbuchst. aa Dreifachbuchst. aaa: Nach der Angabe „Der Anzeige nach Absatz 1 Satz 1 Nummer 1 sind“ wird die Angabe „unter Angabe des beabsichtigten Anwendungszwecks des Betriebs der Röntgeneinrichtung“ eingefügt. — Befehl nicht erkannt (Ort: § 19 Abs. 3 Satz 1)",
+        "Art. 1 Nr. 9 Buchst. c Doppelbuchst. aa Dreifachbuchst. bbb: Die Nummern 5 bis 7 werden durch die folgenden Nummern 5 bis 7 ersetzt: „5. eine Erklärung des Anzeigenden, dass die beim Betrieb der Röntgeneinrichtung sonst tätigen Personen das notwendige Wissen und die notwendigen Fertigkeiten im Hinbli — Nummern-/Buchstabenebene wird nicht modelliert",
+        "Art. 1 Nr. 9 Buchst. c Doppelbuchst. bb: Nach Satz 1 wird der folgende Satz eingefügt: „§ 16 Satz 2 und 3 gilt entsprechend.“ — Satzebene wird nicht modelliert (Sätze werden nie geprüft)",
+        "Art. 1 Nr. 14 Buchst. a: Absatz 1 Satz 3 wird durch den folgenden Satz ersetzt: „Sie ist für den einzelnen Beförderungsvorgang zu erteilen; sie kann jedoch einem Antragsteller allgemein für längstens fünf Jahre für eine Vielzahl von Beförderungen erteilt werden.“ — Satzebene wird nicht modelliert (Sätze werden nie geprüft)",
+        "Art. 1 Nr. 16 Buchst. a: Absatz 1 Satz 3 wird durch den folgenden Satz ersetzt: „Ist ein in Satz 2 genannter Hinweis nicht möglich, gilt der Genehmigungsantrag erst mit Zugang eines schriftlichen oder elektronischen Hinweises auf den strahlenschutzrechtlichen Geneh — Satzebene wird nicht modelliert (Sätze werden nie geprüft)",
+        "Art. 1 Nr. 16 Buchst. b: Absatz 3 Satz 2 wird durch den folgenden Satz ersetzt: „Abweichend von Satz 1 muss die zustimmende Stellungnahme der zuständigen Ethik-Kommission bereits mit Antragseinreichung dem Genehmigungsantrag beigefügt werden, wenn die nach § 31 gen — Satzebene wird nicht modelliert (Sätze werden nie geprüft)",
+        "Art. 1 Nr. 17 Buchst. b: Absatz 2 Satz 2 wird durch den folgenden Satz ersetzt: „Satz 1 gilt nicht, wenn die genehmigungsbedürftige Anwendung im Rahmen einer klinischen Prüfung im Sinne des Artikels 2 Nummer 45 der Verordnung (EU) 2017/745 oder einer sonstigen klin — Satzebene wird nicht modelliert (Sätze werden nie geprüft)",
+        "Art. 1 Nr. 18: § 32 Absatz 1a Satz 3 wird durch den folgenden Satz ersetzt: „Ist ein in Satz 2 genannter Hinweis nicht möglich, gilt die Anzeige erst mit Zugang eines schriftlichen oder elektronischen Hinweises auf die strahlenschutzrechtliche Anzeige bei — Satzebene wird nicht modelliert (Sätze werden nie geprüft)",
+        "Art. 1 Nr. 19: § 36 Absatz 2 Satz 1 wird durch den folgenden Satz ersetzt: „Aufgabe der Ethik-Kommission ist es, das Forschungsvorhaben nach ethischen und rechtlichen Gesichtspunkten mit mindestens fünf Mitgliedern mündlich zu beraten und eine schriftlich — Satzebene wird nicht modelliert (Sätze werden nie geprüft)",
+        "Art. 1 Nr. 25: § 52 Absatz 2 Nummer 3 wird durch die folgende Nummer 3 ersetzt: „3. Erklärung des Anzeigenden, dass die bei der Tätigkeit sonst tätigen Personen das notwendige Wissen und die notwendigen Fertigkeiten im Hinblick auf die mögliche Strahlenge — Nummern-/Buchstabenebene wird nicht modelliert",
+        "Art. 1 Nr. 33: § 71 Absatz 2 Satz 2 wird durch die folgenden Sätze ersetzt: „Kann sich der Strahlenschutzbeauftragte über eine von ihm vorgeschlagene Maßnahme zur Behebung von aufgetretenen Mängeln mit dem Strahlenschutzverantwortlichen nicht einigen, so  — Satzebene wird nicht modelliert (Sätze werden nie geprüft)",
+        "Art. 1 Nr. 37: Nach § 81 Satz 4 wird der folgende Satz eingefügt: „Die Rechtsverordnung kann zudem Vorsorge- und Überwachungsmaßnahmen für ausgeübte Tätigkeiten im grenznahen Ausland hinsichtlich ihrer Auswirkungen auf die Exposition der Bevölkerung festl — Satzebene wird nicht modelliert (Sätze werden nie geprüft)",
+        "Art. 1 Nr. 38: § 85 Absatz 2 Satz 1 wird durch den folgenden Satz ersetzt: „Der Strahlenschutzverantwortliche hat dafür zu sorgen, dass die Aufzeichnungen sowie Röntgenbilder, digitale Bilddaten und sonstige Untersuchungsdaten aufbewahrt werden, und zwar  — Satzebene wird nicht modelliert (Sätze werden nie geprüft)",
+        "Art. 1 Nr. 40: § 121 Absatz 1 Satz 3 wird durch die folgenden Sätze ersetzt: „Die Entscheidung über die Festlegung der Gebiete ist mindestens alle zehn Jahre zu überprüfen. Die zuständige Behörde legt nach einer Überprüfung nach Satz 3 weitere Gebiete fes — Satzebene wird nicht modelliert (Sätze werden nie geprüft)",
+        "Art. 1 Nr. 43 Buchst. b: Absatz 2 Satz 2 wird durch den folgenden Satz ersetzt: „Die zuständige Behörde kann im Einzelfall die Frist nach Satz 1 verlängern.“ — Satzebene wird nicht modelliert (Sätze werden nie geprüft)",
+        "Art. 1 Nr. 44 Buchst. a: Nach Absatz 1 Satz 2 wird der folgende Satz eingefügt: „§ 16 Satz 2 und 3 gilt entsprechend.“ — Satzebene wird nicht modelliert (Sätze werden nie geprüft)",
+        "Art. 1 Nr. 44 Buchst. b: Nach Absatz 2 Satz 2 wird der folgende Satz eingefügt: „§ 16 Satz 2 und 3 gilt entsprechend.“ — Satzebene wird nicht modelliert (Sätze werden nie geprüft)",
+        "Art. 1 Nr. 44 Buchst. c: Nach Absatz 3 Satz 2 wird der folgende Satz eingefügt: „§ 16 Satz 2 und 3 gilt entsprechend.“ — Satzebene wird nicht modelliert (Sätze werden nie geprüft)",
+        "Art. 1 Nr. 45 Buchst. a Doppelbuchst. aa: Satz 1 wird durch die folgenden Sätze ersetzt: „Der zur Anmeldung Verpflichtete hat innerhalb von sechs Monaten nach der Anmeldung eine auf den Arbeitsplatz bezogene Abschätzung der Radon-222-Exposition oder der potentiellen Alphaenergie-Ex — Satzebene wird nicht modelliert (Sätze werden nie geprüft)",
+        "Art. 1 Nr. 45 Buchst. a Doppelbuchst. bb: Der bisherige Satz 4 wird durch den folgenden Satz ersetzt: „Die Ergebnisse der Abschätzung sind bis zum Vorliegen neuer Ergebnisse, längstens jedoch fünf Jahre aufzubewahren.“ — Satzebene wird nicht modelliert (Sätze werden nie geprüft)",
+        "Art. 1 Nr. 45 Buchst. c: Absatz 2 Satz 1 wird durch den folgenden Satz ersetzt: „Ergibt die Abschätzung, dass die Radon-222-Exposition oder die potentielle Alphaenergie-Exposition einen Wert, der einer effektiven Dosis von 6 Millisievert im Kalenderjahr entspricht, — Satzebene wird nicht modelliert (Sätze werden nie geprüft)",
+        "Art. 1 Nr. 46: § 131a Nummer 2 und 3 wird durch die folgenden Nummern 2 und 3 ersetzt: „2. Änderungen, die nachweislich dazu führen, dass die Radon-222-Aktivitätskonzentration in der Luft an dem angemeldeten Arbeitsplatz den Referenzwert nach § 126 nicht  — Nummern-/Buchstabenebene wird nicht modelliert",
+        "Art. 1 Nr. 47 Buchst. b: Nummer 5 wird durch die folgende Nummer 5 ersetzt: „5. wie die arbeitsplatzbezogene Abschätzung der Radon-222-Exposition oder der potentiellen Alphaenergie-Exposition nach § 130 Absatz 1 durchzuführen ist und welche Anforderungen an das Ver — Nummern-/Buchstabenebene wird nicht modelliert",
+        "Art. 1 Nr. 50: Nach § 151 Satz 2 wird der folgende Satz eingefügt: „§ 139 Absatz 1 Satz 1 Nummer 3 gilt mit der Maßgabe, dass die zuständige Behörde auch bei oder nach Unterschreitung eines Referenzwertes nach Satz 2 unter Beachtung von § 92 Absatz 3 eine — Satzebene wird nicht modelliert (Sätze werden nie geprüft)"
+      ],
+      "behobene_bestandsfehler": 0,
+      "neu_eingefuehrte_fehler": {
+        "gesamt": 0,
+        "verweisfehler": 0,
+        "befehl_nicht_ausfuehrbar": 0,
+        "fraglich": 0,
+        "gesichert": 0
+      },
+      "unentscheidbar": 9,
+      "stichtage": [
+        "1. Juli 2029"
+      ],
+      "status": "teilweise_unentscheidbar",
+      "neu": [],
+      "behoben": [],
+      "unentscheidbar_details": [
+        "Art. 1 [inkrafttreten_nicht_erkannt]: keine Regel in Art. 6",
+        "Art. 3 [inkrafttreten_nicht_erkannt]: keine Regel in Art. 6",
+        "Art. 4 [inkrafttreten_nicht_erkannt]: keine Regel in Art. 6",
+        "Art. 2 [befehl_nicht_unterstuetzt]: Inhaltsübersicht wird nicht modelliert (Ort: Inhaltsübersicht)",
+        "Art. 2 [befehl_nicht_unterstuetzt]: Inhaltsübersicht wird nicht modelliert (Ort: Inhaltsübersicht)",
+        "Art. 2 [befehl_nicht_unterstuetzt]: Nummern-/Buchstabenebene wird nicht modelliert",
+        "Art. 2 [befehl_nicht_unterstuetzt]: Befehl nicht erkannt (Ort: § 171)",
+        "Art. 5 [befehl_nicht_unterstuetzt]: Inhaltsübersicht wird nicht modelliert (Ort: Inhaltsübersicht)",
+        "Art. 5 [befehl_nicht_unterstuetzt]: Befehl nicht erkannt (Ort: § 79 Abs. 4)"
+      ],
+      "fixture": "data/dip/21_8415_hdr.txt",
+      "dauer_ms": 40
+    },
+    {
+      "dokumentnummer": "21/8414",
+      "dip_id": "291423",
+      "datum": "2026-10-07",
+      "titel": "Entwurf eines Gesetzes zur Modernisierung des Schiedsverfahrensrechts sowie zu weiteren Änderungen der Zivilprozessordnung im Bereich des internationalen Zivilverfahrensrechts",
+      "urheber": [
+        "Bundesregierung"
+      ],
+      "fundstelle_url": "https://dserver.bundestag.de/btd/21/084/2108414.pdf",
+      "dip_url": "https://search.dip.bundestag.de/api/v1/drucksache-text/291423",
+      "text_sha256": "4cdae53b73a79f8354e60c1a1819707c59c76214808c80927e5a6921bca1b3de",
+      "gesetzestext_zeichen": 21403,
+      "erkannte_artikel": 5,
+      "aenderungsartikel": 4,
+      "zielgesetze": [
+        "gkg_2004",
+        "jveg",
+        "zpo"
+      ],
+      "zielgesetze_unaufgeloest": [],
+      "erkannte_befehle": 43,
+      "nicht_unterstuetzte_befehle": 11,
+      "nicht_unterstuetzt_gruende": {
+        "Befehl nicht erkannt": 1,
+        "Einfügung": 4,
+        "Inhaltsübersicht wird nicht modelliert": 2,
+        "Satzebene wird nicht modelliert": 3,
+        "Überschrift wird nicht modelliert": 1
+      },
+      "nicht_unterstuetzt_beispiele": [
+        "Art. 1 Nr. 1 Buchst. a: Die Angabe zu § 55 wird durch die folgende Angabe ersetzt: „§ 55 Prozessfähigkeit bei Auslandsbezug“. — Inhaltsübersicht wird nicht modelliert (Ort: Inhaltsübersicht)",
+        "Art. 1 Nr. 1 Buchst. b: Nach der Angabe zu § 1054 wird die folgende Angabe eingefügt: „§ 1054a Sondervotum § 1054b Veröffentlichung“. — Einfügung „Angabe“ nicht unterstützt",
+        "Art. 1 Nr. 1 Buchst. c: Die Angabe zu Buch 10 Abschnitt 7 wird durch die folgende Angabe ersetzt: „Abschnitt 7 Rechtsbehelfe gegen den Schiedsspruch“. — Inhaltsübersicht wird nicht modelliert (Ort: Inhaltsübersicht)",
+        "Art. 1 Nr. 1 Buchst. d: Nach der Angabe zu § 1059 wird die folgende Angabe eingefügt: „§ 1059a Restitutionsantrag“. — Einfügung „Angabe“ nicht unterstützt",
+        "Art. 1 Nr. 1 Buchst. e: Nach der Angabe zu § 1063 wird die folgende Angabe eingefügt: „§ 1063a Verfahren vor Commercial Courts; Verfahren in englischer Sprache § 1063b Vorlage von Dokumenten in englischer Sprache in deutschsprachigen Verfahren“. — Einfügung „Angabe“ nicht unterstützt",
+        "Art. 1 Nr. 13: Die Überschrift des Buchs 10 Abschnitt 7 wird durch die folgende Überschrift ersetzt: „Abschnitt 7 Rechtsbehelfe gegen den Schiedsspruch“. — Überschrift wird nicht modelliert (Ort: Überschrift)",
+        "Art. 1 Nr. 14 Buchst. b: Nach Absatz 3 Satz 2 wird der folgende Satz eingefügt: „Ist zu diesem Zeitpunkt ein in § 1062 Absatz 1 Nummer 2 bezeichnetes Verfahren rechtshängig, so beginnt die Frist an dem Tag, an dem die verfahrensbeendende Entscheidung rechtskräftig  — Satzebene wird nicht modelliert (Sätze werden nie geprüft)",
+        "Art. 1 Nr. 16: Nach § 1060 Absatz 2 Satz 3 wird der folgende Satz eingefügt: „§ 1059 Absatz 4 und 5 gilt entsprechend.“ — Satzebene wird nicht modelliert (Sätze werden nie geprüft)",
+        "Art. 1 Nr. 20: Nach § 1064 Absatz 1 Satz 2 wird der folgende Satz eingefügt: „Ist der Schiedsspruch in der Form des § 1054 Absatz 1 Satz 3 erlassen worden, genügt die Übermittlung als elektronisches Dokument nach Maßgabe des § 130a Absatz 4.“ — Satzebene wird nicht modelliert (Sätze werden nie geprüft)",
+        "Art. 1 Nr. 21: Nach § 1065 Absatz 2 werden die folgenden Absätze 3 und 4 eingefügt: „(3) Die Zivilsenate des Bundesgerichtshofs führen das Rechtsbeschwerdeverfahren in englischer Sprache, wenn 1. das in § 1062 Absatz 1 bezeichnete Verfahren in englischer  — Einfügung „Absätze 3 und 4“ nicht unterstützt",
+        "Art. 3 : Absatz 7 der Anmerkung zu Nummer 9005 der Anlage 1 (Kostenverzeichnis) wird durch den folgenden Absatz 7 ersetzt: „(7) Auslagen für Übersetzer, die durch die Übersetzung von Verfahrensakten in die deutsche Sprache (§ 184b Abs. 2 Satz 2 GVG, — Befehl nicht erkannt (keine Fundstelle am Satzanfang)"
+      ],
+      "behobene_bestandsfehler": 0,
+      "neu_eingefuehrte_fehler": {
+        "gesamt": 3,
+        "verweisfehler": 3,
+        "befehl_nicht_ausfuehrbar": 0,
+        "fraglich": 3,
+        "gesichert": 0
+      },
+      "unentscheidbar": 11,
+      "stichtage": [
+        "Tag nach der Verkündung"
+      ],
+      "status": "teilweise_unentscheidbar",
+      "neu": [
+        {
+          "fraglich": true,
+          "richtung": "Vorwaerts",
+          "stichtag": "Tag nach der Verkündung",
+          "quelle": "ZPO § 37c Abs. 1",
+          "ziel": "Art. 5 zpo",
+          "fundtext": "Artikel 5",
+          "ursache": [
+            "Art. 2"
+          ],
+          "hinweis": "neuer Verweis im Entwurfswortlaut; Ziel ZielFehltInVollstaendigemDokument"
+        },
+        {
+          "fraglich": true,
+          "richtung": "Vorwaerts",
+          "stichtag": "Tag nach der Verkündung",
+          "quelle": "ZPO § 37c Abs. 2",
+          "ziel": "Art. 5 zpo",
+          "fundtext": "Artikel 5",
+          "ursache": [
+            "Art. 2"
+          ],
+          "hinweis": "neuer Verweis im Entwurfswortlaut; Ziel ZielFehltInVollstaendigemDokument"
+        },
+        {
+          "fraglich": true,
+          "richtung": "Vorwaerts",
+          "stichtag": "Tag nach der Verkündung",
+          "quelle": "ZPO § 37c Abs. 3",
+          "ziel": "Art. 5 zpo",
+          "fundtext": "Artikel 5",
+          "ursache": [
+            "Art. 2"
+          ],
+          "hinweis": "neuer Verweis im Entwurfswortlaut; Ziel ZielFehltInVollstaendigemDokument"
+        }
+      ],
+      "behoben": [],
+      "unentscheidbar_details": [
+        "Art. 1 [befehl_nicht_unterstuetzt]: Inhaltsübersicht wird nicht modelliert (Ort: Inhaltsübersicht)",
+        "Art. 1 [befehl_nicht_unterstuetzt]: Einfügung „Angabe“ nicht unterstützt",
+        "Art. 1 [befehl_nicht_unterstuetzt]: Inhaltsübersicht wird nicht modelliert (Ort: Inhaltsübersicht)",
+        "Art. 1 [befehl_nicht_unterstuetzt]: Einfügung „Angabe“ nicht unterstützt",
+        "Art. 1 [befehl_nicht_unterstuetzt]: Einfügung „Angabe“ nicht unterstützt",
+        "Art. 1 [befehl_nicht_unterstuetzt]: Überschrift wird nicht modelliert (Ort: Überschrift)",
+        "Art. 1 [befehl_nicht_unterstuetzt]: Satzebene wird nicht modelliert (Sätze werden nie geprüft)",
+        "Art. 1 [befehl_nicht_unterstuetzt]: Satzebene wird nicht modelliert (Sätze werden nie geprüft)",
+        "Art. 1 [befehl_nicht_unterstuetzt]: Satzebene wird nicht modelliert (Sätze werden nie geprüft)",
+        "Art. 1 [befehl_nicht_unterstuetzt]: Einfügung „Absätze 3 und 4“ nicht unterstützt",
+        "Art. 3 [befehl_nicht_unterstuetzt]: Befehl nicht erkannt (keine Fundstelle am Satzanfang)"
+      ],
+      "fixture": "data/dip/21_8414_hdr.txt",
+      "dauer_ms": 59
+    },
+    {
+      "dokumentnummer": "21/8413",
+      "dip_id": "291422",
+      "datum": "2026-10-07",
+      "titel": "Entwurf eines Gesetzes über eine Beauftragte oder einen Beauftragten der Bundesregierung für die Anliegen von Betroffenen von terroristischen Straftaten im Inland (Bundesopferbeauftragtengesetz - BOpfBeG)",
+      "urheber": [
+        "Bundesregierung"
+      ],
+      "fundstelle_url": "https://dserver.bundestag.de/btd/21/084/2108413.pdf",
+      "dip_url": "https://search.dip.bundestag.de/api/v1/drucksache-text/291422",
+      "text_sha256": "3ab2622ea129cd644b837feeacb2480cefc081bc475a48a79e524577eadfd704",
+      "gesetzestext_zeichen": 9584,
+      "erkannte_artikel": 1,
+      "aenderungsartikel": 1,
+      "zielgesetze": [
+        "stgb"
+      ],
+      "zielgesetze_unaufgeloest": [],
+      "erkannte_befehle": 1,
+      "nicht_unterstuetzte_befehle": 1,
+      "nicht_unterstuetzt_gruende": {
+        "Befehl nicht erkannt": 1
+      },
+      "nicht_unterstuetzt_beispiele": [
+        "Art. 1 : § 1 Beauftragte oder Beauftragter (1) Die Bundesregierung bestellt eine Beauftragte oder einen Beauftragten für die Anliegen von Betroffenen von terroristischen Straftaten nach § 89a Absatz 1 Satz 2 wird das Amt bis zur Bestellung einer neu — Befehl nicht erkannt (Ort: § 1)"
+      ],
+      "behobene_bestandsfehler": 0,
+      "neu_eingefuehrte_fehler": {
+        "gesamt": 0,
+        "verweisfehler": 0,
+        "befehl_nicht_ausfuehrbar": 0,
+        "fraglich": 0,
+        "gesichert": 0
+      },
+      "unentscheidbar": 1,
+      "stichtage": [],
+      "status": "teilweise_unentscheidbar",
+      "neu": [],
+      "behoben": [],
+      "unentscheidbar_details": [
+        "Art. 1 [inkrafttreten_nicht_erkannt]: keine Inkrafttretensvorschrift im Text"
+      ],
+      "fixture": "data/dip/21_8413_hdr.txt",
+      "dauer_ms": 32
+    },
+    {
+      "dokumentnummer": "21/8412",
+      "dip_id": "291426",
+      "datum": "2026-10-07",
+      "titel": "Entwurf eines Fünften Gesetzes zur Änderung des Aufstiegsfortbildungsförderungsgesetzes",
+      "urheber": [
+        "Bundesregierung"
+      ],
+      "fundstelle_url": "https://dserver.bundestag.de/btd/21/084/2108412.pdf",
+      "dip_url": "https://search.dip.bundestag.de/api/v1/drucksache-text/291426",
+      "text_sha256": "da48a4f126bf7301670a153c624ede0701ded76d161a17003f74da58eaa73bb7",
+      "gesetzestext_zeichen": 5988,
+      "erkannte_artikel": 2,
+      "aenderungsartikel": 1,
+      "zielgesetze": [
+        "afbg"
+      ],
+      "zielgesetze_unaufgeloest": [],
+      "erkannte_befehle": 14,
+      "nicht_unterstuetzte_befehle": 5,
+      "nicht_unterstuetzt_gruende": {
+        "Nummern-/Buchstabenebene wird nicht modelliert": 3,
+        "Satzebene wird nicht modelliert": 2
+      },
+      "nicht_unterstuetzt_beispiele": [
+        "Art. 1 Nr. 1 Buchst. b: Absatz 5 Satz 5 wird durch den folgenden Satz ersetzt: „Die Fortbildungsdichte sowie die angemessene Anzahl von Unterrichtsstunden werden für jeden Maßnahmeabschnitt gesondert bestimmt.“ — Satzebene wird nicht modelliert (Sätze werden nie geprüft)",
+        "Art. 1 Nr. 3 Buchst. a Doppelbuchst. aa: Die Nummern 2 und 3 werden durch die folgenden Nummern 2 und 3 ersetzt: „2. Unionsbürgern sowie deren Familienangehörigen im Sinne von § 1 Absatz 2 Nummer 3 des Freizügigkeitsgesetzes/EU und nahestehenden Personen im Sinne von § 1 Absatz 2  — Nummern-/Buchstabenebene wird nicht modelliert",
+        "Art. 1 Nr. 3 Buchst. a Doppelbuchst. bb: Nummer 6 wird durch die folgende Nummer 6 ersetzt: „6. Staatsangehörigen eines anderen Vertragsstaates des Abkommens über den Europäischen Wirtschaftsraum sowie deren Familienangehörigen im Sinne von § 1 Absatz 2 Nummer 3 des Freizügigkeits — Nummern-/Buchstabenebene wird nicht modelliert",
+        "Art. 1 Nr. 3 Buchst. b Doppelbuchst. aa: Nummer 1 wird durch die folgende Nummer 1 ersetzt: „1. eine Aufenthaltserlaubnis nach den §§ 22, 23 Absatz 1, 2 oder 4, den §§ 23a, 25 Absatz 1 oder 2, den §§ 25a, 25b, 28, 37, 38 Absatz 1 Satz 1 Nummer 2, § 104a des Aufenthaltsgesetzes bes — Nummern-/Buchstabenebene wird nicht modelliert",
+        "Art. 1 Nr. 4 Buchst. a Doppelbuchst. bb: Nach Satz 2 wird der folgende Satz eingefügt: „Satz 2 gilt nicht für Leistungen, die im Rahmen eines Arbeitsverhältnisses gewährt werden.“ — Satzebene wird nicht modelliert (Sätze werden nie geprüft)"
+      ],
+      "behobene_bestandsfehler": 0,
+      "neu_eingefuehrte_fehler": {
+        "gesamt": 0,
+        "verweisfehler": 0,
+        "befehl_nicht_ausfuehrbar": 0,
+        "fraglich": 0,
+        "gesichert": 0
+      },
+      "unentscheidbar": 5,
+      "stichtage": [
+        "1. August 2027"
+      ],
+      "status": "teilweise_unentscheidbar",
+      "neu": [],
+      "behoben": [],
+      "unentscheidbar_details": [
+        "Art. 1 [befehl_nicht_unterstuetzt]: Satzebene wird nicht modelliert (Sätze werden nie geprüft)",
+        "Art. 1 [befehl_nicht_unterstuetzt]: Nummern-/Buchstabenebene wird nicht modelliert",
+        "Art. 1 [befehl_nicht_unterstuetzt]: Nummern-/Buchstabenebene wird nicht modelliert",
+        "Art. 1 [befehl_nicht_unterstuetzt]: Nummern-/Buchstabenebene wird nicht modelliert",
+        "Art. 1 [befehl_nicht_unterstuetzt]: Satzebene wird nicht modelliert (Sätze werden nie geprüft)"
+      ],
+      "fixture": "data/dip/21_8412_hdr.txt",
+      "dauer_ms": 17
+    },
+    {
+      "dokumentnummer": "21/8411",
+      "dip_id": "291433",
+      "datum": "2026-10-07",
+      "titel": "Entwurf eines Gesetzes zur Stiftung Flucht, Vertreibung, Versöhnung",
+      "urheber": [
+        "Bundesregierung"
+      ],
+      "fundstelle_url": "https://dserver.bundestag.de/btd/21/084/2108411.pdf",
+      "dip_url": "https://search.dip.bundestag.de/api/v1/drucksache-text/291433",
+      "text_sha256": "930bd9a9fead6b2851f67f0a101e8cc86a367580f1ce7e92182b6571377365ac",
+      "gesetzestext_zeichen": 17104,
+      "erkannte_artikel": 3,
+      "aenderungsartikel": 2,
+      "zielgesetze": [
+        "bho",
+        "dhmg"
+      ],
+      "zielgesetze_unaufgeloest": [],
+      "erkannte_befehle": 23,
+      "nicht_unterstuetzte_befehle": 8,
+      "nicht_unterstuetzt_gruende": {
+        "Befehl nicht erkannt": 2,
+        "Satzebene wird nicht modelliert": 4,
+        "Umnummerierung von Einheiten, Nummern oder Buchstaben wird nicht modelliert": 1,
+        "Überschrift wird nicht modelliert": 1
+      },
+      "nicht_unterstuetzt_beispiele": [
+        "Art. 1 : (SFVV-Gesetz) § 1 Name, Sitz, Rechtsform der Stiftung Die unselbstständige Stiftung „Stiftung Flucht, Vertreibung, Versöhnung“ in Trägerschaft der Stiftung „Deutsches Historisches Museum“ in Berlin wird mit Inkrafttreten dieses Gesetzes in  — Befehl nicht erkannt (keine Fundstelle am Satzanfang)",
+        "Art. 2 Nr. 1: Die Überschrift des Abschnitts 1 wird gestrichen. — Überschrift wird nicht modelliert (Ort: Überschrift)",
+        "Art. 2 Nr. 4 Buchst. b: Nach Absatz 3 Satz 1 wird der folgende Satz eingefügt: „Das Mandat endet außerdem, wenn ein Mitglied oder stellvertretendes Mitglied als Funktionsträger bei der entsendeberechtigten Stelle ausscheidet.“ — Satzebene wird nicht modelliert (Sätze werden nie geprüft)",
+        "Art. 2 Nr. 4 Buchst. e: Der bisherige Absatz 6 wird zu Absatz 7 und Satz 3 wird gestrichen. — Satzebene wird nicht modelliert (Sätze werden nie geprüft)",
+        "Art. 2 Nr. 5 Buchst. a: Absatz 1 Satz 2 wird gestrichen. — Satzebene wird nicht modelliert (Sätze werden nie geprüft)",
+        "Art. 2 Nr. 5 Buchst. b Doppelbuchst. bb: Satz 2 wird gestrichen. — Satzebene wird nicht modelliert (Sätze werden nie geprüft)",
+        "Art. 2 Nr. 7 Buchst. c: Absatz 4 wird zu Absatz 3 und wird wie folgt geändert: — Umnummerierung von Einheiten, Nummern oder Buchstaben wird nicht modelliert",
+        "Art. 2 Nr. 8: Abschnitt 2 wird gestrichen. — Befehl nicht erkannt (keine Fundstelle am Satzanfang)"
+      ],
+      "behobene_bestandsfehler": 1,
+      "neu_eingefuehrte_fehler": {
+        "gesamt": 2,
+        "verweisfehler": 0,
+        "befehl_nicht_ausfuehrbar": 2,
+        "fraglich": 2,
+        "gesichert": 0
+      },
+      "unentscheidbar": 8,
+      "stichtage": [
+        "Tag nach der Verkündung"
+      ],
+      "status": "teilweise_unentscheidbar",
+      "neu": [
+        {
+          "fraglich": true,
+          "richtung": "Befehl",
+          "stichtag": "Tag nach der Verkündung",
+          "quelle": "Art. 2",
+          "ziel": "§ 6",
+          "fundtext": "RenumberAbsaetze { enbez: \"§ 6\", paare: [(\"4\", \"5\"), (\"5\", \"6\")] }",
+          "ursache": [
+            "Art. 2"
+          ],
+          "hinweis": "§ 6 Abs. 6 besteht bereits: Änderungsbefehl nicht ausführbar"
+        },
+        {
+          "fraglich": true,
+          "richtung": "Befehl",
+          "stichtag": "Tag nach der Verkündung",
+          "quelle": "Art. 2",
+          "ziel": "§ 6 Abs. 4",
+          "fundtext": "InsertAbsatz { enbez: \"§ 6\", nach: Some(\"3\"), absatz: \"4\", text: \"(4) Die amtierenden Kuratoriumsmitglieder bleiben nach Ablauf einer Amtsperiode kommissarisch im Amt, bis die Entsendungen für die aktuelle Amtsperiode durch die entsendebere",
+          "ursache": [
+            "Art. 2"
+          ],
+          "hinweis": "§ 6 Abs. 4 besteht bereits: Änderungsbefehl nicht ausführbar"
+        }
+      ],
+      "behoben": [
+        {
+          "fraglich": false,
+          "richtung": "Vorwaerts",
+          "stichtag": "Tag nach der Verkündung",
+          "quelle": "DHMG § 12 Abs. 4",
+          "ziel": "§ 187 Bundesbeamtengesetzes",
+          "fundtext": "§ 187 des Bundesbeamtengesetzes",
+          "ursache": [
+            "Art. 2"
+          ],
+          "hinweis": "Verweis entfällt mit der Neufassung; die Stelle zitiert jetzt § 144 Bundesbeamtengesetzes (ZielVorhanden)"
+        }
+      ],
+      "unentscheidbar_details": [
+        "Art. 1 [befehl_nicht_unterstuetzt]: Befehl nicht erkannt (keine Fundstelle am Satzanfang)",
+        "Art. 2 [befehl_nicht_unterstuetzt]: Überschrift wird nicht modelliert (Ort: Überschrift)",
+        "Art. 2 [befehl_nicht_unterstuetzt]: Satzebene wird nicht modelliert (Sätze werden nie geprüft)",
+        "Art. 2 [befehl_nicht_unterstuetzt]: Satzebene wird nicht modelliert (Sätze werden nie geprüft)",
+        "Art. 2 [befehl_nicht_unterstuetzt]: Satzebene wird nicht modelliert (Sätze werden nie geprüft)",
+        "Art. 2 [befehl_nicht_unterstuetzt]: Satzebene wird nicht modelliert (Sätze werden nie geprüft)",
+        "Art. 2 [befehl_nicht_unterstuetzt]: Umnummerierung von Einheiten, Nummern oder Buchstaben wird nicht modelliert",
+        "Art. 2 [befehl_nicht_unterstuetzt]: Befehl nicht erkannt (keine Fundstelle am Satzanfang)"
+      ],
+      "fixture": "data/dip/21_8411_hdr.txt",
+      "dauer_ms": 20
+    }
+  ],
+  "dauer_ms": 1470
+}
