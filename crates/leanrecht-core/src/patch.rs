@@ -8,7 +8,7 @@ use crate::model::{Absatz, EinheitStatus, NormEinheit, NormIndex, Nummer};
 use anyhow::{Context, Result, bail};
 use regex::Regex;
 use serde::{Deserialize, Serialize};
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::sync::LazyLock;
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -43,12 +43,26 @@ pub enum PatchOp {
         enbez: String,
         absatz: String,
     },
+    /// Repeal one number of a list ("§ 34 Nummer 11 wird aufgehoben"); it stays in place as
+    /// "(weggefallen)". `absatz` is `None` for a unit without paragraph numbers.
+    RepealNummer {
+        enbez: String,
+        absatz: Option<String>,
+        nummer: String,
+    },
     /// Insert a new paragraph after `nach` (append when `None`).
     InsertAbsatz {
         enbez: String,
         nach: Option<String>,
         absatz: String,
         text: String,
+    },
+    /// Renumber paragraphs at once ("Die bisherigen Absätze 4 und 5 werden die Absätze 5 und
+    /// 6"). A target number may only be held by a paragraph renamed in the same op or by a
+    /// repealed one, which then disappears.
+    RenumberAbsaetze {
+        enbez: String,
+        paare: Vec<(String, String)>,
     },
     /// Replace an existing unit completely ("§ 5 wird durch den folgenden § 5 ersetzt").
     ReplaceParagraf {
@@ -72,9 +86,12 @@ impl PatchOp {
             Self::ReplaceAbsatz { enbez, absatz, .. }
             | Self::RepealAbsatz { enbez, absatz }
             | Self::InsertAbsatz { enbez, absatz, .. } => Some((enbez, Some(absatz))),
-            Self::ReplaceWords { enbez, absatz, .. } => Some((enbez, absatz.as_deref())),
+            Self::ReplaceWords { enbez, absatz, .. } | Self::RepealNummer { enbez, absatz, .. } => {
+                Some((enbez, absatz.as_deref()))
+            }
             Self::InsertParagraf { enbez, .. }
             | Self::ReplaceParagraf { enbez, .. }
+            | Self::RenumberAbsaetze { enbez, .. }
             | Self::RepealParagraf { enbez } => Some((enbez, None)),
             Self::EventDependentUndecidable { .. } | Self::NichtUnterstuetzt { .. } => None,
         }
@@ -432,6 +449,51 @@ pub fn anwende_op(idx: &mut NormIndex, op: &PatchOp) -> Result<()> {
             *a = weg;
             neu_berechnen(e);
         }
+        PatchOp::RepealNummer {
+            enbez,
+            absatz,
+            nummer,
+        } => {
+            let e = einheit_mut(idx, enbez)?;
+            let ort = match absatz {
+                Some(l) => format!("{enbez} Abs. {l} Nr. {nummer}"),
+                None => format!("{enbez} Nr. {nummer}"),
+            };
+            let mut kandidaten: Vec<&mut Absatz> = e
+                .gliederung
+                .iter_mut()
+                .filter(|a| match absatz {
+                    Some(l) => &a.label == l,
+                    None => a.nummern.iter().any(|n| &n.label == nummer),
+                })
+                .collect();
+            let a = match kandidaten.len() {
+                1 => kandidaten.pop().unwrap(),
+                0 => bail!("{ort} nicht vorhanden: Änderungsbefehl nicht ausführbar"),
+                _ => bail!(
+                    "{ort} nicht eindeutig (mehrere Absätze): Änderungsbefehl nicht ausführbar"
+                ),
+            };
+            let n = a
+                .nummern
+                .iter_mut()
+                .find(|n| &n.label == nummer)
+                .with_context(|| {
+                    format!("{ort} nicht vorhanden: Änderungsbefehl nicht ausführbar")
+                })?;
+            if n.status == EinheitStatus::Weggefallen {
+                bail!("{ort} ist aufgehoben: Änderungsbefehl nicht ausführbar");
+            }
+            let alt = std::mem::replace(&mut n.text, "(weggefallen)".into());
+            n.eigentext = "(weggefallen)".into();
+            n.status = EinheitStatus::Weggefallen;
+            n.buchstaben.clear();
+            n.rueckverweisungsklausel = None;
+            if !alt.is_empty() {
+                a.text = clean_ws(&a.text.replacen(&alt, "(weggefallen)", 1));
+            }
+            neu_berechnen(e);
+        }
         PatchOp::InsertAbsatz {
             enbez,
             nach,
@@ -463,6 +525,41 @@ pub fn anwende_op(idx: &mut NormIndex, op: &PatchOp) -> Result<()> {
                         + 1,
                 };
                 e.gliederung.insert(pos, neu);
+            }
+            neu_berechnen(e);
+        }
+        PatchOp::RenumberAbsaetze { enbez, paare } => {
+            let e = einheit_mut(idx, enbez)?;
+            let von: BTreeSet<&str> = paare.iter().map(|(v, _)| v.as_str()).collect();
+            let ziele: BTreeSet<&str> = paare.iter().map(|(_, n)| n.as_str()).collect();
+            for (v, n) in paare {
+                if !e.gliederung.iter().any(|a| &a.label == v) {
+                    bail!("{enbez} Abs. {v} nicht vorhanden: Änderungsbefehl nicht ausführbar");
+                }
+                if e.gliederung.iter().any(|a| {
+                    &a.label == n
+                        && !von.contains(n.as_str())
+                        && a.status != EinheitStatus::Weggefallen
+                }) {
+                    bail!("{enbez} Abs. {n} besteht bereits: Änderungsbefehl nicht ausführbar");
+                }
+            }
+            e.gliederung.retain(|a| {
+                !(ziele.contains(a.label.as_str())
+                    && !von.contains(a.label.as_str())
+                    && a.status == EinheitStatus::Weggefallen)
+            });
+            for a in &mut e.gliederung {
+                let Some((v, n)) = paare.iter().find(|(v, _)| *v == a.label) else {
+                    continue;
+                };
+                let (alt, neu) = (format!("({v})"), format!("({n})"));
+                for t in [&mut a.text, &mut a.eigentext] {
+                    if let Some(r) = t.strip_prefix(alt.as_str()) {
+                        *t = format!("{neu}{r}");
+                    }
+                }
+                a.label = n.clone();
             }
             neu_berechnen(e);
         }
@@ -727,6 +824,34 @@ mod tests {
             pruefe_pfad(&idx, "§ 31b", &p("3a")),
             PruefStatus::ZielVorhanden
         );
+        // Renumbering is atomic, may reuse a repealed number and keeps the label prefix.
+        let ren = |paare: &[(&str, &str)]| PatchOp::RenumberAbsaetze {
+            enbez: "§ 31b".into(),
+            paare: paare
+                .iter()
+                .map(|(a, b)| (a.to_string(), b.to_string()))
+                .collect(),
+        };
+        assert!(op(ren(&[("1", "1a")]), &mut idx).is_err());
+        assert!(op(ren(&[("9", "10")]), &mut idx).is_err());
+        let mut r = idx.clone();
+        op(ren(&[("1a", "3a"), ("3a", "4")]), &mut r).unwrap();
+        assert_eq!(r.einheit("§ 31b").unwrap().absaetze, vec!["1", "3a", "4"]);
+        assert!(
+            r.einheit("§ 31b").unwrap().gliederung[2]
+                .text
+                .starts_with("(4) ")
+        );
+        op(
+            PatchOp::RepealAbsatz {
+                enbez: "§ 31b".into(),
+                absatz: "3a".into(),
+            },
+            &mut r,
+        )
+        .unwrap();
+        op(ren(&[("4", "3a")]), &mut r).unwrap();
+        assert_eq!(r.einheit("§ 31b").unwrap().absaetze, vec!["1", "3a"]);
         // Replacing a unit requires it to exist and live.
         let ersetze = |enbez: &str| PatchOp::ReplaceParagraf {
             enbez: enbez.into(),

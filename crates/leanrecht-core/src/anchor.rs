@@ -461,6 +461,8 @@ fn op_lean(op: &PatchOp, art: &Aenderungsartikel, ctx: &LeanKontext) -> Result<V
             lean_str(beschreibung)
         )]),
         PatchOp::RepealAbsatz { .. }
+        | PatchOp::RepealNummer { .. }
+        | PatchOp::RenumberAbsaetze { .. }
         | PatchOp::InsertAbsatz { .. }
         | PatchOp::ReplaceParagraf { .. }
         | PatchOp::NichtUnterstuetzt { .. } => bail!(

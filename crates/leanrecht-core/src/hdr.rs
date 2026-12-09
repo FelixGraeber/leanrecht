@@ -21,6 +21,7 @@ use crate::patch::{
 use anyhow::{Context, Result};
 use regex::Regex;
 use serde::Serialize;
+use std::collections::BTreeSet;
 use std::sync::LazyLock;
 
 fn re(p: &str) -> Regex {
@@ -475,10 +476,10 @@ static T_SONDER: LazyLock<Regex> = LazyLock::new(|| {
         r"^(?:der |die |dem )?(Inhaltsübersicht|Überschrift|Eingangsformel|Schlussformel|Satzteil vor der Aufzählung|Satzteil nach der Aufzählung)",
     )
 });
-static T_ABSATZ: LazyLock<Regex> = LazyLock::new(|| re(r"^(?:der |dem )?Absatz (\d+[a-z]*)"));
-static T_ABSAETZE: LazyLock<Regex> = LazyLock::new(|| {
-    re(r"^(?:die |den )?Absätze[n]? (\d+[a-z]*(?:, \d+[a-z]*)*(?: und \d+[a-z]*)?)")
-});
+static T_ABSATZ: LazyLock<Regex> =
+    LazyLock::new(|| re(r"^(?:der |dem )?Absatz (\d+[a-z]*(?: bis \d+[a-z]*)?)"));
+static T_ABSAETZE: LazyLock<Regex> =
+    LazyLock::new(|| re(r"^(?:die |den )?Absätze[n]? (\d+[a-z]*(?:(?:, | und | bis )\d+[a-z]*)*)"));
 static T_SATZ: LazyLock<Regex> = LazyLock::new(|| {
     re(r"^(?:dem |der )?(?:Satz|Sätze[n]?|Halbsatz) (\d+(?:(?:, | und | bis )\d+)*)")
 });
@@ -490,6 +491,37 @@ static T_BUCHSTABE: LazyLock<Regex> = LazyLock::new(|| {
         r"^(?:dem |der )?(?:Buchstabe|Buchstaben|Doppelbuchstabe|Dreifachbuchstabe) ([a-z]+(?:(?:, | und | bis )[a-z]+)*)",
     )
 });
+
+/// "4 bis 6" → 4, 5, 6; "3a bis 3c" → 3a, 3b, 3c; other ranges stay as their two ends.
+fn bereich(a: &str, b: &str) -> Vec<String> {
+    let teile = |x: &str| {
+        let i = x.find(|c: char| !c.is_ascii_digit()).unwrap_or(x.len());
+        (x[..i].parse::<u32>().ok(), x[i..].to_string())
+    };
+    match (teile(a), teile(b)) {
+        ((Some(x), sa), (Some(y), sb))
+            if sa.is_empty() && sb.is_empty() && x <= y && y - x < 100 =>
+        {
+            (x..=y).map(|n| n.to_string()).collect()
+        }
+        ((Some(x), sa), (Some(y), sb)) if x == y && sa.len() == 1 && sb.len() == 1 && sa <= sb => {
+            let (ca, cb) = (sa.as_bytes()[0], sb.as_bytes()[0]);
+            (ca..=cb).map(|c| format!("{x}{}", c as char)).collect()
+        }
+        _ => vec![a.to_string(), b.to_string()],
+    }
+}
+
+/// A list that may contain ranges: "1, 2 und 4 bis 6".
+fn liste_mit_bereich(s: &str) -> Vec<String> {
+    liste(s)
+        .into_iter()
+        .flat_map(|t| match t.split_once(" bis ") {
+            Some((a, b)) => bereich(a.trim(), b.trim()),
+            None => vec![t],
+        })
+        .collect()
+}
 
 fn liste(s: &str) -> Vec<String> {
     s.split(", ")
@@ -504,6 +536,13 @@ fn stelle_lesen(s: &str) -> (Stelle, &str) {
     let mut st = Stelle::default();
     let mut rest = s;
     for p in ["In ", "Im ", "Dem ", "Der ", "Die ", "Das ", "Den "] {
+        if let Some(r) = rest.strip_prefix(p) {
+            rest = r;
+            break;
+        }
+    }
+    // "Der bisherige Absatz 7 …": the numbering before this act, which is what is read here.
+    for p in ["bisherigen ", "bisherige "] {
         if let Some(r) = rest.strip_prefix(p) {
             rest = r;
             break;
@@ -531,10 +570,10 @@ fn stelle_lesen(s: &str) -> (Stelle, &str) {
             st.einheiten = vec![c[1].to_string()];
             (c[0].len(), true)
         } else if let Some(c) = T_ABSAETZE.captures(r) {
-            st.absaetze = liste(&c[1]);
+            st.absaetze = liste_mit_bereich(&c[1]);
             (c[0].len(), true)
         } else if let Some(c) = T_ABSATZ.captures(r) {
-            st.absaetze = vec![c[1].to_string()];
+            st.absaetze = liste_mit_bereich(&c[1]);
             (c[0].len(), true)
         } else if let Some(c) = T_SATZ.captures(r) {
             st.satz = Some(c[1].to_string());
@@ -568,13 +607,19 @@ fn stelle_lesen(s: &str) -> (Stelle, &str) {
 
 static W_ERSETZT: LazyLock<Regex> = LazyLock::new(|| {
     re(
-        r"„([^“]*)“,? (?:jeweils )?durch (?:die |das |den |ein |eine )?(?:[A-Za-zäöüß]+ (?:und (?:die |das |den )?[A-Za-zäöüß]+ )?)?„([^“]*)“",
+        r"„([^“]*)“,? (?:(?:wird|werden) )?(?:jeweils )?durch (?:die |das |den |ein |eine )?(?:[A-Za-zäöüß]+ (?:und (?:die |das |den )?[A-Za-zäöüß]+ )?)?„([^“]*)“",
     )
 });
 static W_ERSETZT_ENDE: LazyLock<Regex> = LazyLock::new(|| re(r"“ (?:jeweils )?ersetzt\.?$"));
 static W_GESTRICHEN: LazyLock<Regex> = LazyLock::new(|| {
     re(
         r"^(?:wird|werden) (?:jeweils )?(?:die |das |der )?(?:[A-Za-zäöüß]+ (?:und (?:die |das |der )?[A-Za-zäöüß]+ )?)?„([^“]*)“ (?:jeweils )?(?:gestrichen|aufgehoben)\.?$",
+    )
+});
+/// Passive form after a fronted object: "Die Angabe „…“ wird gestrichen."
+static W_GESTRICHEN_PASSIV: LazyLock<Regex> = LazyLock::new(|| {
+    re(
+        r"^(?:[A-Za-zäöüß]+ (?:und (?:die |das |der )?[A-Za-zäöüß]+ )?)?„([^“]*)“ (?:wird|werden) (?:jeweils )?(?:gestrichen|aufgehoben)\.?$",
     )
 });
 static W_EINGEFUEGT: LazyLock<Regex> = LazyLock::new(|| {
@@ -602,7 +647,7 @@ static B_IN_ABSATZ_AUFGEHOBEN: LazyLock<Regex> = LazyLock::new(|| {
 });
 static B_NACH_EINGEFUEGT: LazyLock<Regex> = LazyLock::new(|| {
     re(
-        r"^Nach (.+?) (?:wird|werden) (?:der folgende|folgender|die folgenden|folgende) (.+?) eingefügt:",
+        r"^Nach (.+?) (?:wird|werden) (?:der folgende|die folgenden|die folgende|das folgende|den folgenden|folgender|folgendes|folgende) (.+?) eingefügt:",
     )
 });
 static B_ABSATZ_ANGEFUEGT: LazyLock<Regex> = LazyLock::new(|| {
@@ -622,6 +667,28 @@ static B_NUMMERNEBENE: LazyLock<Regex> = LazyLock::new(|| {
 });
 static B_UMNUMMERIERT: LazyLock<Regex> =
     LazyLock::new(|| re(r"^(?:wird|werden) (?:Absatz|Absätze|§|§§|Nummer|Artikel) [\d a-z,]+\.$"));
+/// "Der bisherige Absatz 7 wird Absatz 8." / "Die bisherigen Absätze 4 bis 6 werden zu den
+/// Absätzen 5 bis 7." / "Absatz 3 wird zu Absatz 2."
+static B_ABSAETZE_UMNUMMERIERT: LazyLock<Regex> = LazyLock::new(|| {
+    re(
+        r"^(?:Der |Die )?(?:bisherigen? )?(?:Absatz|Absätze) (\d+[a-z]?)(?: (bis|und) (\d+[a-z]?))? (?:wird|werden) (?:zu )?(?:den |die |dem )?(?:Absatz|Absätzen|Absätze) (\d+[a-z]?)(?: (bis|und) (\d+[a-z]?))?\.$",
+    )
+});
+/// Renumbering of units, numbers or letters ("Der bisherige § 146d wird zu § 146e.").
+static B_SONST_UMNUMMERIERT: LazyLock<Regex> = LazyLock::new(|| {
+    re(
+        r"^(?:Der |Die |Das )?(?:bisherigen? )?(?:§§?|Artikel|Nummer|Nummern|Buchstabe|Buchstaben|Anlage) [^„]*? (?:wird|werden) (?:zu |zur )?(?:den |die |dem |der )?(?:§§?|Artikel|Nummer|Nummern|Buchstabe|Buchstaben|Anlage) [^„]*$",
+    )
+});
+/// "Absatz 2 wird durch die folgenden Absätze 2 und 3 ersetzt:" / "In § 10 werden die
+/// Absätze 1 bis 4 durch die folgenden Absätze 1 bis 4 ersetzt:"
+static B_ABSAETZE_ERSETZT: LazyLock<Regex> = LazyLock::new(|| {
+    re(
+        r"^(?:wird|werden) (?:(?:der |die )?(?:Absatz|Absätze) (\d+[a-z]?(?:(?:, | und | bis )\d+[a-z]?)*) )?durch (?:die folgenden|folgende) Absätze (\d+[a-z]?(?:(?:, | und | bis )\d+[a-z]?)*) ersetzt:",
+    )
+});
+/// "(2) …" at the start of a line of a quoted block.
+static BLOCK_ABSATZ: LazyLock<Regex> = LazyLock::new(|| re(r"^\((\d{1,3}[a-z]?)\)(?:\s|$)"));
 static EINHEIT_KOPF: LazyLock<Regex> =
     LazyLock::new(|| re(r"^(?:§|Artikel) (\d+[a-z]*)(?:\s+(.*))?$"));
 static EINHEIT_KOPF_ALLEIN: LazyLock<Regex> = LazyLock::new(|| re(r"^(?:§|Artikel) \d+[a-z]*$"));
@@ -692,6 +759,24 @@ fn einheiten_aus_block(zeilen: &[String]) -> Vec<(String, Option<String>, String
     out
 }
 
+/// "(2) …\n(3) …" → [("2", "(2) …"), ("3", "(3) …")]; `None` if the block does not start with
+/// a paragraph number.
+fn absaetze_aus_block(zeilen: &[String]) -> Option<Vec<(String, String)>> {
+    let mut out: Vec<(String, Vec<String>)> = Vec::new();
+    for z in zeilen {
+        if let Some(c) = BLOCK_ABSATZ.captures(z) {
+            out.push((c[1].to_string(), vec![z.clone()]));
+        } else {
+            out.last_mut()?.1.push(z.clone());
+        }
+    }
+    Some(
+        out.into_iter()
+            .map(|(l, zs)| (l, block_text(&zs)))
+            .collect(),
+    )
+}
+
 fn einfuege_verbindung(alt: &str, neu: &str, vor: bool, komma: Option<&str>) -> String {
     let neu = match komma {
         Some(k) if k.starts_with("ein Komma") => format!(", {neu}"),
@@ -718,7 +803,21 @@ fn befehl(kopf: &str, bloecke: &[Vec<String>], ctx: &Stelle) -> Vec<PatchOp> {
         let Some(block) = bloecke.first() else {
             return nicht(raw, "eingefügter Wortlaut fehlt");
         };
-        if was.starts_with('§') || was.starts_with("Artikel") || was.contains("Abschnitt") {
+        let gliederung = matches!(
+            was.split_whitespace().next(),
+            Some(
+                "§" | "§§"
+                    | "Artikel"
+                    | "Teil"
+                    | "Kapitel"
+                    | "Abschnitt"
+                    | "Unterabschnitt"
+                    | "Titel"
+                    | "Untertitel"
+                    | "Buch"
+            )
+        );
+        if gliederung || was.contains("Abschnitt") {
             if nach.absatz().is_some() || nach.satz.is_some() || nach.nummer.is_some() {
                 return nicht(raw, "Einfügeort unterhalb der Einheitenebene");
             }
@@ -752,6 +851,36 @@ fn befehl(kopf: &str, bloecke: &[Vec<String>], ctx: &Stelle) -> Vec<PatchOp> {
             return nicht(raw, "Nummern-/Buchstabenebene wird nicht modelliert");
         }
         return nicht(raw, format!("Einfügung „{was}“ nicht unterstützt"));
+    }
+    if let Some(c) = B_ABSAETZE_UMNUMMERIERT.captures(kopf) {
+        let seite = |a: usize, op: usize, b: usize| match (c.get(op).map(|m| m.as_str()), c.get(b))
+        {
+            (Some("bis"), Some(b)) => bereich(&c[a], b.as_str()),
+            (Some(_), Some(b)) => vec![c[a].to_string(), b.as_str().to_string()],
+            _ => vec![c[a].to_string()],
+        };
+        let (von, nach) = (seite(1, 2, 3), seite(4, 5, 6));
+        let Some(enbez) = ctx.enbez() else {
+            return nicht(raw, "Einheit der Umnummerierung nicht eindeutig");
+        };
+        if von.len() != nach.len() {
+            return nicht(
+                raw,
+                "Umnummerierung: Anzahl alter und neuer Absätze verschieden",
+            );
+        }
+        return vec![PatchOp::RenumberAbsaetze {
+            enbez: enbez.to_string(),
+            paare: von.into_iter().zip(nach).collect(),
+        }];
+    }
+    if B_SONST_UMNUMMERIERT.is_match(kopf)
+        && (kopf.contains(" wird zu") || kopf.contains(" werden zu") || kopf.contains("bisherige"))
+    {
+        return nicht(
+            raw,
+            "Umnummerierung von Einheiten, Nummern oder Buchstaben wird nicht modelliert",
+        );
     }
     if let Some(c) = B_FOLGENDER_ABSATZ_ANGEFUEGT.captures(kopf) {
         let (Some(enbez), Some(block)) = (ctx.enbez(), bloecke.first()) else {
@@ -808,7 +937,10 @@ fn befehl(kopf: &str, bloecke: &[Vec<String>], ctx: &Stelle) -> Vec<PatchOp> {
             })
             .collect();
     }
-    if let Some(c) = W_GESTRICHEN.captures(rest) {
+    if let Some(c) = W_GESTRICHEN
+        .captures(rest)
+        .or_else(|| W_GESTRICHEN_PASSIV.captures(rest))
+    {
         let Some((enbez, absatz)) = wort_ziel() else {
             return nicht(raw, format!("Streichung an mehreren Fundstellen ({ort})"));
         };
@@ -847,14 +979,36 @@ fn befehl(kopf: &str, bloecke: &[Vec<String>], ctx: &Stelle) -> Vec<PatchOp> {
             .collect();
     }
     if B_AUFGEHOBEN.is_match(rest) {
+        if st.buchstabe.is_some() {
+            return nicht(raw, "Buchstabenebene wird nicht modelliert");
+        }
+        // "§ 34 Nummer 11 wird aufgehoben." / "Die Nummern 33 und 34 werden aufgehoben." The
+        // number stays in place as "(weggefallen)"; a sentence named on the way is irrelevant
+        // because numbers hang below the paragraph.
+        if let Some(nr) = &st.nummer {
+            let Some(enbez) = st.enbez().filter(|_| st.absaetze.len() <= 1) else {
+                return nicht(raw, "Einheit oder Absatz der Nummer nicht eindeutig");
+            };
+            if nr.contains(" bis ") {
+                return nicht(
+                    raw,
+                    "Aufhebung eines Nummernbereichs (… bis …) wird nicht expandiert",
+                );
+            }
+            return liste(nr)
+                .into_iter()
+                .map(|nummer| PatchOp::RepealNummer {
+                    enbez: enbez.to_string(),
+                    absatz: st.absatz().map(str::to_string),
+                    nummer,
+                })
+                .collect();
+        }
         if st.satz.is_some() {
             return nicht(
                 raw,
                 "Satzebene wird nicht modelliert (Sätze werden nie geprüft)",
             );
-        }
-        if st.nummer.is_some() || st.buchstabe.is_some() {
-            return nicht(raw, "Nummern-/Buchstabenebene wird nicht modelliert");
         }
         if !st.absaetze.is_empty() {
             let Some(enbez) = st.enbez() else {
@@ -907,6 +1061,57 @@ fn befehl(kopf: &str, bloecke: &[Vec<String>], ctx: &Stelle) -> Vec<PatchOp> {
     if (st.nummer.is_some() || st.buchstabe.is_some()) && B_NUMMERNEBENE.is_match(kopf) {
         return nicht(raw, "Nummern-/Buchstabenebene wird nicht modelliert");
     }
+    if let Some(c) = B_ABSAETZE_ERSETZT.captures(rest) {
+        let alt = match c.get(1) {
+            Some(m) => liste_mit_bereich(m.as_str()),
+            None => st.absaetze.clone(),
+        };
+        let neu = liste_mit_bereich(&c[2]);
+        let (Some(enbez), Some(block)) = (st.enbez(), bloecke.first()) else {
+            return nicht(raw, "Einheit oder Wortlaut der Absatzersetzung fehlt");
+        };
+        let Some(teile) = absaetze_aus_block(block) else {
+            return nicht(
+                raw,
+                "ersetzter Wortlaut beginnt nicht mit einer Absatznummer",
+            );
+        };
+        if alt.is_empty() || teile.iter().map(|(l, _)| l).ne(neu.iter()) {
+            return nicht(
+                raw,
+                "Absatznummern im ersetzten Wortlaut passen nicht zum Befehl",
+            );
+        }
+        let mut ops = Vec::new();
+        let mut vorher: Option<String> = None;
+        for (label, text) in teile {
+            if alt.contains(&label) {
+                ops.push(PatchOp::ReplaceAbsatz {
+                    enbez: enbez.to_string(),
+                    absatz: label.clone(),
+                    text,
+                });
+            } else {
+                let Some(v) = vorher.clone() else {
+                    return nicht(raw, "erster neuer Absatz ersetzt keinen bisherigen");
+                };
+                ops.push(PatchOp::InsertAbsatz {
+                    enbez: enbez.to_string(),
+                    nach: Some(v),
+                    absatz: label.clone(),
+                    text,
+                });
+            }
+            vorher = Some(label);
+        }
+        for a in alt.iter().filter(|a| !neu.contains(a)) {
+            ops.push(PatchOp::RepealAbsatz {
+                enbez: enbez.to_string(),
+                absatz: a.clone(),
+            });
+        }
+        return ops;
+    }
     if let Some(c) = B_ABSATZ_ERSETZT.captures(rest)
         && !st.absaetze.is_empty()
     {
@@ -917,8 +1122,22 @@ fn befehl(kopf: &str, bloecke: &[Vec<String>], ctx: &Stelle) -> Vec<PatchOp> {
                 format!("Absatzersetzung an mehreren Fundstellen ({ort})"),
             );
         };
-        if c.get(1).is_some_and(|neu| neu.as_str() != absatz) {
-            return nicht(raw, "Absatz wird durch Absatz mit anderer Nummer ersetzt");
+        if let Some(neu) = c.get(1).map(|m| m.as_str()).filter(|n| *n != absatz) {
+            // "Der bisherige Absatz 4 wird durch den folgenden Absatz 5 ersetzt:"
+            if !kopf.contains("bisherige") {
+                return nicht(raw, "Absatz wird durch Absatz mit anderer Nummer ersetzt");
+            }
+            return vec![
+                PatchOp::RenumberAbsaetze {
+                    enbez: enbez.to_string(),
+                    paare: vec![(absatz.to_string(), neu.to_string())],
+                },
+                PatchOp::ReplaceAbsatz {
+                    enbez: enbez.to_string(),
+                    absatz: neu.to_string(),
+                    text: block_text(block),
+                },
+            ];
         }
         return vec![PatchOp::ReplaceAbsatz {
             enbez: enbez.to_string(),
@@ -971,6 +1190,23 @@ fn baum(p: &Punkt, pfad: &str, ctx: &Stelle, artikel: &str, out: &mut Vec<(Strin
         };
         if !kopf.is_empty() && !WIE_FOLGT_GEAENDERT.is_match(&kopf) {
             blatt(&p.zeilen, &pfad, ctx, artikel, out);
+        } else if kopf.contains(" wird zu ") || kopf.contains(" werden zu ") {
+            // "Der bisherige § 7 wird zu § 7b und wird wie folgt geändert:" — the children are
+            // read at the old designation, the renaming itself is not modelled.
+            out.push((
+                pfad.clone(),
+                HdrBefehl {
+                    artikel: artikel.to_string(),
+                    gliederung: pfad.clone(),
+                    seite: p.zeilen.first().and_then(|z| z.seite),
+                    kontext: ctx.anzeige(),
+                    wortlaut: kopf.clone(),
+                    op: PatchOp::NichtUnterstuetzt {
+                        raw_text: kopf.clone(),
+                        grund: "Umnummerierung von Einheiten, Nummern oder Buchstaben wird nicht modelliert".into(),
+                    },
+                },
+            ));
         }
         for k in &p.kinder {
             baum(k, &pfad, &neu, artikel, out);
@@ -1014,6 +1250,70 @@ fn blatt(
                 op,
             },
         ));
+    }
+}
+
+/// "Nach Absatz 6 wird folgender Absatz 7 eingefügt. Der bisherige Absatz 7 wird Absatz 8.":
+/// renumbering refers to the numbering before the act, so it runs before the first insertion
+/// that takes one of the old numbers; several renumberings of a unit run highest first.
+fn umnummerierung_vorziehen(out: &mut Vec<(String, HdrBefehl)>) {
+    let einheiten: BTreeSet<String> = out
+        .iter()
+        .filter_map(|(_, b)| match &b.op {
+            PatchOp::RenumberAbsaetze { enbez, .. } => Some(enbez.clone()),
+            _ => None,
+        })
+        .collect();
+    for enbez in einheiten {
+        let ist = |b: &HdrBefehl| matches!(&b.op, PatchOp::RenumberAbsaetze { enbez: e, .. } if *e == enbez);
+        let mut umn: Vec<(String, HdrBefehl)> = Vec::new();
+        let mut rest = Vec::new();
+        let erste = out.iter().position(|(_, b)| ist(b)).unwrap_or(0);
+        for (i, x) in std::mem::take(out).into_iter().enumerate() {
+            if ist(&x.1) {
+                umn.push(x);
+            } else {
+                rest.push((i, x));
+            }
+        }
+        let von: BTreeSet<String> = umn
+            .iter()
+            .flat_map(|(_, b)| match &b.op {
+                PatchOp::RenumberAbsaetze { paare, .. } => {
+                    paare.iter().map(|(v, _)| v.clone()).collect()
+                }
+                _ => Vec::new(),
+            })
+            .collect();
+        let kollision = rest.iter().find(|(_, (_, b))| {
+            matches!(&b.op, PatchOp::InsertAbsatz { enbez: e, absatz, .. } if *e == enbez && von.contains(absatz))
+        });
+        let ziel = kollision.map_or(erste, |(i, _)| (*i).min(erste));
+        let hoechste = |b: &HdrBefehl| match &b.op {
+            PatchOp::RenumberAbsaetze { paare, .. } => paare
+                .iter()
+                .map(|(v, _)| {
+                    v.trim_end_matches(|c: char| c.is_ascii_alphabetic())
+                        .parse::<u32>()
+                        .unwrap_or(0)
+                })
+                .max()
+                .unwrap_or(0),
+            _ => 0,
+        };
+        umn.sort_by_key(|(_, b)| std::cmp::Reverse(hoechste(b)));
+        let mut umn = Some(umn);
+        for (i, x) in rest {
+            if i >= ziel
+                && let Some(u) = umn.take()
+            {
+                out.extend(u);
+            }
+            out.push(x);
+        }
+        if let Some(u) = umn {
+            out.extend(u);
+        }
     }
 }
 
@@ -1622,13 +1922,32 @@ pub fn kompiliere(text: &str, reg: &GesetzRegistry) -> Result<HdrErgebnis> {
                 }
             };
             let mut out: Vec<(String, HdrBefehl)> = Vec::new();
-            let ctx = Stelle::default();
+            // "§ 42 der … Verordnung vom …, die … geändert worden ist, wird wie folgt geändert:":
+            // the Eingangssatz itself names the location of the whole list.
+            let mut ctx = match eingang_ende {
+                Some(_) => ohne_bezeichnung(&eingang, &name)
+                    .and_then(|s| {
+                        let (st, rest) = stelle_lesen(&s);
+                        (rest.starts_with("wird wie folgt") || rest.starts_with("werden wie folgt"))
+                            .then_some(st)
+                    })
+                    .unwrap_or_default(),
+                None => Stelle::default(),
+            };
             if !vorab.is_empty() {
-                blatt(&vorab, "", &ctx, &bezeichnung, &mut out);
+                let kopf = verbinde(&vorab);
+                if !punkte_.is_empty() && WIE_FOLGT_GEAENDERT.is_match(&kopf) {
+                    // "§ 2 Absatz 3 Satz 1 Nummer 7 wird wie folgt geändert:" right after the
+                    // Eingangssatz: the location of the whole numbered list below it.
+                    ctx = stelle_lesen(&kopf).0.mit_kontext(&ctx);
+                } else {
+                    blatt(&vorab, "", &ctx, &bezeichnung, &mut out);
+                }
             }
             for p in &punkte_ {
                 baum(p, "", &ctx, &bezeichnung, &mut out);
             }
+            umnummerierung_vorziehen(&mut out);
             let n_nicht = out
                 .iter()
                 .filter(|(_, b)| matches!(b.op, PatchOp::NichtUnterstuetzt { .. }))
@@ -1942,9 +2261,13 @@ Inkrafttreten
                 neu: "§ 5 Absatz 1 oder 2".into()
             }
         );
-        assert!(
-            matches!(&a1[2], PatchOp::NichtUnterstuetzt { raw_text, grund }
-            if raw_text == "Nummer 6 wird gestrichen." && grund.contains("Nummern"))
+        assert_eq!(
+            a1[2],
+            PatchOp::RepealNummer {
+                enbez: "§ 8".into(),
+                absatz: Some("2".into()),
+                nummer: "6".into()
+            }
         );
         assert_eq!(
             a1[3],
@@ -2093,7 +2416,8 @@ Inkrafttreten
             .unwrap();
         assert_eq!(b.kontext, "§ 8 Abs. 2");
         assert_eq!(b.seite, Some(3));
-        assert_eq!(e.nicht_unterstuetzt().count(), 4);
+        // "Nummer 6 wird gestrichen." is a RepealNummer now.
+        assert_eq!(e.nicht_unterstuetzt().count(), 3);
     }
 
     #[test]
@@ -2138,7 +2462,150 @@ Inkrafttreten
         );
         assert!(grund(2).contains("Satzebene"));
         assert!(grund(3).contains("mehreren Fundstellen"));
-        assert!(grund(4).contains("Umnummerierung"));
+        assert_eq!(
+            ops[4],
+            &PatchOp::RenumberAbsaetze {
+                enbez: "§ 29".into(),
+                paare: vec![("9".into(), "8".into())]
+            }
+        );
+    }
+
+    #[test]
+    fn passive_forms_number_repeal_and_location_from_eingangssatz() {
+        let t = "Artikel 1
+Änderung des Testgesetzes
+§ 42 des Testgesetzes vom 1. Januar 2000 (BGBl. I S. 1), das zuletzt durch Artikel 2 des Gesetzes vom 2. Februar 2020 (BGBl. I S. 2) geändert worden ist, wird wie folgt geändert:
+1. Die Angabe „§ 15, § 17“ wird durch die Angabe „§ 15 oder § 17“ ersetzt.
+2. Die Angabe „oder entgegen § 18“ wird gestrichen.
+3. In Nummer 13 wird die Angabe „, § 26“ gestrichen.
+4. Die Nummern 33 und 34 werden aufgehoben.
+
+Artikel 2
+Änderung des Testgesetzes
+§ 34 Nummer 11 des Testgesetzes vom 1. Januar 2000 (BGBl. I S. 1) wird aufgehoben.
+
+Artikel 3
+Inkrafttreten
+Dieses Gesetz tritt am Tag nach der Verkündung in Kraft.
+";
+        let e = kompiliere(t, &reg()).unwrap();
+        let ops: Vec<&PatchOp> = e.befehle.iter().map(|b| &b.op).collect();
+        let w = |alt: &str, neu: &str| PatchOp::ReplaceWords {
+            enbez: "§ 42".into(),
+            absatz: None,
+            alt: alt.into(),
+            neu: neu.into(),
+        };
+        let nr = |enbez: &str, n: &str| PatchOp::RepealNummer {
+            enbez: enbez.into(),
+            absatz: None,
+            nummer: n.into(),
+        };
+        assert_eq!(
+            ops,
+            vec![
+                &w("§ 15, § 17", "§ 15 oder § 17"),
+                &w("oder entgegen § 18", ""),
+                &w(", § 26", ""),
+                &nr("§ 42", "33"),
+                &nr("§ 42", "34"),
+                &nr("§ 34", "11"),
+            ]
+        );
+        assert!(e.gesetz.artikel.iter().all(|a| a.ziel_slug == "testg"));
+        assert_eq!(e.gesetz.stichtag, VERKUENDUNG);
+    }
+
+    #[test]
+    fn renumbering_and_multi_paragraph_replacement() {
+        let t = "Artikel 1
+Änderung des Testgesetzes
+Das Testgesetz vom 1. Januar 2000 (BGBl. I S. 1) wird wie folgt geändert:
+1. § 335 wird wie folgt geändert:
+a) Nach Absatz 6 wird folgender Absatz 7 eingefügt:
+„(7) Neu.“
+b) Der bisherige Absatz 7 wird Absatz 8.
+2. § 1054 wird wie folgt geändert:
+a) Absatz 1 wird durch die folgenden Absätze 1 und 2 ersetzt:
+„(1) Eins.
+(2) Zwei.“
+b) Die bisherigen Absätze 2 und 3 werden zu den Absätzen 3 und 4.
+c) Der bisherige Absatz 4 wird durch den folgenden Absatz 5 ersetzt:
+„(5) Fünf.“
+3. In § 8 werden die Absätze 3 bis 5 durch die folgenden Absätze 3 und 4 ersetzt:
+„(3) Drei.
+(4) Vier.“
+4. Die bisherigen Absätze 4 bis 6 des § 9 werden zu den Absätzen 5 bis 7.
+5. Der bisherige § 146d wird zu § 146e.
+6. Der bisherige § 7 wird zu § 7b und wird wie folgt geändert:
+a) In Absatz 2 wird die Angabe „alt“ durch die Angabe „neu“ ersetzt.
+
+Artikel 2
+Inkrafttreten
+Dieses Gesetz tritt am Tag nach der Verkündung in Kraft.
+";
+        let e = kompiliere(t, &reg()).unwrap();
+        let ops: Vec<&PatchOp> = e.befehle.iter().map(|b| &b.op).collect();
+        let ren = |enbez: &str, p: &[(&str, &str)]| PatchOp::RenumberAbsaetze {
+            enbez: enbez.into(),
+            paare: p
+                .iter()
+                .map(|(a, b)| (a.to_string(), b.to_string()))
+                .collect(),
+        };
+        let rep = |enbez: &str, a: &str, text: &str| PatchOp::ReplaceAbsatz {
+            enbez: enbez.into(),
+            absatz: a.into(),
+            text: text.into(),
+        };
+        let ins = |enbez: &str, nach: &str, a: &str, text: &str| PatchOp::InsertAbsatz {
+            enbez: enbez.into(),
+            nach: Some(nach.into()),
+            absatz: a.into(),
+            text: text.into(),
+        };
+        // Renumbering runs before the insertion that takes the old number; for § 1054 the
+        // highest renumbering first.
+        assert_eq!(ops[0], &ren("§ 335", &[("7", "8")]));
+        assert_eq!(ops[1], &ins("§ 335", "6", "7", "(7) Neu."));
+        assert_eq!(ops[2], &rep("§ 1054", "1", "(1) Eins."));
+        assert_eq!(ops[3], &ren("§ 1054", &[("4", "5")]));
+        assert_eq!(ops[4], &ren("§ 1054", &[("2", "3"), ("3", "4")]));
+        assert_eq!(ops[5], &ins("§ 1054", "1", "2", "(2) Zwei."));
+        assert_eq!(ops[6], &rep("§ 1054", "5", "(5) Fünf."));
+        assert_eq!(ops[7], &rep("§ 8", "3", "(3) Drei."));
+        assert_eq!(ops[8], &rep("§ 8", "4", "(4) Vier."));
+        assert_eq!(
+            ops[9],
+            &PatchOp::RepealAbsatz {
+                enbez: "§ 8".into(),
+                absatz: "5".into()
+            }
+        );
+        let grund = |o: &PatchOp| match o {
+            PatchOp::NichtUnterstuetzt { grund, .. } => grund.clone(),
+            o => panic!("{o:?}"),
+        };
+        // "des § 9" after the paragraphs is not a supported location form.
+        assert!(matches!(ops[10], PatchOp::NichtUnterstuetzt { .. }));
+        assert!(grund(ops[11]).contains("Umnummerierung"));
+        assert!(grund(ops[12]).contains("Umnummerierung"));
+        assert_eq!(
+            ops[13],
+            &PatchOp::ReplaceWords {
+                enbez: "§ 7".into(),
+                absatz: Some("2".into()),
+                alt: "alt".into(),
+                neu: "neu".into()
+            }
+        );
+        assert_eq!(ops.len(), 14, "{ops:#?}");
+        assert_eq!(bereich("3a", "3c"), ["3a", "3b", "3c"]);
+        assert_eq!(
+            liste_mit_bereich("1, 2 und 4 bis 6"),
+            ["1", "2", "4", "5", "6"]
+        );
     }
 
     #[test]
