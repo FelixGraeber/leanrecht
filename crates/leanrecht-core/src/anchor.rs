@@ -460,6 +460,13 @@ fn op_lean(op: &PatchOp, art: &Aenderungsartikel, ctx: &LeanKontext) -> Result<V
             ".eventDependentUndecidable {}",
             lean_str(beschreibung)
         )]),
+        PatchOp::RepealAbsatz { .. }
+        | PatchOp::InsertAbsatz { .. }
+        | PatchOp::ReplaceParagraf { .. }
+        | PatchOp::NichtUnterstuetzt { .. } => bail!(
+            "{}: {op:?} ist im Ankerzertifikat nicht übersetzbar (siehe ci-lint)",
+            art.bezeichnung
+        ),
     }
 }
 
@@ -594,6 +601,9 @@ fn zertifikat(
             Inkrafttreten::Ereignisabhaengig(e) => {
                 ereignis.push(n.clone());
                 format!(".ereignisabhaengig {}", lean_str(e))
+            }
+            Inkrafttreten::NichtErkannt(t) => {
+                bail!("{}: Inkrafttreten nicht erkannt ({t})", a.bezeichnung)
             }
         };
         let mut ops: Vec<String> = Vec::new();

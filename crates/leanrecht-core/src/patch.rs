@@ -38,12 +38,55 @@ pub enum PatchOp {
     EventDependentUndecidable {
         beschreibung: String,
     },
+    /// Repeal one paragraph; it stays in place as "(weggefallen)".
+    RepealAbsatz {
+        enbez: String,
+        absatz: String,
+    },
+    /// Insert a new paragraph after `nach` (append when `None`).
+    InsertAbsatz {
+        enbez: String,
+        nach: Option<String>,
+        absatz: String,
+        text: String,
+    },
+    /// Replace an existing unit completely ("§ 5 wird durch den folgenden § 5 ersetzt").
+    ReplaceParagraf {
+        enbez: String,
+        titel: Option<String>,
+        text: String,
+    },
+    /// A command the engine does not model. It is never applied and never dropped: the CI
+    /// reports it as undecidable.
+    NichtUnterstuetzt {
+        raw_text: String,
+        grund: String,
+    },
+}
+
+impl PatchOp {
+    /// Location the op writes to: unit and, for paragraph-level ops, the paragraph.
+    /// `None` for ops without a modelled location.
+    pub fn ort(&self) -> Option<(&str, Option<&str>)> {
+        match self {
+            Self::ReplaceAbsatz { enbez, absatz, .. }
+            | Self::RepealAbsatz { enbez, absatz }
+            | Self::InsertAbsatz { enbez, absatz, .. } => Some((enbez, Some(absatz))),
+            Self::ReplaceWords { enbez, absatz, .. } => Some((enbez, absatz.as_deref())),
+            Self::InsertParagraf { enbez, .. }
+            | Self::ReplaceParagraf { enbez, .. }
+            | Self::RepealParagraf { enbez } => Some((enbez, None)),
+            Self::EventDependentUndecidable { .. } | Self::NichtUnterstuetzt { .. } => None,
+        }
+    }
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Inkrafttreten {
     Stichtag(String),
     Ereignisabhaengig(String),
+    /// The Inkrafttretensvorschrift could not be read: undecidable, never guessed.
+    NichtErkannt(String),
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -66,7 +109,9 @@ impl Aenderungsartikel {
         match &self.inkrafttreten {
             Inkrafttreten::Stichtag(t) if t == tag => StichtagsStatus::Wirksam,
             Inkrafttreten::Stichtag(_) => StichtagsStatus::NichtWirksam,
-            Inkrafttreten::Ereignisabhaengig(_) => StichtagsStatus::Unentscheidbar,
+            Inkrafttreten::Ereignisabhaengig(_) | Inkrafttreten::NichtErkannt(_) => {
+                StichtagsStatus::Unentscheidbar
+            }
         }
     }
 }
@@ -258,12 +303,48 @@ fn neu_berechnen(e: &mut NormEinheit) {
     );
 }
 
+/// The unit an amendment writes to. A repealed unit cannot be amended (HdR: such a command is
+/// "gegenstandslos und mithin nicht ausführbar").
 fn einheit_mut<'a>(idx: &'a mut NormIndex, enbez: &str) -> Result<&'a mut NormEinheit> {
     let slug = idx.gii_slug.clone();
-    idx.einheiten
+    let e = idx
+        .einheiten
         .iter_mut()
         .find(|e| e.enbez == enbez)
-        .with_context(|| format!("{enbez} nicht in {slug}: Änderungsbefehl nicht ausführbar"))
+        .with_context(|| format!("{enbez} nicht in {slug}: Änderungsbefehl nicht ausführbar"))?;
+    if e.status == EinheitStatus::Weggefallen {
+        bail!("{enbez} in {slug} ist aufgehoben: Änderungsbefehl nicht ausführbar");
+    }
+    Ok(e)
+}
+
+fn neue_einheit(enbez: &str, titel: &Option<String>, text: &str) -> NormEinheit {
+    let mut e = NormEinheit {
+        enbez: enbez.to_string(),
+        enbez_roh: enbez.to_string(),
+        doknr: String::new(),
+        titel: titel.clone(),
+        status: EinheitStatus::Aktiv,
+        absaetze: Vec::new(),
+        nummern: Vec::new(),
+        gliederung: absaetze_aus_text(text),
+        gliederung_bekannt: true,
+        text: String::new(),
+        fussnoten: String::new(),
+        byte_span: (0, 0),
+        aus_bereich: None,
+    };
+    neu_berechnen(&mut e);
+    e
+}
+
+/// Replaces every occurrence and keeps whitespace normalised (a deletion leaves no gap).
+fn ersetze(s: &mut String, alt: &str, neu: &str) -> usize {
+    let n = s.matches(alt).count();
+    if n > 0 {
+        *s = clean_ws(&s.replace(alt, neu));
+    }
+    n
 }
 
 pub fn anwende_op(idx: &mut NormIndex, op: &PatchOp) -> Result<()> {
@@ -282,29 +363,15 @@ pub fn anwende_op(idx: &mut NormIndex, op: &PatchOp) -> Result<()> {
             neu_berechnen(e);
         }
         PatchOp::InsertParagraf { enbez, titel, text } => {
-            let gliederung = absaetze_aus_text(text);
-            let neu = NormEinheit {
-                enbez: enbez.clone(),
-                enbez_roh: enbez.clone(),
-                doknr: String::new(),
-                titel: titel.clone(),
-                status: EinheitStatus::Aktiv,
-                absaetze: Vec::new(),
-                nummern: Vec::new(),
-                gliederung,
-                gliederung_bekannt: true,
-                text: String::new(),
-                fussnoten: String::new(),
-                byte_span: (0, 0),
-                aus_bereich: None,
-            };
-            let pos = idx.einheiten.iter().position(|e| &e.enbez == enbez);
-            match pos {
+            let neu = neue_einheit(enbez, titel, text);
+            match idx.einheiten.iter().position(|e| &e.enbez == enbez) {
                 Some(i) => idx.einheiten[i] = neu,
                 None => idx.einheiten.push(neu),
             }
+        }
+        PatchOp::ReplaceParagraf { enbez, titel, text } => {
             let e = einheit_mut(idx, enbez)?;
-            neu_berechnen(e);
+            *e = neue_einheit(enbez, titel, text);
         }
         PatchOp::ReplaceWords {
             enbez,
@@ -318,16 +385,22 @@ pub fn anwende_op(idx: &mut NormIndex, op: &PatchOp) -> Result<()> {
                 if absatz.as_ref().is_some_and(|l| l != &a.label) {
                     continue;
                 }
-                treffer += a.text.matches(alt.as_str()).count();
-                a.text = a.text.replace(alt.as_str(), neu);
-                a.eigentext = a.eigentext.replace(alt.as_str(), neu);
+                treffer += ersetze(&mut a.text, alt, neu);
+                ersetze(&mut a.eigentext, alt, neu);
                 for n in a.nummern.iter_mut() {
-                    n.text = n.text.replace(alt.as_str(), neu);
-                    n.eigentext = n.eigentext.replace(alt.as_str(), neu);
+                    ersetze(&mut n.text, alt, neu);
+                    ersetze(&mut n.eigentext, alt, neu);
+                    for b in n.buchstaben.iter_mut() {
+                        ersetze(&mut b.text, alt, neu);
+                    }
                 }
             }
             if treffer == 0 {
-                bail!("„{alt}“ kommt in {enbez} nicht vor: Änderungsbefehl nicht ausführbar");
+                let ort = absatz
+                    .as_ref()
+                    .map(|l| format!("{enbez} Abs. {l}"))
+                    .unwrap_or_else(|| enbez.clone());
+                bail!("„{alt}“ kommt in {ort} nicht vor: Änderungsbefehl nicht ausführbar");
             }
             neu_berechnen(e);
         }
@@ -339,7 +412,55 @@ pub fn anwende_op(idx: &mut NormIndex, op: &PatchOp) -> Result<()> {
             e.text = "(weggefallen)".into();
             neu_berechnen(e);
         }
-        PatchOp::EventDependentUndecidable { .. } => {}
+        PatchOp::RepealAbsatz { enbez, absatz } => {
+            let e = einheit_mut(idx, enbez)?;
+            let a = e
+                .gliederung
+                .iter_mut()
+                .find(|a| &a.label == absatz)
+                .with_context(|| {
+                    format!("{enbez} Abs. {absatz} nicht vorhanden: Änderungsbefehl nicht ausführbar")
+                })?;
+            if a.status == EinheitStatus::Weggefallen {
+                bail!("{enbez} Abs. {absatz} ist aufgehoben: Änderungsbefehl nicht ausführbar");
+            }
+            let mut weg = neuer_absatz(absatz.clone(), &format!("({absatz}) (weggefallen)"));
+            weg.status = EinheitStatus::Weggefallen;
+            *a = weg;
+            neu_berechnen(e);
+        }
+        PatchOp::InsertAbsatz {
+            enbez,
+            nach,
+            absatz,
+            text,
+        } => {
+            let e = einheit_mut(idx, enbez)?;
+            let neu = neuer_absatz(absatz.clone(), text);
+            // A repealed paragraph's number may be reused; a live one may not.
+            if let Some(i) = e.gliederung.iter().position(|a| &a.label == absatz) {
+                if e.gliederung[i].status != EinheitStatus::Weggefallen {
+                    bail!("{enbez} Abs. {absatz} besteht bereits: Änderungsbefehl nicht ausführbar");
+                }
+                e.gliederung[i] = neu;
+            } else {
+                let pos = match nach {
+                    None => e.gliederung.len(),
+                    Some(l) => {
+                        e.gliederung
+                            .iter()
+                            .position(|a| &a.label == l)
+                            .with_context(|| {
+                                format!("{enbez} Abs. {l} nicht vorhanden: Änderungsbefehl nicht ausführbar")
+                            })?
+                            + 1
+                    }
+                };
+                e.gliederung.insert(pos, neu);
+            }
+            neu_berechnen(e);
+        }
+        PatchOp::EventDependentUndecidable { .. } | PatchOp::NichtUnterstuetzt { .. } => {}
     }
     Ok(())
 }
@@ -349,6 +470,9 @@ pub struct BatchErgebnis {
     pub angewendet: Vec<String>,
     pub unentscheidbar: Vec<String>,
     pub nicht_wirksam: Vec<String>,
+    /// Unsupported commands inside applied articles (never silently dropped).
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub nicht_unterstuetzt: Vec<String>,
 }
 
 /// Applies all articles effective on `tag` together (atomic), skipping event-dependent ones.
@@ -362,6 +486,7 @@ pub fn anwende_batch(
         angewendet: Vec::new(),
         unentscheidbar: Vec::new(),
         nicht_wirksam: Vec::new(),
+        nicht_unterstuetzt: Vec::new(),
     };
     for a in artikel {
         match a.stichtags_status(tag) {
@@ -370,6 +495,10 @@ pub fn anwende_batch(
                     format!("{}: Zieldokument {} fehlt", a.bezeichnung, a.ziel_slug)
                 })?;
                 for op in &a.ops {
+                    if let PatchOp::NichtUnterstuetzt { raw_text, .. } = op {
+                        erg.nicht_unterstuetzt
+                            .push(format!("{}: {raw_text}", a.bezeichnung));
+                    }
                     anwende_op(idx, op).with_context(|| a.bezeichnung.clone())?;
                 }
                 erg.angewendet.push(a.bezeichnung.clone());
@@ -535,6 +664,71 @@ mod tests {
         )
         .unwrap();
         assert_eq!(idx.einheit("§ 31b").unwrap().absaetze, vec!["1", "2", "3"]);
+    }
+
+    #[test]
+    fn paragraph_level_repeal_insert_and_replacement() {
+        let mut idx = stand().dokumente["ao_1977"].clone();
+        let op = |o: PatchOp, idx: &mut NormIndex| anwende_op(idx, &o);
+        let p = |a: &str| Pfad {
+            absatz: Some(a.into()),
+            ..Pfad::default()
+        };
+        op(
+            PatchOp::RepealAbsatz {
+                enbez: "§ 31b".into(),
+                absatz: "3a".into(),
+            },
+            &mut idx,
+        )
+        .unwrap();
+        assert_eq!(pruefe_pfad(&idx, "§ 31b", &p("3a")), PruefStatus::ZielAufgehoben);
+        assert_eq!(pruefe_pfad(&idx, "§ 31b", &p("1")), PruefStatus::ZielVorhanden);
+        // Repealing twice, or a paragraph that does not exist, is not executable.
+        for a in ["3a", "9"] {
+            let e = op(
+                PatchOp::RepealAbsatz {
+                    enbez: "§ 31b".into(),
+                    absatz: a.into(),
+                },
+                &mut idx,
+            )
+            .unwrap_err();
+            assert!(e.to_string().contains("nicht ausführbar"), "{a}: {e}");
+        }
+        // A live paragraph number cannot be inserted again; a repealed one can be reused.
+        let ins = |absatz: &str, nach: Option<&str>| PatchOp::InsertAbsatz {
+            enbez: "§ 31b".into(),
+            nach: nach.map(Into::into),
+            absatz: absatz.into(),
+            text: format!("({absatz}) neu"),
+        };
+        assert!(op(ins("1", None), &mut idx).is_err());
+        assert!(op(ins("1a", Some("7")), &mut idx).is_err());
+        op(ins("1a", Some("1")), &mut idx).unwrap();
+        op(ins("3a", None), &mut idx).unwrap();
+        assert_eq!(idx.einheit("§ 31b").unwrap().absaetze, vec!["1", "1a", "3a"]);
+        assert_eq!(pruefe_pfad(&idx, "§ 31b", &p("3a")), PruefStatus::ZielVorhanden);
+        // Replacing a unit requires it to exist and live.
+        let ersetze = |enbez: &str| PatchOp::ReplaceParagraf {
+            enbez: enbez.into(),
+            titel: Some("Neu".into()),
+            text: "(1) x".into(),
+        };
+        assert!(op(ersetze("§ 99"), &mut idx).is_err());
+        op(ersetze("§ 31b"), &mut idx).unwrap();
+        assert_eq!(idx.einheit("§ 31b").unwrap().absaetze, vec!["1"]);
+        // Unsupported commands never change the law.
+        let vorher = idx.clone();
+        op(
+            PatchOp::NichtUnterstuetzt {
+                raw_text: "x".into(),
+                grund: "y".into(),
+            },
+            &mut idx,
+        )
+        .unwrap();
+        assert_eq!(idx, vorher);
     }
 
     #[test]
