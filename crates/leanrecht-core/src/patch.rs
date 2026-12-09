@@ -331,6 +331,7 @@ fn neue_einheit(enbez: &str, titel: &Option<String>, text: &str) -> NormEinheit 
         gliederung_bekannt: true,
         text: String::new(),
         fussnoten: String::new(),
+        kursiv: Vec::new(),
         byte_span: (0, 0),
         aus_bereich: None,
     };

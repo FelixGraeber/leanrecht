@@ -1,0 +1,16 @@
+{
+  "schema": "leanrecht.gii_datenfehler/1",
+  "beschreibung": "Nachgewiesene Kodierungsfehler im GII-XML (gesetze-im-internet.de), nicht im Gesetz. Der Scanner hängt sie als Gegenbeleg::HerausgeberHinweis an betroffene Befunde und stuft diese auf Konfidenz „niedrig“ herab; der Index bleibt wie veröffentlicht. Jeder Eintrag braucht einen amtlichen Beleg, der den GII-Text widerlegt. Eine allgemeine Regel (etwa „fünftes <P> = Abs. 5“) wäre zu weit und ist bewusst nicht implementiert.",
+  "eintraege": [
+    {
+      "gii_slug": "tspv_2013",
+      "einheit": "§ 14",
+      "absatz": "5",
+      "source_sha256": "906cb814976ce68426192f33efd07ce0f329972ef59c1c3604ceb3ba34f15ce7",
+      "befund": "Im GII-XML steht das Kitesurfverbot („Das Kitesurfen auf den Talsperren ist verboten.“) vollständig im fünften <P> von § 14, aber ohne Absatzmarke „(5)“. § 24 Abs. 3 Nr. 11 zitiert daher scheinbar einen fehlenden § 14 Abs. 5.",
+      "beleg": "Amtliche WSV-Fassung der Talsperren-Schifffahrtsverordnung (ELWIS) druckt denselben Satz als § 14 Abs. 5.",
+      "beleg_url": "https://www.elwis.de/DE/Schifffahrtsrecht/Verzeichnis-Rechtsverordnungen-Gesetze-Richtlinien/TspV.pdf?__blob=publicationFile&v=1#page=18",
+      "geprueft": "2026-12-09 (Astra, Audit-Runde 2)"
+    }
+  ]
+}

@@ -213,6 +213,10 @@ pub struct NormEinheit {
     pub gliederung_bekannt: bool,
     pub text: String,
     pub fussnoten: String,
+    /// Text of every italic (`<I>`) run in the content, in document order. GII prints words
+    /// that a footnote declares obsolete ("Kursivdruck: Gegenstandslos") in italics.
+    #[serde(default)]
+    pub kursiv: Vec<String>,
     pub byte_span: (usize, usize),
     /// Created by expanding a range entry such as "§§ 16a bis 16c (weggefallen)".
     pub aus_bereich: Option<String>,

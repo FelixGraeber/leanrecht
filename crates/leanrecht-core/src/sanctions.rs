@@ -16,7 +16,7 @@ use crate::model::{
 use anyhow::Result;
 use rayon::prelude::*;
 use regex::Regex;
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 use std::borrow::Cow;
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 use std::path::Path;
@@ -213,11 +213,59 @@ pub fn verweis_aus(
         ziel_einheit: roh.einheit.clone(),
         ziel_pfad: roh.pfad.clone(),
         ziel_ebene: roh.ziel_ebene,
-        zeitbindung: roh.zeitbindung.clone(),
+        zeitbindung: fassung_der_quelle(idx, &stelle.einheit.enbez, roh)
+            .unwrap_or_else(|| roh.zeitbindung.clone()),
         funktion,
         entgegen: roh.kontext.entgegen,
         bezeichnung_uebertragen: roh.bezeichnung_uebertragen,
     }
+}
+
+/// Treaty annexes that reproduce statute text as agreed (never consolidated afterwards):
+/// every citation there is bound to that edition. EinigVtr Anlage I–III reproduce 1990 text
+/// (DMBilG, DDR law), so HGB § 249 Abs. 3 there is the HGB of 1990, not of today.
+pub const HISTORISCHE_ANLAGEN: &[(&str, &str, &str)] = &[("einigvtr", "Anlage I", "1990")];
+
+static ABWEICHUNG: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"(?i)\babweichung(?:en)?\s+(?:von|zu)\b|AbweichV\b").unwrap());
+
+/// "Verordnung zur vorübergehenden Abweichung von der …": its Anhang modifies another law.
+pub fn ist_abweichungsverordnung(idx: &NormIndex) -> bool {
+    idx.ist_verordnung()
+        && [&idx.langue, &idx.kurzue, &idx.amtabk]
+            .into_iter()
+            .flatten()
+            .any(|n| ABWEICHUNG.is_match(n))
+}
+
+/// The edition a dynamic citation is bound to by where it stands, independent of its wording:
+/// a historical treaty annex (`HISTORISCHE_ANLAGEN`), or an Abweichungsverordnung citing a unit
+/// of another law that its own Anhang/Anlage modifies (the citation means the modified text,
+/// not the unmodified base law of the corpus). Both yield a static binding, hence
+/// `datenlageOffen` instead of a claimed break.
+pub fn fassung_der_quelle(idx: &NormIndex, einheit: &str, roh: &RohVerweis) -> Option<Zeitbindung> {
+    if roh.zeitbindung != Zeitbindung::Dynamisch {
+        return None;
+    }
+    if let Some((_, _, fassung)) = HISTORISCHE_ANLAGEN
+        .iter()
+        .find(|(slug, praefix, _)| idx.gii_slug == *slug && einheit.starts_with(praefix))
+    {
+        return Some(Zeitbindung::Statisch((*fassung).to_string()));
+    }
+    if roh.ziel_ebene != ZielEbene::ExternBund || !ist_abweichungsverordnung(idx) {
+        return None;
+    }
+    let anhang = idx
+        .einheiten
+        .iter()
+        .filter(|e| e.enbez.starts_with("Anhang") || e.enbez.starts_with("Anlage"))
+        .find(|e| erwaehnt(&e.text, &roh.einheit))?;
+    Some(Zeitbindung::Statisch(format!(
+        "Fassung nach {} der {}",
+        anhang.enbez,
+        idx.amtabk.as_deref().unwrap_or(&idx.jurabk)
+    )))
 }
 
 pub fn allgemeine_funktion(roh: &RohVerweis) -> VerweisFunktion {
@@ -627,12 +675,79 @@ fn erwaehnt(text: &str, einheit: &str) -> bool {
     false
 }
 
-static UEBERGANG: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"(?i)übergang|anwendungs(?:vorschrift|bestimmung)").unwrap());
+/// Whether `text` cites `einheit` of `ziel_slug`: literally ("§ 4") or inside a plural chain
+/// ("die §§ 2 und 4 Absatz 1", FuttMV § 50 Abs. 3).
+fn nennt(text: &str, citing_slug: &str, ziel_slug: Option<&str>, einheit: &str) -> bool {
+    if erwaehnt(text, einheit) {
+        return true;
+    }
+    (text.contains("§§") || text.contains("Artikel ") || text.contains("Art. "))
+        && extrahiere(text, None, citing_slug)
+            .iter()
+            .any(|r| r.einheit == einheit && r.ziel_slug.as_deref() == ziel_slug)
+}
+
+static UEBERGANG: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r"(?i)übergang|anwendungs(?:vorschrift|bestimmung)|weitere anwendung").unwrap()
+});
 static FORTGELTUNG: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"gilt fort|gelten fort|weiter anzuwenden|Fortgeltung").unwrap());
+/// Footnote declaring the italic words of a unit obsolete ("§ 7 Nr. 3 Kursivdruck: Gegenstandslos").
+static KURSIV_GEGENSTANDSLOS: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r"(?i)kursiv\w*\s*:?\s*(?:gegenstandslos|nicht mehr anzuwenden|überholt)").unwrap()
+});
 
-/// Looks for counter-evidence: editor notes, transitional or continuation provisions.
+/// A proven defect of the GII XML (not of the law), curated in `fixtures/gii_datenfehler.json`
+/// with official evidence. The scanner attaches it as counter-evidence instead of reporting a
+/// statutory defect; the index itself stays as published.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct GiiDatenfehler {
+    pub gii_slug: String,
+    pub einheit: String,
+    pub absatz: Option<String>,
+    /// SHA-256 of the GII XML the defect was verified against.
+    pub source_sha256: String,
+    pub befund: String,
+    pub beleg: String,
+    pub beleg_url: String,
+    pub geprueft: String,
+}
+
+#[derive(Deserialize)]
+struct DatenfehlerDatei {
+    eintraege: Vec<GiiDatenfehler>,
+}
+
+pub static GII_DATENFEHLER: LazyLock<Vec<GiiDatenfehler>> = LazyLock::new(|| {
+    serde_json::from_str::<DatenfehlerDatei>(include_str!("../../../fixtures/gii_datenfehler.json"))
+        .expect("fixtures/gii_datenfehler.json ist gültiges JSON")
+        .eintraege
+});
+
+/// The curated GII data error a citation runs into, if any.
+pub fn gii_datenfehler(v: &Verweis) -> Option<&'static GiiDatenfehler> {
+    GII_DATENFEHLER.iter().find(|d| {
+        v.ziel_slug.as_deref() == Some(d.gii_slug.as_str())
+            && v.ziel_einheit == d.einheit
+            && (d.absatz.is_none() || d.absatz == v.ziel_pfad.absatz)
+    })
+}
+
+/// Italic words of the citing unit that its footnote declares obsolete, limited to the italic
+/// run that both stands in the citing location and names the cited unit (`<I>oder § 8</I>`).
+fn kursiv_gegenstandslos(e: &NormEinheit, slug: &str, v: &Verweis) -> Option<String> {
+    if !KURSIV_GEGENSTANDSLOS.is_match(&e.fussnoten) {
+        return None;
+    }
+    let lauf = e.kursiv.iter().find(|k| {
+        v.zitat.contains(k.as_str()) && nennt(k, slug, v.ziel_slug.as_deref(), &v.ziel_einheit)
+    })?;
+    let fussnote: String = e.fussnoten.trim().chars().take(300).collect();
+    Some(format!("Kursivdruck „{lauf}“ – Fußnote: {fussnote}"))
+}
+
+/// Looks for counter-evidence: curated GII data errors, editor notes (including italic words
+/// declared obsolete), transitional or continuation provisions.
 pub fn gegenbeleg(
     quelle: &NormIndex,
     stelle_einheit: &str,
@@ -640,6 +755,26 @@ pub fn gegenbeleg(
     v: &Verweis,
 ) -> Gegenbeleg {
     let ziel_name = &v.ziel_einheit;
+    if let Some(d) = gii_datenfehler(v) {
+        let geaendert = ziel.is_some_and(|z| z.source_sha256 != d.source_sha256);
+        return Gegenbeleg::HerausgeberHinweis(format!(
+            "GII-Datenfehler (fixtures/gii_datenfehler.json, geprüft {}): {} Beleg: {} <{}>{}",
+            d.geprueft,
+            d.befund,
+            d.beleg,
+            d.beleg_url,
+            if geaendert {
+                " – Achtung: GII-XML seit der Prüfung geändert"
+            } else {
+                ""
+            }
+        ));
+    }
+    if let Some(e) = quelle.einheit(stelle_einheit)
+        && let Some(h) = kursiv_gegenstandslos(e, &quelle.gii_slug, v)
+    {
+        return Gegenbeleg::HerausgeberHinweis(h);
+    }
     if let Some(e) = quelle.einheit(stelle_einheit)
         && e.fussnoten.contains("(+++")
         && (erwaehnt(&e.fussnoten, ziel_name) || e.fussnoten.contains("Verweis"))
@@ -668,14 +803,19 @@ pub fn gegenbeleg(
             if e.enbez == stelle_einheit && idx.gii_slug == quelle.gii_slug {
                 continue;
             }
-            if !erwaehnt(&e.text, ziel_name) {
+            // A table of contents lists every unit; it proves no transition (HeimG, Astra R1).
+            if e.enbez.starts_with("Inhalts") {
+                continue;
+            }
+            let ziel_slug = v.ziel_slug.as_deref();
+            if !nennt(&e.text, &idx.gii_slug, ziel_slug, ziel_name) {
                 continue;
             }
             let titel = e.titel.as_deref().unwrap_or("");
             let absatz_text = e
                 .gliederung
                 .iter()
-                .find(|a| erwaehnt(&a.text, ziel_name))
+                .find(|a| nennt(&a.text, &idx.gii_slug, ziel_slug, ziel_name))
                 .map(|a| a.text.as_str())
                 .unwrap_or(&e.text);
             let satz = absatz_text.chars().take(400).collect::<String>();
@@ -1173,7 +1313,10 @@ fn pruefe_dokument(k: &Korpus, idx: &NormIndex) -> DokErgebnis {
             erg.befunde.push(Befund {
                 id: format!("{}#{:?}", befund_id(g), kat),
                 kategorie: kat,
-                konfidenz: if g.entgegen || g.funktion == VerweisFunktion::Rechtsgrund {
+                // A curated GII data error is no statutory defect.
+                konfidenz: if gii_datenfehler(g).is_some() {
+                    "niedrig"
+                } else if g.entgegen || g.funktion == VerweisFunktion::Rechtsgrund {
                     "hoch"
                 } else {
                     "mittel"
@@ -1771,5 +1914,193 @@ mod tests {
         assert!(anker("(1) Ordnungswidrig handelt, wer eine Bilanz nicht aufstellt. (2) § 20 des Testgesetzes ist auch anzuwenden auf Prüfer.").is_empty());
         // "Nach § X" at a sentence start without a sanction in that sentence.
         assert!(anker("Nach § 5 des Testgesetzes ist zu verfahren. Ordnungswidrig handelt, wer eine Bilanz nicht aufstellt.").is_empty());
+    }
+
+    fn index(slug: &str, jurabk: &str, langue: &str, norms: &str) -> NormIndex {
+        parse_bytes(
+            doc("BJNRX", jurabk, langue, norms).as_bytes(),
+            slug,
+            "x.xml",
+        )
+    }
+
+    fn roh_extern(einheit: &str) -> RohVerweis {
+        let mut r = extrahiere("entgegen § 1 handelt", None, "q").remove(0);
+        r.einheit = einheit.into();
+        r.ziel_ebene = ZielEbene::ExternBund;
+        r.ziel_slug = Some("binschstro_2012".into());
+        r.zeitbindung = Zeitbindung::Dynamisch;
+        r
+    }
+
+    #[test]
+    fn deviation_ordinance_binds_annexed_versions_statically() {
+        let normen = [
+            norm(
+                "§ 6",
+                "Ordnungswidrigkeiten",
+                "<P>(1) Ordnungswidrig handelt, wer entgegen § 1.28 fährt.</P>",
+            ),
+            norm(
+                "Anhang",
+                "Abweichende Vorschriften",
+                "<P>II.2 § 1.28 erhält folgende Fassung: …</P>",
+            ),
+        ]
+        .concat();
+        let abwv = index(
+            "abwv",
+            "TestAbwV",
+            "Verordnung über Abweichungen von der Binnenschifffahrtsstraßen-Ordnung",
+            &normen,
+        );
+        assert!(ist_abweichungsverordnung(&abwv));
+        assert_eq!(
+            fassung_der_quelle(&abwv, "§ 6", &roh_extern("§ 1.28")),
+            Some(Zeitbindung::Statisch(
+                "Fassung nach Anhang der TestAbwV".into()
+            ))
+        );
+        // The annex does not touch § 3.14: the citation stays dynamic.
+        assert_eq!(
+            fassung_der_quelle(&abwv, "§ 6", &roh_extern("§ 3.14")),
+            None
+        );
+        let mut intern = roh_extern("§ 1.28");
+        intern.ziel_ebene = ZielEbene::Intern;
+        assert_eq!(fassung_der_quelle(&abwv, "§ 6", &intern), None);
+        // Same text in an ordinary ordinance: no static binding.
+        let vo = index("tv", "TestV", "Testverordnung", &normen);
+        assert!(!ist_abweichungsverordnung(&vo));
+        assert_eq!(fassung_der_quelle(&vo, "§ 6", &roh_extern("§ 1.28")), None);
+    }
+
+    #[test]
+    fn unification_treaty_annexes_are_bound_to_1990() {
+        let ev = index(
+            "einigvtr",
+            "EinigVtr",
+            "Einigungsvertrag",
+            &norm("Art 8", "", "<P>x</P>"),
+        );
+        let roh = roh_extern("§ 249");
+        for anlage in [
+            "Anlage I Kapitel III Sachgebiet D Abschnitt III",
+            "Anlage II Kapitel IV",
+        ] {
+            assert_eq!(
+                fassung_der_quelle(&ev, anlage, &roh),
+                Some(Zeitbindung::Statisch("1990".into())),
+                "{anlage}"
+            );
+        }
+        assert_eq!(fassung_der_quelle(&ev, "Art 8", &roh), None);
+        let mut statisch = roh.clone();
+        statisch.zeitbindung = Zeitbindung::Statisch("in der Fassung vom 1.1.1980".into());
+        assert_eq!(fassung_der_quelle(&ev, "Anlage I", &statisch), None);
+    }
+
+    fn norm_mit_fussnote(enbez: &str, titel: &str, content: &str, fussnote: &str) -> String {
+        norm(enbez, titel, content).replace(
+            "<fussnoten/>",
+            &format!("<fussnoten><Content><P>{fussnote}</P></Content></fussnoten>"),
+        )
+    }
+
+    #[test]
+    fn italic_obsolete_footnote_is_a_publisher_note_only_for_the_italic_run() {
+        let gesetz = doc(
+            "BJNRG",
+            "TestG",
+            "Testgesetz",
+            &[
+                norm("§ 5", "Ermächtigung", "<P>Das Ministerium wird ermächtigt.</P>"),
+                norm(
+                    "§ 20",
+                    "Bußgeldvorschriften",
+                    &format!(
+                        "<P>(1) Ordnungswidrig handelt, wer {}</P>",
+                        dl(&[(
+                            "1.",
+                            "einer Rechtsverordnung nach § 5 zuwiderhandelt, soweit die Rechtsverordnung für einen bestimmten Tatbestand auf diese Bußgeldvorschrift verweist."
+                        )])
+                    ),
+                ),
+            ]
+            .concat(),
+        );
+        let vo = doc(
+            "BJNRV",
+            "TestKV",
+            "Testkursivverordnung",
+            &[
+                norm("Eingangsformel", "", "<P>Auf Grund des § 5 des Testgesetzes verordnet das Ministerium:</P>"),
+                norm("§ 2", "Pflicht", "<P>a</P>"),
+                norm_mit_fussnote(
+                    "§ 7",
+                    "Ordnungswidrigkeiten",
+                    &format!(
+                        "<P>Ordnungswidrig im Sinne des § 20 Absatz 1 Nummer 1 des Testgesetzes handelt, wer vorsätzlich {}</P>",
+                        dl(&[
+                            ("1.", "entgegen § 2 <I>oder § 8</I> etwas unterlässt,"),
+                            ("2.", "entgegen § 8 Absatz 2 etwas tut."),
+                        ])
+                    ),
+                    "§ 7 Nr. 1 Kursivdruck: Gegenstandslos",
+                ),
+                norm("§ 8", "(weggefallen)", "<P>-</P>"),
+            ]
+            .concat(),
+        );
+        let k = Korpus::neu(
+            vec![
+                parse_bytes(gesetz.as_bytes(), "testg", "g.xml"),
+                parse_bytes(vo.as_bytes(), "testkv", "v.xml"),
+            ],
+            None,
+        );
+        assert_eq!(
+            k.dokumente[1]
+                .einheiten
+                .iter()
+                .find(|e| e.enbez == "§ 7")
+                .unwrap()
+                .kursiv,
+            ["oder § 8"]
+        );
+        let r = scan(&k, &mut BTreeMap::new());
+        let gb = |nr: &str| {
+            r.befunde
+                .iter()
+                .find(|b| {
+                    b.verweis.quelle.gii_slug == "testkv"
+                        && b.verweis.quelle.pfad.nummer.as_deref() == Some(nr)
+                        && b.verweis.ziel_einheit == "§ 8"
+                })
+                .map(|b| b.gegenbeleg.clone())
+        };
+        let titel: Vec<&str> = r.befunde.iter().map(|b| b.titel.as_str()).collect();
+        match gb("1") {
+            Some(Gegenbeleg::HerausgeberHinweis(t)) => {
+                assert!(t.starts_with("Kursivdruck „oder § 8“"), "{t}");
+                assert!(t.contains("Gegenstandslos"), "{t}");
+            }
+            g => panic!("Nr. 1: {g:?} {titel:#?}"),
+        }
+        // Nr. 2 cites § 8 outside the italic run: still a plain finding.
+        assert_eq!(gb("2"), Some(Gegenbeleg::Keiner), "{titel:#?}");
+    }
+
+    #[test]
+    fn curated_gii_data_errors_are_well_formed() {
+        assert!(!GII_DATENFEHLER.is_empty());
+        for f in GII_DATENFEHLER.iter() {
+            assert!(f.beleg_url.starts_with("https://"), "{}", f.beleg_url);
+            assert_eq!(f.source_sha256.len(), 64);
+            assert!(!f.befund.is_empty() && !f.geprueft.is_empty());
+        }
+        assert!(GII_DATENFEHLER.iter().any(|f| f.gii_slug == "tspv_2013"
+            && f.einheit == "§ 14"
+            && f.absatz.as_deref() == Some("5")));
     }
 }

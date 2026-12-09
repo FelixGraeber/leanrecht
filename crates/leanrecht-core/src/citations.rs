@@ -35,6 +35,14 @@ static FASSUNG_STATISCH: LazyLock<Regex> = LazyLock::new(|| {
         r"^,?\s*(in der (?:(?:am|bis zum|vor dem|ab dem|seit dem|zum|vom) [^,;()]{1,60}? )?(?:geltenden|gültigen|maßgeblichen|maßgebenden) Fassung|in der Fassung (?:der Bekanntmachung |des [^,;]{1,80}? )?vom \d{1,2}\. ?[A-Za-zä]+ \d{4}|a\. ?F\.|alter Fassung|aF\b)",
     )
 });
+/// A version laid down in an annex of the citing act ("§ 1.28 Nummer 5 der
+/// Binnenschifffahrtsstraßen-Ordnung in der Fassung der Nummer II.2 des Anhangs zu dieser
+/// Verordnung"): the citation targets the modified text, not the base law of the corpus.
+static FASSUNG_ANHANG: LazyLock<Regex> = LazyLock::new(|| {
+    re(
+        r"^,?\s*(in der Fassung (?:der |des )?[^,;()]{0,40}?(?:des Anhangs|des Anhanges|der Anlage)(?: [IVX]+| \d+[a-z]?)?(?: (?:zu )?dieser Verordnung)?|in der sich aus (?:dem Anhang|der Anlage)[^,;()]{0,60}? ergebenden Fassung|nach (?:Nummer [^,;()]{1,15} )?(?:des Anhangs|dem Anhang|der Anlage)(?: [IVX]+| \d+[a-z]?)? (?:zu )?dieser Verordnung)",
+    )
+});
 static FASSUNG_DYNAMISCH: LazyLock<Regex> =
     LazyLock::new(|| re(r"^,?\s*in der jeweils (?:geltenden|gültigen) Fassung"));
 static VOM_DATUM: LazyLock<Regex> = LazyLock::new(|| {
@@ -500,7 +508,9 @@ fn fassung_at(t: &str, p: usize) -> Option<(Zeitbindung, usize)> {
     if let Some(m) = FASSUNG_DYNAMISCH.find(&t[p..]) {
         return Some((Zeitbindung::Dynamisch, p + m.end()));
     }
-    let m = FASSUNG_STATISCH.captures(&t[p..])?;
+    let m = FASSUNG_STATISCH
+        .captures(&t[p..])
+        .or_else(|| FASSUNG_ANHANG.captures(&t[p..]))?;
     Some((
         Zeitbindung::Statisch(m[1].to_string()),
         p + m.get(0).unwrap().end(),
@@ -1298,6 +1308,39 @@ mod tests {
         assert_eq!(
             eins("§ 17 des Gesetzes über Ordnungswidrigkeiten von 1968").zeitbindung,
             Zeitbindung::Unbekannt
+        );
+    }
+
+    #[test]
+    fn annex_versions_of_a_deviation_ordinance_are_static() {
+        let mut reg = GesetzRegistry::default();
+        reg.add_toc(r#"<items><item><title>Binnenschifffahrtsstraßen-Ordnung</title><link>http://www.gesetze-im-internet.de/binschstro_2012/xml.zip</link></item></items>"#);
+        let eins = |t: &str| extrahiere(t, Some(&reg), "binschstro2012abwv_6").remove(0);
+        // 6. BinSchStrOAbweichV § 3 Nr. 2 Buchst. e (Astra, Runde 2).
+        let r = eins(
+            "entgegen § 1.28 Nummer 5 der Binnenschifffahrtsstraßen-Ordnung in der Fassung der Nummer II.2 des Anhangs zu dieser Verordnung in dem dort genannten Fall Bilder nicht aufzeichnet",
+        );
+        assert_eq!(r.ziel_slug.as_deref(), Some("binschstro_2012"));
+        assert_eq!(
+            r.zeitbindung,
+            Zeitbindung::Statisch(
+                "in der Fassung der Nummer II.2 des Anhangs zu dieser Verordnung".into()
+            )
+        );
+        for t in [
+            "§ 1.03 der Binnenschifffahrtsstraßen-Ordnung in der Fassung der Anlage 2 zu dieser Verordnung",
+            "§ 1.03 der Binnenschifffahrtsstraßen-Ordnung in der sich aus dem Anhang ergebenden Fassung",
+            "§ 1.03 der Binnenschifffahrtsstraßen-Ordnung nach Nummer II.2 des Anhangs zu dieser Verordnung",
+        ] {
+            assert!(
+                matches!(eins(t).zeitbindung, Zeitbindung::Statisch(_)),
+                "{t}"
+            );
+        }
+        // Without the annex clause the base ordinance is cited dynamically.
+        assert_eq!(
+            eins("§ 1.28 der Binnenschifffahrtsstraßen-Ordnung nicht beachtet").zeitbindung,
+            Zeitbindung::Dynamisch
         );
     }
 }

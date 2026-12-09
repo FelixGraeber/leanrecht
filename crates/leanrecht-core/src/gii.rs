@@ -648,6 +648,19 @@ fn build_index(
             .and_then(|t| child(t, "text"))
             .and_then(|t| child(t, "Content"));
         let text = content.map(|c| text_of(c, false)).unwrap_or_default();
+        let kursiv: Vec<String> = content
+            .map(|c| {
+                c.descendants()
+                    .filter(|n| n.is_element() && n.tag_name().name() == "I")
+                    .filter(|n| {
+                        !n.ancestors()
+                            .any(|a| matches!(a.tag_name().name(), "Footnotes" | "FnR"))
+                    })
+                    .map(|n| text_of(n, false))
+                    .filter(|t| !t.is_empty())
+                    .collect()
+            })
+            .unwrap_or_default();
         let mut fussnoten = textdaten
             .and_then(|t| child(t, "fussnoten"))
             .map(|f| text_of(f, false))
@@ -777,6 +790,7 @@ fn build_index(
                     gliederung_bekannt: false,
                     text: text.clone(),
                     fussnoten: fussnoten.clone(),
+                    kursiv: kursiv.clone(),
                     byte_span: span(*norm),
                     aus_bereich: Some(enbez_roh.clone()),
                 });
@@ -796,6 +810,7 @@ fn build_index(
             gliederung_bekannt: bekannt,
             text,
             fussnoten,
+            kursiv,
             byte_span: span(*norm),
             aus_bereich: None,
         });
