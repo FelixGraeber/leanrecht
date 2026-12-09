@@ -102,46 +102,49 @@ impl<'a> Stelle<'a> {
 
 /// All citing locations of active units, paragraphs, numbers and letters.
 pub fn stellen(idx: &NormIndex) -> Vec<Stelle<'_>> {
-    let mut out = Vec::new();
-    for e in idx
-        .einheiten
+    idx.einheiten
         .iter()
         .filter(|e| e.status == EinheitStatus::Aktiv)
+        .flat_map(stellen_der_einheit)
+        .collect()
+}
+
+/// Citing locations of one unit (active paragraphs, numbers and letters).
+pub fn stellen_der_einheit(e: &NormEinheit) -> Vec<Stelle<'_>> {
+    let mut out = Vec::new();
+    for a in e
+        .gliederung
+        .iter()
+        .filter(|a| a.status == EinheitStatus::Aktiv)
     {
-        for a in e
-            .gliederung
+        out.push(Stelle {
+            einheit: e,
+            absatz: a,
+            nummer: None,
+            buchstabe: None,
+        });
+        for n in a
+            .nummern
             .iter()
-            .filter(|a| a.status == EinheitStatus::Aktiv)
+            .filter(|n| n.status == EinheitStatus::Aktiv)
         {
             out.push(Stelle {
                 einheit: e,
                 absatz: a,
-                nummer: None,
+                nummer: Some(n),
                 buchstabe: None,
             });
-            for n in a
-                .nummern
+            for b in n
+                .buchstaben
                 .iter()
-                .filter(|n| n.status == EinheitStatus::Aktiv)
+                .filter(|b| b.status == EinheitStatus::Aktiv)
             {
                 out.push(Stelle {
                     einheit: e,
                     absatz: a,
                     nummer: Some(n),
-                    buchstabe: None,
+                    buchstabe: Some(b),
                 });
-                for b in n
-                    .buchstaben
-                    .iter()
-                    .filter(|b| b.status == EinheitStatus::Aktiv)
-                {
-                    out.push(Stelle {
-                        einheit: e,
-                        absatz: a,
-                        nummer: Some(n),
-                        buchstabe: Some(b),
-                    });
-                }
             }
         }
     }

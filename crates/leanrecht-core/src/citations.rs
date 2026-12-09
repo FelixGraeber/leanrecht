@@ -995,6 +995,34 @@ impl GesetzRegistry {
         None
     }
 
+    /// Every name key (lowercase, incl. SGB-internal names) and abbreviation that resolves to
+    /// `slug`. A citation of `slug` from another law always contains one of them, so a text
+    /// without any is skipped safely by a prefilter.
+    pub fn nadeln(&self, slug: &str) -> (Vec<String>, Vec<String>) {
+        let eindeutig = |v: &Vec<String>| v.len() == 1 && v[0] == slug;
+        let mut namen: Vec<String> = self
+            .namen
+            .iter()
+            .filter(|(_, v)| eindeutig(v))
+            .map(|(k, _)| k.clone())
+            .chain(
+                self.sgb_intern
+                    .iter()
+                    .filter(|(_, v)| *v == slug)
+                    .map(|(k, _)| k.clone()),
+            )
+            .collect();
+        let mut kuerzel: Vec<String> = self
+            .kuerzel
+            .iter()
+            .filter(|(_, v)| eindeutig(v))
+            .map(|(k, _)| k.clone())
+            .collect();
+        namen.sort();
+        kuerzel.sort();
+        (namen, kuerzel)
+    }
+
     pub fn resolve_kuerzel(&self, k: &str) -> Option<String> {
         let slugs = self.kuerzel.get(k)?;
         (slugs.len() == 1).then(|| slugs[0].clone())
