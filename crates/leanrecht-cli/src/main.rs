@@ -101,6 +101,19 @@ enum Cmd {
         #[arg(long)]
         ohne_vorfilter: bool,
     },
+    /// Statische Website für leanrecht.de aus den Live-Ergebnissen (index.html, data.json, CNAME).
+    BuildSite {
+        #[arg(long, default_value = "results")]
+        results_dir: PathBuf,
+        #[arg(long, default_value = "lean")]
+        lean_dir: PathBuf,
+        #[arg(long, default_value = "fixtures")]
+        fixtures_dir: PathBuf,
+        #[arg(long, default_value = "site")]
+        out: PathBuf,
+        #[arg(long, default_value = "leanrecht.de")]
+        domain: String,
+    },
     /// Korpusstatistik und Parse-Zeiten.
     Stats {
         #[arg(long, default_value = "data/gii")]
@@ -520,6 +533,38 @@ fn main() -> Result<()> {
             if !p.patch_batch_identisch || !p.inkrafttretensvorschrift_identisch {
                 std::process::exit(3);
             }
+        }
+        Cmd::BuildSite {
+            results_dir,
+            lean_dir,
+            fixtures_dir,
+            out,
+            domain,
+        } => {
+            let t = Instant::now();
+            let quellen =
+                leanrecht_core::site::Quellen::laden(&results_dir, &lean_dir, &fixtures_dir)?;
+            let dateien = leanrecht_core::site::bauen(&quellen, &out, &domain)?;
+            let zdir = out.join("zertifikate");
+            let (zert, haupt): (Vec<_>, Vec<_>) =
+                dateien.iter().partition(|(p, _)| p.starts_with(&zdir));
+            for (pfad, bytes) in &haupt {
+                println!("  {:<40} {:>9} Bytes", pfad.display(), bytes);
+            }
+            println!(
+                "  {:<40} {:>9} Bytes ({} Lean-Dateien)",
+                format!("{}/", zdir.display()),
+                zert.iter().map(|(_, b)| b).sum::<usize>(),
+                zert.len()
+            );
+            println!(
+                "Site für {domain}: {} Dateien, {} Befunde, {} auditierte Fälle, {} Lean-Theoreme | {} ms",
+                dateien.len(),
+                quellen.sanktionen.befunde.len(),
+                quellen.audit.eintraege.len(),
+                quellen.lean.theoreme,
+                t.elapsed().as_millis()
+            );
         }
         Cmd::Stats { data_dir, out } => {
             let t = Instant::now();
