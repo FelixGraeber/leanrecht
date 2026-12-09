@@ -4,6 +4,7 @@ pub mod anchor;
 pub mod citations;
 pub mod fetch;
 pub mod gii;
+pub mod hdr;
 pub mod lean_gen;
 pub mod model;
 pub mod patch;
