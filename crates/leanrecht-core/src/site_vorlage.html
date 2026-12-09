@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>leanrecht.de – Bundesrecht, formal geprüft</title>
-<meta name="description" content="leanrecht prüft alle {{DOKUMENTE}} Gesetze und Verordnungen des Bundes auf gebrochene Verweise und belegt jeden Befund mit einem Lean-4-Beweis.">
+<meta name="description" content="leanrecht prüft alle {{DOKUMENTE}} Gesetze und Verordnungen des Bundes, Gesetzentwürfe des 21. Bundestags, Transferentzugsraten 2026 und Fristen in allen 16 Ländern – jeder Befund mit Lean-4-Beweis.">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%238c1c13'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' text-anchor='middle' fill='%23fff'%3E%C2%A7%3C/text%3E%3C/svg%3E">
 <style>
@@ -96,46 +96,63 @@ h1, h2, h3, h4 { font-family: var(--serif); font-weight: 600; line-height: 1.2; 
 code, pre, .mono { font-family: var(--mono); font-size: .86em; }
 .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
 @media (min-width: 720px) { .wrap { padding: 0 28px; } }
+@media (max-width: 359px) { .wrap { padding: 0 12px; } table.auf, .dkarte table { font-size: .74rem; } .dkarte { padding: 12px; } }
+.klein { font-size: .86rem; color: var(--ink-3); margin: 0; }
+.num-tab { font-variant-numeric: tabular-nums; }
 
 /* Kopfzeile */
 .kopf { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: saturate(1.4) blur(8px); border-bottom: 1px solid var(--rule); }
 .kopf .wrap { display: flex; align-items: center; gap: 16px; height: 56px; }
-.marke { font-family: var(--serif); font-size: 1.2rem; font-weight: 700; color: var(--ink); text-decoration: none; display: flex; align-items: center; gap: 8px; }
+.marke { font-family: var(--serif); font-size: 1.2rem; font-weight: 700; color: var(--ink); text-decoration: none; display: flex; align-items: center; gap: 8px; flex: none; }
 .marke span.p { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 6px; background: var(--accent); color: var(--accent-ink); font-size: 1rem; }
-.nav { display: flex; gap: 4px; margin-left: auto; overflow-x: auto; scrollbar-width: none; }
+.nav { display: flex; gap: 2px; margin-left: auto; overflow-x: auto; scrollbar-width: none; min-width: 0; }
 .nav::-webkit-scrollbar { display: none; }
-.nav a { color: var(--ink-2); text-decoration: none; font-size: .9rem; padding: 6px 10px; border-radius: 6px; white-space: nowrap; }
+.nav a { color: var(--ink-2); text-decoration: none; font-size: .88rem; padding: 6px 9px; border-radius: 6px; white-space: nowrap; }
 .nav a:hover { background: var(--bg-sunk); color: var(--ink); }
 .thema { flex: none; border: 1px solid var(--rule); background: var(--bg-elev); color: var(--ink-2); width: 34px; height: 34px; border-radius: 8px; cursor: pointer; display: grid; place-items: center; }
 .thema svg { width: 18px; height: 18px; }
-@media (max-width: 640px) { .nav a.opt, .nav .lang { display: none; } .kopf .wrap { gap: 8px; } }
+@media (max-width: 640px) { .nav a.opt { display: none; } .kopf .wrap { gap: 8px; } .marke { font-size: 1.05rem; } }
 
 /* Hero */
 .hero { padding: 56px 0 40px; border-bottom: 1px solid var(--rule); }
 .kicker { font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); font-weight: 600; margin: 0 0 14px; }
 .hero h1 { font-size: clamp(2rem, 5.2vw, 3.4rem); max-width: 22ch; }
 .hero h1 em { font-style: italic; color: var(--accent); }
-.lead { font-family: var(--serif); font-size: clamp(1.08rem, 2.1vw, 1.3rem); line-height: 1.55; color: var(--ink-2); max-width: 62ch; margin: 18px 0 0; }
-.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); border-radius: 12px; overflow: hidden; margin-top: 36px; }
+.lead { font-family: var(--serif); font-size: clamp(1.08rem, 2.1vw, 1.3rem); line-height: 1.55; color: var(--ink-2); max-width: 64ch; margin: 18px 0 0; }
+.kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); border-radius: 12px; overflow: hidden; margin-top: 36px; }
 .kpi { background: var(--bg-elev); padding: 18px 18px 16px; min-width: 0; }
 .kpi .zahl { font-family: var(--serif); font-size: clamp(1.7rem, 3.6vw, 2.5rem); font-weight: 600; line-height: 1.05; font-variant-numeric: tabular-nums lining-nums; }
 .kpi .zahl small { font-size: .5em; font-weight: 500; color: var(--ink-3); margin-left: 2px; }
 .kpi .was { font-size: .86rem; color: var(--ink-2); margin-top: 6px; line-height: 1.35; }
+.kpi.akzent .zahl { color: var(--accent); }
 @media (max-width: 760px) { .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .beweisleiste { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
 .pille { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: .82rem; background: var(--ok-soft); color: var(--ok); font-weight: 600; }
 .pille.neutral { background: var(--bg-sunk); color: var(--ink-2); font-weight: 500; }
+.pille.fehler { background: var(--accent-soft); color: var(--accent); }
 .pille svg { width: 14px; height: 14px; }
-.bilanz { margin-top: 22px; font-size: .98rem; color: var(--ink-2); max-width: 70ch; }
+.bilanz { margin-top: 22px; font-size: .98rem; color: var(--ink-2); max-width: 72ch; }
 .bilanz strong { color: var(--ink); }
+.wegweiser { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-top: 28px; }
+@media (max-width: 960px) { .wegweiser { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .wegweiser { grid-template-columns: minmax(0, 1fr); } }
+.wegweiser a { display: grid; gap: 4px; align-content: start; text-decoration: none; color: var(--ink); background: var(--bg-elev); border: 1px solid var(--rule); border-radius: 10px; padding: 12px 14px; min-width: 0; }
+.wegweiser a:hover { border-color: var(--rule-strong); box-shadow: var(--shadow); }
+.wegweiser .nr { font-family: var(--mono); font-size: .74rem; color: var(--accent); }
+.wegweiser strong { font-family: var(--serif); font-size: 1.02rem; line-height: 1.25; }
+.wegweiser span.t { font-size: .84rem; color: var(--ink-2); line-height: 1.4; }
 
 /* Abschnitte */
 section.teil { padding: 56px 0 24px; }
 section.teil + section.teil { border-top: 1px solid var(--rule); }
-.teil-kopf { display: grid; gap: 10px; margin-bottom: 26px; max-width: 70ch; }
+.teil-kopf { display: grid; gap: 10px; margin-bottom: 26px; max-width: 72ch; }
 .teil-kopf .nr { font-family: var(--mono); font-size: .78rem; color: var(--accent); letter-spacing: .06em; }
 .teil-kopf h2 { font-size: clamp(1.6rem, 3.4vw, 2.2rem); }
 .teil-kopf p { margin: 0; color: var(--ink-2); }
+.unterkopf { display: grid; gap: 6px; margin: 44px 0 18px; max-width: 72ch; }
+.unterkopf h3 { font-size: clamp(1.25rem, 2.6vw, 1.55rem); }
+.unterkopf p { margin: 0; color: var(--ink-2); font-size: .96rem; }
+.unterkopf .nr { font-family: var(--mono); font-size: .74rem; color: var(--accent); letter-spacing: .06em; }
 
 /* Filter */
 .filter { display: grid; gap: 12px; background: var(--bg-elev); border: 1px solid var(--rule); border-radius: 12px; padding: 14px; box-shadow: var(--shadow); position: sticky; top: 64px; z-index: 10; }
@@ -162,10 +179,10 @@ select.chip { padding-right: 26px; appearance: none; background-image: url("data
 }
 .fall-kopf:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 .fall-titel { font-family: var(--serif); font-size: 1.06rem; font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
-.fall-meta { grid-column: 2; font-size: .82rem; color: var(--ink-3); display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.fall-meta { grid-column: 2; font-size: .82rem; color: var(--ink-3); display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; }
 .pfeil { grid-row: 1 / span 2; grid-column: 3; width: 20px; height: 20px; color: var(--ink-3); transition: transform .15s; margin-top: 2px; }
 .fall-kopf[aria-expanded="true"] .pfeil { transform: rotate(180deg); }
-.badge { grid-row: 1 / span 2; font-size: .72rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 3px 8px; border-radius: 6px; white-space: nowrap; margin-top: 2px; }
+.badge { grid-row: 1 / span 2; font-size: .72rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 3px 8px; border-radius: 6px; white-space: nowrap; margin-top: 2px; display: inline-block; }
 .b-echter_fehler { background: var(--accent-soft); color: var(--accent); }
 .b-gegenbeleg { background: var(--warn-soft); color: var(--warn); }
 .b-fehlalarm { background: var(--muted-soft); color: var(--muted); }
@@ -175,19 +192,19 @@ select.chip { padding-right: 26px; appearance: none; background-image: url("data
 .abgleich.nein { color: var(--accent); }
 .fall-inhalt { border-top: 1px solid var(--rule); padding: 16px; display: grid; gap: 18px; }
 .fall-inhalt[hidden] { display: none; }
-.fall-inhalt > *, .zert > *, .befund > *, .ci-panel > * { min-width: 0; }
+.fall-inhalt > *, .zert > *, .befund > *, .ci-panel > *, .meldung > * { min-width: 0; }
 .zert details { overflow: hidden; }
-.fall-inhalt h4 { font-family: var(--sans); font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-3); margin-bottom: 8px; }
+.fall-inhalt h4, .h4 { font-family: var(--sans); font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-3); margin: 0 0 8px; font-weight: 600; }
 .begruendung { margin: 0; font-family: var(--serif); font-size: 1.04rem; line-height: 1.6; max-width: 75ch; }
 .befund { border-left: 3px solid var(--rule-strong); padding-left: 14px; display: grid; gap: 10px; }
 .befund .stelle { font-weight: 600; overflow-wrap: anywhere; }
 blockquote.zitat { margin: 0; padding: 10px 14px; background: var(--bg-sunk); border-radius: 8px; font-family: var(--serif); font-size: .98rem; line-height: 1.55; overflow-wrap: anywhere; }
 blockquote.zitat mark { background: var(--mark); color: inherit; padding: 0 2px; border-radius: 2px; }
-.zitat-quelle { font-size: .78rem; color: var(--ink-3); margin-top: 6px; font-family: var(--sans); }
+.zitat-quelle { font-size: .78rem; color: var(--ink-3); margin-top: 6px; font-family: var(--sans); overflow-wrap: anywhere; }
 dl.fakten { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 14px; margin: 0; font-size: .88rem; }
 dl.fakten dt { color: var(--ink-3); }
 dl.fakten dd { margin: 0; overflow-wrap: anywhere; }
-@media (max-width: 560px) { dl.fakten { grid-template-columns: 1fr; } dl.fakten dd { margin-bottom: 6px; } }
+@media (max-width: 560px) { dl.fakten { grid-template-columns: minmax(0, 1fr); } dl.fakten dd { margin-bottom: 6px; } }
 .hash { font-family: var(--mono); font-size: .8rem; word-break: break-all; }
 .belege { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: .9rem; }
 .belege li { display: flex; gap: 8px; align-items: baseline; }
@@ -207,6 +224,22 @@ pre.lean .s { color: var(--ok); }
 .zert .datei { padding: 8px 12px; font-size: .82rem; border-top: 1px solid var(--rule); }
 .leer { padding: 28px; text-align: center; color: var(--ink-3); border: 1px dashed var(--rule-strong); border-radius: 12px; }
 
+/* Fix-Tracker und Meldungen */
+.st { display: inline-block; font-size: .72rem; font-weight: 700; letter-spacing: .03em; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+.st-Offen { background: var(--accent-soft); color: var(--accent); }
+.st-ImEntwurf { background: var(--warn-soft); color: var(--warn); }
+.st-Gemeldet { background: var(--muted-soft); color: var(--muted); }
+.st-Behoben { background: var(--ok-soft); color: var(--ok); }
+.tracker { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 20px; margin-bottom: 30px; }
+.tracker > * { min-width: 0; }
+@media (max-width: 860px) { .tracker { grid-template-columns: minmax(0, 1fr); } }
+.meldung { border: 1px solid var(--rule); border-radius: 10px; padding: 14px; display: grid; gap: 12px; background: var(--bg); }
+.kopierbar { min-width: 0; }
+.code-kopf { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; font-size: .8rem; color: var(--ink-3); margin-bottom: 6px; }
+.kopieren { font: inherit; font-size: .8rem; border: 1px solid var(--rule-strong); background: var(--bg-elev); color: var(--ink-2); padding: 3px 10px; border-radius: 6px; cursor: pointer; }
+.kopieren:hover { color: var(--ink); border-color: var(--ink-3); }
+.hinweis-klein { margin: 0; font-size: .84rem; color: var(--ink-2); }
+
 /* CI */
 .schalter { display: inline-flex; padding: 4px; background: var(--bg-sunk); border: 1px solid var(--rule); border-radius: 10px; gap: 4px; flex-wrap: wrap; }
 .schalter button { font: inherit; font-size: .9rem; border: 0; background: transparent; color: var(--ink-2); padding: 7px 14px; border-radius: 7px; cursor: pointer; }
@@ -214,36 +247,53 @@ pre.lean .s { color: var(--ok); }
 .ci-panel { margin-top: 18px; display: grid; gap: 20px; }
 .ci-titel { display: grid; gap: 6px; }
 .ci-titel h3 { font-size: 1.3rem; }
-.ci-titel p { margin: 0; color: var(--ink-2); font-size: .94rem; }
+.ci-titel p { margin: 0; color: var(--ink-2); font-size: .94rem; overflow-wrap: anywhere; }
 .warnband { background: var(--warn-soft); color: var(--warn); border-radius: 8px; padding: 8px 12px; font-size: .88rem; font-weight: 600; }
 .kacheln { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
 @media (max-width: 760px) { .kacheln { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .kachel { background: var(--bg-elev); border: 1px solid var(--rule); border-radius: 10px; padding: 14px; min-width: 0; }
 .kachel .zahl { font-family: var(--serif); font-size: 2rem; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
+.kachel .zahl small { font-size: .5em; font-weight: 500; color: var(--ink-3); }
 .kachel .was { font-size: .84rem; color: var(--ink-2); margin-top: 6px; }
 .kachel.gut .zahl { color: var(--ok); }
 .kachel.schlecht .zahl { color: var(--accent); }
 .kachel.offen .zahl { color: var(--warn); }
 .ergebnis { font-family: var(--sans); vertical-align: middle; display: inline-block; font-weight: 700; padding: 2px 10px; border-radius: 6px; font-size: .86rem; }
 .ergebnis.bestanden { background: var(--ok-soft); color: var(--ok); }
-.ergebnis.fehlgeschlagen { background: var(--accent-soft); color: var(--accent); }
+.ergebnis.fehlgeschlagen, .ergebnis.warnung_fehler { background: var(--accent-soft); color: var(--accent); }
+.ergebnis.teilweise_unentscheidbar { background: var(--warn-soft); color: var(--warn); }
+.ergebnis.klein { font-size: .72rem; padding: 1px 7px; white-space: nowrap; }
 .tabelle-rahmen { border: 1px solid var(--rule); border-radius: 10px; overflow: auto; max-height: 440px; background: var(--bg-elev); }
+.tabelle-rahmen.frei { max-height: none; }
 table { border-collapse: collapse; width: 100%; font-size: .86rem; }
 th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; }
 th { position: sticky; top: 0; background: var(--bg-sunk); font-weight: 600; color: var(--ink-2); font-size: .78rem; text-transform: uppercase; letter-spacing: .05em; z-index: 1; }
 tr:last-child td { border-bottom: 0; }
-td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+tr.hervor td { background: var(--accent-soft); }
 .status { font-size: .76rem; font-weight: 600; white-space: nowrap; }
 .status.ZielAufgehoben, .status.ZielFehltInVollstaendigemDokument { color: var(--accent); }
 .status.ZielVorhanden { color: var(--ok); }
 .status.DatenlageOffen { color: var(--warn); }
 pre.satz { margin: 0; padding: 14px 16px; background: var(--code-bg); border: 1px solid var(--rule); border-radius: 10px; overflow-x: auto; font-size: .8rem; line-height: 1.55; }
 .zwei { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; }
-@media (max-width: 860px) { .zwei { grid-template-columns: 1fr; } }
+.zwei > * { min-width: 0; }
+@media (max-width: 860px) { .zwei { grid-template-columns: minmax(0, 1fr); } }
 .liste-kopf { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 8px; }
-.liste-kopf h4 { font-family: var(--sans); font-size: .82rem; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-3); }
+.liste-kopf h4 { font-family: var(--sans); font-size: .82rem; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-3); margin: 0; font-weight: 600; }
 .liste-kopf .suche { max-width: 280px; padding-top: 6px; padding-bottom: 6px; font-size: .86rem; }
 ul.annahmen { margin: 0; padding-left: 18px; color: var(--ink-2); font-size: .9rem; display: grid; gap: 4px; }
+.fund { background: var(--bg-elev); border: 1px solid var(--rule); border-left: 4px solid var(--accent); border-radius: 12px; padding: 18px; display: grid; gap: 16px; box-shadow: var(--shadow); }
+.fund > * { min-width: 0; }
+.fund-kopf { display: grid; gap: 6px; }
+.fund-kopf h3 { font-size: clamp(1.3rem, 3vw, 1.7rem); }
+.fund-kopf p { margin: 0; color: var(--ink-2); font-size: .94rem; }
+.gegenueber { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
+@media (max-width: 760px) { .gegenueber { grid-template-columns: minmax(0, 1fr); } }
+.wortlaut { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-family: var(--mono); font-size: 1rem; }
+.wortlaut span { padding: 6px 10px; border-radius: 8px; background: var(--bg-sunk); }
+.wortlaut .falsch { background: var(--accent-soft); color: var(--accent); text-decoration: line-through; text-decoration-thickness: 1px; }
+.wortlaut .richtig { background: var(--ok-soft); color: var(--ok); }
 
 /* HdR */
 .matrix { display: grid; grid-template-columns: auto 1fr 1fr; gap: 6px; font-size: .86rem; max-width: 420px; }
@@ -254,15 +304,126 @@ ul.annahmen { margin: 0; padding-left: 18px; color: var(--ink-2); font-size: .9r
 .matrix .tp, .matrix .tn { background: var(--ok-soft); border-color: transparent; }
 .matrix .fp { background: var(--warn-soft); border-color: transparent; }
 .balken { display: grid; gap: 8px; }
-.balken-zeile { display: grid; grid-template-columns: 150px minmax(0, 1fr) 36px; gap: 10px; align-items: center; font-size: .86rem; }
+.balken-zeile { display: grid; grid-template-columns: 150px minmax(0, 1fr) 44px; gap: 10px; align-items: center; font-size: .86rem; }
 .balken-zeile .spur { height: 12px; background: var(--bg-sunk); border-radius: 6px; overflow: hidden; }
-.balken-zeile .fuell { height: 100%; background: var(--ink-2); border-radius: 6px; }
+.balken-zeile .fuell { display: block; height: 100%; background: var(--ink-2); border-radius: 0 4px 4px 0; }
 .balken-zeile .num { text-align: right; font-variant-numeric: tabular-nums; color: var(--ink-2); }
-@media (max-width: 480px) { .balken-zeile { grid-template-columns: 110px minmax(0, 1fr) 30px; } }
+@media (max-width: 480px) { .balken-zeile { grid-template-columns: 110px minmax(0, 1fr) 40px; } }
 .urteil-hdr { font-size: .76rem; font-weight: 600; }
 .urteil-hdr.Richtig, .urteil-hdr.RichtigPositiv, .urteil-hdr.RichtigNegativ { color: var(--ok); }
 .urteil-hdr.FalschPositiv, .urteil-hdr.FalschNegativ { color: var(--accent); }
 .urteil-hdr.NichtPruefbar { color: var(--ink-3); }
+
+/* Transfer */
+.transfer { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+@media (max-width: 920px) { .transfer { grid-template-columns: minmax(0, 1fr); } }
+.transfer > * { min-width: 0; }
+.diagramm { position: relative; background: var(--bg-elev); border: 1px solid var(--rule); border-radius: 12px; padding: 10px 6px 6px; }
+.diagramm svg { display: block; width: 100%; height: auto; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.diagramm text { font-family: var(--sans); font-size: 11px; fill: var(--ink-3); font-variant-numeric: tabular-nums; }
+.diagramm text.titel { font-size: 12px; font-weight: 600; fill: var(--ink-2); }
+.diagramm text.marke-t { fill: var(--ink); font-weight: 600; }
+.diagramm .gitter { stroke: var(--rule); stroke-width: 1; }
+.diagramm .null { stroke: var(--rule-strong); stroke-width: 1; }
+.diagramm .netto { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; }
+.diagramm .erwerb { fill: none; stroke: var(--ink-3); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.diagramm .falle { fill: var(--accent); opacity: .13; }
+.diagramm .tief { fill: var(--accent); stroke: var(--bg-elev); stroke-width: 2; }
+.diagramm .rate { fill: var(--ink-3); opacity: .5; }
+.diagramm .rate-hoch { fill: var(--accent); }
+.diagramm .hundert { stroke: var(--accent); stroke-width: 1; stroke-dasharray: 3 3; }
+.diagramm .cursor { stroke: var(--ink); stroke-width: 1; opacity: .55; }
+.diagramm .punkt { fill: var(--ink); stroke: var(--bg-elev); stroke-width: 2; }
+.tooltip { position: absolute; top: 0; pointer-events: none; background: var(--ink); color: var(--bg); font-size: .78rem; line-height: 1.35; padding: 6px 9px; border-radius: 6px; white-space: nowrap; transform: translateX(-50%); font-variant-numeric: tabular-nums; box-shadow: var(--shadow); }
+.legende { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: .8rem; color: var(--ink-2); padding: 4px 8px 6px; }
+.legende span { display: inline-flex; align-items: center; gap: 6px; }
+.legende i { display: inline-block; width: 18px; height: 0; border-top: 2px solid var(--ink); }
+.legende i.gestrichelt { border-top: 2px dashed var(--ink-3); }
+.legende i.flaeche { height: 10px; border: 0; background: var(--accent); opacity: .3; border-radius: 2px; }
+.legende i.balken-r { height: 10px; width: 10px; border: 0; background: var(--accent); border-radius: 2px; }
+.regler { display: grid; gap: 6px; margin-top: 12px; }
+.regler label { font-size: .86rem; color: var(--ink-2); display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.regler output { font-family: var(--serif); font-size: 1.3rem; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
+.panel { background: var(--bg-elev); border: 1px solid var(--rule); border-radius: 12px; padding: 16px; display: grid; gap: 14px; }
+.panel > * { min-width: 0; }
+table.auf td, table.auf th { padding: 6px 4px; }
+table.auf th { position: static; background: transparent; padding-top: 0; }
+table.auf tr.summe td { border-top: 2px solid var(--ink); font-weight: 700; }
+table.auf td.minus { color: var(--accent); }
+table.auf td.plus { color: var(--ok); }
+.grenzwert { font-family: var(--serif); font-size: 1.6rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.grenzwert.hoch { color: var(--accent); }
+.fallen-karten { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
+.fallen-karte { background: var(--bg-elev); border: 1px solid var(--rule); border-radius: 10px; padding: 14px; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.fallen-karte .kopfzeile { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.fallen-karte strong.id { font-family: var(--mono); font-size: .9rem; }
+.fallen-karte .verlust { font-family: var(--serif); font-size: 1.5rem; font-weight: 600; color: var(--accent); font-variant-numeric: tabular-nums; }
+.fallen-karte p { margin: 0; font-size: .86rem; color: var(--ink-2); }
+.knopf { font: inherit; font-size: .84rem; border: 1px solid var(--rule-strong); background: var(--bg); color: var(--ink); padding: 5px 12px; border-radius: 8px; cursor: pointer; justify-self: start; }
+.knopf:hover { border-color: var(--ink-3); }
+.knopf.primaer { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.klass { font-size: .72rem; font-weight: 700; padding: 2px 7px; border-radius: 6px; white-space: nowrap; }
+.klass.bedingt { background: var(--warn-soft); color: var(--warn); }
+.klass.neubewilligungsvergleich { background: var(--muted-soft); color: var(--muted); }
+.falle-info { border-left: 3px solid var(--accent); padding-left: 12px; font-size: .9rem; display: grid; gap: 6px; }
+.falle-info.ruhig { border-left-color: var(--rule-strong); color: var(--ink-2); }
+
+/* Fristen */
+.rechner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 20px; align-items: start; }
+@media (max-width: 920px) { .rechner { grid-template-columns: minmax(0, 1fr); } }
+.rechner > * { min-width: 0; }
+.formular { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.formular .breit { grid-column: 1 / -1; }
+.feld { display: grid; gap: 4px; min-width: 0; }
+.feld > span { font-size: .8rem; color: var(--ink-3); font-weight: 600; letter-spacing: .02em; }
+.feld input, .feld select { font: inherit; font-size: .95rem; color: var(--ink); background: var(--bg); border: 1px solid var(--rule-strong); border-radius: 8px; padding: 8px 10px; width: 100%; min-width: 0; }
+.feld input[type="date"] { min-height: 40px; }
+.reihe { display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 8px; }
+.haken { display: flex; gap: 8px; align-items: flex-start; font-size: .88rem; color: var(--ink-2); line-height: 1.4; }
+.haken input { margin-top: 3px; accent-color: var(--accent); flex: none; }
+.haken[hidden] { display: none; }
+.ende-gross { font-family: var(--serif); font-size: clamp(1.6rem, 4vw, 2.3rem); font-weight: 600; line-height: 1.15; }
+.ende-gross small { display: block; font-family: var(--sans); font-size: .8rem; font-weight: 600; color: var(--ink-3); letter-spacing: .08em; text-transform: uppercase; margin-bottom: 4px; }
+ol.weg { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; counter-reset: w; }
+ol.weg li { counter-increment: w; display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 10px; font-size: .92rem; }
+ol.weg li::before { content: counter(w); width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: var(--bg-sunk); border: 1px solid var(--rule-strong); font-size: .78rem; font-weight: 700; }
+ol.weg li span.norm { color: var(--ink-3); font-size: .84rem; }
+.laendergitter { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+@media (max-width: 480px) { .laendergitter { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.land { border: 1px solid var(--rule); border-radius: 8px; padding: 6px 8px; font-size: .8rem; background: var(--bg); min-width: 0; }
+.land b { font-family: var(--mono); font-size: .8rem; }
+.land span { display: block; font-variant-numeric: tabular-nums; color: var(--ink-2); }
+.land.anders { background: var(--accent-soft); border-color: transparent; }
+.land.anders span { color: var(--accent); font-weight: 600; }
+.land.gewaehlt { outline: 2px solid var(--ink); outline-offset: -2px; }
+.selbsttest { display: inline-flex; gap: 6px; align-items: center; font-size: .86rem; font-weight: 600; padding: 6px 12px; border-radius: 999px; background: var(--bg-sunk); color: var(--ink-2); }
+.selbsttest.ok { background: var(--ok-soft); color: var(--ok); }
+.selbsttest.fehler { background: var(--accent-soft); color: var(--accent); }
+.divergenz { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+@media (max-width: 360px) { .divergenz { grid-template-columns: minmax(0, 1fr); } }
+.dkarte { background: var(--bg-elev); border: 1px solid var(--rule); border-radius: 12px; padding: 14px 16px; display: grid; gap: 10px; align-content: start; min-width: 0; }
+.dkarte h4 { font-family: var(--serif); font-size: 1.08rem; text-transform: none; letter-spacing: 0; color: var(--ink); margin: 0; }
+.dkarte .sub { font-size: .82rem; color: var(--ink-3); }
+.dkarte table td { padding: 5px 6px; }
+.dkarte tr.spaeter td { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+
+/* Graph und MCP */
+.norm-liste { display: grid; gap: 6px; }
+.norm-zeile { all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; padding: 8px 12px; border: 1px solid var(--rule); border-radius: 8px; background: var(--bg-elev); }
+.norm-zeile:hover { border-color: var(--rule-strong); }
+.norm-zeile[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.norm-zeile:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.norm-zeile b { font-family: var(--serif); font-size: 1rem; overflow-wrap: anywhere; }
+.norm-zeile span { font-size: .8rem; color: var(--ink-3); }
+.norm-zeile .n { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--ink); grid-row: 1 / span 2; grid-column: 2; align-self: center; text-align: right; }
+.norm-zeile .n small { display: block; font-weight: 400; color: var(--ink-3); font-size: .72rem; }
+.mini-balken { display: inline-block; height: 8px; background: var(--ink-2); border-radius: 0 3px 3px 0; vertical-align: middle; margin-right: 6px; }
+.werkzeuge { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
+.werkzeug { background: var(--bg-elev); border: 1px solid var(--rule); border-radius: 10px; padding: 12px 14px; display: grid; gap: 4px; align-content: start; min-width: 0; }
+.werkzeug code { color: var(--accent); font-weight: 600; overflow-wrap: anywhere; }
+.werkzeug strong { font-size: .92rem; }
+.werkzeug span { font-size: .84rem; color: var(--ink-2); line-height: 1.45; }
 
 /* Methodik */
 .schritte { counter-reset: s; list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
@@ -270,15 +431,19 @@ ul.annahmen { margin: 0; padding-left: 18px; color: var(--ink-2); font-size: .9r
 .schritte li::before { content: counter(s); font-family: var(--serif); font-weight: 700; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--bg-elev); border: 1px solid var(--rule-strong); font-size: .9rem; }
 .schritte strong { display: block; }
 .schritte span { color: var(--ink-2); font-size: .94rem; }
-pre.befehle { margin: 0; padding: 14px 16px; background: var(--code-bg); border: 1px solid var(--rule); border-radius: 10px; overflow-x: auto; font-size: .8rem; line-height: 1.65; }
+pre.befehle { margin: 0; padding: 14px 16px; background: var(--code-bg); border: 1px solid var(--rule); border-radius: 10px; overflow-x: auto; font-size: .8rem; line-height: 1.65; white-space: pre; }
+pre.befehle.umbruch { white-space: pre-wrap; overflow-wrap: anywhere; }
 pre.befehle .c { color: var(--ink-3); }
 ul.grenzen { margin: 0; padding-left: 18px; display: grid; gap: 8px; color: var(--ink-2); }
 ul.grenzen strong { color: var(--ink); }
 .vertrag { background: var(--bg-elev); border: 1px solid var(--rule); border-radius: 12px; padding: 16px 18px; display: grid; gap: 10px; }
 .vertrag p { margin: 0; color: var(--ink-2); font-size: .94rem; }
+details.mehr > summary { cursor: pointer; font-weight: 600; margin: 4px 0; }
 footer { border-top: 1px solid var(--rule); margin-top: 56px; padding: 28px 0 48px; color: var(--ink-3); font-size: .86rem; }
-footer .wrap { display: grid; gap: 8px; }
+footer .wrap { display: grid; gap: 10px; }
+footer .impressum { border: 1px dashed var(--rule-strong); border-radius: 10px; padding: 12px 14px; color: var(--ink-2); }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (forced-colors: active) { .diagramm .falle { fill: Highlight; } .diagramm .rate-hoch { fill: Highlight; } }
 </style>
 </head>
 <body>
@@ -287,9 +452,12 @@ footer .wrap { display: grid; gap: 8px; }
     <a class="marke" href="#oben" aria-label="leanrecht.de, zum Anfang"><span class="p" aria-hidden="true">§</span>leanrecht</a>
     <nav class="nav" aria-label="Abschnitte">
       <a href="#befunde">Befunde</a>
-      <a href="#ci"><span class="lang">Bundestag-</span>CI</a>
-      <a href="#hdr" class="opt">HdR-Prüfstand</a>
-      <a href="#methodik">Methodik</a>
+      <a href="#ci">Bundestag</a>
+      <a href="#transfer">Transfer</a>
+      <a href="#fristen">Fristen</a>
+      <a href="#graph" class="opt">Graph</a>
+      <a href="#mcp" class="opt">MCP</a>
+      <a href="#methodik" class="opt">Methodik</a>
     </nav>
     <button class="thema" id="thema" type="button" aria-label="Farbschema wechseln" title="Hell/Dunkel">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
@@ -300,34 +468,54 @@ footer .wrap { display: grid; gap: 8px; }
 <main id="oben">
 <section class="hero">
   <div class="wrap">
-    <p class="kicker">Bundesrecht · formal geprüft · Stand {{STAND}}</p>
-    <h1>Jeder gebrochene Verweis im Bundesrecht – <em>mit Beweis</em>.</h1>
-    <p class="lead">leanrecht liest den gesamten Bestand von gesetze-im-internet.de, prüft jeden Verweis gegen sein Ziel und rechnet jeden Befund im Lean-4-Kernel nach. Ein Befund gilt erst, wenn der Beweis ohne Abkürzung durchläuft.</p>
+    <p class="kicker">Bundesrecht als Code · formal geprüft · Stand {{STAND}}</p>
+    <h1>Fehler im Bundesrecht finden – <em>und beweisen</em>.</h1>
+    <p class="lead">leanrecht liest den gesamten Bestand von gesetze-im-internet.de, prüft jeden Verweis gegen sein Ziel, lässt Gesetzentwürfe des 21. Bundestags wie einen Pull-Request gegen das geltende Recht laufen und rechnet Transferentzug und Fristen exakt nach. Ein Befund gilt erst, wenn sein Lean-4-Beweis ohne Abkürzung durch den Kernel läuft.</p>
     <div class="kpis" role="list">
       <div class="kpi" role="listitem"><div class="zahl">{{DOKUMENTE}}</div><div class="was">Gesetze und Verordnungen des Bundes, vollständig importiert</div></div>
       <div class="kpi" role="listitem"><div class="zahl">{{VERWEISE}}</div><div class="was">Verweise extrahiert und auf ihr Ziel geprüft</div></div>
+      <div class="kpi" role="listitem"><div class="zahl">{{THEOREME}}</div><div class="was">Lean-4-Sätze in {{LEAN_DATEIEN}} Dateien, jeder vom Axiom-Audit erfasst</div></div>
+      <div class="kpi akzent" role="listitem"><div class="zahl">{{ECHT}}</div><div class="was">echte Fehler im geltenden Bundesrecht, einzeln gegen amtliche Quellen belegt</div></div>
+      <div class="kpi akzent" role="listitem"><div class="zahl">{{LIVE_FUNDE}}</div><div class="was">live bestätigter Fehler in einem Bundestagsentwurf: {{LIVE_FUND}}</div></div>
       <div class="kpi" role="listitem"><div class="zahl">{{SCAN_S}}<small>s</small></div><div class="was">Rust-Scan des ganzen Korpus: laden, parsen, prüfen</div></div>
-      <div class="kpi" role="listitem"><div class="zahl">{{THEOREME}}</div><div class="was">Lean-4-Theoreme in Kernel und {{ZERT_DATEIEN}} Zertifikaten</div></div>
     </div>
     <div class="beweisleiste" aria-label="Beweisvertrag">
       <span class="pille"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>{{SORRY}} sorry · admit · native_decide</span>
       <span class="pille"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>{{AXIOME}} eigene Axiome</span>
       <span class="pille neutral">nur propext · Classical.choice · Quot.sound</span>
+      <span class="pille neutral">Kernel {{SAETZE_KERNEL}} · Zertifikate {{SAETZE_ZERT}} · Transfer {{SAETZE_TRANSFER}} · Fristen {{SAETZE_FRISTEN}}</span>
     </div>
-    <p class="bilanz">Der Scanner meldet <strong>{{BEFUNDE}} Befunde</strong>. Davon sind unabhängig gegen amtliche Quellen geprüft: <strong>{{ECHT}} echte Fehler</strong>, <strong>{{GEGENBELEG}} Fälle mit Gegenbeleg</strong> und <strong>{{FEHLALARM}} aufgeklärte Fehlalarme</strong>, die der Scanner heute nicht mehr meldet oder ausdrücklich als Datenfehler kennzeichnet.</p>
+    <p class="bilanz">Der Scanner meldet <strong>{{BEFUNDE}} Befunde</strong>. Davon sind {{AUDIT_FAELLE}} Fälle unabhängig gegen amtliche Quellen geprüft: <strong>{{ECHT}} echte Fehler</strong>, <strong>{{GEGENBELEG}} Fälle mit Gegenbeleg</strong> und <strong>{{FEHLALARM}} aufgeklärte Fehlalarme</strong>. Für jeden echten Fehler liegt eine Normfehler-Meldung mit maschinell gegengeprüftem Reparaturbefehl bereit.</p>
+    <nav class="wegweiser" aria-label="Werkzeuge">
+      <a href="#befunde"><span class="nr">01</span><strong>Befunde &amp; Fix-Tracker</strong><span class="t">{{ECHT}} echte Fehler, {{MELDUNGEN}} Meldungsentwürfe mit Reparatur</span></a>
+      <a href="#ci"><span class="nr">02</span><strong>Live-CI 21. Bundestag</strong><span class="t">{{DIP_ENTWUERFE}} Entwürfe live geprüft, ein Fehler bestätigt</span></a>
+      <a href="#transfer"><span class="nr">03</span><strong>Transferentzug 2026</strong><span class="t" id="weg-transfer">Mehr Brutto, weniger Netto – in Lean bewiesen</span></a>
+      <a href="#fristen"><span class="nr">04</span><strong>Fristenrechner</strong><span class="t">{{FRISTEN_FAELLE}} bewiesene Grenzfälle, alle 16 Länder</span></a>
+      <a href="#graph"><span class="nr">05</span><strong>Graph, HdR &amp; MCP</strong><span class="t">Wer hängt an welcher Norm? {{MCP_WERKZEUGE}} MCP-Werkzeuge</span></a>
+    </nav>
   </div>
 </section>
 
 <section class="teil" id="befunde" aria-labelledby="befunde-h">
   <div class="wrap">
     <div class="teil-kopf">
-      <span class="nr">01 · Befund-Explorer</span>
-      <h2 id="befunde-h">Geprüfte Befunde, mit Fundstelle und Beweis</h2>
-      <p>Jede Karte zeigt die zitierende Stelle wörtlich aus dem XML, die Byte-Position und den SHA-256 der Quelldatei, die amtlichen Belege und das Lean-Zertifikat, das das Urteil im Kernel nachrechnet. Der Abgleich prüft bei jedem Bau der Seite, ob der Scanner heute noch genau das meldet, was die Prüfung erwartet.</p>
+      <span class="nr">01 · Befund-Explorer &amp; Fix-Tracker</span>
+      <h2 id="befunde-h">Geprüfte Befunde, mit Fundstelle, Beweis und Reparatur</h2>
+      <p>Jede Karte zeigt die zitierende Stelle wörtlich aus dem XML, Byte-Position und SHA-256 der Quelldatei, die amtlichen Belege und das Lean-Zertifikat. Zu jedem echten Fehler gehört eine Normfehler-Meldung an das zuständige Ressort: mit Reparaturbefehl nach dem Handbuch der Rechtsförmlichkeit, den <code>ci-lint</code> gegen das ganze Bundesrecht gegenprüft.</p>
+    </div>
+    <div class="tracker">
+      <div>
+        <div class="liste-kopf"><h4>Fix-Tracker nach Ressort</h4><span class="klein" id="ft-stand"></span></div>
+        <div class="tabelle-rahmen frei"><table><thead><tr><th>Ressort</th><th class="num">Offen</th><th class="num">Im Entwurf</th><th class="num">Gemeldet</th><th class="num">Behoben</th></tr></thead><tbody id="ft-tabelle"></tbody></table></div>
+      </div>
+      <div style="display:grid;gap:10px;align-content:start">
+        <div class="kacheln" style="grid-template-columns:repeat(2,minmax(0,1fr))" id="ft-kacheln"></div>
+        <p class="hinweis-klein" id="ft-hinweis"></p>
+      </div>
     </div>
     <div class="filter" role="search">
       <label class="sr" for="suche">Befunde durchsuchen</label>
-      <input class="suche" id="suche" type="search" placeholder="Suchen: Gesetz, Paragraf, Begründung …" autocomplete="off">
+      <input class="suche" id="suche" type="search" placeholder="Suchen: Gesetz, Paragraf, Ressort, Begründung …" autocomplete="off">
       <div class="chips" id="urteil-chips" aria-label="Urteil"><span class="label">Urteil</span></div>
       <div class="chips">
         <span class="label">Filter</span>
@@ -335,24 +523,41 @@ footer .wrap { display: grid; gap: 8px; }
         <select class="chip" id="kategorie"><option value="">Alle Kategorien</option></select>
         <label class="sr" for="konfidenz">Konfidenz</label>
         <select class="chip" id="konfidenz"><option value="">Jede Konfidenz</option><option value="hoch">Konfidenz hoch</option><option value="mittel">Konfidenz mittel</option><option value="niedrig">Konfidenz niedrig</option></select>
+        <label class="sr" for="meldestatus">Meldestatus</label>
+        <select class="chip" id="meldestatus"><option value="">Jeder Meldestatus</option><option value="Offen">Meldung offen</option><option value="ImEntwurf">Reparatur im Entwurf</option><option value="Gemeldet">Gemeldet</option><option value="Behoben">Behoben</option></select>
       </div>
     </div>
     <p class="treffer" id="treffer" aria-live="polite"></p>
     <div class="faelle" id="faelle"></div>
-    <noscript><p class="leer">Der Explorer braucht JavaScript. Alle Daten liegen auch als <a href="data.json">data.json</a> vor.</p></noscript>
+    <noscript><p class="leer">Der Explorer braucht JavaScript. Alle Daten liegen auch als <a href="data.json">data.json</a> vor, die Meldungen im Verzeichnis <a href="meldungen/">meldungen/</a>.</p></noscript>
   </div>
 </section>
 
 <section class="teil" id="ci" aria-labelledby="ci-h">
   <div class="wrap">
     <div class="teil-kopf">
-      <span class="nr">02 · Bundestag-CI</span>
-      <h2 id="ci-h">Ein Gesetzentwurf als Pull-Request gegen das Bundesrecht</h2>
-      <p><code>leanrecht ci-lint</code> kompiliert die Prosa eines Entwurfs zu Änderungsbefehlen, wendet sie stichtagsweise auf den geltenden Bestand an und prüft vorwärts (geänderte Stellen) und rückwärts (alle {{DOKUMENTE}} Gesetze, die eine geänderte Stelle zitieren). Neue Fehler lassen den Lauf scheitern – wie ein roter CI-Check.</p>
+      <span class="nr">02 · Live-CI für den 21. Bundestag</span>
+      <h2 id="ci-h">Gesetzentwürfe als Pull-Request gegen das Bundesrecht</h2>
+      <p><code>leanrecht dip-watch</code> holt die neuesten Gesetzentwürfe aus der DIP-Schnittstelle des Bundestags, kompiliert ihre Änderungsbefehle und wendet sie auf den geltenden Bestand an. <code>ci-lint</code> prüft vorwärts (geänderte Stellen) und rückwärts (alle {{DOKUMENTE}} Gesetze, die eine geänderte Stelle zitieren). Ein Befehl, der auf den geltenden Text nicht passt, ist ein roter Check.</p>
+    </div>
+    <div id="live-fund"></div>
+    <div class="unterkopf">
+      <span class="nr">Live-Lauf</span>
+      <h3>Die {{DIP_ENTWUERFE}} jüngsten von {{DIP_TREFFER}} Gesetzentwürfen, live aus der DIP-API</h3>
+      <p id="dip-text"></p>
+    </div>
+    <div class="kacheln" id="dip-kacheln"></div>
+    <div class="liste-kopf" style="margin-top:18px"><h4>Alle Entwürfe des Laufs</h4><input class="suche" id="dip-suche" type="search" placeholder="Titel oder Drucksache …" aria-label="Entwürfe filtern"></div>
+    <div class="tabelle-rahmen"><table><thead><tr><th>Datum</th><th>Drucksache</th><th>Titel</th><th class="num">Befehle</th><th class="num">Neu: gesichert / fraglich</th><th class="num">Behoben</th><th>Ergebnis</th></tr></thead><tbody id="dip-tabelle"></tbody></table></div>
+    <p class="hinweis-klein" style="margin-top:10px" id="dip-hinweis"></p>
+    <div class="unterkopf">
+      <span class="nr">Szenarien im Detail</span>
+      <h3>Ein echter Entwurf und ein Belastungstest</h3>
+      <p>Szenario 1 ist der amtliche Gesetzesbeschluss BR-Drs. 692/26. Szenario 2 hebt synthetisch § 36 OWiG auf und zeigt, wie weit ein einziger Befehl ins Bundesrecht ausstrahlt.</p>
     </div>
     <div class="schalter" role="tablist" aria-label="Szenario">
-      <button type="button" role="tab" id="tab-0" aria-controls="ci-panel" aria-selected="true">Szenario 1 · BR-Drs. 692/26</button>
-      <button type="button" role="tab" id="tab-1" aria-controls="ci-panel" aria-selected="false">Szenario 2 · Aufhebung § 36 OWiG (synthetisch)</button>
+      <button type="button" role="tab" id="tab-0" aria-controls="ci-panel" aria-selected="true">BR-Drs. 692/26</button>
+      <button type="button" role="tab" id="tab-1" aria-controls="ci-panel" aria-selected="false">Aufhebung § 36 OWiG (synthetisch)</button>
     </div>
     <div class="ci-panel" id="ci-panel" role="tabpanel" aria-labelledby="tab-0"></div>
     <div id="repeal" style="margin-top:24px" hidden>
@@ -363,36 +568,215 @@ footer .wrap { display: grid; gap: 8px; }
   </div>
 </section>
 
-<section class="teil" id="hdr" aria-labelledby="hdr-h">
+<section class="teil" id="transfer" aria-labelledby="transfer-h">
   <div class="wrap">
     <div class="teil-kopf">
-      <span class="nr">03 · HdR-Prüfstand</span>
-      <h2 id="hdr-h">94 amtliche Goldlabels „nicht ausführbar“</h2>
+      <span class="nr">03 · Transferentzugsraten 2026 · Lean 4</span>
+      <h2 id="transfer-h">Wo mehr Brutto weniger Netto bringt</h2>
+      <p>Einkommensteuer, Solidaritätszuschlag, Sozialabgaben, Grundsicherungsgeld, Wohngeld, Kinderzuschlag und Kindergeld nach dem Rechtsstand 2026, in exakter Ganzzahlarithmetik auf einem 10-€-Gitter von 0 bis 6.000 € Monatsbrutto. Alle {{TRANSFER_FALLEN}} Stellen, an denen das Haushaltsnetto bei steigendem Brutto sinkt, sind im Lean-Kernel bewiesen – samt Gegenprobe, welche Vorschrift die Falle erzeugt.</p>
+    </div>
+    <div class="schalter" role="tablist" aria-label="Haushalt" id="t-haushalte"></div>
+    <p class="klein" id="t-annahme" style="margin-top:8px"></p>
+    <div class="transfer" style="margin-top:14px">
+      <div>
+        <div class="diagramm" id="t-diagramm">
+          <div class="legende" aria-hidden="true"><span><i></i>Haushaltsnetto</span><span><i class="gestrichelt"></i>Erwerbsnetto ohne Transfers</span><span><i class="flaeche"></i>Falle (Netto unter Ausgangswert)</span><span><i class="balken-r"></i>Grenzbelastung über 100 %</span></div>
+          <div id="t-svg"></div>
+          <div class="tooltip" id="t-tip" hidden></div>
+        </div>
+        <div class="regler">
+          <label for="t-brutto"><span>Monatsbrutto (Erwerbseinkommen)</span><output id="t-brutto-wert" for="t-brutto"></output></label>
+          <input type="range" id="t-brutto" min="0" max="6000" step="10" value="3240">
+        </div>
+      </div>
+      <div class="panel" aria-live="polite">
+        <div>
+          <div class="h4">Aufschlüsselung je Monat</div>
+          <table class="auf"><thead><tr><th>Posten</th><th class="num">Betrag</th><th class="num">Δ letzte 10 €</th></tr></thead><tbody id="t-auf"></tbody></table>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline">
+          <span class="h4" style="margin:0">Grenzbelastung der letzten 10 €</span><span class="grenzwert" id="t-grenz"></span>
+        </div>
+        <div id="t-falle"></div>
+      </div>
+    </div>
+    <div class="unterkopf">
+      <span class="nr">Bewiesene Fallen</span>
+      <h3>Die Stellen mit mehr als 5 € Verlust</h3>
+      <p>„Bedingt“ heißt: Die Falle hängt an einer Voraussetzung, die im Einzelfall entfallen kann. „Neubewilligungsvergleich“ heißt: Sie zeigt sich, wenn zwei neu festgesetzte Ansprüche verglichen werden; im laufenden Bewilligungszeitraum ändert eine kleine Lohnerhöhung die Leistung meist noch nicht.</p>
+    </div>
+    <div class="fallen-karten" id="t-fallen"></div>
+    <details class="mehr" style="margin-top:16px">
+      <summary>Alle {{TRANSFER_FALLEN}} bewiesenen Fallen einzeln</summary>
+      <div class="tabelle-rahmen" style="margin-top:10px"><table><thead><tr><th>Falle</th><th class="num">Brutto von → Tiefpunkt</th><th class="num">Erholung</th><th class="num">Verlust</th><th>Art</th><th>Lean-Satz</th></tr></thead><tbody id="t-alle"></tbody></table></div>
+    </details>
+  </div>
+</section>
+
+<section class="teil" id="fristen" aria-labelledby="fristen-h">
+  <div class="wrap">
+    <div class="teil-kopf">
+      <span class="nr">04 · Verifizierter Fristenrechner</span>
+      <h2 id="fristen-h">Fristende nach BGB, AO, ZPO und VwVfG – in allen 16 Ländern</h2>
+      <p>Dieser Rechner ist der Lean-Kern <code>LeanRecht.Fristen</code> Zeile für Zeile als JavaScript: §§ 187–193 BGB, § 108 Abs. 3 AO, § 222 Abs. 2 ZPO, § 31 VwVfG, die gesetzlichen Feiertage aller Länder samt kommunaler Feiertage und die Bekanntgabefiktion des § 122 Abs. 2 Nr. 1 AO nach dem Postrechtsmodernisierungsgesetz. Beim Laden rechnet die Seite alle {{FRISTEN_FAELLE}} in Lean bewiesenen Grenzfälle nach.</p>
+    </div>
+    <p><span class="selbsttest" id="f-selbsttest">Selbsttest läuft …</span></p>
+    <div class="chips" style="margin:14px 0 16px" id="f-vorlagen"><span class="label">Vorlagen</span></div>
+    <div class="rechner">
+      <form class="panel" id="f-form" onsubmit="return false">
+        <div class="formular">
+          <label class="feld breit"><span>Rechtsgebiet</span>
+            <select id="f-gebiet">
+              <option value="BGB">Bürgerliches Recht – §§ 187–193 BGB</option>
+              <option value="AO">Steuerrecht – § 108 AO</option>
+              <option value="ZPO">Zivilprozess – § 222 ZPO</option>
+              <option value="VwVfG">Verwaltungsverfahren – § 31 VwVfG</option>
+            </select></label>
+          <label class="haken breit" id="f-bekanntgabe-zeile"><input type="checkbox" id="f-bekanntgabe"><span>Datum ist die <strong>Aufgabe zur Post</strong>: Bekanntgabe nach § 122 Abs. 2 Nr. 1 AO fingieren (bis 31.12.2024 drei, ab 01.01.2025 vier Tage)</span></label>
+          <label class="feld"><span id="f-start-label">Ereignistag</span><input type="date" id="f-start" min="1991-01-01" max="2199-12-31" required></label>
+          <label class="feld"><span>Fristart</span>
+            <select id="f-art">
+              <option value="ereignis">Ereignisfrist – § 187 Abs. 1 BGB</option>
+              <option value="beginn">Beginnfrist – § 187 Abs. 2 BGB</option>
+            </select></label>
+          <div class="feld"><span>Dauer</span>
+            <div class="reihe"><input type="number" id="f-n" min="1" max="999" value="1" aria-label="Anzahl"><select id="f-einheit" aria-label="Einheit"><option value="tage">Tage</option><option value="wochen">Wochen</option><option value="monate" selected>Monate</option><option value="jahre">Jahre</option></select></div></div>
+          <label class="feld"><span id="f-land-label">Bundesland</span><select id="f-land"></select></label>
+          <label class="haken breit" id="f-mh-zeile" hidden><input type="checkbox" id="f-mh"><span>Gemeinde mit überwiegend katholischer Bevölkerung: Mariä Himmelfahrt (15.08.) ist Feiertag</span></label>
+          <label class="haken breit" id="f-ff-zeile" hidden><input type="checkbox" id="f-ff"><span>Stadt Augsburg: Hohes Friedensfest (08.08.) ist Feiertag</span></label>
+          <label class="haken breit" id="f-fl-zeile" hidden><input type="checkbox" id="f-fl"><span>Gemeinde, in der Fronleichnam gesetzlicher Feiertag ist</span></label>
+          <label class="haken breit" id="f-eol-zeile"><input type="checkbox" id="f-eol" checked><span>Eine Willenserklärung ist abzugeben oder eine Leistung zu bewirken (§ 193 BGB)</span></label>
+          <label class="haken breit" id="f-hinweis-zeile" hidden><input type="checkbox" id="f-hinweis"><span>Die Behörde hat einen bestimmten Tag als Ende mitgeteilt und auf § 31 Abs. 3 Satz 2 VwVfG hingewiesen</span></label>
+          <label class="haken breit" id="f-blz-zeile" hidden><input type="checkbox" id="f-blz"><span>Behördlich gewährter Leistungszeitraum (§ 108 Abs. 4 AO, § 31 Abs. 4 VwVfG)</span></label>
+        </div>
+      </form>
+      <div class="panel" aria-live="polite">
+        <div class="ende-gross" id="f-ende"></div>
+        <ol class="weg" id="f-weg"></ol>
+        <div class="kopierbar">
+          <div class="code-kopf"><span>Lean-Aussage, im Kernel per <code>decide +kernel</code> prüfbar</span><button type="button" class="kopieren">Kopieren</button></div>
+          <pre class="befehle umbruch"><code id="f-lean"></code></pre>
+        </div>
+        <div>
+          <div class="liste-kopf"><h4>Dieselbe Frist in allen 16 Ländern</h4><span class="klein" id="f-laender-text"></span></div>
+          <div class="laendergitter" id="f-laender"></div>
+        </div>
+      </div>
+    </div>
+    <div class="unterkopf">
+      <span class="nr">Bewiesene Länderdivergenz</span>
+      <h3>{{FRISTEN_KARTEN}} Fälle: derselbe Bescheid, verschiedene Fristenden</h3>
+      <p>Ein Satz im Lean-Kernel (<code>bundesland_divergenz_beweis</code>) belegt sieben Konstellationen, in denen Berlin, Bayern und Sachsen bei identischem Datum verschiedene gesetzliche Fristenden haben. Die Karten unten rechnet diese Seite mit demselben Kern nach.</p>
+    </div>
+    <div class="divergenz" id="f-karten"></div>
+    <details class="mehr" style="margin-top:16px">
+      <summary>Der Lean-Satz im Wortlaut</summary>
+      <pre class="satz" style="margin-top:10px"><code id="f-satz"></code></pre>
+    </details>
+    <details class="mehr" style="margin-top:8px">
+      <summary>Gesetzliche Feiertage 2026 je Land</summary>
+      <div class="tabelle-rahmen" style="margin-top:10px"><table><thead><tr><th>Land</th><th>Feiertage 2026</th></tr></thead><tbody id="f-feiertage"></tbody></table></div>
+    </details>
+  </div>
+</section>
+
+<section class="teil" id="graph" aria-labelledby="graph-h">
+  <div class="wrap">
+    <div class="teil-kopf">
+      <span class="nr">05 · Verweis- &amp; EU-Graph, HdR-Prüfstand &amp; MCP</span>
+      <h2 id="graph-h">Was hängt an § X?</h2>
+      <p>Der Verweisgraph verbindet {{GRAPH_VERWEISE}} aufgelöste Verweise zwischen Normen und {{GRAPH_EU_AKTE}} EU-Rechtsakte mit {{GRAPH_EU_GESETZE}} deutschen Gesetzen. Er beantwortet, welche Gesetze eine Änderung trifft, bevor sie beschlossen ist.</p>
+    </div>
+    <div class="zwei">
+      <div>
+        <div class="liste-kopf"><h4>Meistzitierte Normen</h4><input class="suche" id="g-suche" type="search" placeholder="z. B. BGB 286, OWiG 36 …" aria-label="Normen durchsuchen"></div>
+        <div class="norm-liste" id="g-liste"></div>
+        <p class="klein" style="margin-top:8px">Die Seite enthält die 100 meistzitierten Normen. Jede andere Norm beantwortet das MCP-Werkzeug <code>what_cites</code> oder <code>leanrecht impact --slug … --einheit …</code>.</p>
+      </div>
+      <div class="panel" id="g-detail" aria-live="polite"></div>
+    </div>
+    <div class="unterkopf">
+      <span class="nr">EU-Bezüge</span>
+      <h3>Welche EU-Rechtsakte das Bundesrecht am meisten trägt</h3>
+      <p id="g-eu-text"></p>
+    </div>
+    <div class="chips" id="g-eu-chips" style="margin-bottom:10px"><span class="label">Typ</span></div>
+    <div class="tabelle-rahmen"><table><thead><tr><th>Rechtsakt</th><th class="num">Gesetze direkt</th><th class="num">+ über Entsprechung</th><th class="num">Umsetzung</th><th>Meistzitiert in</th></tr></thead><tbody id="g-eu"></tbody></table></div>
+    <div class="zwei" style="margin-top:20px">
+      <div>
+        <div class="liste-kopf"><h4>Meistzitierte Gesetze</h4></div>
+        <div class="tabelle-rahmen"><table><thead><tr><th>Gesetz</th><th class="num">zitiert von Gesetzen</th></tr></thead><tbody id="g-gesetze"></tbody></table></div>
+      </div>
+      <div>
+        <div class="liste-kopf"><h4>Entsprechungsklauseln</h4></div>
+        <div class="tabelle-rahmen"><table><thead><tr><th>Aufgehoben</th><th>Gilt als Verweis auf</th><th>Grundlage</th></tr></thead><tbody id="g-entsprechungen"></tbody></table></div>
+        <p class="klein" style="margin-top:8px" id="g-celex"></p>
+      </div>
+    </div>
+
+    <div class="unterkopf" id="hdr">
+      <span class="nr">HdR-Prüfstand</span>
+      <h3>{{HDR_GOLD}} amtliche Goldlabels „nicht ausführbar“</h3>
       <p>Wo eine Änderung nicht ausgeführt werden konnte, vermerkt die Dokumentationsstelle das im Text. Diese {{HDR_GOLD}} Hinweise sind der Prüfstand: Erkennt leanrecht den Grund, und sagt der Live-Index für die strukturellen Fälle dasselbe?</p>
     </div>
-    <div class="kacheln" id="hdr-kacheln">
+    <div class="kacheln">
       <div class="kachel"><div class="zahl">{{HDR_GOLD}}</div><div class="was">Goldlabels im Korpus</div></div>
       <div class="kachel gut"><div class="zahl">{{HDR_PRECISION}}</div><div class="was">Precision der Strukturprüfung</div></div>
       <div class="kachel gut"><div class="zahl">{{HDR_RECALL}}</div><div class="was">Recall der Strukturprüfung</div></div>
-      <div class="kachel"><div class="zahl">{{HDR_ABDECKUNG}}<small style="font-size:.5em"> %</small></div><div class="was">Grund aus dem Notiztext erkannt · Zeitlogik {{HDR_ZEIT}} konsistent</div></div>
+      <div class="kachel"><div class="zahl">{{HDR_ABDECKUNG}}<small> %</small></div><div class="was">Grund aus dem Notiztext erkannt · Zeitlogik {{HDR_ZEIT}} konsistent</div></div>
     </div>
     <div class="zwei" style="margin-top:22px">
       <div><div class="liste-kopf"><h4>Strukturprüfung (Konfusionsmatrix)</h4></div><div class="matrix" id="matrix"></div><p id="matrix-text" style="color:var(--ink-2);font-size:.9rem;margin:10px 0 0"></p></div>
       <div><div class="liste-kopf"><h4>Kategorien der Notizen</h4></div><div class="balken" id="kategorien"></div><p id="hdr-692" style="color:var(--ink-2);font-size:.9rem;margin:14px 0 0"></p></div>
     </div>
-    <details style="margin-top:22px">
-      <summary style="cursor:pointer;font-weight:600">Alle {{HDR_GOLD}} Goldlabels einzeln</summary>
+    <details class="mehr" style="margin-top:22px">
+      <summary>Alle {{HDR_GOLD}} Goldlabels einzeln</summary>
       <div class="tabelle-rahmen" style="margin-top:10px"><table><thead><tr><th class="num">Nr.</th><th>Gesetz</th><th>Kategorie</th><th>Urteil</th><th>Begründung</th></tr></thead><tbody id="hdr-tabelle"></tbody></table></div>
     </details>
+
+    <div class="unterkopf" id="mcp">
+      <span class="nr">MCP-Server</span>
+      <h3>Bundesrecht als Werkzeug für KI-Assistenten</h3>
+      <p><code>leanrecht mcp</code> spricht das Model Context Protocol über stdio. Jeder Assistent mit MCP-Unterstützung kann damit Normen im Wortlaut abrufen, Verweise und EU-Bezüge verfolgen, Änderungsbefehle prüfen, Fristen rechnen und Transferentzug nachschlagen – mit SHA-256, Byte-Span und Lean-Satz statt Halluzination. Alle {{MCP_WERKZEUGE}} Werkzeuge sind lesend.</p>
+    </div>
+    <div class="zwei">
+      <div style="display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-content:start">
+        <div class="kopierbar">
+          <div class="code-kopf"><span>Konfiguration (z. B. Claude Desktop, <code>mcpServers</code>)</span><button type="button" class="kopieren">Kopieren</button></div>
+          <pre class="befehle"><code>{
+  "mcpServers": {
+    "leanrecht": {
+      "command": "/pfad/zu/leanrecht/target/release/leanrecht",
+      "args": [
+        "mcp",
+        "--data-dir", "/pfad/zu/leanrecht/data/gii",
+        "--results-dir", "/pfad/zu/leanrecht/results",
+        "--fixtures-dir", "/pfad/zu/leanrecht/fixtures"
+      ]
+    }
+  }
+}</code></pre>
+        </div>
+        <div class="kopierbar">
+          <div class="code-kopf"><span>Claude Code</span><button type="button" class="kopieren">Kopieren</button></div>
+          <pre class="befehle"><code>claude mcp add leanrecht -- /pfad/zu/leanrecht/target/release/leanrecht mcp \
+  --data-dir /pfad/zu/leanrecht/data/gii \
+  --results-dir /pfad/zu/leanrecht/results \
+  --fixtures-dir /pfad/zu/leanrecht/fixtures</code></pre>
+        </div>
+        <p class="klein">Fristen- und Transferrechner arbeiten ohne Korpus; die übrigen Werkzeuge laden <code>data/gii</code> (<code>leanrecht fetch</code>) und den Verweisgraphen beim ersten Aufruf.</p>
+      </div>
+      <div class="werkzeuge" id="mcp-werkzeuge"></div>
+    </div>
   </div>
 </section>
 
 <section class="teil" id="methodik" aria-labelledby="methodik-h">
   <div class="wrap">
     <div class="teil-kopf">
-      <span class="nr">04 · Reproduzierbarkeit &amp; Methodik</span>
+      <span class="nr">Reproduzierbarkeit &amp; Methodik</span>
       <h2 id="methodik-h">Nachrechnen statt glauben</h2>
-      <p>Alles auf dieser Seite entsteht aus drei Befehlen und den amtlichen XML-Dateien. Die Seite selbst ist ein Build-Artefakt: <code>leanrecht build-site</code> liest die Ergebnisdateien und bricht ab, wenn ein Wert fehlt.</p>
+      <p>Alles auf dieser Seite entsteht aus den amtlichen XML-Dateien, den DIP-Drucksachen und wenigen Befehlen. Die Seite selbst ist ein Build-Artefakt: <code>leanrecht build-site</code> liest die Ergebnisdateien, bricht ab, wenn ein Wert fehlt, und erzeugt bei gleichen Eingaben byte-identische Dateien.</p>
     </div>
     <div class="zwei">
       <div>
@@ -400,28 +784,35 @@ footer .wrap { display: grid; gap: 8px; }
           <li><div><strong>Laden</strong><span>Alle Normen von gesetze-im-internet.de mit SHA-256-Manifest; ein Dokument gilt nur als vollständig, wenn das Inhaltsverzeichnis es deckt.</span></div></li>
           <li><div><strong>Extrahieren</strong><span>Zitationsparser mit drei unabhängigen Achsen: Zielebene (intern, Bund, EU, Land), Zeitbindung (dynamisch, statisch, unbekannt) und Funktion (Bußgeld, Strafe, Ermächtigung …).</span></div></li>
           <li><div><strong>Prüfen</strong><span>Vierwertig: Ziel vorhanden, aufgehoben, fehlt im vollständigen Dokument, oder Datenlage offen. Statische Verweise, EU- und Landesrecht und unvollständige Dokumente bleiben immer offen.</span></div></li>
-          <li><div><strong>Belegen</strong><span>Gegenbelege (Übergangsvorschrift, Herausgeberhinweis, Fortgeltung) werden gesucht und angezeigt, nicht verschwiegen.</span></div></li>
-          <li><div><strong>Beweisen</strong><span>Je Befund ein Lean-Modul mit Zielindex und Verweis; <code>decide</code> rechnet das Urteil im Kernel neu aus.</span></div></li>
+          <li><div><strong>Belegen</strong><span>Gegenbelege (Übergangsvorschrift, Herausgeberhinweis, Fortgeltung) werden gesucht und angezeigt, nicht verschwiegen. Echte Fehler bekommen eine Meldung mit gegengeprüftem Reparaturbefehl.</span></div></li>
+          <li><div><strong>Beweisen</strong><span>Je Befund ein Lean-Modul; Transfergitter und Fristenkern sind eigene Lean-Bibliotheken mit Rust-Spiegel, differentiell gegen Lean und ein unabhängiges Orakel geprüft.</span></div></li>
         </ol>
       </div>
       <div style="display:grid;gap:16px;align-content:start">
-        <pre class="befehle"><code><span class="c"># Prüfen (Release-Build, ~1 s für den Korpus)</span>
-cargo build --release
+        <pre class="befehle"><code><span class="c"># Bauen und testen (ein Workspace, vier Crates)</span>
+cargo test --workspace --release
+<span class="c"># Bestand prüfen (~1 s für den Korpus)</span>
 ./target/release/leanrecht scan-sanctions --data-dir data/gii \
     --lean-dir lean --out results/sanctions_report.json
+<span class="c"># Entwurf als CI-Lauf, Live-Lauf gegen DIP</span>
 ./target/release/leanrecht ci-lint --data-dir data/gii \
     --bill fixtures/br_drs_692_26_hdr.txt --lean-dir lean \
     --out results/ci_report.json
-./target/release/leanrecht hdr-bench --data-dir data/gii \
-    --out results/hdr_bench.json
-<span class="c"># Beweisen</span>
+./target/release/leanrecht dip-watch --data-dir data/gii
+<span class="c"># Verweisgraph, Transfer, Fristen</span>
+./target/release/leanrecht graph-export --data-dir data/gii
+cargo run -p leanrecht-transfer --release --bin transfer-export -- \
+    --data-dir data/gii --out results/transfer_2026.json
+cargo run -p leanrecht-fristen --release --bin fristen-verify
+<span class="c"># Beweisen: alle Module, Axiom-Audit</span>
 cd lean &amp;&amp; lake build &amp;&amp; ./scripts/audit.sh
 <span class="c"># Diese Seite</span>
 ./target/release/leanrecht build-site --results-dir results \
-    --lean-dir lean --fixtures-dir fixtures --out site</code></pre>
+    --lean-dir lean --fixtures-dir fixtures \
+    --meldungen-dir meldungen --out site</code></pre>
         <div class="vertrag">
           <strong>Der Axiom-Vertrag</strong>
-          <p><code>audit.sh</code> lässt den Lean-Kernel für jedes Theorem <code>#print axioms</code> ausgeben. Zulässig sind nur <code>propext</code>, <code>Classical.choice</code> und <code>Quot.sound</code>. Ein <code>sorry</code>, ein <code>native_decide</code> oder ein eigenes Axiom würde dort sichtbar und den Lauf scheitern lassen. Diese Seite zählt zusätzlich die Quelltexte: {{SORRY}} verbotene Taktiken, {{AXIOME}} eigene Axiome.</p>
+          <p><code>audit.sh</code> lädt jedes Lean-Modul unter <code>LeanRecht</code> und lässt den Kernel für jeden Satz die benutzten Axiome sammeln. Zulässig sind nur <code>propext</code>, <code>Classical.choice</code> und <code>Quot.sound</code>; jede Lean-Datei muss geprüft sein, sonst scheitert der Lauf. Ein <code>sorry</code>, ein <code>native_decide</code> oder ein eigenes Axiom würde dort sichtbar. Diese Seite zählt zusätzlich die Quelltexte: {{THEOREME}} Sätze in {{LEAN_DATEIEN}} Dateien, davon {{ZERT_DATEIEN}} Befund-Zertifikate; {{SORRY}} verbotene Taktiken, {{AXIOME}} eigene Axiome.</p>
         </div>
       </div>
     </div>
@@ -431,11 +822,11 @@ cd lean &amp;&amp; lake build &amp;&amp; ./scripts/audit.sh
         <ul class="grenzen">
           <li><strong>Verweisintegrität, kein Rechtsgutachten.</strong> Geprüft wird, ob das zitierte Ziel existiert. Ob eine Norm inhaltlich passt, beurteilt leanrecht nicht.</li>
           <li><strong>Satzebene wird nicht verifiziert.</strong> „Satz 2“ wird angezeigt, aber nie geprüft; Doppelbuchstaben (aa, bb) werden auf die Buchstabenebene gekürzt.</li>
-          <li><strong>Offen ist offen.</strong> Statische Fassungen („in der Fassung des Anhangs“), EU-, Landes- und unbekannte Ziele sowie unvollständige Dokumente ergeben „Datenlage offen“, nie einen Fehler.</li>
-          <li><strong>Gegenbelege sind heuristisch.</strong> Übergangsvorschriften und Herausgeberhinweise findet der Scanner per Text; nur die geprüften Fälle sind abschließend beurteilt.</li>
-          <li><strong>GII ist die Quelle, nicht das Bundesgesetzblatt.</strong> Datenfehler der Dokumentation (z. B. ein fehlendes „(5)“) werden kuratiert gekennzeichnet, nicht stillschweigend korrigiert.</li>
-          <li><strong>Ein realer Entwurf.</strong> Außer BR-Drs. 692/26 ist kein weiterer Entwurf als Prosa eingebunden; Szenario 2 ist ausdrücklich synthetisch.</li>
-          <li><strong>Nicht alles ist geprüft.</strong> Ungeprüfte Befunde sind als solche markiert; Konfidenz „niedrig“ heißt formaler Hinweis.</li>
+          <li><strong>Offen ist offen.</strong> Statische Fassungen, EU-, Landes- und unbekannte Ziele sowie unvollständige Dokumente ergeben „Datenlage offen“, nie einen Fehler.</li>
+          <li><strong>Live-CI ist eine Vorprüfung.</strong> Nur „gesichert“ ist ein Prüfhinweis; „fraglich“ heißt, ein nicht modellierter Befehl desselben Entwurfs kann den Befund auflösen. Bestätigt ist nur, was gegen GII und Verkündungsfassung von Hand geprüft ist.</li>
+          <li><strong>Transfer ist ein Modell.</strong> Drei Modellhaushalte mit festen Annahmen zu Miete, Mietenstufe und Kindern; Bewilligungszeiträume und Antragswahlrechte stehen als Voraussetzung bei jeder Falle.</li>
+          <li><strong>Fristen ohne Einzelfall.</strong> Der Rechner kennt gesetzliche und kommunale Feiertage, nicht Zugangsfragen, Wiedereinsetzung oder abweichende Vereinbarungen.</li>
+          <li><strong>GII ist die Quelle, nicht das Bundesgesetzblatt.</strong> Datenfehler der Dokumentation werden kuratiert gekennzeichnet, nicht stillschweigend korrigiert.</li>
         </ul>
       </div>
       <div>
@@ -450,11 +841,153 @@ cd lean &amp;&amp; lake build &amp;&amp; ./scripts/audit.sh
 <footer>
   <div class="wrap">
     <div><strong>{{DOMAIN}}</strong> · erzeugt mit <code>leanrecht build-site</code> · Stand {{STAND}}</div>
-    <div>Quelle der Normtexte: gesetze-im-internet.de (Bundesministerium der Justiz). Alle Daten dieser Seite: <a href="data.json">data.json</a>. Lean-Zertifikate: Verzeichnis <a href="zertifikate/">zertifikate/</a>.</div>
+    <div>Quelle der Normtexte: gesetze-im-internet.de (Bundesministerium der Justiz und für Verbraucherschutz); Drucksachen: Dokumentations- und Informationssystem für Parlamentsmaterialien (DIP). Alle Daten dieser Seite: <a href="data.json">data.json</a>. Lean-Zertifikate: <a href="zertifikate/">zertifikate/</a>. Normfehler-Meldungen: <a href="meldungen/">meldungen/</a>.</div>
+    <div class="impressum"><strong>Impressum und Vorbehalt.</strong> Die Angaben nach § 5 DDG und § 18 Abs. 2 MStV werden vor der öffentlichen Freischaltung ergänzt. Diese Seite ist ein Forschungsprojekt und keine Rechtsberatung. Meldungen an Ressorts sind Entwürfe und werden nicht automatisch versandt. Für Fristen und Transferleistungen im Einzelfall gilt allein der Bescheid oder die Auskunft der zuständigen Stelle.</div>
   </div>
 </footer>
 
 <script type="application/json" id="daten">{{DATEN}}</script>
+<script>
+/* FRISTEN-KERN-ANFANG */
+var FK = (function () {
+  "use strict";
+  // Spiegel von LeanRecht.Fristen (lean/LeanRecht/Fristen/*.lean) und leanrecht-fristen (Rust).
+  // Natürliche Zahlen: Abschneiden bei 0 wie Nat-Subtraktion in Lean.
+  function sub(a, b) { return a > b ? a - b : 0; }
+  function div(a, b) { return Math.floor(a / b); }
+  function schaltjahr(y) { return (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0; }
+  function tageImMonat(y, m) {
+    if (m === 2) return schaltjahr(y) ? 29 : 28;
+    return (m === 4 || m === 6 || m === 9 || m === 11) ? 30 : 31;
+  }
+  function gueltig(d) { return d.jahr >= 1 && d.monat >= 1 && d.monat <= 12 && d.tag >= 1 && d.tag <= tageImMonat(d.jahr, d.monat); }
+  function jahresBasis(y) { return sub(365 * y + div(y, 4), div(y, 100)) + div(y, 400); }
+  function tagImMaerzjahr(m, t) { return sub(div(153 * ((m + 9) % 12) + 2, 5) + t, 1); }
+  function zuTagen(d) { return jahresBasis(d.monat <= 2 ? sub(d.jahr, 1) : d.jahr) + tagImMaerzjahr(d.monat, d.tag); }
+  function maerzjahr(z) {
+    var y0 = div(400 * z, 146097);
+    if (jahresBasis(y0 + 1) <= z) return y0 + 1;
+    if (jahresBasis(y0) <= z) return y0;
+    return sub(y0, 1);
+  }
+  function vonTagen(z) {
+    var j = maerzjahr(z), r = sub(z, jahresBasis(j)), mp = div(5 * r + 2, 153), t = sub(r, div(153 * mp + 2, 5)) + 1;
+    return mp < 10 ? { jahr: j, monat: mp + 3, tag: t } : { jahr: j + 1, monat: sub(mp, 9), tag: t };
+  }
+  function wochentagNr(z) { return (z + 2) % 7; }
+  var WOCHENTAG = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Sonnabend", "Sonntag"];
+  function osterH(y) { var b = div(y, 100), g = div(sub(b, div(b + 8, 25)) + 1, 3); return (sub(sub(19 * (y % 19) + b, div(b, 4)), g) + 15) % 30; }
+  function osterL(y) { return sub(sub(32 + 2 * (div(y, 100) % 4) + 2 * div(y % 100, 4), osterH(y)), y % 100 % 4) % 7; }
+  function osterM(y) { return div(y % 19 + 11 * osterH(y) + 22 * osterL(y), 451); }
+  function osterTage(y) { return zuTagen({ jahr: y, monat: 3, tag: 22 }) + sub(osterH(y) + osterL(y), 7 * osterM(y)); }
+  function bussUndBettag(y) { var z = zuTagen({ jahr: y, monat: 11, tag: 22 }); return sub(z, (wochentagNr(z) + 5) % 7); }
+  function inL(o, l) { return l.indexOf(o.land) >= 0; }
+  function fest(m, t) { return function (y) { return zuTagen({ jahr: y, monat: m, tag: t }); }; }
+  function ostern(vor, nach) { return function (y) { return sub(osterTage(y) + nach, vor); }; }
+  var ALLE = function () { return true; };
+  // Reihenfolge wie Feiertag::ALLE; feiertagAm nimmt den ersten Treffer.
+  var FEIERTAGE = [
+    ["Neujahr", fest(1, 1), ALLE],
+    ["Heilige Drei Könige", fest(1, 6), function (o) { return inL(o, ["BW", "BY", "ST"]); }],
+    ["Internationaler Frauentag", fest(3, 8), function (o, y) { return (o.land === "BE" && y >= 2019) || (o.land === "MV" && y >= 2023); }],
+    ["Karfreitag", ostern(2, 0), ALLE],
+    ["Ostersonntag", ostern(0, 0), function (o) { return o.land === "BB"; }],
+    ["Ostermontag", ostern(0, 1), ALLE],
+    ["Tag der Arbeit", fest(5, 1), ALLE],
+    ["Tag der Befreiung", fest(5, 8), function (o, y) { return o.land === "BE" && (y === 2020 || y === 2025); }],
+    ["Christi Himmelfahrt", ostern(0, 39), ALLE],
+    ["Pfingstsonntag", ostern(0, 49), function (o) { return o.land === "BB"; }],
+    ["Pfingstmontag", ostern(0, 50), ALLE],
+    ["Fronleichnam", ostern(0, 60), function (o) { return inL(o, ["BW", "BY", "HE", "NW", "RP", "SL"]) || (o.fronleichnam && inL(o, ["SN", "TH"])); }],
+    ["75. Jahrestag des Volksaufstands vom 17. Juni 1953", fest(6, 17), function (o, y) { return o.land === "BE" && y === 2028; }],
+    ["Augsburger Hohes Friedensfest", fest(8, 8), function (o) { return o.land === "BY" && o.friedensfest; }],
+    ["Mariä Himmelfahrt", fest(8, 15), function (o) { return o.land === "SL" || (o.land === "BY" && o.mariae_himmelfahrt); }],
+    ["Weltkindertag", fest(9, 20), function (o, y) { return o.land === "TH" && y >= 2019; }],
+    ["Tag der Deutschen Einheit", fest(10, 3), function (o, y) { return y >= 1990; }],
+    ["Reformationstag", fest(10, 31), function (o, y) { return inL(o, ["BB", "MV", "SN", "ST", "TH"]) || (inL(o, ["HB", "HH", "NI", "SH"]) && y >= 2018) || y === 2017; }],
+    ["Allerheiligen", fest(11, 1), function (o) { return inL(o, ["BW", "BY", "NW", "RP", "SL"]); }],
+    ["Buß- und Bettag", bussUndBettag, function (o, y) { return o.land === "SN" || y <= 1994; }],
+    ["1. Weihnachtstag", fest(12, 25), ALLE],
+    ["2. Weihnachtstag", fest(12, 26), ALLE]
+  ];
+  function feiertagAm(o, z) {
+    var y = vonTagen(z).jahr;
+    for (var i = 0; i < FEIERTAGE.length; i++) if (FEIERTAGE[i][2](o, y) && FEIERTAGE[i][1](y) === z) return FEIERTAGE[i][0];
+    return null;
+  }
+  function feiertageImJahr(o, y) {
+    return FEIERTAGE.filter(function (f) { return f[2](o, y); }).map(function (f) { return [f[0], vonTagen(f[1](y))]; });
+  }
+  function istWerktag(o, z) { return wochentagNr(z) < 5 && feiertagAm(o, z) === null; }
+  function sucheWerktag(o, n, z) { for (var i = 0; i < n; i++) { if (istWerktag(o, z)) return z; z += 1; } return z; }
+  function naechsterWerktag(o, z) { return sucheWerktag(o, 9, z); }
+  function zielmonat(d, n) { var idx = sub(d.monat, 1) + n; return [d.jahr + div(idx, 12), idx % 12 + 1]; }
+  function tagesfristEnde(art, a, n) { return art === "ereignis" ? a + n : sub(a + n, 1); }
+  function monatsfristEnde(art, anker, n) {
+    var jm = zielmonat(anker, n), letzter = tageImMonat(jm[0], jm[1]);
+    if (art === "ereignis") return zuTagen({ jahr: jm[0], monat: jm[1], tag: Math.min(anker.tag, letzter) });
+    return anker.tag <= letzter ? sub(zuTagen({ jahr: jm[0], monat: jm[1], tag: anker.tag }), 1) : zuTagen({ jahr: jm[0], monat: jm[1], tag: letzter });
+  }
+  function rohesFristende(art, anker, einheit, n) {
+    if (einheit === "tage") return tagesfristEnde(art, zuTagen(anker), n);
+    if (einheit === "wochen") return tagesfristEnde(art, zuTagen(anker), 7 * n);
+    if (einheit === "monate") return monatsfristEnde(art, anker, n);
+    return monatsfristEnde(art, anker, 12 * n);
+  }
+  function werktagsregelGilt(a) {
+    if (a.gebiet === "BGB") return !!a.eol;
+    if (a.gebiet === "AO") return !a.blz;
+    if (a.gebiet === "ZPO") return true;
+    return !a.blz && !a.hinweis;
+  }
+  function iso(d) { return String(d.jahr).padStart(4, "0") + "-" + String(d.monat).padStart(2, "0") + "-" + String(d.tag).padStart(2, "0"); }
+  function deutsch(d) { return String(d.tag).padStart(2, "0") + "." + String(d.monat).padStart(2, "0") + "." + String(d.jahr).padStart(4, "0"); }
+  function datum(s) {
+    if (typeof s !== "string") return s;
+    var p = s.split("-"); if (p.length !== 3) return null;
+    var d = { jahr: +p[0], monat: +p[1], tag: +p[2] };
+    return gueltig(d) ? d : null;
+  }
+  function wochentag(d) { return WOCHENTAG[wochentagNr(zuTagen(datum(d)))]; }
+  // Anfrage: { gebiet, art: "ereignis"|"beginn", anker, n, einheit, ort: { land, mariae_himmelfahrt, friedensfest, fronleichnam }, eol, hinweis, blz }
+  function berechne(a) {
+    var anker = datum(a.anker), roh = rohesFristende(a.art, anker, a.einheit, a.n), gilt = werktagsregelGilt(a);
+    var ende = gilt ? naechsterWerktag(a.ort, roh) : roh, ueber = [];
+    for (var z = roh; z < ende; z++) ueber.push([iso(vonTagen(z)), feiertagAm(a.ort, z) || WOCHENTAG[wochentagNr(z)]]);
+    return { roh: iso(vonTagen(roh)), ende: iso(vonTagen(ende)), werktagsregel: gilt, verschoben: ende !== roh, uebersprungen: ueber };
+  }
+  var POSTMODG_STICHTAG = { jahr: 2025, monat: 1, tag: 1 };
+  function bekanntgabeTageAO(aufgabe) { return zuTagen(datum(aufgabe)) < zuTagen(POSTMODG_STICHTAG) ? 3 : 4; }
+  function bekanntgabeAO(o, aufgabe) {
+    var roh = zuTagen(datum(aufgabe)) + bekanntgabeTageAO(aufgabe);
+    return { roh: iso(vonTagen(roh)), datum: iso(vonTagen(naechsterWerktag(o, roh))), tage: bekanntgabeTageAO(aufgabe) };
+  }
+  function einspruch(o, bekanntgabe) {
+    return { gebiet: "AO", art: "ereignis", anker: bekanntgabe, n: 1, einheit: "monate", ort: o, eol: true, hinweis: false, blz: false };
+  }
+  function nurLand(l) { return { land: l, mariae_himmelfahrt: false, friedensfest: false, fronleichnam: false }; }
+  function ortLean(o) {
+    if (!o.mariae_himmelfahrt && !o.friedensfest && !o.fronleichnam) return ".nurLand ." + o.land;
+    var s = "{ land := ." + o.land;
+    if (o.mariae_himmelfahrt) s += ", mariaeHimmelfahrt := true";
+    if (o.friedensfest) s += ", friedensfest := true";
+    if (o.fronleichnam) s += ", fronleichnam := true";
+    return s + " }";
+  }
+  function anfrageLean(a) {
+    var d = datum(a.anker);
+    return "⟨." + a.gebiet + ", ." + a.art + "frist, ⟨" + d.jahr + ", " + d.monat + ", " + d.tag + "⟩, (." + a.einheit + " " + a.n + "), " + ortLean(a.ort) + ", " + !!a.eol + ", " + !!a.hinweis + ", " + !!a.blz + "⟩";
+  }
+  function leanTupel(s) { var d = datum(s); return "⟨" + d.jahr + ", " + d.monat + ", " + d.tag + "⟩"; }
+  return {
+    zuTagen: zuTagen, vonTagen: vonTagen, iso: iso, deutsch: deutsch, datum: datum, wochentag: wochentag,
+    feiertagAm: feiertagAm, feiertageImJahr: feiertageImJahr, tageImMonat: tageImMonat,
+    berechne: berechne, bekanntgabeAO: bekanntgabeAO, bekanntgabeTageAO: bekanntgabeTageAO, einspruch: einspruch,
+    nurLand: nurLand, ortLean: ortLean, anfrageLean: anfrageLean, leanTupel: leanTupel, POSTMODG_STICHTAG: iso(POSTMODG_STICHTAG)
+  };
+})();
+/* FRISTEN-KERN-ENDE */
+</script>
 <script>
 (function () {
   "use strict";
@@ -466,6 +999,27 @@ cd lean &amp;&amp; lake build &amp;&amp; ./scripts/audit.sh
     });
   }
   function zahl(n) { return Number(n || 0).toLocaleString("de-DE"); }
+  function eur(x, plus) { var v = Number(x); return (plus && v > 0 ? "+" : "") + v.toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €"; }
+  function cent(c, plus) { return eur(c / 100, plus); }
+  function ganzEuro(x) { return Number(x).toLocaleString("de-DE") + " €"; }
+  function prozent(x, stellen) { return Number(x).toLocaleString("de-DE", { minimumFractionDigits: stellen, maximumFractionDigits: stellen }) + " %"; }
+  function datumDe(s) { var d = FK.datum(s); return d ? FK.deutsch(d) : esc(s); }
+  function tagText(s) { return FK.wochentag(s) + ", " + datumDe(s); }
+  function markiere(text, teil) {
+    var t = esc(text), m = esc(teil), i = m ? t.indexOf(m) : -1;
+    return i < 0 ? t : t.slice(0, i) + "<mark>" + m + "</mark>" + t.slice(i + m.length);
+  }
+  function tabs(ids, waehlen) {
+    ids.forEach(function (id, k) {
+      var tab = $(id);
+      tab.addEventListener("click", function () { waehlen(k); });
+      tab.addEventListener("keydown", function (e) {
+        var j = e.key === "ArrowRight" ? (k + 1) % ids.length : e.key === "ArrowLeft" ? (k + ids.length - 1) % ids.length : -1;
+        if (j >= 0) { e.preventDefault(); $(ids[j]).focus(); waehlen(j); }
+      });
+    });
+  }
+  function auswahl(ids, n) { ids.forEach(function (id, k) { $(id).setAttribute("aria-selected", k === n ? "true" : "false"); $(id).tabIndex = k === n ? 0 : -1; }); }
 
   /* Farbschema */
   var wurzel = document.documentElement;
@@ -476,6 +1030,24 @@ cd lean &amp;&amp; lake build &amp;&amp; ./scripts/audit.sh
     var neu = dunkel ? "light" : "dark";
     wurzel.setAttribute("data-theme", neu);
     try { localStorage.setItem("leanrecht-thema", neu); } catch (e) {}
+  });
+
+  /* Kopieren */
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest(".kopieren");
+    if (!b) return;
+    var pre = b.closest(".kopierbar") && b.closest(".kopierbar").querySelector("pre");
+    if (!pre) return;
+    function fertig(ok) { b.textContent = ok ? "Kopiert ✓" : "Bitte markieren"; setTimeout(function () { b.textContent = "Kopieren"; }, 1600); }
+    var text = pre.textContent;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { fertig(true); }, function () { fertig(false); });
+    } else {
+      var r = document.createRange(); r.selectNodeContents(pre);
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      var ok = false; try { ok = document.execCommand("copy"); } catch (x) {}
+      fertig(ok);
+    }
   });
 
   var URTEIL = { echter_fehler: "Echter Fehler", gegenbeleg: "Gegenbeleg", fehlalarm: "Fehlalarm", ungeprueft: "Ungeprüft" };
@@ -492,22 +1064,44 @@ cd lean &amp;&amp; lake build &amp;&amp; ./scripts/audit.sh
     ZielVorhanden: "Ziel vorhanden",
     DatenlageOffen: "Datenlage offen"
   };
+  var MELDESTATUS = { Offen: "Offen", ImEntwurf: "Im Entwurf", Gemeldet: "Gemeldet", Behoben: "Behoben" };
   var PFEIL = '<svg class="pfeil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+
+  /* Fix-Tracker */
+  var FT = D.fixtracker;
+  var ressorts = Object.keys(FT.ministerien).sort(function (a, b) {
+    var sa = FT.ministerien[a], sb = FT.ministerien[b];
+    return (sb.Offen + sb.ImEntwurf + sb.Gemeldet + sb.Behoben) - (sa.Offen + sa.ImEntwurf + sa.Gemeldet + sa.Behoben) || a.localeCompare(b, "de");
+  });
+  $("ft-tabelle").innerHTML = ressorts.map(function (k) {
+    var m = FT.ministerien[k];
+    return "<tr><td><strong>" + esc(k) + '</strong><br><small style="color:var(--ink-3)">' + esc(m.name) + "</small></td>" +
+      ["Offen", "ImEntwurf", "Gemeldet", "Behoben"].map(function (s) { return '<td class="num">' + (m[s] ? '<span class="st st-' + s + '">' + m[s] + "</span>" : '<span style="color:var(--ink-3)">0</span>') + "</td>"; }).join("") + "</tr>";
+  }).join("");
+  $("ft-stand").textContent = "Stand " + datumDe(FT.stand);
+  var ns = FT.nach_status || {};
+  $("ft-kacheln").innerHTML =
+    '<div class="kachel schlecht"><div class="zahl">' + zahl(ns.Offen) + '</div><div class="was">Meldungen offen, Befund unverändert im Bestand</div></div>' +
+    '<div class="kachel offen"><div class="zahl">' + zahl(ns.ImEntwurf) + '</div><div class="was">Reparatur steht bereits in einem Gesetzentwurf</div></div>' +
+    '<div class="kachel gut"><div class="zahl">' + zahl((FT.gegenprobe || {}).bestanden) + "<small> / " + zahl(FT.meldungen) + '</small></div><div class="was">Reparaturbefehle per ci-lint gegengeprüft: behoben, nichts Neues kaputt</div></div>' +
+    '<div class="kachel"><div class="zahl">' + zahl((ns.Gemeldet || 0) + (ns.Behoben || 0)) + '</div><div class="was">gemeldet oder behoben</div></div>';
+  $("ft-hinweis").textContent = FT.hinweis;
 
   /* Befund-Explorer */
   var faelle = D.faelle;
   faelle.forEach(function (f) {
     var b = f.befunde[0] || {};
+    var m = f.meldung || {};
     f._kategorie = f.befunde.map(function (x) { return x.kategorie; });
     f._konfidenz = f.befunde.map(function (x) { return x.konfidenz; });
-    f._text = [f.fall, f.gesetz, f.begruendung, f.id, f.runde_text, (f.entfallen || []).join(" ")]
+    f._text = [f.fall, f.gesetz, f.begruendung, f.id, f.runde_text, (f.entfallen || []).join(" "), m.erlaeuterung, m.ministerium ? m.ministerium.kurz + " " + m.ministerium.name : ""]
       .concat(f.befunde.map(function (x) { return [x.titel, x.zitat, x.ziel_detail, x.quelle.stelle, x.gegenbeleg ? x.gegenbeleg.text : ""].join(" "); }))
       .join(" ").toLowerCase();
     f._sort = { echter_fehler: 0, gegenbeleg: 1, fehlalarm: 2, ungeprueft: 3 }[f.urteil] * 10 + ({ hoch: 0, mittel: 1, niedrig: 2 }[b.konfidenz] || 0);
   });
   faelle.sort(function (a, b) { return a._sort - b._sort || a.fall.localeCompare(b.fall, "de"); });
 
-  var zustand = { urteil: "geprueft", suche: "", kategorie: "", konfidenz: "" };
+  var zustand = { urteil: "geprueft", suche: "", kategorie: "", konfidenz: "", meldestatus: "" };
   var zaehl = { alle: faelle.length, geprueft: 0 };
   faelle.forEach(function (f) { zaehl[f.urteil] = (zaehl[f.urteil] || 0) + 1; if (f.urteil !== "ungeprueft") zaehl.geprueft++; });
   var chipDef = [["geprueft", "Alle geprüften"], ["echter_fehler", "Echte Fehler"], ["gegenbeleg", "Gegenbeleg"], ["fehlalarm", "Fehlalarm"], ["ungeprueft", "Ungeprüft"], ["alle", "Alles"]];
@@ -530,6 +1124,11 @@ cd lean &amp;&amp; lake build &amp;&amp; ./scripts/audit.sh
   });
   katSel.addEventListener("change", function () { zustand.kategorie = katSel.value; zeichnen(); });
   $("konfidenz").addEventListener("change", function (e) { zustand.konfidenz = e.target.value; zeichnen(); });
+  $("meldestatus").addEventListener("change", function (e) {
+    zustand.meldestatus = e.target.value;
+    if (zustand.meldestatus && zustand.urteil !== "echter_fehler" && zustand.urteil !== "geprueft" && zustand.urteil !== "alle") chipBox.querySelector('[data-wert="geprueft"]').click();
+    else zeichnen();
+  });
   var t;
   $("suche").addEventListener("input", function (e) { clearTimeout(t); t = setTimeout(function () { zustand.suche = e.target.value.trim().toLowerCase(); zeichnen(); }, 120); });
 
@@ -538,6 +1137,7 @@ cd lean &amp;&amp; lake build &amp;&amp; ./scripts/audit.sh
     if (zustand.urteil !== "geprueft" && zustand.urteil !== "alle" && f.urteil !== zustand.urteil) return false;
     if (zustand.kategorie && f._kategorie.indexOf(zustand.kategorie) < 0) return false;
     if (zustand.konfidenz && f._konfidenz.indexOf(zustand.konfidenz) < 0) return false;
+    if (zustand.meldestatus && (!f.meldung || f.meldung.status !== zustand.meldestatus)) return false;
     if (zustand.suche) {
       var teile = zustand.suche.split(/\s+/);
       for (var i = 0; i < teile.length; i++) if (f._text.indexOf(teile[i]) < 0) return false;
@@ -548,6 +1148,7 @@ cd lean &amp;&amp; lake build &amp;&amp; ./scripts/audit.sh
   function kopf(f) {
     var b = f.befunde[0];
     var meta = [esc(f.gesetz)];
+    if (f.meldung) meta.push('<span class="st st-' + esc(f.meldung.status) + '">' + esc(f.meldung.ministerium.kurz) + " · " + esc(MELDESTATUS[f.meldung.status] || f.meldung.status) + "</span>");
     if (f.runde) meta.push("Runde " + esc(f.runde));
     if (b) meta.push(esc(KATEGORIE[b.kategorie] || b.kategorie), "Konfidenz " + esc(b.konfidenz));
     if (f.befunde.length > 1) meta.push(f.befunde.length + " Treffer");
@@ -580,6 +1181,23 @@ cd lean &amp;&amp; lake build &amp;&amp; ./scripts/audit.sh
       "</dl></div>";
   }
 
+  function meldungHtml(m) {
+    var g = m.gegenprobe || {};
+    var gp = g.ergebnis
+      ? "ci-lint gegen das ganze Bundesrecht: " + zahl(g.befehle) + (g.befehle === 1 ? " Befehl, " : " Befehle, ") + zahl(g.behoben) + " behoben, " + zahl(g.neu) + ' neu <span class="ergebnis klein ' + esc(g.ergebnis) + '">' + esc(g.ergebnis) + "</span>"
+      : "keine Gegenprobe";
+    var min = m.ministerium || {};
+    return '<div class="meldung"><div class="liste-kopf"><h4>Normfehler-Meldung · Entwurf</h4><span class="st st-' + esc(m.status) + '">' + esc(MELDESTATUS[m.status] || m.status) + "</span></div>" +
+      '<p class="begruendung" style="font-size:.98rem">' + esc(m.erlaeuterung) + "</p>" +
+      '<dl class="fakten"><dt>Adressat</dt><dd>' + esc(min.name) + " (" + esc(min.kurz) + ")" + (min.vormals ? ", vormals " + esc(min.vormals) : "") + "</dd>" +
+      "<dt>Normgeber</dt><dd>" + esc(m.normgeber) + "</dd>" +
+      "<dt>Status</dt><dd>" + esc(m.status_quelle) + (m.status_datum ? " (" + datumDe(m.status_datum) + ")" : "") + "</dd>" +
+      "<dt>Gegenprobe</dt><dd>" + gp + "</dd></dl>" +
+      '<div class="kopierbar"><div class="code-kopf"><span>Reparaturbefehl nach HdR · ' + esc(m.reparatur_quelle) + '</span><button type="button" class="kopieren">Kopieren</button></div><pre class="befehle umbruch"><code>' + esc(m.reparatur) + "</code></pre></div>" +
+      (m.pruefhinweis ? '<p class="hinweis-klein"><strong>Prüfhinweis:</strong> ' + esc(m.pruefhinweis) + "</p>" : "") +
+      '<p class="hinweis-klein"><a href="' + esc(m.datei) + '">Vollständige Meldung (Markdown)</a> · kein automatischer Versand</p></div>';
+  }
+
   function leanHtml(src) {
     return esc(src)
       .replace(/(\/-[\s\S]*?-\/|--[^\n]*)/g, '<span class="c">$1</span>')
@@ -599,6 +1217,7 @@ cd lean &amp;&amp; lake build &amp;&amp; ./scripts/audit.sh
     var teile = [];
     if (f.begruendung) teile.push('<p class="begruendung">' + esc(f.begruendung) + "</p>");
     if (f.befunde.length) teile.push("<div><h4>Fundstelle" + (f.befunde.length > 1 ? "n" : "") + '</h4><div style="display:grid;gap:16px">' + f.befunde.map(befundHtml).join("") + "</div></div>");
+    if (f.meldung) teile.push(meldungHtml(f.meldung));
     if (f.entfallen && f.entfallen.length) teile.push('<div class="entfallen"><h4>Nicht mehr gemeldet</h4>' + f.entfallen.length + " frühere" + (f.entfallen.length === 1 ? "r Treffer" : " Treffer") + " des Scanners entfallen seit der Korrektur:" + f.entfallen.map(function (x) { return "<code>" + esc(x) + "</code>"; }).join("") + "</div>");
     if (f.ci && f.ci.length) teile.push("<div><h4>ci-lint BR-Drs. 692/26</h4>" + f.ci.map(function (r) { return '<div class="entfallen">' + esc(r.quelle) + " → " + esc(r.ziel) + ': <span class="status ' + esc(r.vorher) + '">' + esc(STATUS[r.vorher] || r.vorher) + "</span> vorher, " + (r.nachher ? esc(STATUS[r.nachher] || r.nachher) : "Verweis entfällt") + " nachher. " + esc(r.hinweis) + "</div>"; }).join("") + "</div>");
     if (f.belege.length) teile.push('<div><h4>Belege</h4><ul class="belege">' + f.belege.map(function (b) { return '<li><span class="art ' + esc(b.art) + '">' + esc(b.art) + '</span><a href="' + esc(b.url) + '" rel="noopener">' + esc(b.titel) + "</a></li>"; }).join("") + "</ul></div>");
@@ -628,7 +1247,43 @@ cd lean &amp;&amp; lake build &amp;&amp; ./scripts/audit.sh
   });
   zeichnen();
 
-  /* Bundestag-CI */
+  /* Live-CI */
+  var DIP = D.dip, L = (DIP.bestaetigt || [])[0];
+  var DST = { bestanden: "bestanden", teilweise_unentscheidbar: "teils unentscheidbar", warnung_fehler: "Fehler" };
+  if (L) {
+    var g = L.gii, dp = L.dip;
+    $("live-fund").innerHTML = '<article class="fund">' +
+      '<div class="fund-kopf"><div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><span class="badge b-echter_fehler">Live bestätigt</span><span class="klein">' + esc(dp.urheber.join(", ")) + " · " + datumDe(dp.datum) + " · Ergebnis des Laufs: " + '<span class="ergebnis klein ' + esc(dp.status) + '">' + esc(DST[dp.status] || dp.status) + "</span></span></div>" +
+      "<h3>" + esc(L.drucksache) + ", " + esc(L.artikel) + "</h3><p>" + esc(dp.titel) + "</p></div>" +
+      '<div class="wortlaut" aria-label="Wortlaut im Vergleich"><span class="falsch" title="Wortlaut im Entwurf">' + esc(L.entwurf_wortlaut) + '</span><span aria-hidden="true">≠</span><span class="richtig" title="Geltender Wortlaut">' + esc(L.geltender_wortlaut) + '</span><span class="klein" style="background:none;padding:0;font-family:var(--sans)">' + esc(L.zielgesetz) + ", " + esc(L.stelle) + "</span></div>" +
+      '<div class="gegenueber">' +
+      '<div><div class="h4">Entwurf: Änderungsbefehl</div><blockquote class="zitat">' + markiere(L.befehl, L.entwurf_wortlaut) + '</blockquote><div class="zitat-quelle"><a href="' + esc(dp.pdf) + '" rel="noopener">Drucksache als PDF</a> · Text-SHA-256 <span class="hash">' + esc(dp.text_sha256) + "</span></div></div>" +
+      '<div><div class="h4">Geltender Text: gesetze-im-internet.de</div><blockquote class="zitat">' + markiere(g.auszug, L.geltender_wortlaut) + '</blockquote><div class="zitat-quelle"><a href="' + esc(g.url) + '" rel="noopener">' + esc(L.stelle) + "</a> · <code>" + esc(g.datei) + "</code>, Bytes " + zahl(g.byte_span[0]) + "–" + zahl(g.byte_span[1]) + ' · SHA-256 <span class="hash">' + esc(g.sha256) + "</span> · " + esc(g.stand) + "</div></div>" +
+      "</div>" +
+      '<dl class="fakten"><dt>Gegenprobe</dt><dd><strong>' + esc(L.bestaetigung.quelle) + ":</strong> " + esc(L.bestaetigung.befund) + "</dd>" +
+      "<dt>Folge</dt><dd>" + esc(L.folge) + "</dd>" +
+      "<dt>Reparatur</dt><dd>" + esc(L.reparatur) + "</dd>" +
+      "<dt>DIP</dt><dd>Vorgang " + esc(dp.dip_id) + " · " + zahl(dp.befehle) + " Änderungsbefehle erkannt</dd></dl>" +
+      '<p class="hinweis-klein">' + esc(DIP.bestaetigt_hinweis) + "</p></article>";
+  }
+  var dz = DIP.zusammenfassung;
+  $("dip-text").textContent = "Abgerufen am " + new Date(DIP.abruf.abgerufen_unix * 1000).toLocaleDateString("de-DE", { timeZone: "Europe/Berlin" }) + ", Gesetzentwürfe der 21. Wahlperiode, Gesamtlaufzeit " + zahl(DIP.dauer_ms) + " ms.";
+  $("dip-kacheln").innerHTML =
+    '<div class="kachel"><div class="zahl">' + zahl(dz.erkannte_befehle) + '</div><div class="was">Änderungsbefehle erkannt, ' + prozent(dz.abdeckung * 100, 1) + " davon modelliert</div></div>" +
+    '<div class="kachel schlecht"><div class="zahl">' + zahl(dz.davon_gesichert) + '</div><div class="was">gesicherter neuer Fehler – von Hand bestätigt</div></div>' +
+    '<div class="kachel offen"><div class="zahl">' + zahl(dz.davon_fraglich) + '</div><div class="was">fragliche Treffer: ein nicht modellierter Befehl kann sie auflösen</div></div>' +
+    '<div class="kachel gut"><div class="zahl">' + zahl(dz.behobene_bestandsfehler) + '</div><div class="was">bestehende Verweisfehler, die die Entwürfe beheben</div></div>';
+  function dipZeilen(q) {
+    $("dip-tabelle").innerHTML = DIP.entwuerfe.filter(function (e) { return !q || (e.titel + " " + e.dokumentnummer).toLowerCase().indexOf(q) >= 0; }).map(function (e) {
+      var live = L && e.dokumentnummer === L.dokumentnummer;
+      return "<tr" + (live ? ' class="hervor"' : "") + '><td class="num">' + datumDe(e.datum) + '</td><td style="white-space:nowrap"><a href="' + esc(e.pdf) + '" rel="noopener">' + esc(e.dokumentnummer) + "</a></td><td>" + esc(e.titel) + '<br><small style="color:var(--ink-3)">' + esc(e.urheber.join(", ")) + (live ? " · <strong>bestätigter Fund oben</strong>" : "") + '</small></td><td class="num">' + zahl(e.befehle) + '</td><td class="num">' + zahl(e.neu.gesichert) + " / " + zahl(e.neu.fraglich) + '</td><td class="num">' + zahl(e.behoben) + '</td><td><span class="ergebnis klein ' + esc(e.status) + '">' + esc(DST[e.status] || e.status) + "</span></td></tr>";
+    }).join("") || '<tr><td colspan="7">Kein Entwurf passt.</td></tr>';
+  }
+  dipZeilen("");
+  $("dip-suche").addEventListener("input", function (e) { dipZeilen(e.target.value.trim().toLowerCase()); });
+  $("dip-hinweis").textContent = DIP.hinweis;
+
+  /* Szenarien */
   var ciPanel = $("ci-panel");
   function ciZeilen(rows, mitSuche, id) {
     if (!rows.length) return "";
@@ -641,7 +1296,7 @@ cd lean &amp;&amp; lake build &amp;&amp; ./scripts/audit.sh
   }
   function ciZeichnen(n) {
     var c = D.ci[n], z = c.zusammenfassung;
-    [0, 1].forEach(function (k) { $("tab-" + k).setAttribute("aria-selected", k === n ? "true" : "false"); });
+    auswahl(["tab-0", "tab-1"], n);
     ciPanel.setAttribute("aria-labelledby", "tab-" + n);
     var quelle = c.quelle && c.quelle.url ? '<a href="' + esc(c.quelle.url) + '" rel="noopener">amtliche PDF</a> (SHA-256 <span class="hash">' + esc(c.quelle.sha256) + "</span>)" : "kein amtlicher Text";
     var h = '<div class="ci-titel"><h3>' + esc(c.drucksache) + ' <span class="ergebnis ' + esc(z.ergebnis) + '">' + esc(z.ergebnis) + "</span></h3><p>" + esc(c.titel) + "</p><p>Quelle: " + quelle + " · Entwurf <code>" + esc(c.pfad) + "</code></p></div>";
@@ -650,15 +1305,14 @@ cd lean &amp;&amp; lake build &amp;&amp; ./scripts/audit.sh
       '<div class="kachel gut"><div class="zahl">' + zahl(z.behobene_bestandsfehler) + '</div><div class="was">bestehende Fehler behoben</div></div>' +
       '<div class="kachel ' + (z.neu_eingefuehrte_fehler ? "schlecht" : "gut") + '"><div class="zahl">' + zahl(z.neu_eingefuehrte_fehler) + '</div><div class="was">neue Fehler' + (c.neu_gesetze ? " in " + zahl(c.neu_gesetze) + " unveränderten Gesetzen" : "") + "</div></div>" +
       '<div class="kachel offen"><div class="zahl">' + zahl(z.unentscheidbar) + '</div><div class="was">unentscheidbar (ereignisabhängiges Inkrafttreten)</div></div>' +
-      '<div class="kachel"><div class="zahl">' + zahl(c.dauer_ms) + '<small style="font-size:.5em"> ms</small></div><div class="was">Laufzeit gesamt, ' + zahl(c.rueckwaertsindex.dokumente) + " Gesetze rückwärts</div></div></div>";
+      '<div class="kachel"><div class="zahl">' + zahl(c.dauer_ms) + '<small> ms</small></div><div class="was">Laufzeit gesamt, ' + zahl(c.rueckwaertsindex.dokumente) + " Gesetze rückwärts</div></div></div>";
     h += '<div class="tabelle-rahmen"><table><thead><tr><th>Stichtag</th><th>Artikel</th><th class="num">Befehle</th><th class="num">Vorwärts vorher → nachher</th><th class="num">Rückwärts geprüft</th></tr></thead><tbody>' +
       c.stichtage.map(function (s) { return "<tr><td>" + esc(s.stichtag) + "</td><td>" + esc((s.artikel || []).join(", ")) + '</td><td class="num">' + zahl(s.befehle) + '</td><td class="num">' + zahl(s.vorwaerts_vorher) + " → " + zahl(s.vorwaerts_nachher) + '</td><td class="num">' + zahl(s.rueckwaerts_verweise) + " Verweise in " + zahl(s.rueckwaerts_gesetze) + " Gesetzen</td></tr>"; }).join("") + "</tbody></table></div>";
     if (c.behoben.length) h += "<div>" + ciZeilen(c.behoben, false).replace("Zeilen", "Behobene Bestandsfehler") + "</div>";
     if (c.unentscheidbar.length) h += '<div><div class="liste-kopf"><h4>Unentscheidbar</h4></div><div class="tabelle-rahmen"><table><thead><tr><th>Regel</th><th>Betrifft</th><th>Grund</th></tr></thead><tbody>' +
       c.unentscheidbar.map(function (u) { return "<tr><td>" + esc(u.bezeichnung) + "</td><td>" + esc((u.betrifft || []).join(", ")) + "</td><td>" + esc(u.grund) + "</td></tr>"; }).join("") + "</tbody></table></div></div>";
     if (c.neu.length) h += "<div>" + ciZeilen(c.neu, true, "ci-suche") + "</div>";
-    var zm = D.zertifikate[c.zertifikat];
-    if (zm) h += '<div class="zert"><div class="liste-kopf"><h4>Lean-Zertifikat des Laufs</h4></div>' + zertHtml(c.zertifikat) + "</div>";
+    if (D.zertifikate[c.zertifikat]) h += '<div class="zert"><div class="liste-kopf"><h4>Lean-Zertifikat des Laufs</h4></div>' + zertHtml(c.zertifikat) + "</div>";
     h += '<div><div class="liste-kopf"><h4>Annahmen</h4></div><ul class="annahmen">' + c.annahmen.map(function (a) { return "<li>" + esc(a) + "</li>"; }).join("") + "</ul></div>";
     ciPanel.innerHTML = h;
     $("repeal").hidden = !c.synthetisch;
@@ -668,14 +1322,393 @@ cd lean &amp;&amp; lake build &amp;&amp; ./scripts/audit.sh
       Array.prototype.forEach.call(ciPanel.querySelectorAll("tr[data-q]"), function (tr) { tr.hidden = q && tr.dataset.q.indexOf(q) < 0; });
     });
   }
-  [0, 1].forEach(function (k) {
-    var tab = $("tab-" + k);
-    tab.addEventListener("click", function () { ciZeichnen(k); });
-    tab.addEventListener("keydown", function (e) {
-      if (e.key === "ArrowRight" || e.key === "ArrowLeft") { var j = 1 - k; $("tab-" + j).focus(); ciZeichnen(j); }
+  tabs(["tab-0", "tab-1"], ciZeichnen);
+  ciZeichnen(0);
+
+  /* Transfer */
+  var T = D.transfer, TH = T.haushalte, SCHRITT = 10;
+  var KLASS = { bedingt: "Bedingt", neubewilligungsvergleich: "Neubewilligungsvergleich" };
+  var tz = { h: 0, i: 324 };
+  var tabIds = TH.map(function (h, k) { return "t-tab-" + k; });
+  $("t-haushalte").innerHTML = TH.map(function (h, k) { return '<button type="button" role="tab" id="t-tab-' + k + '" aria-selected="false">' + esc(h.id) + " · " + esc(h.name) + "</button>"; }).join("");
+  var grosse = T.fallen.filter(function (f) { return f.klassifikation !== "bedingt"; }).sort(function (a, b) { return (b.bis - b.von) - (a.bis - a.von); })[0];
+  if (grosse) $("weg-transfer").textContent = grosse.id + ": " + ganzEuro(grosse.bis - grosse.von) + " mehr Brutto, " + eur(grosse.verlust) + " weniger Netto";
+  function inFalle(h, brutto) { return T.fallen.filter(function (f) { return f.haushalt === h.id && f.von < brutto && brutto < f.erholung; })[0]; }
+  function erwerb(h, i) { return i * SCHRITT * 100 - h.steuern[i] - h.sv[i]; }
+  var svgBox = $("t-svg"), tip = $("t-tip"), geom = null;
+  function tStatisch() {
+    var h = TH[tz.h], W = Math.max(300, Math.round(svgBox.clientWidth || 720));
+    var links = W < 480 ? 50 : 60, rechts = 12, oben = 22, H1 = W < 480 ? 190 : 240, luecke = 46, H2 = W < 480 ? 110 : 140, unten = 24;
+    var B = W - links - rechts, n = h.netto.length, xMax = (n - 1) * SCHRITT, Hges = oben + H1 + luecke + H2 + unten;
+    var maxN = 0; for (var i = 0; i < n; i++) maxN = Math.max(maxN, h.netto[i], erwerb(h, i));
+    var schritt = maxN / 100 > 4000 ? 1000 : 500, yMax = Math.ceil(maxN / 100 / schritt) * schritt;
+    function X(e) { return links + B * e / xMax; }
+    function Y1(e) { return oben + H1 * (1 - Math.max(0, e) / yMax); }
+    var o2 = oben + H1 + luecke, gMin = -50, gMax = 200;
+    function Y2(p) { return o2 + H2 * (gMax - Math.max(gMin, Math.min(gMax, p))) / (gMax - gMin); }
+    var s = [];
+    s.push('<svg viewBox="0 0 ' + W + " " + Hges + '" width="' + W + '" height="' + Hges + '" role="img" aria-label="Haushaltsnetto und Grenzbelastung für Haushalt ' + esc(h.id) + ' von 0 bis 6.000 € Brutto">');
+    s.push('<text class="titel" x="' + links + '" y="' + (oben - 8) + '">Haushaltsnetto je Monat</text>');
+    for (var v = 0; v <= yMax; v += schritt) s.push('<line class="gitter" x1="' + links + '" x2="' + (W - rechts) + '" y1="' + Y1(v) + '" y2="' + Y1(v) + '"/><text x="' + (links - 6) + '" y="' + (Y1(v) + 4) + '" text-anchor="end">' + ganzEuro(v) + "</text>");
+    T.fallen.forEach(function (f) {
+      if (f.haushalt !== h.id) return;
+      var x0 = X(f.von), x1 = Math.max(X(f.erholung), x0 + 3);
+      s.push('<rect class="falle" x="' + x0.toFixed(1) + '" y="' + oben + '" width="' + (x1 - x0).toFixed(1) + '" height="' + H1 + '"/>');
+      s.push('<rect class="falle" x="' + x0.toFixed(1) + '" y="' + o2 + '" width="' + (x1 - x0).toFixed(1) + '" height="' + H2 + '"/>');
+    });
+    function pfad(werte) { return werte.map(function (c, i) { return (i ? "L" : "M") + X(i * SCHRITT).toFixed(1) + " " + Y1(c / 100).toFixed(1); }).join(""); }
+    var erw = []; for (var k = 0; k < n; k++) erw.push(erwerb(h, k));
+    s.push('<path class="erwerb" d="' + pfad(erw) + '"/>');
+    s.push('<path class="netto" d="' + pfad(h.netto) + '"/>');
+    T.fallen.forEach(function (f) {
+      if (f.haushalt !== h.id || f.verlust < 5) return;
+      var xt = X(f.bis), yt = Y1(f.netto_bis);
+      s.push('<circle class="tief" cx="' + xt.toFixed(1) + '" cy="' + yt.toFixed(1) + '" r="4.5"/>');
+      var anker = xt < links + 40 ? "start" : xt > W - rechts - 60 ? "end" : "middle";
+      s.push('<text class="marke-t" x="' + xt.toFixed(1) + '" y="' + (yt + 18).toFixed(1) + '" text-anchor="' + anker + '">' + esc(f.id) + " −" + eur(f.verlust).replace(" €", "") + " €</text>");
+    });
+    s.push('<text class="titel" x="' + links + '" y="' + (o2 - 10) + '">' + (W < 480 ? "Grenzbelastung (gekappt −50…200 %)" : "Grenzbelastung der letzten 10 € (Achse bei −50 % und 200 % gekappt)") + "</text>");
+    [-50, 0, 50, 100, 150, 200].forEach(function (p) { s.push('<line class="' + (p === 0 ? "null" : "gitter") + '" x1="' + links + '" x2="' + (W - rechts) + '" y1="' + Y2(p) + '" y2="' + Y2(p) + '"/><text x="' + (links - 6) + '" y="' + (Y2(p) + 4) + '" text-anchor="end">' + p + " %</text>"); });
+    var normal = "", hoch = "", maxG = null;
+    for (var j = 1; j < n; j++) {
+      if (h.grenz[j] === null) continue;
+      var gp = h.grenz[j] / 10, xa = X((j - 1) * SCHRITT), xb = X(j * SCHRITT), w = Math.max(1, xb - xa - (B / n > 3 ? 1 : 0));
+      var ya = Y2(Math.max(gp, 0)), yb = Y2(Math.min(gp, 0));
+      var r = "M" + xa.toFixed(1) + " " + ya.toFixed(1) + "h" + w.toFixed(1) + "V" + yb.toFixed(1) + "h" + (-w).toFixed(1) + "Z";
+      if (gp > 100) { hoch += r; if (!maxG || gp > maxG.g) maxG = { g: gp, x: xb }; } else normal += r;
+    }
+    s.push('<path class="rate" d="' + normal + '"/><path class="rate-hoch" d="' + hoch + '"/>');
+    s.push('<line class="hundert" x1="' + links + '" x2="' + (W - rechts) + '" y1="' + Y2(100) + '" y2="' + Y2(100) + '"/>');
+    if (maxG && maxG.g > gMax) s.push('<text class="marke-t" x="' + Math.min(maxG.x + 6, W - rechts).toFixed(1) + '" y="' + (Y2(gMax) + 11) + '" text-anchor="' + (maxG.x > W - 90 ? "end" : "start") + '">max. ' + prozent(maxG.g, 1) + "</text>");
+    for (var e = 0; e <= xMax; e += (W < 480 ? 2000 : 1000)) s.push('<text x="' + X(e) + '" y="' + (Hges - 6) + '" text-anchor="' + (e === 0 ? "start" : e === xMax ? "end" : "middle") + '">' + ganzEuro(e) + "</text>");
+    s.push('<g id="t-cursor"><line class="cursor" id="t-cur-l" y1="' + oben + '" y2="' + (o2 + H2) + '"/><circle class="punkt" id="t-cur-p" r="4.5"/></g>');
+    s.push('<rect id="t-flaeche" x="' + links + '" y="' + oben + '" width="' + B + '" height="' + (o2 + H2 - oben) + '" fill="transparent" style="cursor:crosshair"/>');
+    s.push("</svg>");
+    svgBox.innerHTML = s.join("");
+    geom = { X: X, Y1: Y1, links: links, B: B, n: n, W: W };
+    $("t-flaeche").addEventListener("pointermove", zeiger);
+    $("t-flaeche").addEventListener("pointerdown", zeiger);
+    $("t-flaeche").addEventListener("pointerleave", function () { tip.hidden = true; });
+  }
+  function zeiger(e) {
+    var r = svgBox.querySelector("svg").getBoundingClientRect();
+    var x = (e.clientX - r.left) * geom.W / r.width;
+    var i = Math.round((x - geom.links) / geom.B * (geom.n - 1));
+    tz.i = Math.max(0, Math.min(geom.n - 1, i));
+    $("t-brutto").value = tz.i * SCHRITT;
+    tDynamisch(true);
+  }
+  function tDynamisch(mitTip) {
+    var h = TH[tz.h], i = tz.i, brutto = i * SCHRITT, x = geom.X(brutto), y = geom.Y1(h.netto[i] / 100);
+    $("t-cur-l").setAttribute("x1", x); $("t-cur-l").setAttribute("x2", x);
+    $("t-cur-p").setAttribute("cx", x); $("t-cur-p").setAttribute("cy", y);
+    $("t-brutto-wert").textContent = ganzEuro(brutto);
+    if (mitTip) {
+      var r = svgBox.querySelector("svg").getBoundingClientRect(), dr = $("t-diagramm").getBoundingClientRect(), px = x * r.width / geom.W;
+      tip.hidden = false;
+      tip.style.top = (r.top - dr.top + 2) + "px";
+      tip.style.left = (r.left - dr.left + Math.max(80, Math.min(r.width - 80, px))) + "px";
+      tip.innerHTML = ganzEuro(brutto) + " brutto → <strong>" + cent(h.netto[i]) + "</strong> netto" + (h.grenz[i] !== null ? "<br>Grenzbelastung " + prozent(h.grenz[i] / 10, 1) : "");
+    }
+    var vorher = Math.max(0, i - 1);
+    var zeilen = [
+      ["Brutto", brutto * 100, 0],
+      ["Einkommensteuer und Soli", -h.steuern[i], -1],
+      ["Sozialabgaben", -h.sv[i], -1],
+      ["Grundsicherungsgeld" + (h.sofort[i] ? " inkl. " + cent(h.sofort[i]) + " Sofortzuschlag" : ""), h.gsg[i], 1],
+      ["Wohngeld", h.wohngeld[i], 1],
+      ["Kinderzuschlag", h.kiz[i], 1],
+      ["Kindergeld", h.kindergeld[i], 1]
+    ];
+    var spalten = [function (k) { return k * SCHRITT * 100; }, function (k) { return -h.steuern[k]; }, function (k) { return -h.sv[k]; }, function (k) { return h.gsg[k]; }, function (k) { return h.wohngeld[k]; }, function (k) { return h.kiz[k]; }, function (k) { return h.kindergeld[k]; }];
+    var summe = 0;
+    var html = zeilen.map(function (z, k) {
+      summe += z[1];
+      if (k > 0 && z[1] === 0 && spalten[k](vorher) === 0) return "";
+      var d = i > 0 ? z[1] - spalten[k](vorher) : 0;
+      return "<tr><td>" + esc(z[0]) + '</td><td class="num ' + (z[2] < 0 && z[1] ? "minus" : z[2] > 0 && z[1] ? "plus" : "") + '">' + cent(z[1], z[2] > 0) + '</td><td class="num">' + (i > 0 && d ? cent(d, true) : "–") + "</td></tr>";
+    }).join("");
+    var dn = i > 0 ? h.netto[i] - h.netto[vorher] : 0;
+    html += '<tr class="summe"><td>Haushaltsnetto</td><td class="num">' + cent(h.netto[i]) + '</td><td class="num"' + (dn < 0 ? ' style="color:var(--accent)"' : "") + ">" + (i > 0 ? cent(dn, true) : "–") + "</td></tr>";
+    if (summe !== h.netto[i]) html += '<tr><td colspan="3" style="color:var(--accent)">Summenprüfung fehlgeschlagen</td></tr>';
+    html += '<tr><td colspan="3" class="klein" style="border:0;padding-top:8px">' + (h.regime[i] === "g" ? "Regime: Grundsicherung (SGB II)" : "Regime: vorrangige Leistungen (Wohngeld, Kinderzuschlag)") + "</td></tr>";
+    $("t-auf").innerHTML = html;
+    var gr = h.grenz[i];
+    $("t-grenz").textContent = gr === null ? "–" : prozent(gr / 10, 1);
+    $("t-grenz").className = "grenzwert" + (gr !== null && gr > 1000 ? " hoch" : "");
+    var f = inFalle(h, brutto);
+    if (f) {
+      $("t-falle").innerHTML = '<div class="falle-info"><div><strong>Falle ' + esc(f.id) + '</strong> <span class="klass ' + esc(f.klassifikation) + '">' + esc(KLASS[f.klassifikation] || f.klassifikation) + "</span></div>" +
+        "<div>Ab " + ganzEuro(f.von) + " Brutto sinkt das Netto; Tiefpunkt bei " + ganzEuro(f.bis) + " mit " + eur(-f.verlust) + " gegenüber " + cent(Math.round(f.netto_von * 100)) + "; erst ab " + ganzEuro(f.erholung) + " liegt es wieder darüber.</div>" +
+        '<div class="klein">Ursachen: ' + esc(f.ursachen.join(" · ")) + "</div>" +
+        '<div class="klein">Lean: <code>' + esc(f.lean) + "</code></div>" +
+        (f.voraussetzungen.length ? '<details><summary class="klein" style="cursor:pointer">Voraussetzungen (' + f.voraussetzungen.length + ")</summary>" + f.voraussetzungen.map(function (v) { return '<p class="klein" style="margin-top:6px"><strong>' + esc(v.norm) + ":</strong> " + esc(v.bedingung) + "</p>"; }).join("") + "</details>" : "") + "</div>";
+    } else {
+      var naechste = T.fallen.filter(function (x) { return x.haushalt === h.id; }).map(function (x) { return [brutto <= x.von ? x.von - brutto : brutto - x.erholung, x]; }).sort(function (a, b) { return a[0] - b[0]; })[0];
+      $("t-falle").innerHTML = '<div class="falle-info ruhig">Hier steigt das Netto mit dem Brutto oder bleibt über seinem bisherigen Höchstwert.' + (naechste ? " Nächste bewiesene Falle: <strong>" + esc(naechste[1].id) + "</strong> bei " + ganzEuro(naechste[1].von) + "–" + ganzEuro(naechste[1].erholung) + "." : "") + "</div>";
+    }
+  }
+  function haushalt(k, i) {
+    tz.h = k; if (i !== undefined) tz.i = i;
+    auswahl(tabIds, k);
+    var a = TH[k].annahme;
+    $("t-annahme").textContent = "Annahmen: " + (a.erwachsene === 1 ? "1 Erwachsener" : a.erwachsene + " Erwachsene") + (a.kinder_alter.length ? ", Kinder " + a.kinder_alter.join(" und ") + " Jahre" : ", keine Kinder") + ", Bruttokaltmiete " + ganzEuro(a.bruttokaltmiete_eur) + ", Heizkosten " + ganzEuro(a.heizkosten_eur) + ", Mietenstufe " + a.mietenstufe + ". Lean-Gitter: " + TH[k].lean_gitter;
+    tStatisch(); tDynamisch(false);
+  }
+  tabs(tabIds, function (k) { haushalt(k); });
+  $("t-brutto").addEventListener("input", function (e) { tz.i = Math.round(+e.target.value / SCHRITT); tDynamisch(true); });
+  $("t-brutto").addEventListener("blur", function () { tip.hidden = true; });
+  var breite = 0, rt;
+  window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(function () { var w = Math.round(svgBox.clientWidth); if (w !== breite) { breite = w; tStatisch(); tDynamisch(false); } }, 150); });
+  $("t-fallen").innerHTML = T.fallen.filter(function (f) { return f.verlust >= 5; }).map(function (f) {
+    var hName = TH.filter(function (h) { return h.id === f.haushalt; })[0].name;
+    return '<article class="fallen-karte"><div class="kopfzeile"><strong class="id">' + esc(f.id) + '</strong><span class="klass ' + esc(f.klassifikation) + '">' + esc(KLASS[f.klassifikation] || f.klassifikation) + "</span></div>" +
+      '<div class="verlust">' + eur(-f.verlust) + "</div>" +
+      "<p>" + esc(hName) + ": " + ganzEuro(f.von) + " → " + ganzEuro(f.bis) + " Brutto, Grenzbelastung " + prozent(f.grenz, 1) + "</p>" +
+      '<p class="klein">' + esc(f.ursachen.slice(0, 3).join(" · ")) + (f.ursachen.length > 3 ? " …" : "") + "</p>" +
+      '<button type="button" class="knopf" data-falle="' + esc(f.id) + '">Im Diagramm zeigen</button></article>';
+  }).join("");
+  $("t-fallen").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-falle]"); if (!b) return;
+    var f = T.fallen.filter(function (x) { return x.id === b.dataset.falle; })[0];
+    var k = TH.map(function (h) { return h.id; }).indexOf(f.haushalt);
+    haushalt(k, Math.round(f.bis / SCHRITT));
+    $("t-brutto").value = f.bis;
+    $("t-diagramm").scrollIntoView({ block: "center" });
+  });
+  $("t-alle").innerHTML = T.fallen.map(function (f) {
+    return "<tr><td><strong>" + esc(f.id) + '</strong></td><td class="num">' + ganzEuro(f.von) + " → " + ganzEuro(f.bis) + '</td><td class="num">' + ganzEuro(f.erholung) + '</td><td class="num">' + eur(-f.verlust) + '</td><td><span class="klass ' + esc(f.klassifikation) + '">' + esc(KLASS[f.klassifikation] || f.klassifikation) + "</span></td><td><code>" + esc(f.lean) + "</code></td></tr>";
+  }).join("");
+  haushalt(0, Math.round(($("t-brutto").value || 0) / SCHRITT));
+
+  /* Fristen */
+  var F = D.fristen, LAND = {};
+  F.laender.forEach(function (l) { LAND[l.kuerzel] = l.name; });
+  var GEBIET = { BGB: ["§ 193 BGB", "Bürgerliches Recht"], AO: ["§ 108 Abs. 3 AO", "Abgabenordnung"], ZPO: ["§ 222 Abs. 2 ZPO", "Zivilprozessordnung"], VwVfG: ["§ 31 Abs. 3 Satz 1 VwVfG", "Verwaltungsverfahrensgesetz"] };
+  var EINHEIT = { tage: ["Tag", "Tage"], wochen: ["Woche", "Wochen"], monate: ["Monat", "Monate"], jahre: ["Jahr", "Jahre"] };
+
+  // Selbsttest gegen die in Lean bewiesenen Fälle und die Divergenzkarten.
+  var fehler = [], geprueft = 0;
+  F.faelle.forEach(function (f) {
+    geprueft++;
+    if (f.typ === "frist") {
+      var e = FK.berechne(f.anfrage);
+      if (e.roh !== f.soll.roh || e.ende !== f.soll.ende) fehler.push(f.id);
+    } else {
+      var b = FK.bekanntgabeAO(f.ort, f.aufgabe);
+      if (b.datum !== f.soll.bekanntgabe || FK.berechne(FK.einspruch(f.ort, b.datum)).ende !== f.soll.ende) fehler.push(f.id);
+    }
+  });
+  function karteRechnen(k, land) {
+    var o = FK.nurLand(land);
+    if (k.art === "beschwerde") return { ende: FK.berechne({ gebiet: "ZPO", art: "ereignis", anker: k.anker, n: 2, einheit: "wochen", ort: o, eol: true, hinweis: false, blz: false }).ende };
+    if (k.art === "bekanntgabe") { var b = FK.bekanntgabeAO(o, k.anker); return { bekanntgabe: b.datum, ende: FK.berechne(FK.einspruch(o, b.datum)).ende }; }
+    return { ende: FK.berechne(FK.einspruch(o, k.anker)).ende };
+  }
+  F.karten.forEach(function (k, n) {
+    geprueft++;
+    k.ergebnisse.forEach(function (r) {
+      var x = karteRechnen(k, r.land);
+      if (x.ende !== r.ende || (r.bekanntgabe && x.bekanntgabe !== r.bekanntgabe)) fehler.push("Karte " + (n + 1) + " " + r.land);
     });
   });
-  ciZeichnen(0);
+  var st = $("f-selbsttest");
+  if (fehler.length) { st.className = "selbsttest fehler"; st.textContent = "✗ Abweichung vom Lean-Kern: " + fehler.join(", "); }
+  else { st.className = "selbsttest ok"; st.textContent = "✓ " + F.faelle.length + "/" + F.faelle.length + " Lean-Grenzfälle und " + F.karten.length + "/" + F.karten.length + " Länderdivergenzen in diesem Browser nachgerechnet"; }
+
+  var landSel = $("f-land");
+  landSel.innerHTML = F.laender.map(function (l) { return '<option value="' + esc(l.kuerzel) + '">' + esc(l.name) + "</option>"; }).join("");
+  landSel.value = "BE";
+  var heute = new Date();
+  var heuteIso = heute.getFullYear() + "-" + String(heute.getMonth() + 1).padStart(2, "0") + "-" + String(heute.getDate()).padStart(2, "0");
+  $("f-start").value = heute.getFullYear() >= 1991 && heute.getFullYear() <= 2199 ? heuteIso : "2026-12-02";
+  $("f-gebiet").value = "AO"; $("f-bekanntgabe").checked = true; $("f-n").value = 1; $("f-einheit").value = "monate";
+
+  var VORLAGEN = [
+    ["Einspruch gegen Steuerbescheid", { gebiet: "AO", bekanntgabe: true, art: "ereignis", n: 1, einheit: "monate" }],
+    ["Sofortige Beschwerde (ZPO)", { gebiet: "ZPO", bekanntgabe: false, art: "ereignis", n: 2, einheit: "wochen" }],
+    ["Widerruf Verbrauchervertrag (14 Tage)", { gebiet: "BGB", bekanntgabe: false, art: "ereignis", n: 14, einheit: "tage" }],
+    ["Berufung (1 Monat, ZPO)", { gebiet: "ZPO", bekanntgabe: false, art: "ereignis", n: 1, einheit: "monate" }]
+  ];
+  VORLAGEN.forEach(function (v) {
+    var b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = v[0];
+    b.addEventListener("click", function () {
+      $("f-gebiet").value = v[1].gebiet; $("f-bekanntgabe").checked = v[1].bekanntgabe; $("f-art").value = v[1].art; $("f-n").value = v[1].n; $("f-einheit").value = v[1].einheit;
+      fRechnen();
+    });
+    $("f-vorlagen").appendChild(b);
+  });
+
+  function ortAusForm() {
+    var l = landSel.value;
+    return { land: l, mariae_himmelfahrt: l === "BY" && $("f-mh").checked, friedensfest: l === "BY" && $("f-ff").checked, fronleichnam: (l === "SN" || l === "TH") && $("f-fl").checked };
+  }
+  function sichtbarkeit() {
+    var g = $("f-gebiet").value, l = landSel.value, bg = g === "AO" && $("f-bekanntgabe").checked;
+    $("f-bekanntgabe-zeile").hidden = g !== "AO";
+    $("f-eol-zeile").hidden = g !== "BGB";
+    $("f-hinweis-zeile").hidden = g !== "VwVfG";
+    $("f-blz-zeile").hidden = !(g === "AO" || g === "VwVfG");
+    $("f-mh-zeile").hidden = l !== "BY"; $("f-ff-zeile").hidden = l !== "BY"; $("f-fl-zeile").hidden = !(l === "SN" || l === "TH");
+    $("f-art").disabled = bg; if (bg) $("f-art").value = "ereignis";
+    $("f-start-label").textContent = bg ? "Aufgabe zur Post" : $("f-art").value === "beginn" ? "Anfangstag (zählt mit)" : "Ereignistag (zählt nicht mit)";
+    $("f-land-label").textContent = g === "ZPO" ? "Gerichtsort (Land)" : g === "BGB" ? "Erklärungs- oder Leistungsort (Land)" : "Behördensitz (Land)";
+  }
+  function fRechnen() {
+    sichtbarkeit();
+    var g = $("f-gebiet").value, start = $("f-start").value, n = Math.floor(+$("f-n").value), einheit = $("f-einheit").value;
+    var d = FK.datum(start);
+    var fehlerText = !d ? "Bitte ein gültiges Datum eingeben." : (d.jahr < 1991 || d.jahr > 2199) ? "Der Feiertagskalender ist für 1991 bis 2199 hinterlegt." : !(n >= 1 && n <= 999) ? "Die Dauer muss zwischen 1 und 999 liegen." : "";
+    if (fehlerText) { $("f-ende").innerHTML = "<small>Eingabe prüfen</small>" + esc(fehlerText); $("f-weg").innerHTML = ""; $("f-lean").textContent = ""; $("f-laender").innerHTML = ""; return; }
+    var o = ortAusForm(), bg = g === "AO" && $("f-bekanntgabe").checked;
+    var a = { gebiet: g, art: bg ? "ereignis" : $("f-art").value, anker: start, n: n, einheit: einheit, ort: o, eol: g === "BGB" ? $("f-eol").checked : true, hinweis: g === "VwVfG" && $("f-hinweis").checked, blz: (g === "AO" || g === "VwVfG") && $("f-blz").checked };
+    var weg = [], lean = [], b = null;
+    if (bg) {
+      b = FK.bekanntgabeAO(o, start);
+      weg.push("<li><div>Aufgabe zur Post am " + tagText(start) + " + " + b.tage + " Tage = " + tagText(b.roh) + (b.roh !== b.datum ? " → nächster Werktag: <strong>Bekanntgabe " + tagText(b.datum) + "</strong>" : ": <strong>Bekanntgabe</strong>") + '<br><span class="norm">§ 122 Abs. 2 Nr. 1 AO ' + (b.tage === 3 ? "a. F. (Aufgabe bis 31.12.2024: dritter Tag)" : "i. d. F. des PostModG (Aufgabe ab 01.01.2025: vierter Tag)") + (b.roh !== b.datum ? ", § 108 Abs. 3 AO" : "") + "</span></div></li>");
+      lean.push("bekanntgabeAO (" + FK.ortLean(o) + ") " + FK.leanTupel(start) + " = " + FK.leanTupel(b.datum));
+      a.anker = b.datum;
+    }
+    var e = FK.berechne(a);
+    var dauerText = n + " " + EINHEIT[einheit][n === 1 ? 0 : 1];
+    weg.push("<li><div>" + (a.art === "ereignis" ? "Ereignisfrist: Der Tag " + (bg ? "der Bekanntgabe" : "des Ereignisses") + " (" + datumDe(a.anker) + ") wird nicht mitgezählt." : "Beginnfrist: Der Anfangstag " + datumDe(a.anker) + " wird mitgezählt.") + '<br><span class="norm">' + (a.art === "ereignis" ? "§ 187 Abs. 1 BGB" : "§ 187 Abs. 2 BGB") + (g !== "BGB" ? " über " + (g === "AO" ? "§ 108 Abs. 1 AO" : g === "ZPO" ? "§ 222 Abs. 1 ZPO" : "§ 31 Abs. 1 VwVfG") : "") + "</span></div></li>");
+    var kappung = "";
+    if ((einheit === "monate" || einheit === "jahre")) {
+      var ad = FK.datum(a.anker), ed = FK.datum(e.roh);
+      if (a.art === "ereignis" && ed.tag < ad.tag && ed.tag === FK.tageImMonat(ed.jahr, ed.monat)) kappung = " Der Zielmonat hat keinen " + ad.tag + ". Tag, daher endet die Frist an seinem letzten Tag (§ 188 Abs. 3 BGB).";
+    }
+    weg.push("<li><div>" + dauerText + " ergibt das rohe Fristende " + tagText(e.roh) + "." + kappung + '<br><span class="norm">' + (einheit === "tage" ? "§ 188 Abs. 1 BGB" : "§ 188 Abs. 2 BGB") + "</span></div></li>");
+    if (!e.werktagsregel) {
+      var grund = g === "BGB" ? "keine Willenserklärung oder Leistung" : a.hinweis ? "bestimmter Tag mit Hinweis mitgeteilt (§ 31 Abs. 3 Satz 2 VwVfG)" : "behördlicher Leistungszeitraum";
+      weg.push("<li><div>Keine Verschiebung: Die Werktagsregel gilt hier nicht (" + esc(grund) + ").</div></li>");
+    } else if (e.verschoben) {
+      weg.push("<li><div>" + e.uebersprungen.map(function (u) { return tagText(u[0]) + " ist " + (u[1] === "Sonnabend" || u[1] === "Sonntag" ? "ein " + u[1] : esc(u[1]) + " in " + esc(LAND[o.land])); }).join("; ") + ". Das Fristende verschiebt sich auf den nächsten Werktag." + '<br><span class="norm">' + GEBIET[g][0] + "</span></div></li>");
+    } else {
+      weg.push("<li><div>Das rohe Fristende ist ein Werktag; keine Verschiebung." + '<br><span class="norm">' + GEBIET[g][0] + "</span></div></li>");
+    }
+    $("f-ende").innerHTML = "<small>Fristende</small>" + tagText(e.ende);
+    $("f-weg").innerHTML = weg.join("");
+    lean.push("fristendeDatum " + FK.anfrageLean(a) + " = " + FK.leanTupel(e.ende));
+    $("f-lean").textContent = "import LeanRecht.Fristen\nopen LeanRecht.Fristen\n\n" + lean.map(function (x) { return "example : " + x + " := by decide +kernel"; }).join("\n\n");
+    var anders = 0;
+    $("f-laender").innerHTML = F.laender.map(function (l) {
+      var ol = l.kuerzel === o.land ? o : FK.nurLand(l.kuerzel), aa = Object.assign({}, a, { ort: ol });
+      if (bg) aa.anker = FK.bekanntgabeAO(ol, start).datum;
+      var el = FK.berechne(aa).ende, abw = el !== e.ende;
+      if (abw) anders++;
+      return '<div class="land' + (abw ? " anders" : "") + (l.kuerzel === o.land ? " gewaehlt" : "") + '" title="' + esc(l.name) + '"><b>' + esc(l.kuerzel) + "</b><span>" + datumDe(el) + "</span></div>";
+    }).join("");
+    $("f-laender-text").textContent = anders ? anders + (anders === 1 ? " Land weicht" : " Länder weichen") + " ab" : "überall gleich";
+  }
+  ["f-gebiet", "f-bekanntgabe", "f-start", "f-art", "f-n", "f-einheit", "f-land", "f-mh", "f-ff", "f-fl", "f-eol", "f-hinweis", "f-blz"].forEach(function (id) {
+    $(id).addEventListener("input", fRechnen); $(id).addEventListener("change", fRechnen);
+  });
+  fRechnen();
+
+  var KARTE = {
+    einspruch: ["Bekanntgabe", "Einspruch, 1 Monat (§ 355 Abs. 1 AO)"],
+    beschwerde: ["Zustellung", "Sofortige Beschwerde, 2 Wochen (§ 569 Abs. 1 ZPO)"],
+    bekanntgabe: ["Aufgabe zur Post", "Bekanntgabefiktion und Einspruch (§ 122 Abs. 2 Nr. 1, § 355 Abs. 1 AO)"]
+  };
+  $("f-karten").innerHTML = F.karten.map(function (k, n) {
+    var spaet = k.ergebnisse.reduce(function (m, r) { return r.ende > m ? r.ende : m; }, "");
+    return '<article class="dkarte"><div><h4>' + esc(k.titel) + '</h4><div class="sub">' + esc(KARTE[k.art][1]) + "</div></div>" +
+      '<div class="klein">' + esc(KARTE[k.art][0]) + ": " + tagText(k.anker) + "</div>" +
+      "<table><tbody>" + k.ergebnisse.map(function (r) {
+        return "<tr" + (r.ende === spaet ? ' class="spaeter"' : "") + "><td>" + esc(LAND[r.land]) + "</td>" + (r.bekanntgabe ? '<td class="num">' + datumDe(r.bekanntgabe) + "</td>" : "") + '<td class="num">' + tagText(r.ende) + "</td></tr>";
+      }).join("") + "</tbody></table>" +
+      '<div class="klein">Ursache: ' + esc(k.ursache.feiertag) + " am " + datumDe(k.ursache.datum) + " ist gesetzlicher Feiertag in " + esc(LAND[k.ursache.land]) + ", nicht in " + k.ergebnisse.filter(function (r) { return r.land !== k.ursache.land; }).map(function (r) { return esc(LAND[r.land]); }).join(" und ") + ". " + esc(k.normen) + ".</div>" +
+      '<button type="button" class="knopf" data-karte="' + n + '">Im Rechner öffnen</button></article>';
+  }).join("");
+  $("f-karten").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-karte]"); if (!b) return;
+    var k = F.karten[+b.dataset.karte];
+    $("f-gebiet").value = k.art === "beschwerde" ? "ZPO" : "AO";
+    $("f-bekanntgabe").checked = k.art === "bekanntgabe";
+    $("f-art").value = "ereignis";
+    $("f-n").value = k.art === "beschwerde" ? 2 : 1;
+    $("f-einheit").value = k.art === "beschwerde" ? "wochen" : "monate";
+    $("f-start").value = k.anker;
+    landSel.value = k.ursache.land;
+    ["f-mh", "f-ff", "f-fl", "f-blz"].forEach(function (id) { $(id).checked = false; });
+    fRechnen();
+    $("f-form").scrollIntoView({ block: "start" });
+  });
+  $("f-satz").textContent = F.satz;
+  $("f-feiertage").innerHTML = F.laender.map(function (l) {
+    return "<tr><td><strong>" + esc(l.kuerzel) + '</strong><br><small style="color:var(--ink-3)">' + esc(l.name) + "</small></td><td>" + (F.feiertage_2026[l.kuerzel] || []).map(function (s) { var i = s.indexOf(" "); return datumDe(s.slice(0, i)) + " " + esc(s.slice(i + 1)); }).join(" · ") + "</td></tr>";
+  }).join("");
+
+  /* Verweisgraph */
+  var G = D.graph;
+  function normKey(s) { return String(s).toLowerCase().replace(/§|art\.|artikel/g, " ").replace(/[^a-z0-9äöüß]+/g, " ").trim(); }
+  G.normen.forEach(function (x) { x._q = normKey(x.jurabk + " " + x.slug + " " + x.einheit); });
+  var gWahl = null;
+  function normDetail(x) {
+    var fk = Object.keys(x.funktion).sort(function (a, b) { return x.funktion[b] - x.funktion[a]; });
+    var maxZ = Math.max.apply(null, x.zitierende.map(function (z) { return z[2]; }).concat([1]));
+    return '<div class="liste-kopf"><h4>Wirkungsbereich</h4><a class="klein" href="' + esc(x.url) + '" rel="noopener">Wortlaut auf GII</a></div>' +
+      '<div style="font-family:var(--serif);font-size:1.5rem;font-weight:600">' + esc(x.jurabk) + " " + esc(x.einheit) + "</div>" +
+      '<div class="kacheln" style="grid-template-columns:repeat(3,minmax(0,1fr))">' +
+      '<div class="kachel"><div class="zahl">' + zahl(x.gesetze) + '</div><div class="was">zitierende Gesetze</div></div>' +
+      '<div class="kachel"><div class="zahl">' + zahl(x.normen) + '</div><div class="was">zitierende Normen</div></div>' +
+      '<div class="kachel"><div class="zahl">' + zahl(x.grad2_gesetze) + '</div><div class="was">Gesetze im 2. Grad</div></div></div>' +
+      '<div><div class="h4">Funktion der Verweise</div><div class="klein" style="color:var(--ink-2)">' + fk.map(function (k) { return esc(k) + " " + zahl(x.funktion[k]); }).join(" · ") + "</div></div>" +
+      '<div><div class="h4">Meistzitiert in</div><table><tbody>' + x.zitierende.map(function (z) { return '<tr><td><a href="https://www.gesetze-im-internet.de/' + esc(z[1]) + '/" rel="noopener">' + esc(z[0]) + '</a></td><td class="num"><span class="mini-balken" style="width:' + Math.max(2, 60 * z[2] / maxZ).toFixed(0) + 'px"></span>' + zahl(z[2]) + "</td></tr>"; }).join("") + "</tbody></table></div>" +
+      '<p class="klein">Vollständige Liste: MCP <code>what_cites</code> oder <code>leanrecht impact --slug ' + esc(x.slug) + " --einheit '" + esc(x.einheit) + "'</code></p>";
+  }
+  function beispielDetail() {
+    var b = G.beispiel, fk = Object.keys(b.nach_funktion).sort(function (a, c) { return b.nach_funktion[c] - b.nach_funktion[a]; });
+    return '<div class="liste-kopf"><h4>Beispiel: Aufhebung geprüft</h4><a class="klein" href="' + esc(b.url) + '" rel="noopener">Wortlaut auf GII</a></div>' +
+      '<div style="font-family:var(--serif);font-size:1.5rem;font-weight:600">' + esc(b.jurabk) + " " + esc(b.einheit) + "</div>" +
+      '<div class="kacheln" style="grid-template-columns:repeat(3,minmax(0,1fr))">' +
+      '<div class="kachel"><div class="zahl">' + zahl(b.erster_grad.gesetze) + '</div><div class="was">zitierende Gesetze</div></div>' +
+      '<div class="kachel"><div class="zahl">' + zahl(b.erster_grad.normen) + '</div><div class="was">zitierende Normen</div></div>' +
+      '<div class="kachel"><div class="zahl">' + zahl(b.erster_grad.fundstellen) + '</div><div class="was">Fundstellen</div></div></div>' +
+      '<div class="klein" style="color:var(--ink-2)">' + fk.map(function (k) { return esc(k) + " " + zahl(b.nach_funktion[k]); }).join(" · ") + "</div>" +
+      '<div><div class="h4">Stichprobe der Zitate</div><ul class="annahmen">' + b.zitierende.slice(0, 6).map(function (z) { return "<li><strong>" + esc(z.jurabk) + "</strong> (" + zahl(z.normen) + " Normen): " + esc(z.stellen.slice(0, 2).join("; ")) + "</li>"; }).join("") + "</ul></div>" +
+      (b.eu.length ? '<p class="klein">EU-Bezug: ' + b.eu.map(function (e) { return esc(e.beziehung) + " " + esc(e.bezeichnung); }).join(", ") + "</p>" : "") +
+      '<p class="klein">Szenario 2 der Bundestag-CI hebt diese Norm synthetisch auf: ' + zahl(D.ci[1].zusammenfassung.neu_eingefuehrte_fehler) + " neue Fehler.</p>";
+  }
+  function gListe(q) {
+    var k = normKey(q), teile = k ? k.split(" ") : [];
+    var treffer = G.normen.filter(function (x) { return teile.every(function (t) { return x._q.indexOf(t) >= 0; }); }).slice(0, q ? 12 : 8);
+    $("g-liste").innerHTML = treffer.length ? treffer.map(function (x) {
+      return '<button type="button" class="norm-zeile" data-n="' + G.normen.indexOf(x) + '" aria-pressed="' + (gWahl === x ? "true" : "false") + '"><b>' + esc(x.jurabk) + " " + esc(x.einheit) + "</b><span>" + Object.keys(x.funktion).map(function (f) { return esc(f); }).join(", ") + '</span><span class="n">' + zahl(x.gesetze) + "<small>Gesetze</small></span></button>";
+    }).join("") : '<div class="leer">Nicht unter den 100 meistzitierten Normen. Das MCP-Werkzeug <code>what_cites</code> kennt jede Norm.</div>';
+  }
+  $("g-liste").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-n]"); if (!b) return;
+    gWahl = G.normen[+b.dataset.n];
+    $("g-detail").innerHTML = normDetail(gWahl);
+    gListe($("g-suche").value);
+  });
+  var gt;
+  $("g-suche").addEventListener("input", function (e) { clearTimeout(gt); gt = setTimeout(function () { gListe(e.target.value); }, 100); });
+  gListe("");
+  $("g-detail").innerHTML = beispielDetail();
+  var dsgvo = G.eu.slice().sort(function (a, b) { return b.gesetze - a.gesetze; })[0];
+  $("g-eu-text").textContent = zahl(G.statistik.eu_akte) + " EU-Rechtsakte in " + zahl(G.statistik.eu_verknuepfungen) + " Verknüpfungen, davon " + zahl(G.statistik.eu_umsetzungsgesetze) + " Umsetzungsgesetze. Spitzenreiter ist " + dsgvo.bezeichnung + ": " + zahl(dsgvo.gesetze) + " Gesetze zitieren sie direkt, " + zahl(dsgvo.ueber_entsprechung) + " weitere über eine Entsprechungsklausel – sie verweisen noch auf eine aufgehobene Vorgängerrichtlinie.";
+  var euTyp = "";
+  var typen = ["", "Verordnung", "Richtlinie", "Beschluss"];
+  typen.forEach(function (ty) {
+    var b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.dataset.wert = ty; b.textContent = ty || "Alle";
+    b.setAttribute("aria-pressed", ty === euTyp ? "true" : "false");
+    b.addEventListener("click", function () { euTyp = ty; Array.prototype.forEach.call($("g-eu-chips").querySelectorAll(".chip"), function (x) { x.setAttribute("aria-pressed", x.dataset.wert === ty ? "true" : "false"); }); euZeichnen(); });
+    $("g-eu-chips").appendChild(b);
+  });
+  function euZeichnen() {
+    $("g-eu").innerHTML = G.eu.filter(function (e) { return !euTyp || e.typ === euTyp; }).map(function (e) {
+      return '<tr><td><a href="' + esc(e.url) + '" rel="noopener">' + esc(e.bezeichnung) + '</a><br><small style="color:var(--ink-3)">' + esc(e.typ) + " · CELEX " + esc(e.celex) + (e.ersetzt_durch ? " · ersetzt durch " + esc(e.ersetzt_durch.neu) : "") + '</small></td><td class="num">' + zahl(e.gesetze) + '</td><td class="num">' + (e.ueber_entsprechung ? "+" + zahl(e.ueber_entsprechung) : "–") + '</td><td class="num">' + (e.umsetzung ? zahl(e.umsetzung) : "–") + "</td><td>" + e.zitierende.slice(0, 3).map(function (z) { return esc(z[0]) + " (" + z[2] + ")"; }).join(", ") + "</td></tr>";
+    }).join("");
+  }
+  euZeichnen();
+  var maxG = G.gesetze[0] ? G.gesetze[0].ein_gesetze : 1;
+  $("g-gesetze").innerHTML = G.gesetze.slice(0, 20).map(function (x) {
+    return '<tr><td><a href="https://www.gesetze-im-internet.de/' + esc(x.slug) + '/" rel="noopener">' + esc(x.jurabk) + '</a><br><small style="color:var(--ink-3)">' + esc(x.titel) + '</small></td><td class="num"><span class="mini-balken" style="width:' + Math.max(2, 70 * x.ein_gesetze / maxG).toFixed(0) + 'px"></span>' + zahl(x.ein_gesetze) + "</td></tr>";
+  }).join("");
+  $("g-entsprechungen").innerHTML = G.entsprechungen.map(function (x) { return "<tr><td><code>" + esc(x.alt) + "</code></td><td><code>" + esc(x.neu) + "</code></td><td>" + esc(x.grundlage) + "</td></tr>"; }).join("");
+  $("g-celex").textContent = G.celex_unklar.length + " CELEX-Angaben in GII-Fußnoten sind nicht auflösbar und als Datenhinweis vermerkt: " + G.celex_unklar.map(function (c) { return c.jurabk + " " + c.celex; }).join(", ") + ".";
 
   /* HdR-Prüfstand */
   var H = D.hdr, sp = H.strukturpruefung;
@@ -687,7 +1720,7 @@ cd lean &amp;&amp; lake build &amp;&amp; ./scripts/audit.sh
   var KAT = { zielFehlt: "Ziel fehlt", absatzFehlt: "Absatz fehlt", wortlautAbweichung: "Wortlaut weicht ab", andere: "Andere Gründe" };
   var maxK = Math.max.apply(null, Object.keys(H.kategorien).map(function (k) { return H.kategorien[k]; }));
   $("kategorien").innerHTML = Object.keys(H.kategorien).sort(function (a, b) { return H.kategorien[b] - H.kategorien[a]; }).map(function (k) {
-    return '<div class="balken-zeile"><span>' + esc(KAT[k] || k) + '</span><span class="spur"><span class="fuell" style="display:block;width:' + (100 * H.kategorien[k] / maxK).toFixed(1) + '%"></span></span><span class="num">' + H.kategorien[k] + "</span></div>";
+    return '<div class="balken-zeile"><span>' + esc(KAT[k] || k) + '</span><span class="spur"><span class="fuell" style="width:' + (100 * H.kategorien[k] / maxK).toFixed(1) + '%"></span></span><span class="num">' + H.kategorien[k] + "</span></div>";
   }).join("");
   var b6 = H.br_drs_692_26;
   $("hdr-692").innerHTML = "BR-Drs. 692/26: Die amtliche Prosa kompiliert zu " + b6.befehle + " Änderungsbefehlen bei " + b6.auslassungen + " Auslassungen; der PatchBatch ist " + (b6.patch_batch_identisch ? "<strong>identisch</strong>" : "<strong>nicht identisch</strong>") + " mit der von Hand erfassten Fixture, die Inkrafttretensvorschrift " + (b6.inkrafttretensvorschrift_identisch ? "ebenfalls" : "<strong>nicht</strong>") + ".";
@@ -695,8 +1728,11 @@ cd lean &amp;&amp; lake build &amp;&amp; ./scripts/audit.sh
     return '<tr><td class="num">' + e.nr + "</td><td>" + esc(e.slug) + (e.einheit ? " " + esc(e.einheit) : "") + "</td><td>" + esc(KAT[e.kategorie] || e.kategorie) + "<br><small style=\"color:var(--ink-3)\">" + esc(e.unterkategorie) + '</small></td><td><span class="urteil-hdr ' + esc(e.urteil) + '">' + esc(e.urteil) + "</span></td><td>" + esc(e.begruendung) + "</td></tr>";
   }).join("");
 
+  /* MCP */
+  $("mcp-werkzeuge").innerHTML = D.mcp.map(function (w) { return '<div class="werkzeug"><code>' + esc(w.name) + "</code><strong>" + esc(w.titel) + "</strong><span>" + esc(w.beschreibung) + "</span></div>"; }).join("");
+
   /* Prüfrunden */
-  $("runden").innerHTML = D.audit.runden.map(function (r) { return "<tr><td><strong>" + esc(r.id) + '</strong><br><small style="white-space:nowrap">' + esc(r.datum) + "</small></td><td>" + esc(r.pruefer) + "</td><td>" + esc(r.umfang) + "</td></tr>"; }).join("");
+  $("runden").innerHTML = D.audit.runden.map(function (r) { return "<tr><td><strong>" + esc(r.id) + '</strong><br><small style="white-space:nowrap">' + datumDe(r.datum) + "</small></td><td>" + esc(r.pruefer) + "</td><td>" + esc(r.umfang) + "</td></tr>"; }).join("");
 })();
 </script>
 </body>

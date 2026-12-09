@@ -1,13 +1,20 @@
 //! Static site for leanrecht.de, generated from the result files.
 //!
 //! `bauen` writes one self-contained `index.html` (styles, script and data inline, no CDN), the
-//! same data as `data.json`, `CNAME`, and every Lean certificate the page cites under
-//! `zertifikate/`. Every number on the page is read from `results/`, `fixtures/` and `lean/` at
-//! build time; nothing is typed into the template.
+//! same data as `data.json`, `CNAME`, every Lean certificate the page cites under
+//! `zertifikate/` and every Normfehler-Meldung under `meldungen/`. Every number on the page is
+//! read from `results/`, `fixtures/`, `meldungen/` and `lean/` at build time; nothing is typed
+//! into the template. The Fristenrechner in the page is a JavaScript port of the Lean model;
+//! the page checks it against all Lean-proved cases on load, and a test runs it under Node.
 
 use crate::audit::{AuditEintrag, AuditRegistry, Erwartung, Urteil, erwartung_erfuellt};
+use crate::graph::Zusammenfassung;
 use crate::model::{Gegenbeleg, Pfad};
 use anyhow::{Context, Result, bail};
+use leanrecht_fristen::faelle::{FAELLE, Fall, Pruefung};
+use leanrecht_fristen::feiertage::{Bundesland, Ort, feiertag_am};
+use leanrecht_fristen::frist::{Anfrage, Dauer, FristArt, rohes_fristende};
+use leanrecht_fristen::kalender::{Datum, zu_tagen};
 use regex::Regex;
 use serde::Deserialize;
 use serde::de::DeserializeOwned;
@@ -71,9 +78,14 @@ pub struct SanktionsBericht {
 /// Lean side of the project, read from the sources (the gate itself is `lean/scripts/audit.sh`).
 #[derive(Debug, Clone, Default)]
 pub struct LeanStand {
-    /// `theorem` declarations in `Kernel.lean` and `Certs/*.lean` (what `audit.sh` probes).
+    /// `theorem` declarations in every file under `LeanRecht/` (the source theorems whose axioms
+    /// `audit.sh` asks the kernel for).
     pub theoreme: usize,
     pub kernel_theoreme: usize,
+    /// Source theorems per area: Kernel, Zertifikate, Transfer, Fristen.
+    pub bereiche: BTreeMap<String, usize>,
+    /// `.lean` files under `LeanRecht/`.
+    pub dateien: usize,
     pub zertifikat_dateien: usize,
     /// Occurrences of `sorry`, `admit`, `native_decide` (same pattern as `audit.sh`).
     pub verbotene: usize,
@@ -81,6 +93,8 @@ pub struct LeanStand {
     pub eigene_axiome: usize,
     /// Statement of `repeal_trifft_jeden_zitierenden` as written in the kernel.
     pub repeal_satz: String,
+    /// Statement of `bundesland_divergenz_beweis` (Fristen/Bgb187.lean).
+    pub divergenz_satz: String,
     /// Certificate module (file stem) → file.
     pub zertifikate: BTreeMap<String, PathBuf>,
 }
@@ -93,6 +107,13 @@ pub struct Quellen {
     pub anker: Value,
     pub audit: AuditRegistry,
     pub lean: LeanStand,
+    pub meldungen: Value,
+    pub meldungen_dir: PathBuf,
+    pub dip: Value,
+    pub dip_bestaetigt: Value,
+    pub transfer: Value,
+    pub fristen: Value,
+    pub graph: Zusammenfassung,
 }
 
 fn json_lesen<T: DeserializeOwned>(pfad: &Path) -> Result<T> {
@@ -103,7 +124,8 @@ fn json_lesen<T: DeserializeOwned>(pfad: &Path) -> Result<T> {
 static VERBOTEN: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"\b(sorry|admit|native_decide)\b").unwrap());
 static AXIOM: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?m)^\s*(axiom|opaque)\b").unwrap());
-static THEOREM: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?m)^theorem (\S+)").unwrap());
+static THEOREM: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"(?m)^\s*(?:private |protected )?theorem (\S+)").unwrap());
 
 impl LeanStand {
     pub fn laden(lean_dir: &Path) -> Result<Self> {
@@ -111,38 +133,57 @@ impl LeanStand {
         let kernel_pfad = wurzel.join("Kernel.lean");
         let kernel = std::fs::read_to_string(&kernel_pfad)
             .with_context(|| format!("{}", kernel_pfad.display()))?;
+        let fristen_pfad = wurzel.join("Fristen").join("Bgb187.lean");
+        let fristen = std::fs::read_to_string(&fristen_pfad)
+            .with_context(|| format!("{}", fristen_pfad.display()))?;
         let mut s = LeanStand {
             kernel_theoreme: THEOREM.find_iter(&kernel).count(),
             repeal_satz: satz_aus(&kernel, "repeal_trifft_jeden_zitierenden")
                 .context("Kernel.lean: repeal_trifft_jeden_zitierenden fehlt")?,
+            divergenz_satz: satz_aus(&fristen, "bundesland_divergenz_beweis")
+                .context("Bgb187.lean: bundesland_divergenz_beweis fehlt")?,
             ..Default::default()
         };
-        // Same scope as the text check in `audit.sh`: everything under `LeanRecht/`.
-        let mut dateien = lean_dateien(&wurzel)?;
-        dateien.extend(lean_dateien(&wurzel.join("Certs"))?);
+        // Same scope as `audit.sh`: every file under `LeanRecht/`, recursively.
+        let dateien = lean_dateien_rekursiv(&wurzel)?;
+        s.dateien = dateien.len();
         for d in &dateien {
             let text = std::fs::read_to_string(d).with_context(|| format!("{}", d.display()))?;
             s.verbotene += VERBOTEN.find_iter(&text).count();
             s.eigene_axiome += AXIOM.find_iter(&text).count();
-        }
-        for d in lean_dateien(&wurzel.join("Certs"))? {
-            let text = std::fs::read_to_string(&d)?;
-            s.theoreme += THEOREM.find_iter(&text).count();
-            let modul = d.file_stem().unwrap().to_string_lossy().into_owned();
-            s.zertifikate.insert(modul, d);
+            let n = THEOREM.find_iter(&text).count();
+            s.theoreme += n;
+            let rel = d.strip_prefix(&wurzel).unwrap_or(d).to_string_lossy();
+            let bereich = if rel.starts_with("Certs") {
+                "Zertifikate"
+            } else if rel.starts_with("Transfer") {
+                "Transfer"
+            } else if rel.starts_with("Fristen") {
+                "Fristen"
+            } else {
+                "Kernel"
+            };
+            *s.bereiche.entry(bereich.to_string()).or_default() += n;
+            if rel.starts_with("Certs") {
+                let modul = d.file_stem().unwrap().to_string_lossy().into_owned();
+                s.zertifikate.insert(modul, d.clone());
+            }
         }
         s.zertifikat_dateien = s.zertifikate.len();
-        s.theoreme += s.kernel_theoreme;
         Ok(s)
     }
 }
 
-fn lean_dateien(dir: &Path) -> Result<Vec<PathBuf>> {
-    let mut v: Vec<PathBuf> = std::fs::read_dir(dir)
-        .with_context(|| format!("{}", dir.display()))?
-        .filter_map(|e| e.ok().map(|e| e.path()))
-        .filter(|p| p.extension().is_some_and(|x| x == "lean"))
-        .collect();
+fn lean_dateien_rekursiv(dir: &Path) -> Result<Vec<PathBuf>> {
+    let mut v = Vec::new();
+    for e in std::fs::read_dir(dir).with_context(|| format!("{}", dir.display()))? {
+        let p = e?.path();
+        if p.is_dir() {
+            v.extend(lean_dateien_rekursiv(&p)?);
+        } else if p.extension().is_some_and(|x| x == "lean") {
+            v.push(p);
+        }
+    }
     v.sort();
     Ok(v)
 }
@@ -156,7 +197,12 @@ fn satz_aus(text: &str, name: &str) -> Option<String> {
 }
 
 impl Quellen {
-    pub fn laden(results_dir: &Path, lean_dir: &Path, fixtures_dir: &Path) -> Result<Self> {
+    pub fn laden(
+        results_dir: &Path,
+        lean_dir: &Path,
+        fixtures_dir: &Path,
+        meldungen_dir: &Path,
+    ) -> Result<Self> {
         Ok(Quellen {
             sanktionen: json_lesen(&results_dir.join("sanctions_report.json"))?,
             hdr: json_lesen(&results_dir.join("hdr_bench.json"))?,
@@ -165,6 +211,13 @@ impl Quellen {
             anker: json_lesen(&results_dir.join("anchor_report.json"))?,
             audit: AuditRegistry::laden(&fixtures_dir.join("audit_verifiziert.json"))?,
             lean: LeanStand::laden(lean_dir)?,
+            meldungen: json_lesen(&results_dir.join("meldungen_index.json"))?,
+            meldungen_dir: meldungen_dir.to_path_buf(),
+            dip: json_lesen(&results_dir.join("dip_ci_live.json"))?,
+            dip_bestaetigt: json_lesen(&fixtures_dir.join("dip_bestaetigt.json"))?,
+            transfer: json_lesen(&results_dir.join("transfer_2026.json"))?,
+            fristen: json_lesen(&results_dir.join("fristen_verify.json"))?,
+            graph: Zusammenfassung::laden(&results_dir.join("blast_graph_summary.json"))?,
         })
     }
 }
@@ -469,14 +522,16 @@ fn abgleich(e: &AuditEintrag, befunde: &BTreeMap<&str, &BefundJson>, ci: &Value)
         Erwartung::KeinBefund if gemeldet == 0 => {
             format!("Scanner meldet keinen der {n} früheren Treffer mehr")
         }
-        Erwartung::KeinBefund => format!("{gemeldet} von {n} früheren Treffern noch gemeldet"),
+        Erwartung::KeinBefund => {
+            format!("Scanner findet noch {gemeldet} von {n} früheren Treffern")
+        }
         Erwartung::Datenfehler => {
-            "Gemeldet mit Konfidenz „niedrig“ und kuratiertem GII-Datenfehler".to_string()
+            "Scanner: Konfidenz „niedrig“, kuratierter GII-Datenfehler".to_string()
         }
         Erwartung::BefundMitGegenbeleg => {
-            format!("{gemeldet} von {n} gemeldet, Gegenbeleg vom Scanner gefunden")
+            format!("Scanner findet {gemeldet} von {n} samt Gegenbeleg")
         }
-        _ => format!("{gemeldet} von {n} gemeldet"),
+        _ => format!("Scanner findet {gemeldet} von {n}"),
     };
     (ok, text)
 }
@@ -577,6 +632,420 @@ fn hdr_json(h: &Value) -> Value {
     })
 }
 
+// ---------------------------------------------------------------------------------------------
+// Fix-Tracker (Normfehler-Meldungen)
+// ---------------------------------------------------------------------------------------------
+
+fn meldung_json(m: &Value) -> Value {
+    let g = &m["gegenprobe"];
+    json!({
+        "id": m["id"],
+        "datei": format!("meldungen/{}", m["datei"].as_str().unwrap_or_default()),
+        "status": m["status"],
+        "status_quelle": m["status_quelle"],
+        "status_datum": m["status_datum"],
+        "ministerium": m["ministerium"],
+        "normgeber": m["normgeber"],
+        "reparatur": m["reparatur"],
+        "reparatur_quelle": m["reparatur_quelle"],
+        "erlaeuterung": m["erlaeuterung"],
+        "pruefhinweis": m["pruefhinweis"],
+        "gegenprobe": {
+            "ergebnis": g["ergebnis"], "befehle": g["befehle"],
+            "behoben": g["behobene_bestandsfehler"], "neu": g["neu_eingefuehrte_fehler"],
+            "entwurf_sha256": g["entwurf_sha256"],
+        },
+    })
+}
+
+fn fixtracker_json(m: &Value) -> Value {
+    let mut ministerien: BTreeMap<String, Value> = BTreeMap::new();
+    for e in m["eintraege"].as_array().into_iter().flatten() {
+        let kurz = e["ministerium"]["kurz"].as_str().unwrap_or("?").to_string();
+        let eintrag = ministerien.entry(kurz).or_insert_with(|| {
+            json!({ "name": e["ministerium"]["name"], "Offen": 0, "ImEntwurf": 0, "Gemeldet": 0, "Behoben": 0 })
+        });
+        if let Some(st) = e["status"].as_str() {
+            eintrag[st] = json!(eintrag[st].as_u64().unwrap_or(0) + 1);
+        }
+    }
+    json!({
+        "stand": m["stand"],
+        "hinweis": m["hinweis"],
+        "meldungen": m["meldungen"],
+        "befunde": m["befunde"],
+        "nach_status": m["nach_status"],
+        "gegenprobe": m["gegenprobe"],
+        "ministerien": ministerien,
+    })
+}
+
+// ---------------------------------------------------------------------------------------------
+// 21. Bundestag (DIP live)
+// ---------------------------------------------------------------------------------------------
+
+fn dip_json(d: &Value, bestaetigt: &Value) -> Result<Value> {
+    let alle: &[Value] = d["entwuerfe"].as_array().map_or(&[], Vec::as_slice);
+    let entwuerfe: Vec<Value> = alle
+        .iter()
+        .map(|e| {
+            json!({
+                "dokumentnummer": e["dokumentnummer"], "datum": e["datum"], "titel": e["titel"],
+                "urheber": e["urheber"], "pdf": e["fundstelle_url"], "status": e["status"],
+                "zielgesetze": e["zielgesetze"].as_array().map_or(0, Vec::len),
+                "artikel": e["erkannte_artikel"], "befehle": e["erkannte_befehle"],
+                "nicht_unterstuetzt": e["nicht_unterstuetzte_befehle"],
+                "behoben": e["behobene_bestandsfehler"], "neu": e["neu_eingefuehrte_fehler"],
+                "unentscheidbar": e["unentscheidbar"],
+            })
+        })
+        .collect();
+    let mut funde = Vec::new();
+    for f in bestaetigt["funde"].as_array().into_iter().flatten() {
+        let nr = f["dokumentnummer"].as_str().unwrap_or_default();
+        let e = alle
+            .iter()
+            .find(|e| e["dokumentnummer"] == nr)
+            .with_context(|| format!("dip_bestaetigt: {nr} fehlt in dip_ci_live.json"))?;
+        let gesichert = e["neu_eingefuehrte_fehler"]["gesichert"]
+            .as_u64()
+            .unwrap_or(0);
+        if gesichert == 0 {
+            bail!("dip_bestaetigt: {nr} hat im Live-Lauf keinen gesicherten Fund");
+        }
+        let lauf = e["neu"]
+            .as_array()
+            .into_iter()
+            .flatten()
+            .find(|n| n["quelle"] == f["artikel"])
+            .cloned()
+            .unwrap_or(Value::Null);
+        let mut v = f.clone();
+        v["dip"] = json!({
+            "dip_id": e["dip_id"], "datum": e["datum"], "titel": e["titel"],
+            "urheber": e["urheber"], "pdf": e["fundstelle_url"], "text_sha256": e["text_sha256"],
+            "status": e["status"], "befehle": e["erkannte_befehle"],
+            "lauf": { "richtung": lauf["richtung"], "ziel": lauf["ziel"], "stichtag": lauf["stichtag"] },
+        });
+        funde.push(v);
+    }
+    Ok(json!({
+        "abruf": {
+            "url": d["abruf"]["url"], "treffer_gesamt": d["abruf"]["treffer_gesamt"],
+            "dokumente_geladen": d["abruf"]["dokumente_geladen"],
+            "abgerufen_unix": d["abruf"]["abgerufen_unix"],
+        },
+        "hinweis": d["hinweis"],
+        "zusammenfassung": d["zusammenfassung"],
+        "dauer_ms": d["dauer_ms"],
+        "entwuerfe": entwuerfe,
+        "bestaetigt": funde,
+        "bestaetigt_hinweis": bestaetigt["hinweis"],
+    }))
+}
+
+// ---------------------------------------------------------------------------------------------
+// Transferentzugsraten 2026
+// ---------------------------------------------------------------------------------------------
+
+fn cent(v: &Value) -> i64 {
+    (v.as_f64().unwrap_or(0.0) * 100.0).round() as i64
+}
+
+/// The households' 10-€ grids as integer columns (cents; marginal burden in tenths of a percent).
+fn transfer_json(t: &Value) -> Result<Value> {
+    let mut haushalte = Vec::new();
+    for h in t["haushalte"].as_array().into_iter().flatten() {
+        let kurve = h["kurve"]
+            .as_array()
+            .context("transfer_2026: kurve fehlt")?;
+        let spalte = |k: &str| kurve.iter().map(|p| cent(&p[k])).collect::<Vec<_>>();
+        for (i, p) in kurve.iter().enumerate() {
+            if cent(&p["brutto"]) != i as i64 * 1000 {
+                bail!(
+                    "transfer_2026: Haushalt {} Punkt {i} liegt nicht auf dem 10-€-Gitter",
+                    h["id"]
+                );
+            }
+        }
+        let grenz: Vec<Value> = kurve
+            .iter()
+            .map(|p| {
+                p["grenzbelastung_prozent"]
+                    .as_f64()
+                    .map_or(Value::Null, |g| json!((g * 10.0).round() as i64))
+            })
+            .collect();
+        let regime: String = kurve
+            .iter()
+            .map(|p| if p["regime"] == "vorrang" { 'v' } else { 'g' })
+            .collect();
+        haushalte.push(json!({
+            "id": h["id"], "name": h["name"], "annahme": h["haushalts_annahme"],
+            "kennzahlen": h["kennzahlen"], "lean_gitter": h["lean_gitter_theorem"],
+            "lean_pruefsumme": h["lean_pruefsummen_theorem"],
+            "steuern": spalte("steuern"), "sv": spalte("sozialabgaben"),
+            "gsg": spalte("buergergeld"), "sofort": spalte("davon_sofortzuschlag"),
+            "wohngeld": spalte("wohngeld"), "kiz": spalte("kinderzuschlag"),
+            "kindergeld": spalte("kindergeld"), "netto": spalte("netto_gesamt"),
+            "grenz": grenz, "regime": regime,
+        }));
+    }
+    let fallen: Vec<Value> = t["fallen"]
+        .as_array()
+        .into_iter()
+        .flatten()
+        .map(|f| {
+            json!({
+                "id": f["id"], "haushalt": f["haushalt"],
+                "von": f["brutto_von"], "bis": f["brutto_bis"], "erholung": f["brutto_erholung"],
+                "netto_von": f["netto_von"], "netto_bis": f["netto_bis"],
+                "verlust": f["netto_verlust_eur"], "grenz": f["grenzbelastung_mittel_prozent"],
+                "klassifikation": f["klassifikation"], "ursachen": f["ursache_paragrafen"],
+                "zerlegung": f["zerlegung_eur"],
+                "gegenproben": f["gegenproben"],
+                "voraussetzungen": f["voraussetzungen"].as_array().map(|v| v.iter().map(|x| json!({ "norm": x["norm"], "bedingung": x["bedingung"] })).collect::<Vec<_>>()),
+                "lean": f["lean_theorem"],
+            })
+        })
+        .collect();
+    Ok(json!({
+        "beschreibung": t["beschreibung"],
+        "lean": t["lean"],
+        "haushalte": haushalte,
+        "fallen": fallen,
+        "belege": t["belege"].as_array().map_or(0, Vec::len),
+        "quellen": t["quellen"].as_array().map_or(0, Vec::len),
+    }))
+}
+
+// ---------------------------------------------------------------------------------------------
+// Fristenrechner
+// ---------------------------------------------------------------------------------------------
+
+fn ort_json(o: Ort) -> Value {
+    json!({
+        "land": o.land.kuerzel(), "mariae_himmelfahrt": o.mariae_himmelfahrt,
+        "friedensfest": o.friedensfest, "fronleichnam": o.fronleichnam,
+    })
+}
+
+fn anfrage_json(a: &Anfrage) -> Value {
+    let (n, einheit) = match a.dauer {
+        Dauer::Tage(n) => (n, "tage"),
+        Dauer::Wochen(n) => (n, "wochen"),
+        Dauer::Monate(n) => (n, "monate"),
+        Dauer::Jahre(n) => (n, "jahre"),
+    };
+    json!({
+        "gebiet": a.gebiet.kuerzel(),
+        "art": if a.art == FristArt::Ereignisfrist { "ereignis" } else { "beginn" },
+        "anker": a.anker.iso(),
+        "n": n, "einheit": einheit,
+        "ort": ort_json(a.ort),
+        "eol": a.erklaerung_oder_leistung,
+        "hinweis": a.hinweis_auf_bestimmten_tag,
+        "blz": a.behoerdlicher_leistungszeitraum,
+    })
+}
+
+fn fall_json(f: &Fall) -> Value {
+    let satz = format!(
+        "LeanRecht.Fristen.Faelle.{}",
+        leanrecht_fristen::lean_gen::satzname(f)
+    );
+    match f.pruefung {
+        Pruefung::Frist { anfrage, roh, ende } => json!({
+            "id": f.id, "gruppe": f.gruppe, "titel": f.titel, "normen": f.normen, "lean": satz,
+            "typ": "frist", "anfrage": anfrage_json(&anfrage),
+            "soll": { "roh": roh.iso(), "ende": ende.iso() },
+        }),
+        Pruefung::Bekanntgabe {
+            ort,
+            aufgabe,
+            bekanntgabe,
+            einspruch_ende,
+        } => json!({
+            "id": f.id, "gruppe": f.gruppe, "titel": f.titel, "normen": f.normen, "lean": satz,
+            "typ": "bekanntgabe", "ort": ort_json(ort), "aufgabe": aufgabe.iso(),
+            "soll": { "bekanntgabe": bekanntgabe.iso(), "ende": einspruch_ende.iso() },
+        }),
+    }
+}
+
+static D: &str = r"⟨(\d+), (\d+), (\d+)⟩";
+static DIVERGENZ: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(&format!(
+        r"(einspruchsfrist|beschwerdefrist) (?:{D}|\(bekanntgabeAO \(\.nurLand \.(\w\w)\) {D}\)) \.(\w\w) = {D}|bekanntgabeAO \(\.nurLand \.(\w\w)\) {D} = {D}"
+    ))
+    .unwrap()
+});
+
+fn datum_aus(c: &regex::Captures, i: usize) -> Datum {
+    let z = |k: usize| c[k].parse::<u64>().unwrap_or(0);
+    Datum::new(z(i), z(i + 1), z(i + 2))
+}
+
+/// The cards of `bundesland_divergenz_beweis`: one per anchor date, each with the proved end
+/// per Land and the holiday that makes the Länder differ.
+fn divergenz_karten(satz: &str) -> Result<Vec<Value>> {
+    let mut karten: Vec<(&str, Datum, Vec<Value>)> = Vec::new();
+    for c in DIVERGENZ.captures_iter(satz) {
+        let (art, anker, aussage) = if c.get(1).is_none() {
+            (
+                "bekanntgabe",
+                datum_aus(&c, 14),
+                json!({ "land": &c[13], "bekanntgabe": datum_aus(&c, 17).iso() }),
+            )
+        } else {
+            let aussage = json!({ "land": &c[9], "ende": datum_aus(&c, 10).iso() });
+            if c.get(2).is_none() {
+                ("bekanntgabe", datum_aus(&c, 6), aussage)
+            } else if &c[1] == "einspruchsfrist" {
+                ("einspruch", datum_aus(&c, 2), aussage)
+            } else {
+                ("beschwerde", datum_aus(&c, 2), aussage)
+            }
+        };
+        match karten.iter_mut().find(|(a, d, _)| *a == art && *d == anker) {
+            Some((_, _, v)) => v.push(aussage),
+            None => karten.push((art, anker, vec![aussage])),
+        }
+    }
+    if karten.is_empty() {
+        bail!("bundesland_divergenz_beweis: keine Aussagen erkannt");
+    }
+    let mut out = Vec::new();
+    for (art, anker, aussagen) in karten {
+        // Merge the per-Land statements (Bekanntgabe and Fristende come separately).
+        let mut je_land: BTreeMap<String, Value> = BTreeMap::new();
+        let mut reihenfolge = Vec::new();
+        for a in &aussagen {
+            let l = a["land"].as_str().unwrap_or_default().to_string();
+            if !je_land.contains_key(&l) {
+                reihenfolge.push(l.clone());
+            }
+            let e = je_land.entry(l).or_insert_with(|| json!({}));
+            for (k, v) in a.as_object().unwrap() {
+                e[k] = v.clone();
+            }
+        }
+        // The holiday behind the divergence: at the raw end (or the fictitious notification day).
+        let (gebiet_text, roh) = match art {
+            "einspruch" => (
+                "§ 355 Abs. 1, § 108 Abs. 3 AO",
+                rohes_fristende(FristArt::Ereignisfrist, anker, Dauer::Monate(1)),
+            ),
+            "beschwerde" => (
+                "§ 569 Abs. 1, § 222 Abs. 2 ZPO",
+                rohes_fristende(FristArt::Ereignisfrist, anker, Dauer::Wochen(2)),
+            ),
+            _ => (
+                "§ 122 Abs. 2 Nr. 1, § 108 Abs. 3 AO",
+                zu_tagen(anker) + leanrecht_fristen::frist::bekanntgabe_tage_ao(anker),
+            ),
+        };
+        let ursache = reihenfolge.iter().find_map(|l| {
+            let land = Bundesland::von_kuerzel(l)?;
+            feiertag_am(Ort::nur_land(land), roh).map(|f| {
+                json!({ "land": l, "feiertag": f.name(), "datum": leanrecht_fristen::kalender::von_tagen(roh).iso() })
+            })
+        });
+        let titel = ursache
+            .as_ref()
+            .map(|u| {
+                format!(
+                    "{} {}",
+                    u["feiertag"].as_str().unwrap_or_default(),
+                    &u["datum"].as_str().unwrap_or_default()[..4]
+                )
+            })
+            .unwrap_or_else(|| format!("Fristbeginn {}", anker.iso()));
+        out.push(json!({
+            "art": art, "titel": titel, "normen": gebiet_text, "anker": anker.iso(),
+            "ursache": ursache,
+            "ergebnisse": reihenfolge.iter().map(|l| { let mut v = je_land[l].clone(); v["land"] = json!(l); v }).collect::<Vec<_>>(),
+            "lean": "LeanRecht.Fristen.bundesland_divergenz_beweis",
+        }));
+    }
+    Ok(out)
+}
+
+fn fristen_json(f: &Value, lean: &LeanStand) -> Result<Value> {
+    let bd = &f["bundesland_divergenz"];
+    Ok(json!({
+        "ok": f["ok"],
+        "faelle": FAELLE.iter().map(fall_json).collect::<Vec<_>>(),
+        "karten": divergenz_karten(&lean.divergenz_satz)?,
+        "satz": lean.divergenz_satz,
+        "szenarien": bd["szenarien"],
+        "feiertage_2026": bd["feiertage_2026"],
+        "laender": Bundesland::ALLE.iter().map(|b| json!({ "kuerzel": b.kuerzel(), "name": b.name() })).collect::<Vec<_>>(),
+        "pruefsummen": f["differential"]["pruefsummen"].as_array().map(|v| v.iter().map(|p| json!({ "name": p["name"], "wert": p["rust"], "gleich": p["gleich"] })).collect::<Vec<_>>()),
+        "quellen": f["quellen"].as_array().map(|v| v.iter().map(|q| json!({ "gesetz": q["gesetz"], "sha256": q["sha256"], "anker_ok": q["anker_ok"] })).collect::<Vec<_>>()),
+        "toolchain": f["lean"]["toolchain"],
+        "saetze": lean.bereiche.get("Fristen").copied().unwrap_or(0),
+        "postmodg_stichtag": leanrecht_fristen::frist::POSTMODG_STICHTAG.iso(),
+    }))
+}
+
+// ---------------------------------------------------------------------------------------------
+// Verweis- und EU-Graph, MCP
+// ---------------------------------------------------------------------------------------------
+
+fn graph_json(z: &Zusammenfassung) -> Value {
+    let anzahl = |v: &[crate::graph::GesetzAnzahl], n: usize| {
+        v.iter()
+            .take(n)
+            .map(|g| json!([g.jurabk, g.slug, g.anzahl]))
+            .collect::<Vec<_>>()
+    };
+    let b = &z.beispiel_owig_36;
+    json!({
+        "statistik": z.statistik,
+        "normen": z.meistzitiert.iter().map(|n| json!({
+            "slug": n.rang.slug, "jurabk": n.rang.jurabk, "einheit": n.rang.einheit,
+            "normen": n.rang.normen, "gesetze": n.rang.gesetze, "fundstellen": n.rang.fundstellen,
+            "url": n.rang.url, "funktion": n.nach_funktion, "zitierende": anzahl(&n.zitierende, 5),
+            "grad2_normen": n.zweiter_grad_normen, "grad2_gesetze": n.zweiter_grad_gesetze,
+        })).collect::<Vec<_>>(),
+        "gesetze": z.gesetze_meistzitiert.iter().take(30).map(|g| json!({
+            "slug": g.slug, "jurabk": g.jurabk, "titel": g.titel, "ein_gesetze": g.ein_gesetze, "ein": g.ein,
+        })).collect::<Vec<_>>(),
+        "eu": z.eu_meistzitiert.iter().map(|e| json!({
+            "celex": e.celex, "typ": e.typ, "bezeichnung": e.bezeichnung, "url": e.url,
+            "gesetze": e.gesetze, "fundstellen": e.fundstellen,
+            "umsetzung": e.umsetzungsgesetze_anzahl,
+            "zitierende": anzahl(&e.zitierende_gesetze, 6),
+            "ersetzt_durch": e.ersetzt_durch,
+            "ueber_entsprechung": e.ueber_entsprechung_gesetze,
+            "ueber_entsprechung_top": anzahl(&e.ueber_entsprechung, 6),
+        })).collect::<Vec<_>>(),
+        "entsprechungen": z.entsprechungen,
+        "celex_unklar": z.celex_unklar,
+        "beispiel": {
+            "slug": b.slug, "jurabk": b.jurabk, "einheit": b.einheit, "url": b.url,
+            "erster_grad": b.erster_grad, "zweiter_grad": b.zweiter_grad,
+            "nach_funktion": b.nach_funktion,
+            "zitierende": b.zitierende.iter().take(12).map(|g| json!({
+                "jurabk": g.jurabk, "slug": g.slug, "normen": g.normen,
+                "stellen": g.stellen.iter().take(3).collect::<Vec<_>>(),
+            })).collect::<Vec<_>>(),
+            "zweiter_grad_gesetze": anzahl(&b.zweiter_grad_gesetze, 10),
+            "eu": b.eu.iter().map(|e| json!({ "celex": e.celex, "bezeichnung": e.bezeichnung, "beziehung": e.beziehung })).collect::<Vec<_>>(),
+        },
+    })
+}
+
+fn mcp_json() -> Value {
+    json!(
+        crate::mcp::werkzeuge()
+            .iter()
+            .map(|w| json!({ "name": w["name"], "titel": w["title"], "beschreibung": w["description"] }))
+            .collect::<Vec<_>>()
+    )
+}
+
 /// Everything the page shows, in one JSON document (also written as `data.json`).
 pub fn daten(q: &Quellen, domain: &str) -> Result<Value> {
     let s = &q.sanktionen;
@@ -585,6 +1054,12 @@ pub fn daten(q: &Quellen, domain: &str) -> Result<Value> {
     let mut module: BTreeSet<String> = BTreeSet::new();
     let mut auditiert: BTreeSet<&str> = BTreeSet::new();
     let mut faelle = Vec::new();
+    let meldungen: BTreeMap<&str, &Value> = q.meldungen["eintraege"]
+        .as_array()
+        .into_iter()
+        .flatten()
+        .filter_map(|m| Some((m["id"].as_str()?, m)))
+        .collect();
 
     for e in &q.audit.eintraege {
         auditiert.extend(e.befund_ids.iter().map(String::as_str));
@@ -647,6 +1122,7 @@ pub fn daten(q: &Quellen, domain: &str) -> Result<Value> {
             "entfallen": entfallen,
             "ci": ci_zeilen,
             "zertifikate": zert,
+            "meldung": meldungen.get(e.id.as_str()).map_or(Value::Null, |m| meldung_json(m)),
         }));
     }
     for b in s
@@ -680,6 +1156,7 @@ pub fn daten(q: &Quellen, domain: &str) -> Result<Value> {
             "entfallen": [],
             "ci": [],
             "zertifikate": zert,
+            "meldung": Value::Null,
         }));
     }
 
@@ -723,10 +1200,13 @@ pub fn daten(q: &Quellen, domain: &str) -> Result<Value> {
             "befunde": s.befunde.len(),
             "befunde_konfidenz": konfidenz,
             "befunde_kategorie": kategorie,
+            "live_funde": q.dip_bestaetigt["funde"].as_array().map_or(0, Vec::len),
         },
         "lean": {
             "theoreme": q.lean.theoreme,
             "kernel_theoreme": q.lean.kernel_theoreme,
+            "bereiche": q.lean.bereiche,
+            "dateien": q.lean.dateien,
             "zertifikat_dateien": q.lean.zertifikat_dateien,
             "verbotene": q.lean.verbotene,
             "eigene_axiome": q.lean.eigene_axiome,
@@ -743,7 +1223,13 @@ pub fn daten(q: &Quellen, domain: &str) -> Result<Value> {
         },
         "faelle": faelle,
         "zertifikate": zertifikate,
+        "fixtracker": fixtracker_json(&q.meldungen),
         "ci": [ci_szenario(&q.ci, &q.lean, false), ci_szenario(&q.ci2, &q.lean, true)],
+        "dip": dip_json(&q.dip, &q.dip_bestaetigt)?,
+        "transfer": transfer_json(&q.transfer)?,
+        "fristen": fristen_json(&q.fristen, &q.lean)?,
+        "graph": graph_json(&q.graph),
+        "mcp": mcp_json(),
         "hdr": hdr_json(&q.hdr),
     }))
 }
@@ -767,6 +1253,9 @@ pub fn bauen(q: &Quellen, out: &Path, domain: &str) -> Result<Vec<(PathBuf, usiz
     let hdr = &d["hdr"];
     let sp = &hdr["strukturpruefung"];
     let scan_s = zahl(&k["scan_ms"]) as f64 / 1000.0;
+    let bereich = |b: &str| tausender(q.lean.bereiche.get(b).copied().unwrap_or(0) as u64);
+    let live = &d["dip"]["bestaetigt"][0];
+    let gs = &d["graph"]["statistik"];
     let ersetzungen: Vec<(&str, String)> = vec![
         ("DOMAIN", html(domain)),
         ("STAND", html(d["stand"].as_str().unwrap_or_default())),
@@ -774,9 +1263,40 @@ pub fn bauen(q: &Quellen, out: &Path, domain: &str) -> Result<Vec<(PathBuf, usiz
         ("VERWEISE", tausender(zahl(&k["verweise"]))),
         ("SCAN_S", dezimal(scan_s, 2)),
         ("THEOREME", tausender(q.lean.theoreme as u64)),
+        ("LEAN_DATEIEN", q.lean.dateien.to_string()),
+        ("SAETZE_KERNEL", bereich("Kernel")),
+        ("SAETZE_ZERT", bereich("Zertifikate")),
+        ("SAETZE_TRANSFER", bereich("Transfer")),
+        ("SAETZE_FRISTEN", bereich("Fristen")),
         ("ZERT_DATEIEN", q.lean.zertifikat_dateien.to_string()),
         ("SORRY", q.lean.verbotene.to_string()),
         ("AXIOME", q.lean.eigene_axiome.to_string()),
+        ("AUDIT_FAELLE", q.audit.eintraege.len().to_string()),
+        ("MELDUNGEN", zahl(&d["fixtracker"]["meldungen"]).to_string()),
+        ("LIVE_FUNDE", zahl(&k["live_funde"]).to_string()),
+        (
+            "LIVE_FUND",
+            html(&format!(
+                "{} {}",
+                live["drucksache"].as_str().unwrap_or_default(),
+                live["artikel"].as_str().unwrap_or_default()
+            )),
+        ),
+        (
+            "DIP_ENTWUERFE",
+            zahl(&d["dip"]["zusammenfassung"]["entwuerfe"]).to_string(),
+        ),
+        (
+            "DIP_TREFFER",
+            zahl(&d["dip"]["abruf"]["treffer_gesamt"]).to_string(),
+        ),
+        ("TRANSFER_FALLEN", laenge(&d["transfer"]["fallen"])),
+        ("FRISTEN_FAELLE", laenge(&d["fristen"]["faelle"])),
+        ("FRISTEN_KARTEN", laenge(&d["fristen"]["karten"])),
+        ("GRAPH_VERWEISE", tausender(zahl(&gs["verweise"]))),
+        ("GRAPH_EU_AKTE", tausender(zahl(&gs["eu_akte"]))),
+        ("GRAPH_EU_GESETZE", tausender(zahl(&gs["eu_gesetze"]))),
+        ("MCP_WERKZEUGE", laenge(&d["mcp"])),
         ("BEFUNDE", s_len(&q.sanktionen.befunde)),
         ("ECHT", d["audit"]["echter_fehler"]["faelle"].to_string()),
         ("GEGENBELEG", d["audit"]["gegenbeleg"]["faelle"].to_string()),
@@ -832,10 +1352,7 @@ pub fn bauen(q: &Quellen, out: &Path, domain: &str) -> Result<Vec<(PathBuf, usiz
     schreiben(out.join("CNAME"), format!("{domain}\n").as_bytes())?;
     // `zertifikate/` is generated output of this command only; stale certificates are removed.
     let zdir = out.join("zertifikate");
-    if zdir.exists() {
-        std::fs::remove_dir_all(&zdir).with_context(|| format!("{}", zdir.display()))?;
-    }
-    std::fs::create_dir_all(&zdir)?;
+    neu_anlegen(&zdir)?;
     for m in d["zertifikate"]
         .as_object()
         .into_iter()
@@ -844,6 +1361,17 @@ pub fn bauen(q: &Quellen, out: &Path, domain: &str) -> Result<Vec<(PathBuf, usiz
     {
         let inhalt = std::fs::read(&q.lean.zertifikate[m])?;
         schreiben(zdir.join(format!("{m}.lean")), &inhalt)?;
+    }
+    // `meldungen/`: the Markdown drafts the Fix-Tracker links to, regenerated the same way.
+    let mdir = out.join("meldungen");
+    neu_anlegen(&mdir)?;
+    for m in q.meldungen["eintraege"].as_array().into_iter().flatten() {
+        let datei = m["datei"]
+            .as_str()
+            .context("meldungen_index: datei fehlt")?;
+        let quelle = q.meldungen_dir.join(datei);
+        let inhalt = std::fs::read(&quelle).with_context(|| format!("{}", quelle.display()))?;
+        schreiben(mdir.join(datei), &inhalt)?;
     }
     Ok(dateien)
 }
@@ -878,6 +1406,19 @@ fn platzhalter_fuellen(vorlage: &str, werte: &BTreeMap<&str, String>) -> Result<
 
 fn s_len<T>(v: &[T]) -> String {
     v.len().to_string()
+}
+
+/// Length of a JSON array as page text (0 if it is no array).
+fn laenge(v: &Value) -> String {
+    v.as_array().map_or(0, Vec::len).to_string()
+}
+
+/// Removes a generated output directory and creates it empty, so no stale file survives.
+fn neu_anlegen(dir: &Path) -> Result<()> {
+    if dir.exists() {
+        std::fs::remove_dir_all(dir).with_context(|| format!("{}", dir.display()))?;
+    }
+    std::fs::create_dir_all(dir).with_context(|| format!("{}", dir.display()))
 }
 
 #[cfg(test)]
@@ -977,6 +1518,7 @@ mod tests {
             &root.join("results"),
             &root.join("lean"),
             &root.join("fixtures"),
+            &root.join("meldungen"),
         )
         .unwrap();
         assert_eq!((q.lean.verbotene, q.lean.eigene_axiome), (0, 0));
@@ -1001,6 +1543,54 @@ mod tests {
         assert_eq!(ci2["zusammenfassung"]["neu_eingefuehrte_fehler"], neu);
         assert!((1..=neu).contains(&ci2["neu_gesetze"].as_u64().unwrap()));
 
+        // Every source theorem under LeanRecht/ is counted, the same set audit.sh checks.
+        assert_eq!(q.lean.theoreme, q.lean.bereiche.values().sum::<usize>());
+        assert!(q.lean.theoreme >= 500, "{}", q.lean.theoreme);
+        // Each verified bug carries its report; nothing else does.
+        let faelle = d["faelle"].as_array().unwrap();
+        let echt = faelle.iter().filter(|f| f["urteil"] == "echter_fehler");
+        assert!(echt.clone().all(|f| f["meldung"]["id"] == f["id"]));
+        assert_eq!(
+            faelle.iter().filter(|f| !f["meldung"].is_null()).count(),
+            echt.count()
+        );
+        assert_eq!(
+            d["fixtracker"]["meldungen"],
+            d["audit"]["echter_fehler"]["faelle"]
+        );
+        // The confirmed live finding quotes the GII file it names, byte for byte.
+        let live = d["dip"]["bestaetigt"].as_array().unwrap();
+        assert_eq!(live.len(), 1);
+        assert_eq!(d["kennzahlen"]["live_funde"], 1);
+        let gii = &live[0]["gii"];
+        let xml = root.join(gii["datei"].as_str().unwrap());
+        if let Ok(bytes) = std::fs::read(&xml) {
+            assert_eq!(crate::gii::sha256_hex(&bytes), gii["sha256"]);
+            let von = gii["byte_span"][0].as_u64().unwrap() as usize;
+            let bis = gii["byte_span"][1].as_u64().unwrap() as usize;
+            let stelle = String::from_utf8_lossy(&bytes[von..bis]);
+            assert!(stelle.contains(live[0]["geltender_wortlaut"].as_str().unwrap()));
+            assert!(!stelle.contains(live[0]["entwurf_wortlaut"].as_str().unwrap()));
+        }
+        // Transfer columns add up to the household net at every grid point.
+        for h in d["transfer"]["haushalte"].as_array().unwrap() {
+            let c = |k: &str, i: usize| h[k][i].as_i64().unwrap();
+            for i in 0..h["netto"].as_array().unwrap().len() {
+                let summe = i as i64 * 1000 - c("steuern", i) - c("sv", i)
+                    + c("gsg", i)
+                    + c("wohngeld", i)
+                    + c("kiz", i)
+                    + c("kindergeld", i);
+                assert_eq!(summe, c("netto", i), "{} bei Index {i}", h["id"]);
+            }
+        }
+        assert_eq!(d["fristen"]["karten"].as_array().unwrap().len(), 7);
+        assert_eq!(
+            d["fristen"]["faelle"].as_array().unwrap().len(),
+            FAELLE.len()
+        );
+        assert_eq!(d["mcp"].as_array().unwrap().len(), 8);
+
         let out = std::env::temp_dir().join(format!("leanrecht-site-test-{}", std::process::id()));
         let dateien = bauen(&q, &out, "leanrecht.de").unwrap();
         let seite = std::fs::read_to_string(out.join("index.html")).unwrap();
@@ -1009,6 +1599,10 @@ mod tests {
             .iter()
             .filter(|(p, _)| p.starts_with(out.join("zertifikate")))
             .count();
+        for f in faelle.iter().filter(|f| !f["meldung"].is_null()) {
+            let datei = out.join(f["meldung"]["datei"].as_str().unwrap());
+            assert!(datei.is_file(), "{}", datei.display());
+        }
         std::fs::remove_dir_all(&out).unwrap();
         assert_eq!(cname, "leanrecht.de\n");
         let ab = seite.find("id=\"daten\">").unwrap() + "id=\"daten\">".len();
@@ -1018,5 +1612,141 @@ mod tests {
         let eingebettet = &seite[ab..ab + seite[ab..].find("</script>").unwrap()];
         assert_eq!(serde_json::from_str::<Value>(eingebettet).unwrap(), d);
         assert_eq!(zert, d["zertifikate"].as_object().unwrap().len());
+    }
+
+    /// The Fristen kernel embedded in the page is a line-by-line port of the Rust mirror of
+    /// `LeanRecht.Fristen`. Node runs it against every Lean-proved case and a deterministic sweep
+    /// over all Länder, Rechtsgebiete, Fristarten and units; skipped where Node is missing.
+    #[test]
+    fn fristen_js_kernel_matches_the_rust_mirror() {
+        use leanrecht_fristen::feiertage::Bundesland;
+        use leanrecht_fristen::frist::{FristArt, Rechtsgebiet, bekanntgabe_ao, berechne};
+        use leanrecht_fristen::kalender::von_tagen;
+
+        let kern = VORLAGE
+            .split("/* FRISTEN-KERN-ANFANG */")
+            .nth(1)
+            .and_then(|r| r.split("/* FRISTEN-KERN-ENDE */").next())
+            .expect("Fristen-Kern in der Vorlage");
+        let frist = |a: &Anfrage| {
+            let e = berechne(a);
+            let ueber: Vec<Value> = e
+                .uebersprungen
+                .iter()
+                .map(|(d, g)| json!([d.iso(), g]))
+                .collect();
+            json!({ "a": anfrage_json(a), "roh": e.roh.iso(), "ende": e.ende.iso(),
+                    "ueber": ueber, "lean": a.lean() })
+        };
+        let bekanntgabe = |o: Ort, aufgabe: Datum| {
+            let b = bekanntgabe_ao(o, aufgabe);
+            json!({ "o": ort_json(o), "aufgabe": aufgabe.iso(), "bekanntgabe": b.iso(),
+                    "ende": berechne(&leanrecht_fristen::faelle::einspruch(o, b)).ende.iso() })
+        };
+        let mut faelle = Vec::new();
+        for f in FAELLE {
+            faelle.push(match f.pruefung {
+                Pruefung::Frist { anfrage, .. } => frist(&anfrage),
+                Pruefung::Bekanntgabe { ort, aufgabe, .. } => bekanntgabe(ort, aufgabe),
+            });
+        }
+        let mut x: u64 = 0x9e37_79b9_7f4a_7c15;
+        let mut zufall = |n: u64| {
+            x ^= x << 13;
+            x ^= x >> 7;
+            x ^= x << 17;
+            x % n
+        };
+        let (von, bis) = (
+            zu_tagen(Datum::new(1991, 1, 1)),
+            zu_tagen(Datum::new(2199, 10, 1)),
+        );
+        for k in 0..24_000u64 {
+            let land = Bundesland::ALLE[zufall(16) as usize];
+            let ort = Ort {
+                land,
+                mariae_himmelfahrt: land == Bundesland::BY && zufall(2) == 0,
+                friedensfest: land == Bundesland::BY && zufall(2) == 0,
+                fronleichnam: matches!(land, Bundesland::SN | Bundesland::TH) && zufall(2) == 0,
+            };
+            let anker = von_tagen(von + zufall(bis - von));
+            if k % 5 == 0 {
+                faelle.push(bekanntgabe(ort, anker));
+                continue;
+            }
+            let dauer = match zufall(4) {
+                0 => Dauer::Tage(1 + zufall(40)),
+                1 => Dauer::Wochen(1 + zufall(8)),
+                2 => Dauer::Monate(1 + zufall(24)),
+                _ => Dauer::Jahre(1 + zufall(3)),
+            };
+            let mut a = Anfrage::neu(
+                Rechtsgebiet::ALLE[zufall(4) as usize],
+                if zufall(2) == 0 {
+                    FristArt::Ereignisfrist
+                } else {
+                    FristArt::Beginnfrist
+                },
+                anker,
+                dauer,
+                ort,
+            );
+            a.erklaerung_oder_leistung = zufall(4) != 0;
+            a.hinweis_auf_bestimmten_tag = zufall(4) == 0;
+            a.behoerdlicher_leistungszeitraum = zufall(4) == 0;
+            faelle.push(frist(&a));
+        }
+        let pruefer = r#"
+const fs = require("fs");
+const faelle = JSON.parse(fs.readFileSync(0, "utf8"));
+const fehler = [];
+for (const f of faelle) {
+  if (f.a) {
+    const e = FK.berechne(f.a);
+    const lean = FK.anfrageLean(f.a);
+    if (e.roh !== f.roh || e.ende !== f.ende || JSON.stringify(e.uebersprungen) !== JSON.stringify(f.ueber) || lean !== f.lean)
+      fehler.push({ soll: f, ist: e, lean });
+  } else {
+    const b = FK.bekanntgabeAO(f.o, f.aufgabe);
+    const e = FK.berechne(FK.einspruch(f.o, b.datum));
+    if (b.datum !== f.bekanntgabe || e.ende !== f.ende) fehler.push({ soll: f, ist: [b, e] });
+  }
+}
+process.stdout.write(JSON.stringify({ geprueft: faelle.length, fehler: fehler.length, beispiele: fehler.slice(0, 5) }));
+"#;
+        let dir = std::env::temp_dir().join(format!("leanrecht-fristen-js-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let skript = dir.join("pruefen.js");
+        std::fs::write(&skript, format!("{kern}\n{pruefer}")).unwrap();
+        let kind = std::process::Command::new("node")
+            .arg(&skript)
+            .stdin(std::process::Stdio::piped())
+            .stdout(std::process::Stdio::piped())
+            .spawn();
+        let Ok(mut kind) = kind else {
+            std::fs::remove_dir_all(&dir).unwrap();
+            // In CI muss der Abgleich laufen; lokal ohne Node wird er übersprungen.
+            assert!(
+                std::env::var_os("CI").is_none(),
+                "node fehlt in CI: Fristen-JS-Abgleich nicht möglich"
+            );
+            eprintln!("node nicht gefunden: Fristen-JS-Test übersprungen");
+            return;
+        };
+        {
+            use std::io::Write;
+            let eingabe = serde_json::to_vec(&faelle).unwrap();
+            kind.stdin.take().unwrap().write_all(&eingabe).unwrap();
+        }
+        let aus = kind.wait_with_output().unwrap();
+        std::fs::remove_dir_all(&dir).unwrap();
+        assert!(
+            aus.status.success(),
+            "{}",
+            String::from_utf8_lossy(&aus.stderr)
+        );
+        let v: Value = serde_json::from_slice(&aus.stdout).unwrap();
+        assert_eq!(v["geprueft"], faelle.len());
+        assert_eq!(v["fehler"], 0, "{:#}", v["beispiele"]);
     }
 }

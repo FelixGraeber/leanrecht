@@ -1,0 +1,33 @@
+{
+  "schema": "leanrecht.dip_bestaetigt/1",
+  "stand": "2026-12-09",
+  "hinweis": "Von Hand bestätigte Funde aus dem DIP-Live-Lauf (results/dip_ci_live.json). Ein Fund ist bestätigt, wenn der zitierte Wortlaut des Änderungsbefehls sowohl vom GII-Text als auch von der Verkündungsfassung abweicht. Prüfhinweis für das Ressort, keine Rechtsberatung, kein automatischer Versand.",
+  "funde": [
+    {
+      "id": "bt-21-8866-art-6",
+      "drucksache": "BT-Drs. 21/8866",
+      "dokumentnummer": "21/8866",
+      "artikel": "Art. 6",
+      "zielgesetz": "POP-Abfall-Überwachungs-Verordnung vom 17. Juli 2017 (BGBl. I S. 2644)",
+      "gii_slug": "pop-abfall-_berwv",
+      "stelle": "§ 1 Abs. 2 Satz 1",
+      "befehl": "In § 1 Absatz 2 Satz 1 wird die Angabe „Verordnung (EG) Nr. 1013/2006 des Europäischen Parlaments und des Rates vom 14. Juni 2006 über die Verbringung von Abfällen (ABl. L 190 vom 12.7.2006, S. 1, L 318 vom 28.11.2008, S. 15; L 334 vom 13.12.2013, S. 46; L 277 vom 22.10.2015, S. 61), die zuletzt durch die Verordnung (EU) 2015/2002 (ABl. L 294 vom 11.11.2015, S. 1) geändert worden ist, in der jeweils geltenden Fassung“ durch die Angabe „Verordnung (EU) 2024/1157“ ersetzt.",
+      "entwurf_wortlaut": "S. 1, L 318",
+      "geltender_wortlaut": "S. 1; L 318",
+      "gii": {
+        "datei": "data/gii/xml/pop-abfall-_berwv/BJNR264410017.xml",
+        "sha256": "12b6ac3a53a9a8808a12fe5d6294ee90a48af0e2310d49566e8ed8e743b62d83",
+        "byte_span": [2970, 3030],
+        "auszug": "(ABl. L 190 vom 12.7.2006, S. 1; L 318 vom 28.11.2008, S. 15",
+        "stand": "Zuletzt geändert durch Art. 6 V v. 28.4.2022 I 700",
+        "url": "https://www.gesetze-im-internet.de/pop-abfall-_berwv/__1.html"
+      },
+      "bestaetigung": {
+        "quelle": "BGBl. 2017 I S. 2644 (Verkündungsfassung der POP-Abfall-Überwachungs-Verordnung)",
+        "befund": "Die Verkündungsfassung setzt wie GII ein Semikolon: „S. 1; L 318 vom 28.11.2008“. Der Entwurf zitiert „S. 1, L 318“ mit Komma."
+      },
+      "folge": "Der Ersetzungsbefehl nennt einen Wortlaut, der im geltenden Text nicht steht; nach den Regeln des Handbuchs der Rechtsförmlichkeit ist er so nicht ausführbar. ci-lint meldet ihn als befehl_nicht_ausfuehrbar, Prüfstufe „gesichert“.",
+      "reparatur": "In Artikel 6 des Entwurfs „S. 1, L 318 vom 28.11.2008“ durch „S. 1; L 318 vom 28.11.2008“ ersetzen."
+    }
+  ]
+}

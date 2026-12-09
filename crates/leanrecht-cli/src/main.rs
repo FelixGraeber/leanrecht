@@ -101,7 +101,7 @@ enum Cmd {
         #[arg(long)]
         ohne_vorfilter: bool,
     },
-    /// Statische Website für leanrecht.de aus den Live-Ergebnissen (index.html, data.json, CNAME).
+    /// Statische Website für leanrecht.de aus den Live-Ergebnissen (index.html, data.json, CNAME, zertifikate/, meldungen/).
     BuildSite {
         #[arg(long, default_value = "results")]
         results_dir: PathBuf,
@@ -109,6 +109,9 @@ enum Cmd {
         lean_dir: PathBuf,
         #[arg(long, default_value = "fixtures")]
         fixtures_dir: PathBuf,
+        /// Normfehler-Meldungen (Markdown), die die Seite unter meldungen/ verlinkt.
+        #[arg(long, default_value = "meldungen")]
+        meldungen_dir: PathBuf,
         #[arg(long, default_value = "site")]
         out: PathBuf,
         #[arg(long, default_value = "leanrecht.de")]
@@ -626,25 +629,35 @@ fn main() -> Result<()> {
             results_dir,
             lean_dir,
             fixtures_dir,
+            meldungen_dir,
             out,
             domain,
         } => {
             let t = Instant::now();
-            let quellen =
-                leanrecht_core::site::Quellen::laden(&results_dir, &lean_dir, &fixtures_dir)?;
+            let quellen = leanrecht_core::site::Quellen::laden(
+                &results_dir,
+                &lean_dir,
+                &fixtures_dir,
+                &meldungen_dir,
+            )?;
             let dateien = leanrecht_core::site::bauen(&quellen, &out, &domain)?;
             let zdir = out.join("zertifikate");
-            let (zert, haupt): (Vec<_>, Vec<_>) =
-                dateien.iter().partition(|(p, _)| p.starts_with(&zdir));
+            let mdir = out.join("meldungen");
+            let (unter, haupt): (Vec<_>, Vec<_>) = dateien
+                .iter()
+                .partition(|(p, _)| p.starts_with(&zdir) || p.starts_with(&mdir));
             for (pfad, bytes) in &haupt {
                 println!("  {:<40} {:>9} Bytes", pfad.display(), bytes);
             }
-            println!(
-                "  {:<40} {:>9} Bytes ({} Lean-Dateien)",
-                format!("{}/", zdir.display()),
-                zert.iter().map(|(_, b)| b).sum::<usize>(),
-                zert.len()
-            );
+            for (dir, art) in [(&zdir, "Lean-Dateien"), (&mdir, "Meldungen")] {
+                let teil: Vec<_> = unter.iter().filter(|(p, _)| p.starts_with(dir)).collect();
+                println!(
+                    "  {:<40} {:>9} Bytes ({} {art})",
+                    format!("{}/", dir.display()),
+                    teil.iter().map(|(_, b)| b).sum::<usize>(),
+                    teil.len()
+                );
+            }
             println!(
                 "Site für {domain}: {} Dateien, {} Befunde, {} auditierte Fälle, {} Lean-Theoreme | {} ms",
                 dateien.len(),
