@@ -163,8 +163,12 @@ enum Cmd {
     GraphExport {
         #[arg(long, default_value = "data/gii")]
         data_dir: PathBuf,
+        /// Vollständiger Graph (~15 MB, nicht eingecheckt).
         #[arg(long, default_value = "results/blast_graph.json")]
         out: PathBuf,
+        /// Kompakte Zusammenfassung für Website und CI (eingecheckt).
+        #[arg(long, default_value = "results/blast_graph_summary.json")]
+        summary: PathBuf,
     },
     /// Wirkungsbereich einer Einheit: wer sie zitiert (1. und 2. Grad) und welche EU-Akte an
     /// ihr hängen. Liest den exportierten Graphen; ohne Graph wird er aus dem Korpus gebaut.
@@ -758,7 +762,11 @@ fn main() -> Result<()> {
                 std::process::exit(1);
             }
         }
-        Cmd::GraphExport { data_dir, out } => {
+        Cmd::GraphExport {
+            data_dir,
+            out,
+            summary,
+        } => {
             let t = Instant::now();
             let k = Korpus::laden(&data_dir)?;
             let t_laden = t.elapsed().as_millis();
@@ -805,10 +813,13 @@ fn main() -> Result<()> {
                     r.umsetzungsgesetze.len()
                 );
             }
+            let z_bytes = g.zusammenfassung().schreiben(&summary)?;
             println!(
-                "{} ({:.1} MB) in {} ms (laden {} ms, {:?}, schreiben {} ms)",
+                "{} ({:.1} MB), {} ({:.0} KB) in {} ms (laden {} ms, {:?}, schreiben {} ms)",
                 out.display(),
                 bytes as f64 / 1e6,
+                summary.display(),
+                z_bytes as f64 / 1e3,
                 t.elapsed().as_millis(),
                 t_laden,
                 g.dauer_ms,

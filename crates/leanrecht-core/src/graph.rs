@@ -24,6 +24,7 @@ use crate::model::{EinheitStatus, NormIndex, VerweisFunktion};
 use crate::sanctions::Korpus;
 
 pub const SCHEMA: &str = "leanrecht.blast_graph/1";
+pub const SCHEMA_ZUSAMMENFASSUNG: &str = "leanrecht.blast_graph_summary/1";
 
 // ---------------------------------------------------------------------------------------------
 // EU acts
@@ -1069,6 +1070,194 @@ impl Graph {
     }
 }
 
+// ---------------------------------------------------------------------------------------------
+// Summary
+// ---------------------------------------------------------------------------------------------
+
+/// Number of entries the summary keeps per list.
+const ZF_NORMEN: usize = 100;
+const ZF_GESETZE: usize = 50;
+const ZF_EU: usize = 60;
+const ZF_LISTE: usize = 8;
+
+/// One of the most-cited norms with its first-degree breakdown.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct NormKurz {
+    #[serde(flatten)]
+    pub rang: NormRang,
+    pub nach_funktion: BTreeMap<String, usize>,
+    /// Citing laws with the most citing norms.
+    pub zitierende: Vec<GesetzAnzahl>,
+    pub zweiter_grad_normen: usize,
+    pub zweiter_grad_gesetze: usize,
+}
+
+/// One of the most-cited EU acts, lists cut to [`ZF_LISTE`] with their full lengths kept.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct EuKurz {
+    pub celex: String,
+    pub typ: String,
+    pub bezeichnung: String,
+    pub url: String,
+    pub gesetze: usize,
+    pub fundstellen: usize,
+    pub umsetzungsgesetze_anzahl: usize,
+    pub umsetzungsgesetze: Vec<UmsetzungsGesetz>,
+    pub zitierende_gesetze: Vec<GesetzAnzahl>,
+    pub ersetzt_durch: Option<Entsprechung>,
+    /// Laws that cite a repealed predecessor and reach this act through an Entsprechungsklausel.
+    pub ueber_entsprechung_gesetze: usize,
+    pub ueber_entsprechung: Vec<GesetzAnzahl>,
+}
+
+/// A CELEX number in a GII note whose year cannot be read unambiguously.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct CelexUnklar {
+    pub slug: String,
+    pub jurabk: String,
+    pub celex: String,
+    pub url: String,
+}
+
+/// Compact digest of the graph (a few hundred KB) for the website and CI, which never need the
+/// full export. Deterministic: no timings, so a rebuild over the same corpus is byte-identical.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct Zusammenfassung {
+    pub schema: String,
+    pub werkzeug: String,
+    pub hinweis: String,
+    pub statistik: GraphStatistik,
+    pub meistzitiert: Vec<NormKurz>,
+    /// Laws cited by the most other laws.
+    pub gesetze_meistzitiert: Vec<GesetzKnoten>,
+    pub eu_meistzitiert: Vec<EuKurz>,
+    pub entsprechungen: Vec<Entsprechung>,
+    pub celex_unklar: Vec<CelexUnklar>,
+    /// Worked example: who hangs on OWiG § 36 (first degree cut to 25 laws, 4 locations each).
+    pub beispiel_owig_36: Impact,
+}
+
+/// Example unit of the summary.
+pub const BEISPIEL_SLUG: &str = "owig_1968";
+pub const BEISPIEL_EINHEIT: &str = "§ 36";
+
+impl Graph {
+    pub fn zusammenfassung(&self) -> Zusammenfassung {
+        let kurz = |v: &[GesetzAnzahl]| v.iter().take(ZF_LISTE).cloned().collect::<Vec<_>>();
+        let meistzitiert = self
+            .meistzitiert
+            .iter()
+            .take(ZF_NORMEN)
+            .map(|r| {
+                let i = self.impact(&r.slug, &r.einheit);
+                NormKurz {
+                    rang: r.clone(),
+                    nach_funktion: i.nach_funktion,
+                    zitierende: i
+                        .zitierende
+                        .iter()
+                        .filter(|g| !g.intern)
+                        .take(ZF_LISTE)
+                        .map(|g| GesetzAnzahl {
+                            slug: g.slug.clone(),
+                            jurabk: g.jurabk.clone(),
+                            anzahl: g.normen,
+                        })
+                        .collect(),
+                    zweiter_grad_normen: i.zweiter_grad.normen,
+                    zweiter_grad_gesetze: i.zweiter_grad.gesetze,
+                }
+            })
+            .collect();
+        let mut gesetze_meistzitiert: Vec<GesetzKnoten> = self.gesetze.clone();
+        gesetze_meistzitiert.sort_by(|a, b| {
+            b.ein_gesetze
+                .cmp(&a.ein_gesetze)
+                .then_with(|| b.ein.cmp(&a.ein))
+                .then_with(|| a.slug.cmp(&b.slug))
+        });
+        gesetze_meistzitiert.truncate(ZF_GESETZE);
+        let eu_meistzitiert = self
+            .eu_meistzitiert
+            .iter()
+            .take(ZF_EU)
+            .map(|e| EuKurz {
+                celex: e.celex.clone(),
+                typ: e.typ.clone(),
+                bezeichnung: e.bezeichnung.clone(),
+                url: e.url.clone(),
+                gesetze: e.gesetze,
+                fundstellen: e.fundstellen,
+                umsetzungsgesetze_anzahl: e.umsetzungsgesetze.len(),
+                umsetzungsgesetze: e.umsetzungsgesetze.iter().take(ZF_LISTE).cloned().collect(),
+                zitierende_gesetze: kurz(&e.zitierende_gesetze),
+                ersetzt_durch: e.ersetzt_durch.clone(),
+                ueber_entsprechung_gesetze: e.ueber_entsprechung.len(),
+                ueber_entsprechung: kurz(&e.ueber_entsprechung),
+            })
+            .collect();
+        let celex_unklar = self
+            .statistik
+            .celex_unklar
+            .iter()
+            .filter_map(|z| z.split_once(": "))
+            .map(|(slug, celex)| CelexUnklar {
+                slug: slug.to_string(),
+                jurabk: self
+                    .gesetz(slug)
+                    .map(|k| k.jurabk.clone())
+                    .unwrap_or_default(),
+                celex: celex.to_string(),
+                url: format!("https://www.gesetze-im-internet.de/{slug}/"),
+            })
+            .collect();
+        let mut beispiel = self.impact(BEISPIEL_SLUG, BEISPIEL_EINHEIT);
+        beispiel.zitierende.truncate(25);
+        for g in &mut beispiel.zitierende {
+            g.stellen.truncate(4);
+        }
+        Zusammenfassung {
+            schema: SCHEMA_ZUSAMMENFASSUNG.into(),
+            werkzeug: self.werkzeug.clone(),
+            hinweis: format!(
+                "Auszug aus results/blast_graph.json ({SCHEMA}): Statistik, {ZF_NORMEN} meistzitierte Normen, {ZF_GESETZE} meistzitierte Gesetze, {ZF_EU} meistzitierte EU-Akte, Entsprechungsklauseln, unklare CELEX-Nummern in GII-Hinweisen und das Beispiel OWiG § 36. Listen je Eintrag auf {ZF_LISTE} gekürzt; die Gesamtzahl steht daneben."
+            ),
+            statistik: self.statistik.clone(),
+            meistzitiert,
+            gesetze_meistzitiert,
+            eu_meistzitiert,
+            entsprechungen: self.entsprechungen.clone(),
+            celex_unklar,
+            beispiel_owig_36: beispiel,
+        }
+    }
+}
+
+impl Zusammenfassung {
+    pub fn laden(pfad: &Path) -> Result<Zusammenfassung> {
+        let bytes = std::fs::read(pfad).with_context(|| format!("{}", pfad.display()))?;
+        let z: Zusammenfassung =
+            serde_json::from_slice(&bytes).with_context(|| format!("{}", pfad.display()))?;
+        anyhow::ensure!(
+            z.schema == SCHEMA_ZUSAMMENFASSUNG,
+            "{}: Schema {} statt {SCHEMA_ZUSAMMENFASSUNG}",
+            pfad.display(),
+            z.schema
+        );
+        Ok(z)
+    }
+
+    pub fn schreiben(&self, pfad: &Path) -> Result<usize> {
+        if let Some(p) = pfad.parent().filter(|p| !p.as_os_str().is_empty()) {
+            std::fs::create_dir_all(p)?;
+        }
+        let mut s = serde_json::to_string_pretty(self)?;
+        s.push('\n');
+        std::fs::write(pfad, &s).with_context(|| format!("{}", pfad.display()))?;
+        Ok(s.len())
+    }
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct EuBezug {
     pub celex: String,
@@ -1405,6 +1594,52 @@ mod tests {
                 .any(|b| b.celex == "31995L0046" && b.ersetzt_durch.is_some())
         );
         assert!(imp.text(10).contains("1. Grad"));
+
+        let z = h.zusammenfassung();
+        assert_eq!(z.schema, SCHEMA_ZUSAMMENFASSUNG);
+        assert_eq!(z.statistik.verweise, h.statistik.verweise);
+        let top = z
+            .meistzitiert
+            .iter()
+            .find(|n| n.rang.slug == "zielg" && n.rang.einheit == "§ 1")
+            .expect("ZielG § 1 unter den meistzitierten");
+        assert!(top.zitierende.iter().all(|g| g.slug != "zielg"), "{top:?}");
+        let dsgvo = z
+            .eu_meistzitiert
+            .iter()
+            .find(|e| e.celex == "32016R0679")
+            .expect("DSGVO");
+        assert_eq!(dsgvo.ueber_entsprechung_gesetze, 1);
+        let zpfad = dir.join("zusammenfassung.json");
+        z.schreiben(&zpfad).unwrap();
+        let z2 = Zusammenfassung::laden(&zpfad).unwrap();
+        assert_eq!(
+            serde_json::to_string(&z2).unwrap(),
+            serde_json::to_string(&z).unwrap()
+        );
         std::fs::remove_dir_all(&dir).ok();
+    }
+
+    #[test]
+    fn committed_summary_matches_its_schema() {
+        let pfad =
+            Path::new(env!("CARGO_MANIFEST_DIR")).join("../../results/blast_graph_summary.json");
+        let z = Zusammenfassung::laden(&pfad).unwrap();
+        assert_eq!(z.statistik.dokumente, 6153);
+        assert_eq!(z.meistzitiert.len(), ZF_NORMEN);
+        assert_eq!(z.eu_meistzitiert.len(), ZF_EU);
+        assert_eq!(z.celex_unklar.len(), 8);
+        let dsgvo = z
+            .eu_meistzitiert
+            .iter()
+            .find(|e| e.celex == "32016R0679")
+            .unwrap();
+        assert_eq!(
+            (dsgvo.gesetze, dsgvo.ueber_entsprechung_gesetze),
+            (195, 161)
+        );
+        assert_eq!(z.beispiel_owig_36.einheit, BEISPIEL_EINHEIT);
+        let bytes = std::fs::metadata(&pfad).unwrap().len();
+        assert!((100_000..=250_000).contains(&bytes), "{bytes} Bytes");
     }
 }
