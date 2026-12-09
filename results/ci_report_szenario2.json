@@ -1,0 +1,4525 @@
+{
+  "werkzeug": "leanrecht 0.1.0",
+  "entwurf": {
+    "pfad": "fixtures/ci_synthetisch_owig36_hdr.txt",
+    "sha256": "90b1c6a6674c811dd5e222ca3d0230818cf0ab23575ac1d7a3023de3592a9db9",
+    "format": "hdr-prosa",
+    "drucksache": "SYNTHETISCH ci-lint Szenario 2",
+    "titel": "Synthetischer Testentwurf (kein amtlicher Text): Aufhebung von § 36 OWiG",
+    "quelle": null,
+    "hinweis": "Aus HdR-Prosa kompiliert (leanrecht hdr): 2 Artikel, 1 Befehle, davon 0 nicht unterstützt; 0 Auslassungen im Auszug. Auszug: SYNTHETISCH – von Hand geschriebener Demonstrationsentwurf für die Rückwärtsprüfung (ci-lint Szenario 2); weder Gesetzentwurf noch Drucksache von Bundestag oder Bundesrat",
+    "artikel": 1,
+    "befehle": 1,
+    "nicht_unterstuetzt": 0
+  },
+  "korpus_dokumente": 6153,
+  "annahmen": [
+    "Stichtage: „Tag nach der Verkündung“ zuerst, dann weitere verkündungsabhängige Tage in Textreihenfolge, dann feste Daten chronologisch (Annahme: Verkündung vor dem ersten festen Datum).",
+    "Alle Artikel desselben Stichtags werden gemeinsam angewendet, bevor geprüft wird; ereignisabhängige oder unlesbare Inkrafttretensregeln werden nie angewendet (unentscheidbar).",
+    "Fehler sind Verweise mit Status ZielFehlt oder ZielAufgehoben; Datenlage offen (unvollständige Dokumente, statische Verweise, Satzebene) zählt nie als Fehler.",
+    "Rückwärtsprüfung: Vorfilter über alle Namen und Abkürzungen der Zielgesetze aus der Registry; Einheiten ohne Treffer können die Zielgesetze nicht zitieren."
+  ],
+  "zusammenfassung": {
+    "behobene_bestandsfehler": 0,
+    "neu_eingefuehrte_fehler": 297,
+    "unentscheidbar": 0,
+    "ergebnis": "fehlgeschlagen"
+  },
+  "stichtage": [
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "artikel": [
+        "Art. 1"
+      ],
+      "befehle": 1,
+      "geaenderte_einheiten": [
+        "OWiG 1968 § 36"
+      ],
+      "vorwaerts_verweise_vorher": 0,
+      "vorwaerts_verweise_nachher": 0,
+      "rueckwaerts_verweise": 320,
+      "rueckwaerts_gesetze": 274,
+      "behoben": 0,
+      "neu": 297
+    }
+  ],
+  "behobene_bestandsfehler": [],
+  "neu_eingefuehrte_fehler": [
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "ÖlSG § 9 Abs. 4",
+      "quelle_slug": "_lsg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "AÜG § 16 Abs. 3",
+      "quelle_slug": "a_g",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "AAÜG § 18 Abs. 3",
+      "quelle_slug": "aa_g",
+      "ziel": "§ 36 Abs. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Abs. 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "AAÜG § 18 Abs. 3",
+      "quelle_slug": "aa_g",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Abs. 1 Nr. 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "AbfVerbrG 2007 § 18 Abs. 5",
+      "quelle_slug": "abfverbrg_2007",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Abs. 1 Nr. 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "AbsFinAG § 8 Abs. 3",
+      "quelle_slug": "absfinag",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "AEG 1994 § 29 Abs. 1",
+      "quelle_slug": "aeg_1994",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "AEntG 2009 § 23 Abs. 4",
+      "quelle_slug": "aentg_2009",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Abs. 1 Nr. 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "AFSG Art. 2 Abs. 3",
+      "quelle_slug": "afsg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Abs. 1 Nr. 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "AFuG 1997 § 9 Abs. 3",
+      "quelle_slug": "afug_1997",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Abs. 1 Nr. 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "AgrarAbsFDG § 5 Abs. 3",
+      "quelle_slug": "agrarabsfdg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Abs. 1 Nr. 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "AgrarMSG § 55 Abs. 4",
+      "quelle_slug": "agrarmsg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "AktG § 405 Abs. 5",
+      "quelle_slug": "aktg",
+      "ziel": "§ 36 Abs. 1 Satz 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Satz 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "AltTZG 1996 § 14 Abs. 3",
+      "quelle_slug": "alttzg_1996",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Abs. 1 Nr. 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "AltZertG § 13 Abs. 3",
+      "quelle_slug": "altzertg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Abs. 1 Nr. 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "AMbG § 13",
+      "quelle_slug": "ambg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Abs. 1 Nr. 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "AMG 1976 § 97 Abs. 4",
+      "quelle_slug": "amg_1976",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "AntarktUmwSchProtAG § 36 Abs. 4",
+      "quelle_slug": "antarktumwschprotag",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Abs. 1 Nr. 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "AO 1977 § 409",
+      "quelle_slug": "ao_1977",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "ASG § 32 Abs. 4",
+      "quelle_slug": "asg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Abs. 1 Nr. 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "AtG § 46 Abs. 3",
+      "quelle_slug": "atg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Abs. 1 Nr. 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "AufenthG 2004 § 71a Abs. 1",
+      "quelle_slug": "aufenthg_2004",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Abs. 1 Nr. 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "AuswSG § 5 Abs. 3",
+      "quelle_slug": "auswsg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "AWG 2013 § 22 Abs. 3",
+      "quelle_slug": "awg_2013",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "BAföG § 58 Abs. 3",
+      "quelle_slug": "baf_g",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "BArchG 2017 § 18 Abs. 4",
+      "quelle_slug": "barchg_2017",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "BattDG § 61 Abs. 1",
+      "quelle_slug": "battdg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "BBankG § 36 Abs. 6",
+      "quelle_slug": "bbankg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Abs. 1 Nr. 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "BBergG § 145 Abs. 6",
+      "quelle_slug": "bbergg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Abs. 1 Nr. 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "BDSG 2018 § 41 Abs. 1",
+      "quelle_slug": "bdsg_2018",
+      "ziel": "§ 36 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§§ 17, 35 und 36 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "BEEG § 14 Abs. 3",
+      "quelle_slug": "beeg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "BeschG § 21 Abs. 3",
+      "quelle_slug": "beschg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Abs. 1 Nr. 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "BetrAVG § 12 Abs. 3",
+      "quelle_slug": "betravg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Abs. 1 Nr. 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "BetrPrämDurchfV § 20",
+      "quelle_slug": "betrpr_mdurchfv",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "BFStrMG § 10 Abs. 3",
+      "quelle_slug": "bfstrmg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "BGBEG § 2 Abs. 6",
+      "quelle_slug": "bgbeg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "BGSG § 61 Abs. 3",
+      "quelle_slug": "bgsg",
+      "ziel": "§ 36 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "BImSchG § 62 Abs. 6",
+      "quelle_slug": "bimschg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "BImSchG § 62a Abs. 3",
+      "quelle_slug": "bimschg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "BImSchV 28 2021 Eingangsformel",
+      "quelle_slug": "bimschv_28_2021",
+      "ziel": "§ 36 Abs. 3 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 3 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "BinSchAbfÜbkAG § 22 Abs. 5",
+      "quelle_slug": "binschabf_bkag",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "BinSchAbkGEORG Art. 5",
+      "quelle_slug": "binschabkgeorg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Abs. 1 Nr. 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "BinSchG § 7 Abs. 5",
+      "quelle_slug": "binschg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "BinSchUkrAbkG Art. 5",
+      "quelle_slug": "binschukrabkg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Abs. 1 Nr. 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "BKAG 2018 § 87a Abs. 3",
+      "quelle_slug": "bkag_2018",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "BKGG 1996 § 16 Abs. 4",
+      "quelle_slug": "bkgg_1996",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "BKrFQG 2020 § 28 Abs. 4",
+      "quelle_slug": "bkrfqg_2020",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "BLG § 84 Abs. 5",
+      "quelle_slug": "blg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Abs. 1 Nr. 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "BNatSchG 2009 § 70",
+      "quelle_slug": "bnatschg_2009",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "BNDG § 67 Abs. 3",
+      "quelle_slug": "bndg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "BNichtrSchG § 5 Abs. 3",
+      "quelle_slug": "bnichtrschg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Abs. 1 Nr. 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "BNichtrSchG § 5 Abs. 3",
+      "quelle_slug": "bnichtrschg",
+      "ziel": "§ 36 Abs. 3 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Abs. 3 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "BPolG § 104 Abs. 4",
+      "quelle_slug": "bpolg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "BPolG § 14 Abs. 2",
+      "quelle_slug": "bpolg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "BPolG § 14 Abs. 3",
+      "quelle_slug": "bpolg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "BRAO § 73b Abs. 1",
+      "quelle_slug": "brao",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "BSeeSchG § 15 Abs. 3",
+      "quelle_slug": "bseeschg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "BSeeSchG § 6 Abs. 5",
+      "quelle_slug": "bseeschg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "BSIG 2025 § 65 Abs. 10",
+      "quelle_slug": "bsig_2025",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "BStatG 1987 § 24",
+      "quelle_slug": "bstatg_1987",
+      "ziel": "§ 36 Abs. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "BtMG 1981 § 32 Abs. 3",
+      "quelle_slug": "btmg_1981",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Abs. 1 Nr. 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "BWahlG § 49a Abs. 3",
+      "quelle_slug": "bwahlg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Abs. 1 Nr. 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "ChemG § 26 Abs. 4",
+      "quelle_slug": "chemg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "CSCG Art. 7 Abs. 3",
+      "quelle_slug": "cscg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Abs. 1 Nr. 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "CSCG Art. 7 Abs. 4",
+      "quelle_slug": "cscg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Abs. 1 Nr. 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "CWÜAG § 15 Abs. 3",
+      "quelle_slug": "cw_ag",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "DADG § 15 Abs. 7",
+      "quelle_slug": "dadg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "DDG § 33 Abs. 10",
+      "quelle_slug": "ddg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "De-Mail-G § 23 Abs. 3",
+      "quelle_slug": "de-mail-g",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "DGG § 10 Abs. 6",
+      "quelle_slug": "dgg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "DMBilG § 48 Abs. 4",
+      "quelle_slug": "dmbilg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Abs. 1 Nr. 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "DNBG § 19 Abs. 4",
+      "quelle_slug": "dnbg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Abs. 1 Nr. 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "EAEG § 15 Abs. 4",
+      "quelle_slug": "eaeg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "EBewMG § 18 Abs. 8",
+      "quelle_slug": "ebewmg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "EBIG § 5 Abs. 4",
+      "quelle_slug": "ebig",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "EDL-G § 12 Abs. 3",
+      "quelle_slug": "edl-g",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "EEG 2014 § 86 Abs. 3",
+      "quelle_slug": "eeg_2014",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "EiMarktV § 7 Abs. 2",
+      "quelle_slug": "eimarktv",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "EinSiG § 60 Abs. 4",
+      "quelle_slug": "einsig",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "ElektroG 2015 § 45 Abs. 3",
+      "quelle_slug": "elektrog_2015",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "EMVG 2016 § 33 Abs. 4",
+      "quelle_slug": "emvg_2016",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "EnEfG § 19 Abs. 3",
+      "quelle_slug": "enefg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "EnergieStG § 66c Abs. 3",
+      "quelle_slug": "energiestg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "EnFG § 63 Abs. 3",
+      "quelle_slug": "enfg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "EnSiG 1975 § 16",
+      "quelle_slug": "ensig_1975",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Abs. 1 Nr. 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "EnWG 2005 § 95 Abs. 11",
+      "quelle_slug": "enwg_2005",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "ErdölBevG 2012 § 40 Abs. 3",
+      "quelle_slug": "erd_lbevg_2012",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "ErsDiG § 57 Abs. 3",
+      "quelle_slug": "ersdig",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Abs. 1 Nr. 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "EStG § 50e Abs. 5",
+      "quelle_slug": "estg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "EStG § 50f Abs. 3",
+      "quelle_slug": "estg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "EU-FahrgRBusG § 9 Abs. 3",
+      "quelle_slug": "eu-fahrgrbusg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "EU-FahrgRSchG § 9 Abs. 3",
+      "quelle_slug": "eu-fahrgrschg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "EU-FahrgRSchV § 4 Abs. 2",
+      "quelle_slug": "eu-fahrgrschv",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "EuLRaumÜbkG Art. 4 Abs. 4",
+      "quelle_slug": "eulraum_bkg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Abs. 1 Nr. 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "EuWG § 5 Abs. 4",
+      "quelle_slug": "euwg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Abs. 1 Nr. 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "EWGV1349/72DV § 4 Abs. 3",
+      "quelle_slug": "ewgv1349_72dv",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "EWKFondsG § 26 Abs. 3",
+      "quelle_slug": "ewkfondsg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "EWPBG § 38 Abs. 4",
+      "quelle_slug": "ewpbg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "eWpG § 31 Abs. 4",
+      "quelle_slug": "ewpg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "FahrpersStG § 10 Abs. 2 Nr. 2",
+      "quelle_slug": "fahrpersstg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Abs. 1 Nr. 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "FahrpersStG § 9 Abs. 2",
+      "quelle_slug": "fahrpersstg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Abs. 1 Nr. 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "FischNATÜbkG Art. 6 Abs. 3",
+      "quelle_slug": "fischnat_bkg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Abs. 1 Nr. 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "FKAustG § 28 Abs. 2",
+      "quelle_slug": "fkaustg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "FlaggRG § 17 Abs. 4",
+      "quelle_slug": "flaggrg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "FlG § 16 Abs. 3",
+      "quelle_slug": "flg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "FlugDaG § 18 Abs. 3",
+      "quelle_slug": "flugdag",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "FlUUG § 30 Abs. 3",
+      "quelle_slug": "fluug",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Abs. 1 Nr. 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "FoVG § 23 Abs. 4",
+      "quelle_slug": "fovg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Abs. 1 Nr. 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "FPfZG § 12 Abs. 2",
+      "quelle_slug": "fpfzg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "FPKV § 4 Abs. 2",
+      "quelle_slug": "fpkv",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Abs. 1 Nr. 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "FreizügG/EU 2004 § 10 Abs. 5",
+      "quelle_slug": "freiz_gg_eu_2004",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Abs. 1 Nr. 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "FSBetrV § 26",
+      "quelle_slug": "fsbetrv",
+      "ziel": "§ 36 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "FStrG § 22 Abs. 2",
+      "quelle_slug": "fstrg",
+      "ziel": "§ 36 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "FStrG § 23 Abs. 3",
+      "quelle_slug": "fstrg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "FStrPrivFinG § 12 Abs. 3",
+      "quelle_slug": "fstrprivfing",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "FuAG § 37 Abs. 3",
+      "quelle_slug": "fuag",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "G10 2001 § 19 Abs. 3",
+      "quelle_slug": "g10_2001",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "GÜG 2008 § 20 Abs. 3",
+      "quelle_slug": "g_g_2008",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Abs. 1 Nr. 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "GüKG 1998 § 12 Abs. 6",
+      "quelle_slug": "g_kg_1998",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Abs. 1 Nr. 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "GüKG 1998 § 16 Abs. 1",
+      "quelle_slug": "g_kg_1998",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Abs. 1 Nr. 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "GüKG 1998 § 16 Abs. 2",
+      "quelle_slug": "g_kg_1998",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Abs. 1 Nr. 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "GüKG 1998 § 16 Abs. 2a",
+      "quelle_slug": "g_kg_1998",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "GüKG 1998 § 16 Abs. 4 Nr. 2",
+      "quelle_slug": "g_kg_1998",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Abs. 1 Nr. 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "GüKG 1998 § 17 Abs. 2",
+      "quelle_slug": "g_kg_1998",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "GüKG 1998 § 21 Abs. 1",
+      "quelle_slug": "g_kg_1998",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Abs. 1 Nr. 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "GüKG 1998 § 21 Abs. 2",
+      "quelle_slug": "g_kg_1998",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Abs. 1 Nr. 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "GüKG 1998 § 21 Abs. 3",
+      "quelle_slug": "g_kg_1998",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "GefahrgutG § 10 Abs. 3",
+      "quelle_slug": "gefahrgutg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Abs. 1 Nr. 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "GefahrgutG § 9a Abs. 6",
+      "quelle_slug": "gefahrgutg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Abs. 1 Nr. 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "GefahrgutG § 9a Abs. 7",
+      "quelle_slug": "gefahrgutg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Abs. 1 Nr. 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "GenG § 152 Abs. 3",
+      "quelle_slug": "geng",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "GenTG § 38 Abs. 3",
+      "quelle_slug": "gentg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Abs. 1 Nr. 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "GewO § 144 Abs. 5",
+      "quelle_slug": "gewo",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "GmbHG § 87 Abs. 5",
+      "quelle_slug": "gmbhg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "GWB § 82 Abs. 1",
+      "quelle_slug": "gwb",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "GWB § 82 Abs. 1a",
+      "quelle_slug": "gwb",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "GwG 2017 § 56 Abs. 5",
+      "quelle_slug": "gwg_2017",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "HGB § 104a Abs. 2",
+      "quelle_slug": "hgb",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Abs. 1 Nr. 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "HGB § 334 Abs. 4",
+      "quelle_slug": "hgb",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "HGB § 340n Abs. 4",
+      "quelle_slug": "hgb",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Abs. 1 Nr. 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "HGB § 341n Abs. 4",
+      "quelle_slug": "hgb",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Abs. 1 Nr. 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "HGB § 341x Abs. 3",
+      "quelle_slug": "hgb",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "HGB § 342o Abs. 3",
+      "quelle_slug": "hgb",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "HkNRG § 8 Abs. 3",
+      "quelle_slug": "hknrg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "HNSG § 12 Abs. 3",
+      "quelle_slug": "hnsg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "HochseeSchG § 22 Abs. 3",
+      "quelle_slug": "hochseeschg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "HoheSeeEinbrG § 10 Abs. 3",
+      "quelle_slug": "hoheseeeinbrg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "HohSeeEinbrV Eingangsformel",
+      "quelle_slug": "hohseeeinbrv",
+      "ziel": "§ 36 Abs. 3 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Abs. 3 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "HolzSiG § 7 Abs. 6",
+      "quelle_slug": "holzsig",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "HSeeZG § 9 Abs. 3",
+      "quelle_slug": "hseezg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "IntZLuftAbkProtG Art. 2 Abs. 2",
+      "quelle_slug": "intzluftabkprotg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Abs. 1 Nr. 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "InVeKoSV 2015 § 34",
+      "quelle_slug": "invekosv_2015",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "InvStG 2018 § 55 Abs. 3",
+      "quelle_slug": "invstg_2018",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "JuSchG § 28 Abs. 7",
+      "quelle_slug": "juschg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "KAGB § 340 Abs. 10",
+      "quelle_slug": "kagb",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "KCanG § 36 Abs. 3",
+      "quelle_slug": "kcang",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "KfSachvG § 20 Abs. 3",
+      "quelle_slug": "kfsachvg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Abs. 1 Nr. 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "KHfEVerbG § 7 Abs. 5",
+      "quelle_slug": "khfeverbg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Abs. 1 Nr. 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "KI-MIG § 17 Abs. 1",
+      "quelle_slug": "ki-mig",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "KMAG § 47 Abs. 13",
+      "quelle_slug": "kmag",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "KredWG § 60",
+      "quelle_slug": "kredwg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Abs. 1 Nr. 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "KRITISDachG § 24 Abs. 3",
+      "quelle_slug": "kritisdachg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "KrWaffKontrG § 23",
+      "quelle_slug": "krwaffkontrg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Abs. 1 Nr. 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "KrWaffKontrG § 23",
+      "quelle_slug": "krwaffkontrg",
+      "ziel": "§ 36 Abs. 3 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Abs. 3 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "KrWG § 69 Abs. 4",
+      "quelle_slug": "krwg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "KrZwMG § 44 Abs. 3",
+      "quelle_slug": "krzwmg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "KStTG § 18 Abs. 3",
+      "quelle_slug": "ksttg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "KSVG § 36 Abs. 4",
+      "quelle_slug": "ksvg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Abs. 1 Nr. 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "KVBG § 65 Abs. 3",
+      "quelle_slug": "kvbg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "LkSG § 24 Abs. 5",
+      "quelle_slug": "lksg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "LobbyRG § 7 Abs. 4",
+      "quelle_slug": "lobbyrg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "LuftSiG § 18 Abs. 4",
+      "quelle_slug": "luftsig",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "LuftSiG § 20 Abs. 1",
+      "quelle_slug": "luftsig",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "LuftVG § 63",
+      "quelle_slug": "luftvg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "LuftVG § 63 Nr. 2",
+      "quelle_slug": "luftvg",
+      "ziel": "§ 36 Abs. 3 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 3 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "LwErzgSchulproG § 2 Nr. 4",
+      "quelle_slug": "lwerzgschulprog",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "MünzG 2002 § 12 Abs. 6",
+      "quelle_slug": "m_nzg_2002",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Abs. 1 Nr. 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "MADG 2026 § 55 Abs. 3",
+      "quelle_slug": "madg_2026",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "MarkenG § 145 Abs. 6",
+      "quelle_slug": "markeng",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "MarktONOG § 17 Abs. 3",
+      "quelle_slug": "marktonog",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Abs. 1 Nr. 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "MBergG § 11 Abs. 3",
+      "quelle_slug": "mbergg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Abs. 1 Nr. 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "MessEG § 60 Abs. 3",
+      "quelle_slug": "messeg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "MForschG § 5 Abs. 3",
+      "quelle_slug": "mforschg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Abs. 1 Nr. 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "MilchFettG § 30 Abs. 4",
+      "quelle_slug": "milchfettg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Abs. 1 Nr. 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "MiLoG § 21 Abs. 4",
+      "quelle_slug": "milog",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "MinÖlDatG § 6 Abs. 3",
+      "quelle_slug": "min_ldatg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Abs. 1 Nr. 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "MinStG § 98 Abs. 3",
+      "quelle_slug": "minstg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "MOG § 38 Abs. 3",
+      "quelle_slug": "mog",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "MOG § 38 Abs. 3 Nr. 1",
+      "quelle_slug": "mog",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "MOG § 38 Abs. 3 Nr. 2",
+      "quelle_slug": "mog",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "MOG § 38 Abs. 3 Nr. 3",
+      "quelle_slug": "mog",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "MontÜG § 5 Abs. 3",
+      "quelle_slug": "mont_g",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Abs. 1 Nr. 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "NABEG § 33 Abs. 3",
+      "quelle_slug": "nabeg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "NagProtUmsG/EUV511/2014DG § 4 Abs. 4",
+      "quelle_slug": "nagprotumsg_euv511_2014dg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "NetzDG § 4 Abs. 4",
+      "quelle_slug": "netzdg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "OGVermNormDV § 8 Abs. 3",
+      "quelle_slug": "ogvermnormdv",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "OWiG 1968 Inhaltsübersicht",
+      "quelle_slug": "owig_1968",
+      "ziel": "§ 36 owig_1968",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "OWiG 1968 § 131 Abs. 1",
+      "quelle_slug": "owig_1968",
+      "ziel": "§ 36 Abs. 1 Nr. 1 owig_1968",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Abs. 1 Nr. 1",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "OWiG 1968 § 131 Abs. 1",
+      "quelle_slug": "owig_1968",
+      "ziel": "§ 36 Abs. 3 owig_1968",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Abs. 3",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "OWiG 1968 § 39 Abs. 1",
+      "quelle_slug": "owig_1968",
+      "ziel": "§ 36 owig_1968",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§§ 36 bis 38",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "PaßG 1986 § 26",
+      "quelle_slug": "pa_g_1986",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "PartG § 31e Abs. 3",
+      "quelle_slug": "partg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "PatAnwO § 69a Abs. 1",
+      "quelle_slug": "patanwo",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "PAuswG § 33",
+      "quelle_slug": "pauswg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Abs. 1 Nr. 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "PBefG § 61 Abs. 3",
+      "quelle_slug": "pbefg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Abs. 1 Nr. 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "PBOWiZV § 1",
+      "quelle_slug": "pbowizv",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "PfandBG § 40",
+      "quelle_slug": "pfandbg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Abs. 1 Nr. 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "PflSchG 2012 § 68 Abs. 5",
+      "quelle_slug": "pflschg_2012",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "PostG 2024 § 111 Abs. 5",
+      "quelle_slug": "postg_2024",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "PStTG § 25 Abs. 3",
+      "quelle_slug": "psttg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "PublG § 20 Abs. 4",
+      "quelle_slug": "publg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "RDG § 20 Abs. 4",
+      "quelle_slug": "rdg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "RobErhÜbkG Art. 4 Abs. 3",
+      "quelle_slug": "roberh_bkg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Abs. 1 Nr. 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "SaatVerkG 1985 § 60 Abs. 4",
+      "quelle_slug": "saatverkg_1985",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Abs. 1 Nr. 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "SAFleischWiG § 7 Abs. 4",
+      "quelle_slug": "safleischwig",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "SAG § 173",
+      "quelle_slug": "sag",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "SanktDG § 17 Abs. 3",
+      "quelle_slug": "sanktdg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "SchBerG § 27 Abs. 4",
+      "quelle_slug": "schberg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Abs. 1 Nr. 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "SchlärmschG 2024 § 8 Abs. 4",
+      "quelle_slug": "schl_rmschg_2024",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "SchwarzArbG 2004 § 12 Abs. 1",
+      "quelle_slug": "schwarzarbg_2004",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Abs. 1 Nr. 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "SeeAnlG § 17 Abs. 3",
+      "quelle_slug": "seeanlg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "SeeArbG § 145 Abs. 4",
+      "quelle_slug": "seearbg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "SeeStrOV Eingangsformel",
+      "quelle_slug": "seestrov",
+      "ziel": "§ 36 Abs. 3 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Abs. 3 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "SeeVersNachwG § 12 Abs. 3",
+      "quelle_slug": "seeversnachwg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "SG § 86 Abs. 3",
+      "quelle_slug": "sg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Abs. 1 Nr. 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "SGB 11 § 121 Abs. 3",
+      "quelle_slug": "sgb_11",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Abs. 1 Nr. 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "SGB 11 § 121 Abs. 4",
+      "quelle_slug": "sgb_11",
+      "ziel": "§ 36 Abs. 1 Nr. 2 Buchst. a Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 2 Buchstabe a oder Absatz 2 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "SGB 11 § 121 Abs. 4",
+      "quelle_slug": "sgb_11",
+      "ziel": "§ 36 Abs. 2 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 2 Buchstabe a oder Absatz 2 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "SGB 2 § 64 Abs. 2",
+      "quelle_slug": "sgb_2",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "SGB 3 § 405 Abs. 1",
+      "quelle_slug": "sgb_3",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Abs. 1 Nr. 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "SGB 4 § 112 Abs. 1",
+      "quelle_slug": "sgb_4",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "SGB 5 § 397 Abs. 4",
+      "quelle_slug": "sgb_5",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "SGB 7 § 210",
+      "quelle_slug": "sgb_7",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Abs. 1 Nr. 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "SGB 9 2018 § 238 Abs. 3",
+      "quelle_slug": "sgb_9_2018",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "SortSchG 1985 § 40 Abs. 4",
+      "quelle_slug": "sortschg_1985",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Abs. 1 Nr. 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "SprengG 1976 § 41 Abs. 3",
+      "quelle_slug": "sprengg_1976",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "StBerG § 160 Abs. 3",
+      "quelle_slug": "stberg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "StBerG § 76 Abs. 8",
+      "quelle_slug": "stberg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "SteinkohleFinG § 7 Abs. 3",
+      "quelle_slug": "steinkohlefing",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Abs. 1 Nr. 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "StrlSchG § 194 Abs. 3",
+      "quelle_slug": "strlschg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "StromPBG § 43 Abs. 4",
+      "quelle_slug": "strompbg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "StromPBG § 48 Abs. 1 Nr. 1a",
+      "quelle_slug": "strompbg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "StromStG § 14 Abs. 3",
+      "quelle_slug": "stromstg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "StUG § 45 Abs. 3",
+      "quelle_slug": "stug",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "StVG § 26 Abs. 1",
+      "quelle_slug": "stvg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "StVG § 26 Abs. 2",
+      "quelle_slug": "stvg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "SUG § 39 Abs. 3",
+      "quelle_slug": "sug",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "SVG 2025 § 107 Abs. 3",
+      "quelle_slug": "svg_2025",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "TabStG 2009 § 37 Abs. 4",
+      "quelle_slug": "tabstg_2009",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "TerrOIBG § 6 Abs. 5",
+      "quelle_slug": "terroibg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "TFG § 32 Abs. 4",
+      "quelle_slug": "tfg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "TierHaltKennzG § 38 Abs. 3",
+      "quelle_slug": "tierhaltkennzg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "TKG 2021 § 228 Abs. 10",
+      "quelle_slug": "tkg_2021",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "TPG § 20 Abs. 3",
+      "quelle_slug": "tpg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "TrZollG § 26 Abs. 5",
+      "quelle_slug": "trzollg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "TTDSG § 28 Abs. 3",
+      "quelle_slug": "ttdsg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "TVG § 7 Abs. 3",
+      "quelle_slug": "tvg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Abs. 1 Nr. 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "UhVorschG § 10 Abs. 3",
+      "quelle_slug": "uhvorschg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Abs. 1 Nr. 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "UKlaG § 16 Abs. 3",
+      "quelle_slug": "uklag",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "USG 2020 § 30 Abs. 3",
+      "quelle_slug": "usg_2020",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "UStG 1980 § 26a Abs. 4",
+      "quelle_slug": "ustg_1980",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "UWG 2004 § 19 Abs. 6",
+      "quelle_slug": "uwg_2004",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "UWG 2004 § 20 Abs. 3",
+      "quelle_slug": "uwg_2004",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "VAG 2016 § 333",
+      "quelle_slug": "vag_2016",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "VDG § 19 Abs. 4",
+      "quelle_slug": "vdg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "VerbrVerbG § 6 Abs. 4",
+      "quelle_slug": "verbrverbg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Abs. 1 Nr. 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "VerkLG § 15",
+      "quelle_slug": "verklg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Abs. 1 Nr. 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "VerkSiG § 29",
+      "quelle_slug": "verksig",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Abs. 1 Nr. 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "VerkStatG § 31",
+      "quelle_slug": "verkstatg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Abs. 1 Nr. 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "VermAnlG § 29 Abs. 4",
+      "quelle_slug": "vermanlg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "VermAnlG § 30 Abs. 3",
+      "quelle_slug": "vermanlg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "VerpackDG § 66 Abs. 4",
+      "quelle_slug": "verpackdg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "VerstromG 3 § 15 Abs. 4",
+      "quelle_slug": "verstromg_3",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Abs. 1 Nr. 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "VRG § 13 Abs. 2",
+      "quelle_slug": "vrg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Abs. 1 Nr. 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "VSBG § 41 Abs. 3",
+      "quelle_slug": "vsbg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "VUDat-DV § 4a Abs. 1",
+      "quelle_slug": "vudat-dv",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "WaffG 2002 § 53 Abs. 3",
+      "quelle_slug": "waffg_2002",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "WaStrG § 50 Abs. 3",
+      "quelle_slug": "wastrg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Abs. 1 Nr. 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "WehrPflG § 45 Abs. 3",
+      "quelle_slug": "wehrpflg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "WildTArtÜbkG Art. 4 Abs. 4",
+      "quelle_slug": "wildtart_bkg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Abs. 1 Nr. 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "WindSeeG § 100 Abs. 3",
+      "quelle_slug": "windseeg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "WiPrO § 133d",
+      "quelle_slug": "wipro",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "WiSiG 1965 § 21",
+      "quelle_slug": "wisig_1965",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Abs. 1 Nr. 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "WoGG § 37 Abs. 3",
+      "quelle_slug": "wogg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Abs. 1 Nr. 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "WpÜG § 61",
+      "quelle_slug": "wp_g",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Abs. 1 Nr. 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "WpHG § 121",
+      "quelle_slug": "wphg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Abs. 1 Nr. 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "WpIG § 83 Abs. 10",
+      "quelle_slug": "wpig",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "WpPG § 24 Abs. 9",
+      "quelle_slug": "wppg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "WpPG § 24a Abs. 8",
+      "quelle_slug": "wppg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "WRMG § 15 Abs. 4",
+      "quelle_slug": "wrmg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "WVögelAbkG Art. 4 Abs. 5",
+      "quelle_slug": "wv_gelabkg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Abs. 1 Nr. 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "ZAG 2018 § 64 Abs. 5",
+      "quelle_slug": "zag_2018",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "ZFdG 2021 § 106 Abs. 3",
+      "quelle_slug": "zfdg_2021",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "ZKG § 53 Abs. 3",
+      "quelle_slug": "zkg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "ZollVG § 31 Abs. 7",
+      "quelle_slug": "zollvg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "ZSG § 30 Abs. 4",
+      "quelle_slug": "zsg",
+      "ziel": "§ 36 Abs. 1 Nr. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Abs. 1 Nr. 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    },
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Rueckwaerts",
+      "quelle": "ZVsG § 2 Abs. 3",
+      "quelle_slug": "zvsg",
+      "ziel": "§ 36 Abs. 1 Gesetzes über Ordnungswidrigkeiten",
+      "ziel_slug": "owig_1968",
+      "fundtext": "§ 36 Abs. 1 des Gesetzes über Ordnungswidrigkeiten",
+      "status_vorher": "ZielVorhanden",
+      "status_nachher": "ZielAufgehoben",
+      "ursache": [
+        "Art. 1"
+      ],
+      "hinweis": "unveränderte Vorschrift zitiert eine vom Entwurf geänderte Stelle; Ziel jetzt ZielAufgehoben"
+    }
+  ],
+  "unentscheidbar": [],
+  "rueckwaertsindex": {
+    "zielgesetze": [
+      "owig_1968"
+    ],
+    "nadeln": 5,
+    "dokumente": 6153,
+    "einheiten": 101864,
+    "einheiten_gescannt": 883,
+    "verweise": 1125,
+    "vorfilter": true
+  },
+  "zertifikat": "LeanRecht.Certs.CI_SYNTHETISCH_ci_lint_Szenario_2_a015d265",
+  "dauer_ms": {
+    "entwurf": 2,
+    "gesamt": 646,
+    "laden_parsen": 597,
+    "rueckwaertsindex": 31,
+    "stichtage": 11,
+    "zertifikat": 3
+  }
+}

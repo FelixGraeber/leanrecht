@@ -1,0 +1,123 @@
+{
+  "werkzeug": "leanrecht 0.1.0",
+  "entwurf": {
+    "pfad": "fixtures/br_drs_692_26_hdr.txt",
+    "sha256": "22b8618c911a8154f36b641966b22882094f9d14eda9967688b8eb53e1d84747",
+    "format": "hdr-prosa",
+    "drucksache": "BR-Drs. 692/26",
+    "titel": "Gesetz für mehr Gerechtigkeit durch die Stärkung der Zollverwaltung und die Bekämpfung der Finanzkriminalität (Gesetzesbeschluss des Deutschen Bundestages vom 12. November 2026)",
+    "quelle": {
+      "url": "https://dserver.bundestag.de/brd/2026/0692-26.pdf",
+      "sha256": "6810cb23dc066047737877eac7b67894a398979d10c016793c853c287fe68380",
+      "abgerufen": "2026-12-09"
+    },
+    "hinweis": "Aus HdR-Prosa kompiliert (leanrecht hdr): 3 Artikel, 2 Befehle, davon 0 nicht unterstützt; 3 Auslassungen im Auszug. Auszug: Gesetzestitel, Art. 10 (S. 68), Art. 19 Eingangssatz (S. 92) und Nr. 30 (S. 104), Art. 26 (S. 206–207); Auslassungen als Zeile „[…]“",
+    "artikel": 2,
+    "befehle": 2,
+    "nicht_unterstuetzt": 0
+  },
+  "korpus_dokumente": 6153,
+  "annahmen": [
+    "Stichtage: „Tag nach der Verkündung“ zuerst, dann weitere verkündungsabhängige Tage in Textreihenfolge, dann feste Daten chronologisch (Annahme: Verkündung vor dem ersten festen Datum).",
+    "Alle Artikel desselben Stichtags werden gemeinsam angewendet, bevor geprüft wird; ereignisabhängige oder unlesbare Inkrafttretensregeln werden nie angewendet (unentscheidbar).",
+    "Fehler sind Verweise mit Status ZielFehlt oder ZielAufgehoben; Datenlage offen (unvollständige Dokumente, statische Verweise, Satzebene) zählt nie als Fehler.",
+    "Rückwärtsprüfung: Vorfilter über alle Namen und Abkürzungen der Zielgesetze aus der Registry; Einheiten ohne Treffer können die Zielgesetze nicht zitieren."
+  ],
+  "zusammenfassung": {
+    "behobene_bestandsfehler": 1,
+    "neu_eingefuehrte_fehler": 0,
+    "unentscheidbar": 3,
+    "ergebnis": "bestanden"
+  },
+  "stichtage": [
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "artikel": [
+        "Art. 10",
+        "Art. 19"
+      ],
+      "befehle": 2,
+      "geaenderte_einheiten": [
+        "AO 1977 § 31b",
+        "GwG 2017 § 50a"
+      ],
+      "vorwaerts_verweise_vorher": 31,
+      "vorwaerts_verweise_nachher": 37,
+      "rueckwaerts_verweise": 9,
+      "rueckwaerts_gesetze": 4,
+      "behoben": 1,
+      "neu": 0
+    }
+  ],
+  "behobene_bestandsfehler": [
+    {
+      "stichtag": "Tag nach der Verkündung",
+      "richtung": "Vorwaerts",
+      "quelle": "AO 1977 § 31b Abs. 3a",
+      "quelle_slug": "ao_1977",
+      "ziel": "§ 50c Geldwäschegesetzes",
+      "ziel_slug": "gwg_2017",
+      "fundtext": "§ 50c des Geldwäschegesetzes",
+      "status_vorher": "ZielFehltInVollstaendigemDokument",
+      "status_nachher": null,
+      "ursache": [
+        "Art. 10"
+      ],
+      "hinweis": "Verweis entfällt mit der Neufassung; die Stelle zitiert jetzt § 50 Nr. 9 Geldwäschegesetzes (ZielVorhanden), § 50a Geldwäschegesetzes (ZielVorhanden), § 2 Abs. 1 Nr. 13 Geldwäschegesetzes (ZielVorhanden), § 2 Abs. 1 Nr. 14 Geldwäschegesetzes (ZielVorhanden), § 2 Abs. 1 Nr. 16 Geldwäschegesetzes (ZielVorhanden), § 55 Abs. 3b Geldwäschegesetzes (ZielVorhanden)"
+    }
+  ],
+  "neu_eingefuehrte_fehler": [],
+  "unentscheidbar": [
+    {
+      "bezeichnung": "Art. 26 Abs. 3",
+      "art": "ereignisabhaengig",
+      "betrifft": [
+        "Art. 13 Nr. 1 Buchst. b"
+      ],
+      "grund": "Tag, an dem die Generalzolldirektion ihre innerorganisatorische Zielstruktur eingenommen hat; Bekanntgabe durch das Bundesministerium der Finanzen im Bundesanzeiger",
+      "artikel_im_entwurf": [],
+      "befehle_im_entwurf": 0
+    },
+    {
+      "bezeichnung": "Art. 26 Abs. 5",
+      "art": "ereignisabhaengig",
+      "betrifft": [
+        "Art. 23 Abs. 9"
+      ],
+      "grund": "Tag, an dem die technischen Voraussetzungen zur Speicherung der Daten nach § 3 Absatz 1 Nummer 11 und § 29 Nummer 4 des AZR-Gesetzes im Ausländerzentralregister vorliegen; Bekanntgabe durch das Bundesministerium des Innern im Bundesgesetzblatt",
+      "artikel_im_entwurf": [],
+      "befehle_im_entwurf": 0
+    },
+    {
+      "bezeichnung": "Art. 26 Abs. 6",
+      "art": "ereignisabhaengig",
+      "betrifft": [
+        "Art. 9"
+      ],
+      "grund": "Tag der Inbetriebnahme des Europäischen Reiseinformations- und -genehmigungssystems (Beschluss der Kommission gemäß Artikel 88 Absatz 1 der Verordnung (EU) 2018/1240); Bekanntgabe durch das Bundesministerium des Innern im Bundesgesetzblatt",
+      "artikel_im_entwurf": [],
+      "befehle_im_entwurf": 0
+    }
+  ],
+  "rueckwaertsindex": {
+    "zielgesetze": [
+      "ao_1977",
+      "gwg_2017"
+    ],
+    "nadeln": 11,
+    "dokumente": 6153,
+    "einheiten": 101864,
+    "einheiten_gescannt": 1989,
+    "verweise": 4610,
+    "vorfilter": true
+  },
+  "zertifikat": "LeanRecht.Certs.CI_BR_Drs_692_26_4199d73b",
+  "dauer_ms": {
+    "entwurf": 3,
+    "gesamt": 683,
+    "laden_parsen": 598,
+    "rueckwaertsindex": 71,
+    "stichtage": 4,
+    "zertifikat": 4
+  }
+}
