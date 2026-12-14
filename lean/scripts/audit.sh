@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Audit of every Lean file under LeanRecht/ (Kernel, Certs, Transfer, Gitter2026, Fristen).
+# Audit of every Lean file under LeanRecht/ (Kernel, Certs, Transfer, Gitter2026, Fristen,
+# Muenchen with its certificates).
 # Expects a finished `lake build`. Fails on sorry/admit/native_decide, custom axioms, kernel
 # bypasses, any axiom beyond propext/Classical.choice/Quot.sound, or a Lean file under
 # LeanRecht/ that LeanRecht.lean does not import (and the kernel check would therefore miss).
@@ -32,9 +33,11 @@ if ! OUT="$(lake env lean scripts/Audit.lean 2>&1)"; then
   echo "[audit] FAIL: Achsenprüfung fehlgeschlagen."
   exit 1
 fi
-printf '%s\n' "$OUT" | grep -E '^\s+LeanRecht\.' | grep -v 'LeanRecht\.Certs\.' || true
+printf '%s\n' "$OUT" | grep -E '^\s+LeanRecht\.' | grep -vE 'LeanRecht\.(Muenchen\.)?Certs\.' || true
 certs=$(printf '%s\n' "$OUT" | grep -cE '^\s+LeanRecht\.Certs\.' || true)
 echo "  LeanRecht.Certs.*: $certs Zertifikatsmodule"
+mcerts=$(printf '%s\n' "$OUT" | grep -cE '^\s+LeanRecht\.Muenchen\.Certs\.' || true)
+echo "  LeanRecht.Muenchen.Certs.*: $mcerts Zertifikatsmodule"
 
 modules="$(printf '%s\n' "$OUT" | sed -n 's/^AUDIT MODULE //p' | tr -d ' ' | tr ',' '\n')"
 missing=0
