@@ -8664,15 +8664,15 @@
       "LandVerweis": 106
     },
     "nach_konfidenz": {
-      "Hoch": 47,
+      "Hoch": 44,
       "Mittel": 5,
-      "Niedrig": 132
+      "Niedrig": 135
     },
     "nach_status": {
       "zielAufgehoben": 17,
       "zielFehltInVollstaendigemDokument": 167
     },
-    "hoch_plausibel": 47,
+    "hoch_plausibel": 44,
     "verworfen_durch_gegenprobe": 9
   },
   "top_befunde": [
@@ -8733,7 +8733,7 @@
       },
       "audit": {
         "urteil": "echter_fehler",
-        "runde": "astra-2026-12-14",
+        "runde": "bayern-vollkorpus-2026-12-14",
         "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/840/version1/0.html",
         "live_geprueft": "2026-12-14",
         "nachfolgenorm": "§ 69 KrWG",
@@ -8803,7 +8803,7 @@
       },
       "audit": {
         "urteil": "echter_fehler",
-        "runde": "astra-2026-12-14",
+        "runde": "bayern-vollkorpus-2026-12-14",
         "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/155/version2/0.html",
         "live_geprueft": "2026-12-14",
         "nachfolgenorm": null,
@@ -8868,7 +8868,7 @@
       },
       "audit": {
         "urteil": "echter_fehler",
-        "runde": "astra-2026-12-14",
+        "runde": "bayern-vollkorpus-2026-12-14",
         "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/51/version1/0.html",
         "live_geprueft": "2026-12-14",
         "nachfolgenorm": "SGB XII",
@@ -8933,7 +8933,7 @@
       },
       "audit": {
         "urteil": "echter_fehler",
-        "runde": "astra-2026-12-14",
+        "runde": "bayern-vollkorpus-2026-12-14",
         "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/51/version1/0.html",
         "live_geprueft": "2026-12-14",
         "nachfolgenorm": "AGSG, Teil 10",
@@ -8998,7 +8998,7 @@
       },
       "audit": {
         "urteil": "gegenbeleg",
-        "runde": "astra-2026-12-14",
+        "runde": "bayern-vollkorpus-2026-12-14",
         "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/250/version1/0.html",
         "live_geprueft": "2026-12-14",
         "nachfolgenorm": "KrWG",
@@ -9063,7 +9063,7 @@
       },
       "audit": {
         "urteil": "gegenbeleg",
-        "runde": "astra-2026-12-14",
+        "runde": "bayern-vollkorpus-2026-12-14",
         "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/250/version1/0.html",
         "live_geprueft": "2026-12-14",
         "nachfolgenorm": "KrWG",
@@ -9128,7 +9128,7 @@
       },
       "audit": {
         "urteil": "echter_fehler",
-        "runde": "astra-2026-12-14",
+        "runde": "bayern-vollkorpus-2026-12-14",
         "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/277/version6/0.html",
         "live_geprueft": "2026-12-14",
         "nachfolgenorm": "§ 3 Nr. 5 ElektroG",
@@ -9193,7 +9193,7 @@
       },
       "audit": {
         "urteil": "echter_fehler",
-        "runde": "astra-2026-12-14",
+        "runde": "bayern-vollkorpus-2026-12-14",
         "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/591/version1/0.html",
         "live_geprueft": "2026-12-14",
         "nachfolgenorm": "§ 99 SGB IX",
@@ -9258,7 +9258,7 @@
       },
       "audit": {
         "urteil": "echter_fehler",
-        "runde": "astra-2026-12-14",
+        "runde": "bayern-vollkorpus-2026-12-14",
         "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/591/version1/0.html",
         "live_geprueft": "2026-12-14",
         "nachfolgenorm": "§ 34 IfSG",
@@ -9323,7 +9323,7 @@
       },
       "audit": {
         "urteil": "echter_fehler",
-        "runde": "astra-2026-12-14",
+        "runde": "bayern-vollkorpus-2026-12-14",
         "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/591/version1/0.html",
         "live_geprueft": "2026-12-14",
         "nachfolgenorm": "§ 34 IfSG",
@@ -9388,7 +9388,7 @@
       },
       "audit": {
         "urteil": "echter_fehler",
-        "runde": "astra-2026-12-14",
+        "runde": "bayern-vollkorpus-2026-12-14",
         "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/852/version1/0.html",
         "live_geprueft": "2026-12-14",
         "nachfolgenorm": null,
@@ -9453,7 +9453,7 @@
       },
       "audit": {
         "urteil": "echter_fehler",
-        "runde": "astra-2026-12-14",
+        "runde": "bayern-vollkorpus-2026-12-14",
         "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/997/version2/0.html",
         "live_geprueft": "2026-12-14",
         "nachfolgenorm": "§ 17 BMG",
@@ -9518,137 +9518,13 @@
       },
       "audit": {
         "urteil": "echter_fehler",
-        "runde": "astra-2026-12-14",
+        "runde": "bayern-vollkorpus-2026-12-14",
         "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/A19/version32/0.html",
         "live_geprueft": "2026-12-14",
         "nachfolgenorm": "SGB XII",
         "begruendung": "Der Wortlaut begründet Prüfbedarf für neue Darlehen; für einen konkreten Zuständigkeitsfehler fehlt ein Vollzugsfall."
       },
       "lean_modul": "LeanRecht.Muenchen.Certs.E_muc_A19_4_erlass_bshg_2e59b9af"
-    },
-    {
-      "id": "muc_0055:§ 1 Abs. 2 Nr. 2->by_baystatg:Art. 2 Abs. 22",
-      "kategorie": "LandVerweis",
-      "konfidenz": "Hoch",
-      "status": "ZielFehltInVollstaendigemDokument",
-      "satzung_nr": "55",
-      "satzung_slug": "0055",
-      "satzung_kurztitel": "StatistikS",
-      "satzung_titel": "Satzung über die Einrichtung und die Aufgaben des Statistischen Amtes der Landeshauptstadt München (Statistiksatzung)",
-      "quelle_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/55.html",
-      "source_path": "data/muenchen/ortsrecht/0055.md",
-      "source_sha256": "ba5f14644c3c52e32c19fd0f161a945c738a70a29a82b794f5d59a69c84cb64b",
-      "fassung_gueltig_ab": "1992-06-10",
-      "einheit": "§ 1",
-      "pfad": {
-        "absatz": "2",
-        "satz_heuristik": null,
-        "nummer": "2",
-        "buchstabe": null
-      },
-      "stelle": "§ 1 Abs. 2 Nr. 2",
-      "bereich": "Normtext",
-      "bussgeld": false,
-      "byte_span": [
-        1540,
-        1574
-      ],
-      "fundtext": "Art. 2, Abs. 2, 22 und 23 BayStatG",
-      "zitat": "Erstellung von Statistiken zur Wahrnehmung eigener oder übertragener Aufgaben der Landeshauptstadt München (kommunale Statistik, Art. 2, Abs. 2, 22 und 23 BayStatG), insbesondere Erarbeiten der Datenbasis für Forschungs- und Entwicklungsvorhaben der Stadtverwaltung durch Erfassen, Aufbereiten und Verarbeiten von Daten nach örtlichem Bedür",
-      "zeitbindung": "Dynamisch",
-      "funktion": "Sonstig",
-      "ziel": {
-        "stufe": "Bayern",
-        "slug": "by_baystatg",
-        "bezeichnung": "BayStatG",
-        "einheit": "Art. 2",
-        "pfad": " Abs. 22",
-        "source_sha256": "d3474d7d12f79b2b4d74cd5afd40418e935c373e3cfb186b80eb3cbb4429e556",
-        "fassung_stand": "Stand unbekannt",
-        "vollstaendig": true,
-        "detail": "Art. 2 hat: (1); (2); (3); (4); (5)",
-        "datei": "baystatg/art-002.md",
-        "datei_sha256": "f3b6cf17e0283c5e96fdcdfb006494b90ccd04873991fc97af683d3e46431727"
-      },
-      "erlass": null,
-      "gegenbeleg": "Keiner",
-      "gegenprobe": {
-        "rohtext_an_span": "Art. 2, Abs. 2, 22 und 23 BayStatG",
-        "fundtext_an_span": true,
-        "tabelle": false,
-        "bereichsangabe": false,
-        "statische_fassung_in_der_naehe": false,
-        "plausibel": true,
-        "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
-      },
-      "erlassbehoerde": {
-        "name": "Landeshauptstadt München",
-        "fremd": false,
-        "beleg": null
-      },
-      "lean_modul": "LeanRecht.Muenchen.Certs.M_muc_0055_1_Abs_2_Nr_2_by_baystatg_Art_2_Abs_22_322f5c12"
-    },
-    {
-      "id": "muc_0055:§ 1 Abs. 2 Nr. 2->by_baystatg:Art. 2 Abs. 23",
-      "kategorie": "LandVerweis",
-      "konfidenz": "Hoch",
-      "status": "ZielFehltInVollstaendigemDokument",
-      "satzung_nr": "55",
-      "satzung_slug": "0055",
-      "satzung_kurztitel": "StatistikS",
-      "satzung_titel": "Satzung über die Einrichtung und die Aufgaben des Statistischen Amtes der Landeshauptstadt München (Statistiksatzung)",
-      "quelle_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/55.html",
-      "source_path": "data/muenchen/ortsrecht/0055.md",
-      "source_sha256": "ba5f14644c3c52e32c19fd0f161a945c738a70a29a82b794f5d59a69c84cb64b",
-      "fassung_gueltig_ab": "1992-06-10",
-      "einheit": "§ 1",
-      "pfad": {
-        "absatz": "2",
-        "satz_heuristik": null,
-        "nummer": "2",
-        "buchstabe": null
-      },
-      "stelle": "§ 1 Abs. 2 Nr. 2",
-      "bereich": "Normtext",
-      "bussgeld": false,
-      "byte_span": [
-        1540,
-        1574
-      ],
-      "fundtext": "Art. 2, Abs. 2, 22 und 23 BayStatG",
-      "zitat": "Erstellung von Statistiken zur Wahrnehmung eigener oder übertragener Aufgaben der Landeshauptstadt München (kommunale Statistik, Art. 2, Abs. 2, 22 und 23 BayStatG), insbesondere Erarbeiten der Datenbasis für Forschungs- und Entwicklungsvorhaben der Stadtverwaltung durch Erfassen, Aufbereiten und Verarbeiten von Daten nach örtlichem Bedür",
-      "zeitbindung": "Dynamisch",
-      "funktion": "Sonstig",
-      "ziel": {
-        "stufe": "Bayern",
-        "slug": "by_baystatg",
-        "bezeichnung": "BayStatG",
-        "einheit": "Art. 2",
-        "pfad": " Abs. 23",
-        "source_sha256": "d3474d7d12f79b2b4d74cd5afd40418e935c373e3cfb186b80eb3cbb4429e556",
-        "fassung_stand": "Stand unbekannt",
-        "vollstaendig": true,
-        "detail": "Art. 2 hat: (1); (2); (3); (4); (5)",
-        "datei": "baystatg/art-002.md",
-        "datei_sha256": "f3b6cf17e0283c5e96fdcdfb006494b90ccd04873991fc97af683d3e46431727"
-      },
-      "erlass": null,
-      "gegenbeleg": "Keiner",
-      "gegenprobe": {
-        "rohtext_an_span": "Art. 2, Abs. 2, 22 und 23 BayStatG",
-        "fundtext_an_span": true,
-        "tabelle": false,
-        "bereichsangabe": false,
-        "statische_fassung_in_der_naehe": false,
-        "plausibel": true,
-        "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
-      },
-      "erlassbehoerde": {
-        "name": "Landeshauptstadt München",
-        "fremd": false,
-        "beleg": null
-      },
-      "lean_modul": "LeanRecht.Muenchen.Certs.M_muc_0055_1_Abs_2_Nr_2_by_baystatg_Art_2_Abs_23_beb5ec1e"
     },
     {
       "id": "muc_0055:§ 5 Abs. 2->by_baystatg:Art. 10",
@@ -9710,7 +9586,15 @@
         "fremd": false,
         "beleg": null
       },
-      "lean_modul": null
+      "audit": {
+        "urteil": "echter_fehler",
+        "runde": "bayern-vollkorpus-2026-12-14",
+        "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/55/version1/0.html",
+        "live_geprueft": "2026-12-14",
+        "nachfolgenorm": null,
+        "begruendung": "Art. 10 BayStatG (Statistischer Genehmigungsausschuss) ist im Bayerischen Statistikgesetz ersatzlos aufgehoben; der Genehmigungsvorbehalt in § 5 Abs. 2 verweist ins Leere."
+      },
+      "lean_modul": "LeanRecht.Muenchen.Certs.M_muc_0055_5_Abs_2_by_baystatg_Art_10_dec46241"
     },
     {
       "id": "muc_0273:§ 3 Abs. 2->by_bayabfalg:Art. 31",
@@ -9771,6 +9655,14 @@
         "name": "Landeshauptstadt München",
         "fremd": false,
         "beleg": null
+      },
+      "audit": {
+        "urteil": "echter_fehler",
+        "runde": "bayern-vollkorpus-2026-12-14",
+        "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/273/version9/0.html",
+        "live_geprueft": "2026-12-14",
+        "nachfolgenorm": "Art. 27 BayAbfG",
+        "begruendung": "Das BayAbfG umfasst seit der Neubekanntmachung vom 09.08.1996 nur 30 Artikel (Art. 30 Inkrafttreten). Die gemeinte Vorschrift zur Beseitigung verbotener Ablagerungen ist seit 1996 Art. 27 BayAbfG; der Verweis auf Art. 31 überlebte bis in die Fassung vom 01.07.2026."
       },
       "lean_modul": "LeanRecht.Muenchen.Certs.M_muc_0273_3_Abs_2_by_bayabfalg_Art_31_93a26250"
     },
@@ -9836,7 +9728,7 @@
       },
       "audit": {
         "urteil": "gegenbeleg",
-        "runde": "astra-2026-12-14",
+        "runde": "bayern-vollkorpus-2026-12-14",
         "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/580/version6/0.html",
         "live_geprueft": "2026-12-14",
         "nachfolgenorm": "Art. 34 Abs. 4 BayKiBiG (Weiteranwendung)",
@@ -9904,6 +9796,14 @@
         "fremd": false,
         "beleg": null
       },
+      "audit": {
+        "urteil": "echter_fehler",
+        "runde": "bayern-vollkorpus-2026-12-14",
+        "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/606/version1/0.html",
+        "live_geprueft": "2026-12-14",
+        "nachfolgenorm": "§ 2 Abs. 7 BayRSO",
+        "begruendung": "Durch die Neuordnung der bayerischen Schulordnungen wanderte das Verfahren bei Bewerberüberhang aus § 26 Abs. 7 RSO a. F. in § 2 Abs. 7 BayRSO; § 26 BayRSO hat heute nur 3 Absätze und betrifft das Vorrücken auf Probe."
+      },
       "lean_modul": "LeanRecht.Muenchen.Certs.M_muc_0606_2_Abs_3_by_bayrso_26_Abs_7_e83fc09a"
     },
     {
@@ -9966,7 +9866,15 @@
         "fremd": false,
         "beleg": null
       },
-      "lean_modul": null
+      "audit": {
+        "urteil": "echter_fehler",
+        "runde": "bayern-vollkorpus-2026-12-14",
+        "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/614/version1/0.html",
+        "live_geprueft": "2026-12-14",
+        "nachfolgenorm": "§ 2 Abs. 6 BayGSO",
+        "begruendung": "Durch die Neuordnung der bayerischen Schulordnungen wanderte das Verfahren bei Bewerberüberhang aus § 26 Abs. 6 GSO a. F. in § 2 Abs. 6 BayGSO; § 26 BayGSO hat heute nur 5 Absätze und betrifft die Bewertung der Leistungen."
+      },
+      "lean_modul": "LeanRecht.Muenchen.Certs.M_muc_0614_2_Abs_3_by_baygso_26_Abs_6_60feceed"
     },
     {
       "id": "muc_0627:§ 6 Abs. 2 Nr. 4->by_bayllbg:§ 30",
@@ -10277,6 +10185,130 @@
         "beleg": null
       },
       "lean_modul": null
+    },
+    {
+      "id": "muc_0651:§ 3 Abs. 5->by_bayfso:§ 5 Abs. 5",
+      "kategorie": "LandVerweis",
+      "konfidenz": "Hoch",
+      "status": "ZielFehltInVollstaendigemDokument",
+      "satzung_nr": "651",
+      "satzung_slug": "0651",
+      "satzung_kurztitel": "Fachschule für Modellistik - Zulassung",
+      "satzung_titel": "Satzung über die Zulassung zur Fachschule für Modellistik",
+      "quelle_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/651.html",
+      "source_path": "data/muenchen/ortsrecht/0651.md",
+      "source_sha256": "d0cb59e3fc291374dd85a53b85339f2278151b3c966d85d6985d399d417c0b99",
+      "fassung_gueltig_ab": "2023-03-11",
+      "einheit": "§ 3",
+      "pfad": {
+        "absatz": "5",
+        "satz_heuristik": null,
+        "nummer": null,
+        "buchstabe": null
+      },
+      "stelle": "§ 3 Abs. 5",
+      "bereich": "Normtext",
+      "bussgeld": false,
+      "byte_span": [
+        4174,
+        4196
+      ],
+      "fundtext": "§ 5 Abs. 5 Satz 1 FSO",
+      "zitat": "oder ein zugelassener Bewerber vor Schulbeginn zurück oder tritt sie ober er die Ausbildung am ersten Unterrichtstag nicht an, ohne spätestens am dritten Unterrichtstag den nach § 5 Abs. 5 Satz 1 FSO notwendigen Nachweis vorzulegen, rückt die Bewerberin oder der Bewerber mit der nächsthöheren Gesamtpunktezahl nach.",
+      "zeitbindung": "Dynamisch",
+      "funktion": "Sonstig",
+      "ziel": {
+        "stufe": "Bayern",
+        "slug": "by_bayfso",
+        "bezeichnung": "BayFSO",
+        "einheit": "§ 5",
+        "pfad": " Abs. 5",
+        "source_sha256": "68e053f86f98fc93cd0106daa901a2684d272815d3db831b5a2b6a772b4c3cd0",
+        "fassung_stand": "Stand unbekannt",
+        "vollstaendig": true,
+        "detail": "§ 5 hat: (1); (2); (3); (4)",
+        "datei": "bayfso/par-005.md",
+        "datei_sha256": "68028bf83e15aae56081a75784c59ccf172ff7342fc8d1e9b0adcf79ff1c5cd2"
+      },
+      "erlass": null,
+      "gegenbeleg": "Keiner",
+      "gegenprobe": {
+        "rohtext_an_span": "§ 5 Abs. 5 Satz 1 FSO",
+        "fundtext_an_span": true,
+        "tabelle": false,
+        "bereichsangabe": false,
+        "statische_fassung_in_der_naehe": false,
+        "plausibel": true,
+        "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
+      },
+      "lean_modul": null
+    },
+    {
+      "id": "muc_0661:§ 4 Abs. 2->by_bayfso:§ 5 Abs. 5",
+      "kategorie": "LandVerweis",
+      "konfidenz": "Hoch",
+      "status": "ZielFehltInVollstaendigemDokument",
+      "satzung_nr": "661",
+      "satzung_slug": "0661",
+      "satzung_kurztitel": "FachschulS - Farb- und Lacktechnik - Zulassung",
+      "satzung_titel": "Satzung der Landeshauptstadt München über die Zulassung zur Städtischen Fachschule für Farb- und Lacktechnik",
+      "quelle_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/661.html",
+      "source_path": "data/muenchen/ortsrecht/0661.md",
+      "source_sha256": "90dd45235e7c3ad2c0c04f8574e981d5463669a13fb7e66b0bbff148d49e28c2",
+      "fassung_gueltig_ab": "2016-05-10",
+      "einheit": "§ 4",
+      "pfad": {
+        "absatz": "2",
+        "satz_heuristik": null,
+        "nummer": null,
+        "buchstabe": null
+      },
+      "stelle": "§ 4 Abs. 2",
+      "bereich": "Normtext",
+      "bussgeld": false,
+      "byte_span": [
+        4568,
+        4590
+      ],
+      "fundtext": "§ 5 Abs. 5 Satz 1 FSO",
+      "zitat": "ein Bewerber zurück oder unterbleibt eine Aufnahme wegen § 5 Abs. 5 Satz 1 FSO, so wird der frei gewordene Platz an die Bewerberin bzw.",
+      "zeitbindung": "Dynamisch",
+      "funktion": "Sonstig",
+      "ziel": {
+        "stufe": "Bayern",
+        "slug": "by_bayfso",
+        "bezeichnung": "BayFSO",
+        "einheit": "§ 5",
+        "pfad": " Abs. 5",
+        "source_sha256": "68e053f86f98fc93cd0106daa901a2684d272815d3db831b5a2b6a772b4c3cd0",
+        "fassung_stand": "Stand unbekannt",
+        "vollstaendig": true,
+        "detail": "§ 5 hat: (1); (2); (3); (4)",
+        "datei": "bayfso/par-005.md",
+        "datei_sha256": "68028bf83e15aae56081a75784c59ccf172ff7342fc8d1e9b0adcf79ff1c5cd2"
+      },
+      "erlass": null,
+      "gegenbeleg": "Keiner",
+      "gegenprobe": {
+        "rohtext_an_span": "§ 5 Abs. 5 Satz 1 FSO",
+        "fundtext_an_span": true,
+        "tabelle": false,
+        "bereichsangabe": false,
+        "statische_fassung_in_der_naehe": false,
+        "plausibel": true,
+        "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
+      },
+      "lean_modul": null
     }
   ],
   "befunde": [
@@ -10337,7 +10369,7 @@
       },
       "audit": {
         "urteil": "echter_fehler",
-        "runde": "astra-2026-12-14",
+        "runde": "bayern-vollkorpus-2026-12-14",
         "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/840/version1/0.html",
         "live_geprueft": "2026-12-14",
         "nachfolgenorm": "§ 69 KrWG",
@@ -10407,7 +10439,7 @@
       },
       "audit": {
         "urteil": "echter_fehler",
-        "runde": "astra-2026-12-14",
+        "runde": "bayern-vollkorpus-2026-12-14",
         "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/155/version2/0.html",
         "live_geprueft": "2026-12-14",
         "nachfolgenorm": null,
@@ -10472,7 +10504,7 @@
       },
       "audit": {
         "urteil": "echter_fehler",
-        "runde": "astra-2026-12-14",
+        "runde": "bayern-vollkorpus-2026-12-14",
         "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/51/version1/0.html",
         "live_geprueft": "2026-12-14",
         "nachfolgenorm": "SGB XII",
@@ -10537,7 +10569,7 @@
       },
       "audit": {
         "urteil": "echter_fehler",
-        "runde": "astra-2026-12-14",
+        "runde": "bayern-vollkorpus-2026-12-14",
         "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/51/version1/0.html",
         "live_geprueft": "2026-12-14",
         "nachfolgenorm": "AGSG, Teil 10",
@@ -10602,7 +10634,7 @@
       },
       "audit": {
         "urteil": "gegenbeleg",
-        "runde": "astra-2026-12-14",
+        "runde": "bayern-vollkorpus-2026-12-14",
         "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/250/version1/0.html",
         "live_geprueft": "2026-12-14",
         "nachfolgenorm": "KrWG",
@@ -10667,7 +10699,7 @@
       },
       "audit": {
         "urteil": "gegenbeleg",
-        "runde": "astra-2026-12-14",
+        "runde": "bayern-vollkorpus-2026-12-14",
         "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/250/version1/0.html",
         "live_geprueft": "2026-12-14",
         "nachfolgenorm": "KrWG",
@@ -10732,7 +10764,7 @@
       },
       "audit": {
         "urteil": "echter_fehler",
-        "runde": "astra-2026-12-14",
+        "runde": "bayern-vollkorpus-2026-12-14",
         "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/277/version6/0.html",
         "live_geprueft": "2026-12-14",
         "nachfolgenorm": "§ 3 Nr. 5 ElektroG",
@@ -10797,7 +10829,7 @@
       },
       "audit": {
         "urteil": "echter_fehler",
-        "runde": "astra-2026-12-14",
+        "runde": "bayern-vollkorpus-2026-12-14",
         "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/591/version1/0.html",
         "live_geprueft": "2026-12-14",
         "nachfolgenorm": "§ 99 SGB IX",
@@ -10862,7 +10894,7 @@
       },
       "audit": {
         "urteil": "echter_fehler",
-        "runde": "astra-2026-12-14",
+        "runde": "bayern-vollkorpus-2026-12-14",
         "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/591/version1/0.html",
         "live_geprueft": "2026-12-14",
         "nachfolgenorm": "§ 34 IfSG",
@@ -10927,7 +10959,7 @@
       },
       "audit": {
         "urteil": "echter_fehler",
-        "runde": "astra-2026-12-14",
+        "runde": "bayern-vollkorpus-2026-12-14",
         "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/591/version1/0.html",
         "live_geprueft": "2026-12-14",
         "nachfolgenorm": "§ 34 IfSG",
@@ -10992,7 +11024,7 @@
       },
       "audit": {
         "urteil": "echter_fehler",
-        "runde": "astra-2026-12-14",
+        "runde": "bayern-vollkorpus-2026-12-14",
         "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/852/version1/0.html",
         "live_geprueft": "2026-12-14",
         "nachfolgenorm": null,
@@ -11057,7 +11089,7 @@
       },
       "audit": {
         "urteil": "echter_fehler",
-        "runde": "astra-2026-12-14",
+        "runde": "bayern-vollkorpus-2026-12-14",
         "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/997/version2/0.html",
         "live_geprueft": "2026-12-14",
         "nachfolgenorm": "§ 17 BMG",
@@ -11122,137 +11154,13 @@
       },
       "audit": {
         "urteil": "echter_fehler",
-        "runde": "astra-2026-12-14",
+        "runde": "bayern-vollkorpus-2026-12-14",
         "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/A19/version32/0.html",
         "live_geprueft": "2026-12-14",
         "nachfolgenorm": "SGB XII",
         "begruendung": "Der Wortlaut begründet Prüfbedarf für neue Darlehen; für einen konkreten Zuständigkeitsfehler fehlt ein Vollzugsfall."
       },
       "lean_modul": "LeanRecht.Muenchen.Certs.E_muc_A19_4_erlass_bshg_2e59b9af"
-    },
-    {
-      "id": "muc_0055:§ 1 Abs. 2 Nr. 2->by_baystatg:Art. 2 Abs. 22",
-      "kategorie": "LandVerweis",
-      "konfidenz": "Hoch",
-      "status": "ZielFehltInVollstaendigemDokument",
-      "satzung_nr": "55",
-      "satzung_slug": "0055",
-      "satzung_kurztitel": "StatistikS",
-      "satzung_titel": "Satzung über die Einrichtung und die Aufgaben des Statistischen Amtes der Landeshauptstadt München (Statistiksatzung)",
-      "quelle_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/55.html",
-      "source_path": "data/muenchen/ortsrecht/0055.md",
-      "source_sha256": "ba5f14644c3c52e32c19fd0f161a945c738a70a29a82b794f5d59a69c84cb64b",
-      "fassung_gueltig_ab": "1992-06-10",
-      "einheit": "§ 1",
-      "pfad": {
-        "absatz": "2",
-        "satz_heuristik": null,
-        "nummer": "2",
-        "buchstabe": null
-      },
-      "stelle": "§ 1 Abs. 2 Nr. 2",
-      "bereich": "Normtext",
-      "bussgeld": false,
-      "byte_span": [
-        1540,
-        1574
-      ],
-      "fundtext": "Art. 2, Abs. 2, 22 und 23 BayStatG",
-      "zitat": "Erstellung von Statistiken zur Wahrnehmung eigener oder übertragener Aufgaben der Landeshauptstadt München (kommunale Statistik, Art. 2, Abs. 2, 22 und 23 BayStatG), insbesondere Erarbeiten der Datenbasis für Forschungs- und Entwicklungsvorhaben der Stadtverwaltung durch Erfassen, Aufbereiten und Verarbeiten von Daten nach örtlichem Bedür",
-      "zeitbindung": "Dynamisch",
-      "funktion": "Sonstig",
-      "ziel": {
-        "stufe": "Bayern",
-        "slug": "by_baystatg",
-        "bezeichnung": "BayStatG",
-        "einheit": "Art. 2",
-        "pfad": " Abs. 22",
-        "source_sha256": "d3474d7d12f79b2b4d74cd5afd40418e935c373e3cfb186b80eb3cbb4429e556",
-        "fassung_stand": "Stand unbekannt",
-        "vollstaendig": true,
-        "detail": "Art. 2 hat: (1); (2); (3); (4); (5)",
-        "datei": "baystatg/art-002.md",
-        "datei_sha256": "f3b6cf17e0283c5e96fdcdfb006494b90ccd04873991fc97af683d3e46431727"
-      },
-      "erlass": null,
-      "gegenbeleg": "Keiner",
-      "gegenprobe": {
-        "rohtext_an_span": "Art. 2, Abs. 2, 22 und 23 BayStatG",
-        "fundtext_an_span": true,
-        "tabelle": false,
-        "bereichsangabe": false,
-        "statische_fassung_in_der_naehe": false,
-        "plausibel": true,
-        "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
-      },
-      "erlassbehoerde": {
-        "name": "Landeshauptstadt München",
-        "fremd": false,
-        "beleg": null
-      },
-      "lean_modul": "LeanRecht.Muenchen.Certs.M_muc_0055_1_Abs_2_Nr_2_by_baystatg_Art_2_Abs_22_322f5c12"
-    },
-    {
-      "id": "muc_0055:§ 1 Abs. 2 Nr. 2->by_baystatg:Art. 2 Abs. 23",
-      "kategorie": "LandVerweis",
-      "konfidenz": "Hoch",
-      "status": "ZielFehltInVollstaendigemDokument",
-      "satzung_nr": "55",
-      "satzung_slug": "0055",
-      "satzung_kurztitel": "StatistikS",
-      "satzung_titel": "Satzung über die Einrichtung und die Aufgaben des Statistischen Amtes der Landeshauptstadt München (Statistiksatzung)",
-      "quelle_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/55.html",
-      "source_path": "data/muenchen/ortsrecht/0055.md",
-      "source_sha256": "ba5f14644c3c52e32c19fd0f161a945c738a70a29a82b794f5d59a69c84cb64b",
-      "fassung_gueltig_ab": "1992-06-10",
-      "einheit": "§ 1",
-      "pfad": {
-        "absatz": "2",
-        "satz_heuristik": null,
-        "nummer": "2",
-        "buchstabe": null
-      },
-      "stelle": "§ 1 Abs. 2 Nr. 2",
-      "bereich": "Normtext",
-      "bussgeld": false,
-      "byte_span": [
-        1540,
-        1574
-      ],
-      "fundtext": "Art. 2, Abs. 2, 22 und 23 BayStatG",
-      "zitat": "Erstellung von Statistiken zur Wahrnehmung eigener oder übertragener Aufgaben der Landeshauptstadt München (kommunale Statistik, Art. 2, Abs. 2, 22 und 23 BayStatG), insbesondere Erarbeiten der Datenbasis für Forschungs- und Entwicklungsvorhaben der Stadtverwaltung durch Erfassen, Aufbereiten und Verarbeiten von Daten nach örtlichem Bedür",
-      "zeitbindung": "Dynamisch",
-      "funktion": "Sonstig",
-      "ziel": {
-        "stufe": "Bayern",
-        "slug": "by_baystatg",
-        "bezeichnung": "BayStatG",
-        "einheit": "Art. 2",
-        "pfad": " Abs. 23",
-        "source_sha256": "d3474d7d12f79b2b4d74cd5afd40418e935c373e3cfb186b80eb3cbb4429e556",
-        "fassung_stand": "Stand unbekannt",
-        "vollstaendig": true,
-        "detail": "Art. 2 hat: (1); (2); (3); (4); (5)",
-        "datei": "baystatg/art-002.md",
-        "datei_sha256": "f3b6cf17e0283c5e96fdcdfb006494b90ccd04873991fc97af683d3e46431727"
-      },
-      "erlass": null,
-      "gegenbeleg": "Keiner",
-      "gegenprobe": {
-        "rohtext_an_span": "Art. 2, Abs. 2, 22 und 23 BayStatG",
-        "fundtext_an_span": true,
-        "tabelle": false,
-        "bereichsangabe": false,
-        "statische_fassung_in_der_naehe": false,
-        "plausibel": true,
-        "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
-      },
-      "erlassbehoerde": {
-        "name": "Landeshauptstadt München",
-        "fremd": false,
-        "beleg": null
-      },
-      "lean_modul": "LeanRecht.Muenchen.Certs.M_muc_0055_1_Abs_2_Nr_2_by_baystatg_Art_2_Abs_23_beb5ec1e"
     },
     {
       "id": "muc_0055:§ 5 Abs. 2->by_baystatg:Art. 10",
@@ -11314,7 +11222,15 @@
         "fremd": false,
         "beleg": null
       },
-      "lean_modul": null
+      "audit": {
+        "urteil": "echter_fehler",
+        "runde": "bayern-vollkorpus-2026-12-14",
+        "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/55/version1/0.html",
+        "live_geprueft": "2026-12-14",
+        "nachfolgenorm": null,
+        "begruendung": "Art. 10 BayStatG (Statistischer Genehmigungsausschuss) ist im Bayerischen Statistikgesetz ersatzlos aufgehoben; der Genehmigungsvorbehalt in § 5 Abs. 2 verweist ins Leere."
+      },
+      "lean_modul": "LeanRecht.Muenchen.Certs.M_muc_0055_5_Abs_2_by_baystatg_Art_10_dec46241"
     },
     {
       "id": "muc_0273:§ 3 Abs. 2->by_bayabfalg:Art. 31",
@@ -11375,6 +11291,14 @@
         "name": "Landeshauptstadt München",
         "fremd": false,
         "beleg": null
+      },
+      "audit": {
+        "urteil": "echter_fehler",
+        "runde": "bayern-vollkorpus-2026-12-14",
+        "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/273/version9/0.html",
+        "live_geprueft": "2026-12-14",
+        "nachfolgenorm": "Art. 27 BayAbfG",
+        "begruendung": "Das BayAbfG umfasst seit der Neubekanntmachung vom 09.08.1996 nur 30 Artikel (Art. 30 Inkrafttreten). Die gemeinte Vorschrift zur Beseitigung verbotener Ablagerungen ist seit 1996 Art. 27 BayAbfG; der Verweis auf Art. 31 überlebte bis in die Fassung vom 01.07.2026."
       },
       "lean_modul": "LeanRecht.Muenchen.Certs.M_muc_0273_3_Abs_2_by_bayabfalg_Art_31_93a26250"
     },
@@ -11440,7 +11364,7 @@
       },
       "audit": {
         "urteil": "gegenbeleg",
-        "runde": "astra-2026-12-14",
+        "runde": "bayern-vollkorpus-2026-12-14",
         "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/580/version6/0.html",
         "live_geprueft": "2026-12-14",
         "nachfolgenorm": "Art. 34 Abs. 4 BayKiBiG (Weiteranwendung)",
@@ -11508,6 +11432,14 @@
         "fremd": false,
         "beleg": null
       },
+      "audit": {
+        "urteil": "echter_fehler",
+        "runde": "bayern-vollkorpus-2026-12-14",
+        "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/606/version1/0.html",
+        "live_geprueft": "2026-12-14",
+        "nachfolgenorm": "§ 2 Abs. 7 BayRSO",
+        "begruendung": "Durch die Neuordnung der bayerischen Schulordnungen wanderte das Verfahren bei Bewerberüberhang aus § 26 Abs. 7 RSO a. F. in § 2 Abs. 7 BayRSO; § 26 BayRSO hat heute nur 3 Absätze und betrifft das Vorrücken auf Probe."
+      },
       "lean_modul": "LeanRecht.Muenchen.Certs.M_muc_0606_2_Abs_3_by_bayrso_26_Abs_7_e83fc09a"
     },
     {
@@ -11570,7 +11502,15 @@
         "fremd": false,
         "beleg": null
       },
-      "lean_modul": null
+      "audit": {
+        "urteil": "echter_fehler",
+        "runde": "bayern-vollkorpus-2026-12-14",
+        "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/614/version1/0.html",
+        "live_geprueft": "2026-12-14",
+        "nachfolgenorm": "§ 2 Abs. 6 BayGSO",
+        "begruendung": "Durch die Neuordnung der bayerischen Schulordnungen wanderte das Verfahren bei Bewerberüberhang aus § 26 Abs. 6 GSO a. F. in § 2 Abs. 6 BayGSO; § 26 BayGSO hat heute nur 5 Absätze und betrifft die Bewertung der Leistungen."
+      },
+      "lean_modul": "LeanRecht.Muenchen.Certs.M_muc_0614_2_Abs_3_by_baygso_26_Abs_6_60feceed"
     },
     {
       "id": "muc_0627:§ 6 Abs. 2 Nr. 4->by_bayllbg:§ 30",
@@ -12131,76 +12071,6 @@
       "lean_modul": null
     },
     {
-      "id": "muc_0672:§ 30 Abs. 3->by_bayeug:Art. 33 Abs. 6",
-      "kategorie": "LandVerweis",
-      "konfidenz": "Hoch",
-      "status": "ZielFehltInVollstaendigemDokument",
-      "satzung_nr": "672",
-      "satzung_slug": "0672",
-      "satzung_kurztitel": "Schul- und PrüfungsO (Werklehrer/-innen)",
-      "satzung_titel": "Schul- und Prüfungsordnung für die Fachschule für Werklehrer/Werklehrerinnen im sozialen Bereich",
-      "quelle_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/672.html",
-      "source_path": "data/muenchen/ortsrecht/0672.md",
-      "source_sha256": "aef684499d6bd9364a57af0131fcb6dfafaff54bb0a83b6097fa889f7dc2f16f",
-      "fassung_gueltig_ab": "1998-07-22",
-      "einheit": "§ 30",
-      "pfad": {
-        "absatz": "3",
-        "satz_heuristik": null,
-        "nummer": null,
-        "buchstabe": null
-      },
-      "stelle": "§ 30 Abs. 3",
-      "bereich": "Normtext",
-      "bussgeld": false,
-      "byte_span": [
-        27948,
-        27975
-      ],
-      "fundtext": "Art. 33 Abs.6 Satz 1 BayEUG",
-      "zitat": "uljahr ohne Einbeziehung der Abschlussprüfung, eine Bemerkung über die erfolglose Teilnahme an der Abschlussprüfung und einen Hinweis enthält, ob die Abschlussprüfung gemäß Art. 33 Abs.6 Satz 1 BayEUG noch einmal oder nicht mehr wiederholt werden darf.",
-      "zeitbindung": "Dynamisch",
-      "funktion": "Sonstig",
-      "ziel": {
-        "stufe": "Bayern",
-        "slug": "by_bayeug",
-        "bezeichnung": "BayEUG",
-        "einheit": "Art. 33",
-        "pfad": " Abs. 6",
-        "source_sha256": "5aa3ea105d07e09ad51a5cb598b66cece65c26be1e9504506e30f7955fd37b34",
-        "fassung_stand": "Stand unbekannt",
-        "vollstaendig": true,
-        "detail": "Art. 33 hat: (1); (2); (3); (4); (5)",
-        "datei": "bayeug/art-033.md",
-        "datei_sha256": "61893b93949b664de2e626cc0c091438d251c5bcf5b2d200c5f5883bab7aafcf"
-      },
-      "erlass": null,
-      "gegenbeleg": "Keiner",
-      "gegenprobe": {
-        "rohtext_an_span": "Art. 33 Abs.6 Satz 1 BayEUG",
-        "fundtext_an_span": true,
-        "tabelle": false,
-        "bereichsangabe": false,
-        "statische_fassung_in_der_naehe": false,
-        "plausibel": true,
-        "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
-      },
-      "erlassbehoerde": {
-        "name": "Landeshauptstadt München",
-        "fremd": false,
-        "beleg": null
-      },
-      "audit": {
-        "urteil": "echter_fehler",
-        "runde": "astra-2026-12-14",
-        "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/672/version1/0.html",
-        "live_geprueft": "2026-12-14",
-        "nachfolgenorm": null,
-        "begruendung": "Historischer Verweis (Präambel: Fassung 1988), heute redaktionell überholt; Art. 33 BayEUG hat fünf Absätze und einen anderen Gegenstand."
-      },
-      "lean_modul": "LeanRecht.Muenchen.Certs.M_muc_0672_30_Abs_3_by_bayeug_Art_33_Abs_6_fe2090d5"
-    },
-    {
       "id": "muc_0672:§ 36 Abs. 2->by_bayeug:Art. 40 Abs. 5",
       "kategorie": "LandVerweis",
       "konfidenz": "Hoch",
@@ -12262,7 +12132,7 @@
       },
       "audit": {
         "urteil": "echter_fehler",
-        "runde": "astra-2026-12-14",
+        "runde": "bayern-vollkorpus-2026-12-14",
         "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/672/version1/0.html",
         "live_geprueft": "2026-12-14",
         "nachfolgenorm": null,
@@ -12332,7 +12202,7 @@
       },
       "audit": {
         "urteil": "echter_fehler",
-        "runde": "astra-2026-12-14",
+        "runde": "bayern-vollkorpus-2026-12-14",
         "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/672/version1/0.html",
         "live_geprueft": "2026-12-14",
         "nachfolgenorm": null,
@@ -12402,7 +12272,7 @@
       },
       "audit": {
         "urteil": "echter_fehler",
-        "runde": "astra-2026-12-14",
+        "runde": "bayern-vollkorpus-2026-12-14",
         "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/672/version1/0.html",
         "live_geprueft": "2026-12-14",
         "nachfolgenorm": null,
@@ -12534,7 +12404,7 @@
       },
       "audit": {
         "urteil": "echter_fehler",
-        "runde": "astra-2026-12-14",
+        "runde": "bayern-vollkorpus-2026-12-14",
         "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/680/version1/0.html",
         "live_geprueft": "2026-12-14",
         "nachfolgenorm": "Art. 54 Abs. 5 Satz 1 BayEUG",
@@ -12604,7 +12474,7 @@
       },
       "audit": {
         "urteil": "echter_fehler",
-        "runde": "astra-2026-12-14",
+        "runde": "bayern-vollkorpus-2026-12-14",
         "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/680/version1/0.html",
         "live_geprueft": "2026-12-14",
         "nachfolgenorm": "Art. 54 Abs. 5 Satz 2 BayEUG",
@@ -12922,7 +12792,7 @@
       },
       "audit": {
         "urteil": "echter_fehler",
-        "runde": "astra-2026-12-14",
+        "runde": "bayern-vollkorpus-2026-12-14",
         "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/705/version1/0.html",
         "live_geprueft": "2026-12-14",
         "nachfolgenorm": "Art. 88 Abs. 4 BayEUG",
@@ -12992,7 +12862,7 @@
       },
       "audit": {
         "urteil": "echter_fehler",
-        "runde": "astra-2026-12-14",
+        "runde": "bayern-vollkorpus-2026-12-14",
         "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/740/version2/0.html",
         "live_geprueft": "2026-12-14",
         "nachfolgenorm": "Art. 19 Abs. 1 Satz 2 und Abs. 2 Satz 1 GO",
@@ -13062,7 +12932,7 @@
       },
       "audit": {
         "urteil": "echter_fehler",
-        "runde": "astra-2026-12-14",
+        "runde": "bayern-vollkorpus-2026-12-14",
         "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/930/version1/0.html",
         "live_geprueft": "2026-12-14",
         "nachfolgenorm": "Art. 63 BayBO",
@@ -13132,7 +13002,7 @@
       },
       "audit": {
         "urteil": "gegenbeleg",
-        "runde": "astra-2026-12-14",
+        "runde": "bayern-vollkorpus-2026-12-14",
         "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/880114/version1/0.html",
         "live_geprueft": "2026-12-14",
         "nachfolgenorm": "Art. 58 BayFiG",
@@ -13326,7 +13196,7 @@
       },
       "audit": {
         "urteil": "echter_fehler",
-        "runde": "astra-2026-12-14",
+        "runde": "bayern-vollkorpus-2026-12-14",
         "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/580/version6/0.html",
         "live_geprueft": "2026-12-14",
         "nachfolgenorm": "§ 58 Abs. 2 SGB VIII",
@@ -13396,7 +13266,7 @@
       },
       "audit": {
         "urteil": "gegenbeleg",
-        "runde": "astra-2026-12-14",
+        "runde": "bayern-vollkorpus-2026-12-14",
         "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/A10/version1/0.html",
         "live_geprueft": "2026-12-14",
         "nachfolgenorm": "Art. 58 BayFiG",
@@ -13528,7 +13398,7 @@
       },
       "audit": {
         "urteil": "fehlalarm",
-        "runde": "astra-2026-12-14",
+        "runde": "bayern-vollkorpus-2026-12-14",
         "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/A18/version1/0.html",
         "live_geprueft": "2026-12-14",
         "nachfolgenorm": "Art. 32 BayWG",
@@ -17224,6 +17094,222 @@
       "lean_modul": null
     },
     {
+      "id": "muc_0055:§ 1 Abs. 2 Nr. 2->by_baystatg:Art. 2 Abs. 22",
+      "kategorie": "LandVerweis",
+      "konfidenz": "Niedrig",
+      "status": "ZielFehltInVollstaendigemDokument",
+      "satzung_nr": "55",
+      "satzung_slug": "0055",
+      "satzung_kurztitel": "StatistikS",
+      "satzung_titel": "Satzung über die Einrichtung und die Aufgaben des Statistischen Amtes der Landeshauptstadt München (Statistiksatzung)",
+      "quelle_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/55.html",
+      "source_path": "data/muenchen/ortsrecht/0055.md",
+      "source_sha256": "ba5f14644c3c52e32c19fd0f161a945c738a70a29a82b794f5d59a69c84cb64b",
+      "fassung_gueltig_ab": "1992-06-10",
+      "einheit": "§ 1",
+      "pfad": {
+        "absatz": "2",
+        "satz_heuristik": null,
+        "nummer": "2",
+        "buchstabe": null
+      },
+      "stelle": "§ 1 Abs. 2 Nr. 2",
+      "bereich": "Normtext",
+      "bussgeld": false,
+      "byte_span": [
+        1540,
+        1574
+      ],
+      "fundtext": "Art. 2, Abs. 2, 22 und 23 BayStatG",
+      "zitat": "Erstellung von Statistiken zur Wahrnehmung eigener oder übertragener Aufgaben der Landeshauptstadt München (kommunale Statistik, Art. 2, Abs. 2, 22 und 23 BayStatG), insbesondere Erarbeiten der Datenbasis für Forschungs- und Entwicklungsvorhaben der Stadtverwaltung durch Erfassen, Aufbereiten und Verarbeiten von Daten nach örtlichem Bedür",
+      "zeitbindung": "Dynamisch",
+      "funktion": "Sonstig",
+      "ziel": {
+        "stufe": "Bayern",
+        "slug": "by_baystatg",
+        "bezeichnung": "BayStatG",
+        "einheit": "Art. 2",
+        "pfad": " Abs. 22",
+        "source_sha256": "d3474d7d12f79b2b4d74cd5afd40418e935c373e3cfb186b80eb3cbb4429e556",
+        "fassung_stand": "Stand unbekannt",
+        "vollstaendig": true,
+        "detail": "Art. 2 hat: (1); (2); (3); (4); (5)",
+        "datei": "baystatg/art-002.md",
+        "datei_sha256": "f3b6cf17e0283c5e96fdcdfb006494b90ccd04873991fc97af683d3e46431727"
+      },
+      "erlass": null,
+      "gegenbeleg": {
+        "HerausgeberHinweis": "Mehrdeutige Aufzählung im Wortlaut: „Art. 2, Abs. 2, 22 und 23 BayStatG“ meint mutmaßlich Art. 22 (aktiv im Zielgesetz), nicht Art. 2 Abs. 22."
+      },
+      "gegenprobe": {
+        "rohtext_an_span": "Art. 2, Abs. 2, 22 und 23 BayStatG",
+        "fundtext_an_span": true,
+        "tabelle": false,
+        "bereichsangabe": false,
+        "statische_fassung_in_der_naehe": false,
+        "plausibel": true,
+        "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
+      },
+      "audit": {
+        "urteil": "fehlalarm",
+        "runde": "bayern-vollkorpus-2026-12-14",
+        "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/55/version1/0.html",
+        "live_geprueft": "2026-12-14",
+        "nachfolgenorm": null,
+        "begruendung": "Parser-Fehlalarm: Die Satzung nennt Art. 2 Abs. 2 sowie Art. 22 und Art. 23 BayStatG (Zulässigkeit und Anordnung kommunaler Statistiken); alle drei Artikel existieren."
+      },
+      "lean_modul": "LeanRecht.Muenchen.Certs.M_muc_0055_1_Abs_2_Nr_2_by_baystatg_Art_2_Abs_22_322f5c12"
+    },
+    {
+      "id": "muc_0055:§ 1 Abs. 2 Nr. 2->by_baystatg:Art. 2 Abs. 23",
+      "kategorie": "LandVerweis",
+      "konfidenz": "Niedrig",
+      "status": "ZielFehltInVollstaendigemDokument",
+      "satzung_nr": "55",
+      "satzung_slug": "0055",
+      "satzung_kurztitel": "StatistikS",
+      "satzung_titel": "Satzung über die Einrichtung und die Aufgaben des Statistischen Amtes der Landeshauptstadt München (Statistiksatzung)",
+      "quelle_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/55.html",
+      "source_path": "data/muenchen/ortsrecht/0055.md",
+      "source_sha256": "ba5f14644c3c52e32c19fd0f161a945c738a70a29a82b794f5d59a69c84cb64b",
+      "fassung_gueltig_ab": "1992-06-10",
+      "einheit": "§ 1",
+      "pfad": {
+        "absatz": "2",
+        "satz_heuristik": null,
+        "nummer": "2",
+        "buchstabe": null
+      },
+      "stelle": "§ 1 Abs. 2 Nr. 2",
+      "bereich": "Normtext",
+      "bussgeld": false,
+      "byte_span": [
+        1540,
+        1574
+      ],
+      "fundtext": "Art. 2, Abs. 2, 22 und 23 BayStatG",
+      "zitat": "Erstellung von Statistiken zur Wahrnehmung eigener oder übertragener Aufgaben der Landeshauptstadt München (kommunale Statistik, Art. 2, Abs. 2, 22 und 23 BayStatG), insbesondere Erarbeiten der Datenbasis für Forschungs- und Entwicklungsvorhaben der Stadtverwaltung durch Erfassen, Aufbereiten und Verarbeiten von Daten nach örtlichem Bedür",
+      "zeitbindung": "Dynamisch",
+      "funktion": "Sonstig",
+      "ziel": {
+        "stufe": "Bayern",
+        "slug": "by_baystatg",
+        "bezeichnung": "BayStatG",
+        "einheit": "Art. 2",
+        "pfad": " Abs. 23",
+        "source_sha256": "d3474d7d12f79b2b4d74cd5afd40418e935c373e3cfb186b80eb3cbb4429e556",
+        "fassung_stand": "Stand unbekannt",
+        "vollstaendig": true,
+        "detail": "Art. 2 hat: (1); (2); (3); (4); (5)",
+        "datei": "baystatg/art-002.md",
+        "datei_sha256": "f3b6cf17e0283c5e96fdcdfb006494b90ccd04873991fc97af683d3e46431727"
+      },
+      "erlass": null,
+      "gegenbeleg": {
+        "HerausgeberHinweis": "Mehrdeutige Aufzählung im Wortlaut: „Art. 2, Abs. 2, 22 und 23 BayStatG“ meint mutmaßlich Art. 23 (aktiv im Zielgesetz), nicht Art. 2 Abs. 23."
+      },
+      "gegenprobe": {
+        "rohtext_an_span": "Art. 2, Abs. 2, 22 und 23 BayStatG",
+        "fundtext_an_span": true,
+        "tabelle": false,
+        "bereichsangabe": false,
+        "statische_fassung_in_der_naehe": false,
+        "plausibel": true,
+        "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
+      },
+      "audit": {
+        "urteil": "fehlalarm",
+        "runde": "bayern-vollkorpus-2026-12-14",
+        "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/55/version1/0.html",
+        "live_geprueft": "2026-12-14",
+        "nachfolgenorm": null,
+        "begruendung": "Parser-Fehlalarm wie bei Art. 22: Gemeint ist Art. 23 BayStatG, nicht ein nicht vorhandener Absatz 23 des Art. 2."
+      },
+      "lean_modul": "LeanRecht.Muenchen.Certs.M_muc_0055_1_Abs_2_Nr_2_by_baystatg_Art_2_Abs_23_beb5ec1e"
+    },
+    {
+      "id": "muc_0672:§ 30 Abs. 3->by_bayeug:Art. 33 Abs. 6",
+      "kategorie": "LandVerweis",
+      "konfidenz": "Niedrig",
+      "status": "ZielFehltInVollstaendigemDokument",
+      "satzung_nr": "672",
+      "satzung_slug": "0672",
+      "satzung_kurztitel": "Schul- und PrüfungsO (Werklehrer/-innen)",
+      "satzung_titel": "Schul- und Prüfungsordnung für die Fachschule für Werklehrer/Werklehrerinnen im sozialen Bereich",
+      "quelle_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/672.html",
+      "source_path": "data/muenchen/ortsrecht/0672.md",
+      "source_sha256": "aef684499d6bd9364a57af0131fcb6dfafaff54bb0a83b6097fa889f7dc2f16f",
+      "fassung_gueltig_ab": "1998-07-22",
+      "einheit": "§ 30",
+      "pfad": {
+        "absatz": "3",
+        "satz_heuristik": null,
+        "nummer": null,
+        "buchstabe": null
+      },
+      "stelle": "§ 30 Abs. 3",
+      "bereich": "Normtext",
+      "bussgeld": false,
+      "byte_span": [
+        27948,
+        27975
+      ],
+      "fundtext": "Art. 33 Abs.6 Satz 1 BayEUG",
+      "zitat": "uljahr ohne Einbeziehung der Abschlussprüfung, eine Bemerkung über die erfolglose Teilnahme an der Abschlussprüfung und einen Hinweis enthält, ob die Abschlussprüfung gemäß Art. 33 Abs.6 Satz 1 BayEUG noch einmal oder nicht mehr wiederholt werden darf.",
+      "zeitbindung": "Dynamisch",
+      "funktion": "Sonstig",
+      "ziel": {
+        "stufe": "Bayern",
+        "slug": "by_bayeug",
+        "bezeichnung": "BayEUG",
+        "einheit": "Art. 33",
+        "pfad": " Abs. 6",
+        "source_sha256": "5aa3ea105d07e09ad51a5cb598b66cece65c26be1e9504506e30f7955fd37b34",
+        "fassung_stand": "Stand unbekannt",
+        "vollstaendig": true,
+        "detail": "Art. 33 hat: (1); (2); (3); (4); (5)",
+        "datei": "bayeug/art-033.md",
+        "datei_sha256": "61893b93949b664de2e626cc0c091438d251c5bcf5b2d200c5f5883bab7aafcf"
+      },
+      "erlass": null,
+      "gegenbeleg": {
+        "HerausgeberHinweis": "Mehrdeutige Aufzählung im Wortlaut: „Art. 33 Abs.6 Satz 1 BayEUG“ meint mutmaßlich Art. 6 (aktiv im Zielgesetz), nicht Art. 33 Abs. 6."
+      },
+      "gegenprobe": {
+        "rohtext_an_span": "Art. 33 Abs.6 Satz 1 BayEUG",
+        "fundtext_an_span": true,
+        "tabelle": false,
+        "bereichsangabe": false,
+        "statische_fassung_in_der_naehe": false,
+        "plausibel": true,
+        "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
+      },
+      "audit": {
+        "urteil": "echter_fehler",
+        "runde": "bayern-vollkorpus-2026-12-14",
+        "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/672/version1/0.html",
+        "live_geprueft": "2026-12-14",
+        "nachfolgenorm": null,
+        "begruendung": "Historischer Verweis (Präambel: Fassung 1988), heute redaktionell überholt; Art. 33 BayEUG hat fünf Absätze und einen anderen Gegenstand."
+      },
+      "lean_modul": "LeanRecht.Muenchen.Certs.M_muc_0672_30_Abs_3_by_bayeug_Art_33_Abs_6_fe2090d5"
+    },
+    {
       "id": "muc_0680:§ 8 Abs. 2->by_bayfso:§ 7 Abs. 6",
       "kategorie": "LandVerweis",
       "konfidenz": "Niedrig",
@@ -17268,7 +17354,9 @@
         "datei_sha256": "5d5cdfde8b2c21e7b28c146db729729681be2338fe9f119e07e8a11e4c893a9f"
       },
       "erlass": null,
-      "gegenbeleg": "Keiner",
+      "gegenbeleg": {
+        "HerausgeberHinweis": "Mehrdeutige Aufzählung im Wortlaut: „§ 7 Abs. 2 bis 6 FSO“ meint mutmaßlich § 6 (aktiv im Zielgesetz), nicht § 7 Abs. 6."
+      },
       "gegenprobe": {
         "rohtext_an_span": "§ 7 Abs. 2 bis 6 FSO",
         "fundtext_an_span": true,
@@ -21701,7 +21789,7 @@
       },
       "audit": {
         "urteil": "fehlalarm",
-        "runde": "astra-2026-12-14",
+        "runde": "bayern-vollkorpus-2026-12-14",
         "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/A17/version1/0.html",
         "live_geprueft": "2026-12-14",
         "nachfolgenorm": null,
@@ -30230,12 +30318,12 @@
     }
   ],
   "audit": {
-    "eintraege": 19,
-    "fundstellen": 28,
-    "im_bericht": 28,
+    "eintraege": 23,
+    "fundstellen": 34,
+    "im_bericht": 34,
     "nach_urteil": {
-      "echter_fehler": 21,
-      "fehlalarm": 2,
+      "echter_fehler": 25,
+      "fehlalarm": 4,
       "gegenbeleg": 5
     },
     "fehlend": [],
@@ -31043,11 +31131,13 @@
     "LeanRecht.Muenchen.Certs.E_muc_A19_4_erlass_bshg_2e59b9af",
     "LeanRecht.Muenchen.Certs.M_muc_0055_1_Abs_2_Nr_2_by_baystatg_Art_2_Abs_22_322f5c12",
     "LeanRecht.Muenchen.Certs.M_muc_0055_1_Abs_2_Nr_2_by_baystatg_Art_2_Abs_23_beb5ec1e",
+    "LeanRecht.Muenchen.Certs.M_muc_0055_5_Abs_2_by_baystatg_Art_10_dec46241",
     "LeanRecht.Muenchen.Certs.M_muc_0155_9_Abs_2_waffg_2002_55_Abs_1_Nr_25_9e088cfa",
     "LeanRecht.Muenchen.Certs.M_muc_0273_3_Abs_2_by_bayabfalg_Art_31_93a26250",
     "LeanRecht.Muenchen.Certs.M_muc_0580_4_sgb_8_58a_e6668f11",
     "LeanRecht.Muenchen.Certs.M_muc_0580_5_Abs_2_by_baykibig_Art_23a_Abs_8_ec740980",
     "LeanRecht.Muenchen.Certs.M_muc_0606_2_Abs_3_by_bayrso_26_Abs_7_e83fc09a",
+    "LeanRecht.Muenchen.Certs.M_muc_0614_2_Abs_3_by_baygso_26_Abs_6_60feceed",
     "LeanRecht.Muenchen.Certs.M_muc_0672_30_Abs_3_by_bayeug_Art_33_Abs_6_fe2090d5",
     "LeanRecht.Muenchen.Certs.M_muc_0672_36_Abs_2_by_bayeug_Art_40_Abs_5_a5bcae3e",
     "LeanRecht.Muenchen.Certs.M_muc_0672_42_Abs_1_by_bayeug_Art_63_Abs_8_6c349cec",
@@ -31063,10 +31153,10 @@
     "LeanRecht.Muenchen.Certs.M_muc_A18_8_Abs_2_by_baywg_Art_74_Abs_6_538b5850"
   ],
   "zeiten": {
-    "muenchen_ms": 29,
-    "bayern_ms": 181,
-    "bund_ms": 456,
-    "scan_ms": 28,
-    "gesamt_ms": 713
+    "muenchen_ms": 28,
+    "bayern_ms": 120,
+    "bund_ms": 449,
+    "scan_ms": 30,
+    "gesamt_ms": 635
   }
 }

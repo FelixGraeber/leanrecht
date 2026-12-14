@@ -1,19 +1,19 @@
 {
   "fixtracker": {
-    "fundstellen": 21,
+    "fundstellen": 25,
     "fundstellen_nach_status": {
       "behoben": 0,
-      "bestaetigt": 21,
+      "bestaetigt": 25,
       "gemeldet": 0,
       "im_stadtrat": 0
     },
     "nach_status": {
       "behoben": 0,
-      "bestaetigt": 14,
+      "bestaetigt": 18,
       "gemeldet": 0,
       "im_stadtrat": 0
     },
-    "satzungen": 14
+    "satzungen": 18
   },
   "graph": {
     "bayern": [
@@ -117,15 +117,15 @@
       "A18"
     ],
     "fundstellen_nach_urteil": {
-      "echter_fehler": 21,
-      "fehlalarm": 2,
+      "echter_fehler": 25,
+      "fehlalarm": 4,
       "gegenbeleg": 5
     },
-    "hoch_plausibel": 47,
-    "live_bestaetigt": 28,
-    "pruefung_ms": 713,
-    "register_fundstellen": 28,
-    "register_seiten": 19,
+    "hoch_plausibel": 44,
+    "live_bestaetigt": 34,
+    "pruefung_ms": 635,
+    "register_fundstellen": 34,
+    "register_seiten": 23,
     "satzungen": 348,
     "verweise": 6415
   },
@@ -921,10 +921,10 @@
     "kernel": 16,
     "kollisionen": 30,
     "native_decide": 0,
-    "saetze": 165,
+    "saetze": 169,
     "sorry": 0,
-    "zertifikat_dateien": 32,
-    "zertifikate": 64,
+    "zertifikat_dateien": 34,
+    "zertifikate": 68,
     "zweitwohnungsteuer": 55
   },
   "oparl": {
@@ -1605,7 +1605,7 @@
             ],
             "fundtext": "Art. 33 Abs.6 Satz 1 BayEUG",
             "kategorie": "LandVerweis",
-            "konfidenz": "Hoch",
+            "konfidenz": "Niedrig",
             "lean_modul": "LeanRecht.Muenchen.Certs.M_muc_0672_30_Abs_3_by_bayeug_Art_33_Abs_6_fe2090d5",
             "source_sha256": "aef684499d6bd9364a57af0131fcb6dfafaff54bb0a83b6097fa889f7dc2f16f",
             "status": "ZielFehltInVollstaendigemDokument",
@@ -2113,6 +2113,265 @@
       "meldestatus": "bestaetigt",
       "nr": "A18",
       "urteil": "fehlalarm",
+      "zielklarstellung": null
+    },
+    {
+      "belege": [
+        {
+          "art": "stadtrecht",
+          "titel": "Stadtrecht Nr. 55 (live, Version 1)",
+          "url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/55/version1/0.html"
+        },
+        {
+          "art": "gesetze_bayern",
+          "titel": "Art. 10 BayStatG (aufgehoben)",
+          "url": "https://www.gesetze-bayern.de/Content/Document/BayStatG-10"
+        },
+        {
+          "art": "gesetze_bayern",
+          "titel": "Art. 22 BayStatG",
+          "url": "https://www.gesetze-bayern.de/Content/Document/BayStatG-22"
+        },
+        {
+          "art": "gesetze_bayern",
+          "titel": "Art. 23 BayStatG",
+          "url": "https://www.gesetze-bayern.de/Content/Document/BayStatG-23"
+        }
+      ],
+      "erlassbehoerde": null,
+      "fundstellen": [
+        {
+          "befund_id": "muc_0055:§ 5 Abs. 2->by_baystatg:Art. 10",
+          "begruendung": "Art. 10 BayStatG (Statistischer Genehmigungsausschuss) ist im Bayerischen Statistikgesetz ersatzlos aufgehoben; der Genehmigungsvorbehalt in § 5 Abs. 2 verweist ins Leere.",
+          "nachfolgenorm": null,
+          "scan": {
+            "byte_span": [
+              6883,
+              6899
+            ],
+            "fundtext": "Art. 10 BayStatG",
+            "kategorie": "LandVerweis",
+            "konfidenz": "Hoch",
+            "lean_modul": "LeanRecht.Muenchen.Certs.M_muc_0055_5_Abs_2_by_baystatg_Art_10_dec46241",
+            "source_sha256": "ba5f14644c3c52e32c19fd0f161a945c738a70a29a82b794f5d59a69c84cb64b",
+            "status": "ZielAufgehoben",
+            "zertifikat": "zertifikate/M_muc_0055_5_Abs_2_by_baystatg_Art_10_dec46241.lean"
+          },
+          "stelle": "§ 5 Abs. 2",
+          "urteil": "echter_fehler",
+          "zitiert": "Art. 10 BayStatG"
+        },
+        {
+          "befund_id": "muc_0055:§ 1 Abs. 2 Nr. 2->by_baystatg:Art. 2 Abs. 22",
+          "begruendung": "Parser-Fehlalarm: Die Satzung nennt Art. 2 Abs. 2 sowie Art. 22 und Art. 23 BayStatG (Zulässigkeit und Anordnung kommunaler Statistiken); alle drei Artikel existieren.",
+          "nachfolgenorm": null,
+          "scan": {
+            "byte_span": [
+              1540,
+              1574
+            ],
+            "fundtext": "Art. 2, Abs. 2, 22 und 23 BayStatG",
+            "kategorie": "LandVerweis",
+            "konfidenz": "Niedrig",
+            "lean_modul": "LeanRecht.Muenchen.Certs.M_muc_0055_1_Abs_2_Nr_2_by_baystatg_Art_2_Abs_22_322f5c12",
+            "source_sha256": "ba5f14644c3c52e32c19fd0f161a945c738a70a29a82b794f5d59a69c84cb64b",
+            "status": "ZielFehltInVollstaendigemDokument",
+            "zertifikat": "zertifikate/M_muc_0055_1_Abs_2_Nr_2_by_baystatg_Art_2_Abs_22_322f5c12.lean"
+          },
+          "stelle": "§ 1 Abs. 2 Nr. 2",
+          "urteil": "fehlalarm",
+          "zitiert": "Art. 2, Abs. 2, 22 und 23 BayStatG"
+        },
+        {
+          "befund_id": "muc_0055:§ 1 Abs. 2 Nr. 2->by_baystatg:Art. 2 Abs. 23",
+          "begruendung": "Parser-Fehlalarm wie bei Art. 22: Gemeint ist Art. 23 BayStatG, nicht ein nicht vorhandener Absatz 23 des Art. 2.",
+          "nachfolgenorm": null,
+          "scan": {
+            "byte_span": [
+              1540,
+              1574
+            ],
+            "fundtext": "Art. 2, Abs. 2, 22 und 23 BayStatG",
+            "kategorie": "LandVerweis",
+            "konfidenz": "Niedrig",
+            "lean_modul": "LeanRecht.Muenchen.Certs.M_muc_0055_1_Abs_2_Nr_2_by_baystatg_Art_2_Abs_23_beb5ec1e",
+            "source_sha256": "ba5f14644c3c52e32c19fd0f161a945c738a70a29a82b794f5d59a69c84cb64b",
+            "status": "ZielFehltInVollstaendigemDokument",
+            "zertifikat": "zertifikate/M_muc_0055_1_Abs_2_Nr_2_by_baystatg_Art_2_Abs_23_beb5ec1e.lean"
+          },
+          "stelle": "§ 1 Abs. 2 Nr. 2",
+          "urteil": "fehlalarm",
+          "zitiert": "Art. 2, Abs. 2, 22 und 23 BayStatG"
+        }
+      ],
+      "jahrgangsnotiz": null,
+      "kern": "§ 5 Abs. 2 verlangt eine Genehmigung durch den Statistischen Genehmigungsausschuss (Art. 10 BayStatG); Art. 10 BayStatG ist ersatzlos aufgehoben. Die zwei weiteren Scan-Treffer in § 1 Abs. 2 Nr. 2 sind Parser-Fehlalarme.",
+      "kurztitel": "StatistikS",
+      "live_bestaetigt": true,
+      "live_geprueft": "2026-12-14",
+      "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/55/version1/0.html",
+      "meldestatus": "bestaetigt",
+      "nr": "55",
+      "urteil": "echter_fehler",
+      "zielklarstellung": "In § 1 Abs. 2 Nr. 2 steht die ungewöhnliche Kommasetzung „Art. 2, Abs. 2, 22 und 23 BayStatG“. Gemeint sind Art. 2 Abs. 2, Art. 22 und Art. 23 BayStatG, die alle drei existieren; der Scanner hat 22 und 23 als Absätze von Art. 2 gelesen (Fehlalarm)."
+    },
+    {
+      "belege": [
+        {
+          "art": "stadtrecht",
+          "titel": "Stadtrecht Nr. 273 (live, Version 9)",
+          "url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/273/version9/0.html"
+        },
+        {
+          "art": "gesetze_bayern",
+          "titel": "BayAbfG (Art. 1–30)",
+          "url": "https://www.gesetze-bayern.de/Content/Document/BayAbfAlG"
+        },
+        {
+          "art": "gesetze_bayern",
+          "titel": "Art. 27 BayAbfG",
+          "url": "https://www.gesetze-bayern.de/Content/Document/BayAbfAlG-27"
+        }
+      ],
+      "erlassbehoerde": null,
+      "fundstellen": [
+        {
+          "befund_id": "muc_0273:§ 3 Abs. 2->by_bayabfalg:Art. 31",
+          "begruendung": "Das BayAbfG umfasst seit der Neubekanntmachung vom 09.08.1996 nur 30 Artikel (Art. 30 Inkrafttreten). Die gemeinte Vorschrift zur Beseitigung verbotener Ablagerungen ist seit 1996 Art. 27 BayAbfG; der Verweis auf Art. 31 überlebte bis in die Fassung vom 01.07.2026.",
+          "nachfolgenorm": "Art. 27 BayAbfG",
+          "scan": {
+            "byte_span": [
+              9054,
+              9069
+            ],
+            "fundtext": "Art. 31 BayAbfG",
+            "kategorie": "LandVerweis",
+            "konfidenz": "Hoch",
+            "lean_modul": "LeanRecht.Muenchen.Certs.M_muc_0273_3_Abs_2_by_bayabfalg_Art_31_93a26250",
+            "source_sha256": "ed3c83e09f83beb20b7c8b437b93edb3d22c9d990013cab27fff3888af88dcf1",
+            "status": "ZielFehltInVollstaendigemDokument",
+            "zertifikat": "zertifikate/M_muc_0273_3_Abs_2_by_bayabfalg_Art_31_93a26250.lean"
+          },
+          "stelle": "§ 3 Abs. 2",
+          "urteil": "echter_fehler",
+          "zitiert": "Art. 31 BayAbfG"
+        }
+      ],
+      "jahrgangsnotiz": null,
+      "kern": "§ 3 Abs. 2 (Fassung ab 01.07.2026) lässt „Art. 31 BayAbfG in der Fassung der Neubekanntmachung vom 09.08.1996“ unberührt; bereits die Neubekanntmachung 1996 endet aber mit Art. 30 (die Beseitigung verbotener Ablagerungen trägt seither die Nummer Art. 27 BayAbfG).",
+      "kurztitel": "Gewerbe- und Bauabfallentsorgungssatzung",
+      "live_bestaetigt": true,
+      "live_geprueft": "2026-12-14",
+      "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/273/version9/0.html",
+      "meldestatus": "bestaetigt",
+      "nr": "273",
+      "urteil": "echter_fehler",
+      "zielklarstellung": "Auch das datierte Zitat läuft ins Leere: Art. 31 war die Artikelnummer im BayAbfG 1991 vor der Neubekanntmachung vom 09.08.1996 (GVBl. S. 396, 449). Seit der Neubekanntmachung 1996 steht die Regelung in Art. 27 BayAbfG."
+    },
+    {
+      "belege": [
+        {
+          "art": "stadtrecht",
+          "titel": "Stadtrecht Nr. 606 (live, Version 1)",
+          "url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/606/version1/0.html"
+        },
+        {
+          "art": "gesetze_bayern",
+          "titel": "§ 26 BayRSO (heute: Vorrücken auf Probe)",
+          "url": "https://www.gesetze-bayern.de/Content/Document/BayRSO-26"
+        },
+        {
+          "art": "gesetze_bayern",
+          "titel": "§ 2 BayRSO (Abs. 7: Bewerberüberhang)",
+          "url": "https://www.gesetze-bayern.de/Content/Document/BayRSO-2"
+        }
+      ],
+      "erlassbehoerde": null,
+      "fundstellen": [
+        {
+          "befund_id": "muc_0606:§ 2 Abs. 3->by_bayrso:§ 26 Abs. 7",
+          "begruendung": "Durch die Neuordnung der bayerischen Schulordnungen wanderte das Verfahren bei Bewerberüberhang aus § 26 Abs. 7 RSO a. F. in § 2 Abs. 7 BayRSO; § 26 BayRSO hat heute nur 3 Absätze und betrifft das Vorrücken auf Probe.",
+          "nachfolgenorm": "§ 2 Abs. 7 BayRSO",
+          "scan": {
+            "byte_span": [
+              2680,
+              2730
+            ],
+            "fundtext": "§ 26 Abs. 7 der Schulordnung für die Realschulen",
+            "kategorie": "LandVerweis",
+            "konfidenz": "Hoch",
+            "lean_modul": "LeanRecht.Muenchen.Certs.M_muc_0606_2_Abs_3_by_bayrso_26_Abs_7_e83fc09a",
+            "source_sha256": "690e87076fc81165db8dbbd72d2e5a7b00b708ebde2cf03e40f1751fbf945909",
+            "status": "ZielFehltInVollstaendigemDokument",
+            "zertifikat": "zertifikate/M_muc_0606_2_Abs_3_by_bayrso_26_Abs_7_e83fc09a.lean"
+          },
+          "stelle": "§ 2 Abs. 3",
+          "urteil": "echter_fehler",
+          "zitiert": "§ 26 Abs. 7 RSO"
+        }
+      ],
+      "jahrgangsnotiz": null,
+      "kern": "§ 2 Abs. 3 verweist bei Bewerberüberhang auf § 26 Abs. 7 RSO; der heutige § 26 BayRSO regelt das Vorrücken auf Probe und hat nur 3 Absätze (einschlägig ist § 2 Abs. 7 BayRSO).",
+      "kurztitel": "Festlegung der Zahl der Eingangsklassen an Realschulen",
+      "live_bestaetigt": true,
+      "live_geprueft": "2026-12-14",
+      "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/606/version1/0.html",
+      "meldestatus": "bestaetigt",
+      "nr": "606",
+      "urteil": "echter_fehler",
+      "zielklarstellung": null
+    },
+    {
+      "belege": [
+        {
+          "art": "stadtrecht",
+          "titel": "Stadtrecht Nr. 614 (live, Version 1)",
+          "url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/614/version1/0.html"
+        },
+        {
+          "art": "gesetze_bayern",
+          "titel": "§ 26 BayGSO (heute: Bewertung der Leistungen)",
+          "url": "https://www.gesetze-bayern.de/Content/Document/BayGSO-26"
+        },
+        {
+          "art": "gesetze_bayern",
+          "titel": "§ 2 BayGSO (Abs. 6: Bewerberüberhang)",
+          "url": "https://www.gesetze-bayern.de/Content/Document/BayGSO-2"
+        }
+      ],
+      "erlassbehoerde": null,
+      "fundstellen": [
+        {
+          "befund_id": "muc_0614:§ 2 Abs. 3->by_baygso:§ 26 Abs. 6",
+          "begruendung": "Durch die Neuordnung der bayerischen Schulordnungen wanderte das Verfahren bei Bewerberüberhang aus § 26 Abs. 6 GSO a. F. in § 2 Abs. 6 BayGSO; § 26 BayGSO hat heute nur 5 Absätze und betrifft die Bewertung der Leistungen.",
+          "nachfolgenorm": "§ 2 Abs. 6 BayGSO",
+          "scan": {
+            "byte_span": [
+              2431,
+              2489
+            ],
+            "fundtext": "§ 26 Abs. 6 der Schulordnung für die Gymnasien in Bayern",
+            "kategorie": "LandVerweis",
+            "konfidenz": "Hoch",
+            "lean_modul": "LeanRecht.Muenchen.Certs.M_muc_0614_2_Abs_3_by_baygso_26_Abs_6_60feceed",
+            "source_sha256": "6b8fe4e5da95b5aa57be41a5e2915b1b18eebd058a928d8c665967d1b7fc5d68",
+            "status": "ZielFehltInVollstaendigemDokument",
+            "zertifikat": "zertifikate/M_muc_0614_2_Abs_3_by_baygso_26_Abs_6_60feceed.lean"
+          },
+          "stelle": "§ 2 Abs. 3",
+          "urteil": "echter_fehler",
+          "zitiert": "§ 26 Abs. 6 GSO"
+        }
+      ],
+      "jahrgangsnotiz": null,
+      "kern": "§ 2 Abs. 3 verweist bei Bewerberüberhang auf § 26 Abs. 6 GSO; der heutige § 26 BayGSO regelt die Bewertung der Leistungen und hat nur 5 Absätze (einschlägig ist § 2 Abs. 6 BayGSO).",
+      "kurztitel": "Festlegung der Zahl der Eingangsklassen an Gymnasien",
+      "live_bestaetigt": true,
+      "live_geprueft": "2026-12-14",
+      "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/614/version1/0.html",
+      "meldestatus": "bestaetigt",
+      "nr": "614",
+      "urteil": "echter_fehler",
       "zielklarstellung": null
     }
   ],

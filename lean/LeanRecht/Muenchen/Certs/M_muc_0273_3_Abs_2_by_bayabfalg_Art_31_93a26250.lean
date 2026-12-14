@@ -14,6 +14,8 @@ Gewerbe- und Bauabfallentsorgungssatzung § 3 Abs. 2 verweist (München → Frei
 * Ziel: BayAbfG Art. 31 — Art. 31 existiert nicht (30 Einheiten, letzte Art. 30) (SHA-256 `7303f8e661118a1dce0ff515c3f1651303c2f3242f8d0fd219a4601cbb9f981b`)
 * Fassung des Ziels: Stand unbekannt
 * Gegenbeleg: .keiner
+* Live-Audit 2026-12-14 (https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/273/version9/0.html): `echter_fehler`, Nachfolgenorm Art. 27 BayAbfG — Das BayAbfG umfasst seit der Neubekanntmachung vom 09.08.1996 nur 30 Artikel (Art. 30 Inkrafttreten). Die gemeinte Vorschrift zur Beseitigung verbotener Ablagerungen ist seit 1996 Art. 27 BayAbfG; der Verweis auf Art. 31 überlebte bis in die Fassung vom 01.07.2026.
+* Reichweite: Der Satz beweist den Prüfstatus gegen den gespeicherten Zielindex; das juristische Urteil stammt aus dem Live-Audit, nicht aus Lean.
 -/
 
 namespace LeanRecht.Muenchen.Certs.M_muc_0273_3_Abs_2_by_bayabfalg_Art_31_93a26250

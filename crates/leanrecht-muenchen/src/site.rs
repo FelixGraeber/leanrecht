@@ -1677,9 +1677,9 @@ mod tests {
             daten["kollisionen"]["zusammenfassung"]["deontische_faelle_gesamt"],
             10
         );
-        assert_eq!(daten["fixtracker"]["satzungen"], 14);
-        assert_eq!(daten["fixtracker"]["fundstellen"], 21);
-        assert_eq!(daten["fixtracker"]["nach_status"]["bestaetigt"], 14);
+        assert_eq!(daten["fixtracker"]["satzungen"], 18);
+        assert_eq!(daten["fixtracker"]["fundstellen"], 25);
+        assert_eq!(daten["fixtracker"]["nach_status"]["bestaetigt"], 18);
         assert_eq!(daten["fixtracker"]["nach_status"]["gemeldet"], 0);
         assert_eq!(daten["fixtracker"]["nach_status"]["im_stadtrat"], 0);
         assert_eq!(daten["fixtracker"]["nach_status"]["behoben"], 0);

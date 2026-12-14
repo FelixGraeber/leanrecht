@@ -7,13 +7,13 @@ import LeanRecht.Muenchen.Kernel
 Schul- und PrüfungsO (Werklehrer/ -innen) § 30 Abs. 3 verweist (München → Freistaat Bayern) auf Art. 33 Abs. 6 BayEUG — Prüfstatus .zielFehltInVollstaendigemDokument.
 
 * Satzung: Stadtrecht Nr. 672 (Schul- und PrüfungsO (Werklehrer/ -innen)) — https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/672.html
-* Kategorie: `LandVerweis`, Konfidenz: `Hoch`
+* Kategorie: `LandVerweis`, Konfidenz: `Niedrig`
 * Fundtext: „Art. 33 Abs.6 Satz 1 BayEUG“
 * Zitat: „uljahr ohne Einbeziehung der Abschlussprüfung, eine Bemerkung über die erfolglose Teilnahme an der Abschlussprüfung und einen Hinweis enthält, ob die Abschlussprüfung gemäß Art. 33 Abs.6 Satz 1 BayEUG noch einmal oder nicht mehr wiederholt werden darf.“
 * Quelle: `data/muenchen/ortsrecht/0672.md` (SHA-256 `aef684499d6bd9364a57af0131fcb6dfafaff54bb0a83b6097fa889f7dc2f16f`), Bytes [27948, 27975)
 * Ziel: BayEUG Art. 33 Abs. 6 — Art. 33 hat: (1); (2); (3); (4); (5) (SHA-256 `5aa3ea105d07e09ad51a5cb598b66cece65c26be1e9504506e30f7955fd37b34`, Datei `bayeug/art-033.md` SHA-256 `61893b93949b664de2e626cc0c091438d251c5bcf5b2d200c5f5883bab7aafcf`)
 * Fassung des Ziels: Stand unbekannt
-* Gegenbeleg: .keiner
+* Gegenbeleg: (.herausgeberHinweis "Mehrdeutige Aufzählung im Wortlaut: „Art. 33 Abs.6 Satz 1 BayEUG“ meint mutmaßlich Art. 6 (aktiv im Zielgesetz), nicht Art. 33 Abs. 6.")
 * Live-Audit 2026-12-14 (https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/672/version1/0.html): `echter_fehler` — Historischer Verweis (Präambel: Fassung 1988), heute redaktionell überholt; Art. 33 BayEUG hat fünf Absätze und einen anderen Gegenstand.
 * Reichweite: Der Satz beweist den Prüfstatus gegen den gespeicherten Zielindex; das juristische Urteil stammt aus dem Live-Audit, nicht aus Lean.
 -/
@@ -181,7 +181,7 @@ def verweis : Verweis :=
 
 def zertifikat : Zertifikat :=
   { befundId := "muc_0672:§ 30 Abs. 3->by_bayeug:Art. 33 Abs. 6", verweis := verweis, status := .zielFehltInVollstaendigemDokument,
-    gegenbeleg := .keiner,
+    gegenbeleg := (.herausgeberHinweis "Mehrdeutige Aufzählung im Wortlaut: „Art. 33 Abs.6 Satz 1 BayEUG“ meint mutmaßlich Art. 6 (aktiv im Zielgesetz), nicht Art. 33 Abs. 6."),
     hinweise := ["Art. 33 hat: (1); (2); (3); (4); (5)"] }
 
 set_option maxRecDepth 200000 in

@@ -7,13 +7,15 @@ import LeanRecht.Muenchen.Kernel
 StatistikS § 1 Abs. 2 Nr. 2 verweist (München → Freistaat Bayern) auf Art. 2 Abs. 23 BayStatG — Prüfstatus .zielFehltInVollstaendigemDokument.
 
 * Satzung: Stadtrecht Nr. 55 (StatistikS) — https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/55.html
-* Kategorie: `LandVerweis`, Konfidenz: `Hoch`
+* Kategorie: `LandVerweis`, Konfidenz: `Niedrig`
 * Fundtext: „Art. 2, Abs. 2, 22 und 23 BayStatG“
 * Zitat: „Erstellung von Statistiken zur Wahrnehmung eigener oder übertragener Aufgaben der Landeshauptstadt München (kommunale Statistik, Art. 2, Abs. 2, 22 und 23 BayStatG), insbesondere Erarbeiten der Datenbasis für Forschungs- und Entwicklungsvorhaben der Stadtverwaltung durch Erfassen, Aufbereiten und Verarbeiten von Daten nach örtlichem Bedür“
 * Quelle: `data/muenchen/ortsrecht/0055.md` (SHA-256 `ba5f14644c3c52e32c19fd0f161a945c738a70a29a82b794f5d59a69c84cb64b`), Bytes [1540, 1574)
 * Ziel: BayStatG Art. 2 Abs. 23 — Art. 2 hat: (1); (2); (3); (4); (5) (SHA-256 `d3474d7d12f79b2b4d74cd5afd40418e935c373e3cfb186b80eb3cbb4429e556`, Datei `baystatg/art-002.md` SHA-256 `f3b6cf17e0283c5e96fdcdfb006494b90ccd04873991fc97af683d3e46431727`)
 * Fassung des Ziels: Stand unbekannt
-* Gegenbeleg: .keiner
+* Gegenbeleg: (.herausgeberHinweis "Mehrdeutige Aufzählung im Wortlaut: „Art. 2, Abs. 2, 22 und 23 BayStatG“ meint mutmaßlich Art. 23 (aktiv im Zielgesetz), nicht Art. 2 Abs. 23.")
+* Live-Audit 2026-12-14 (https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/55/version1/0.html): `fehlalarm` — Parser-Fehlalarm wie bei Art. 22: Gemeint ist Art. 23 BayStatG, nicht ein nicht vorhandener Absatz 23 des Art. 2.
+* Reichweite: Der Satz beweist den Prüfstatus gegen den gespeicherten Zielindex; das juristische Urteil stammt aus dem Live-Audit, nicht aus Lean.
 -/
 
 namespace LeanRecht.Muenchen.Certs.M_muc_0055_1_Abs_2_Nr_2_by_baystatg_Art_2_Abs_23_beb5ec1e
@@ -76,7 +78,7 @@ def verweis : Verweis :=
 
 def zertifikat : Zertifikat :=
   { befundId := "muc_0055:§ 1 Abs. 2 Nr. 2->by_baystatg:Art. 2 Abs. 23", verweis := verweis, status := .zielFehltInVollstaendigemDokument,
-    gegenbeleg := .keiner,
+    gegenbeleg := (.herausgeberHinweis "Mehrdeutige Aufzählung im Wortlaut: „Art. 2, Abs. 2, 22 und 23 BayStatG“ meint mutmaßlich Art. 23 (aktiv im Zielgesetz), nicht Art. 2 Abs. 23."),
     hinweise := ["Art. 2 hat: (1); (2); (3); (4); (5)"] }
 
 set_option maxRecDepth 200000 in

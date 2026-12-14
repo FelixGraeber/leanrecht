@@ -36,17 +36,17 @@ fn fundstelle<'a>(r: &'a Register, id: &str) -> &'a leanrecht_muenchen::audit::F
 }
 
 #[test]
-fn neunzehn_seiten_achtundzwanzig_fundstellen() {
+fn dreiundzwanzig_seiten_vierunddreissig_fundstellen() {
     let r = register();
-    assert_eq!(r.eintraege.len(), 19);
-    assert_eq!(r.fundstellen().count(), 28);
+    assert_eq!(r.eintraege.len(), 23);
+    assert_eq!(r.fundstellen().count(), 34);
     let mut n: BTreeMap<Urteil, usize> = BTreeMap::new();
     for (_, f) in r.fundstellen() {
         *n.entry(f.urteil).or_default() += 1;
     }
-    assert_eq!(n[&Urteil::EchterFehler], 21);
+    assert_eq!(n[&Urteil::EchterFehler], 25);
     assert_eq!(n[&Urteil::Gegenbeleg], 5);
-    assert_eq!(n[&Urteil::Fehlalarm], 2);
+    assert_eq!(n[&Urteil::Fehlalarm], 4);
     assert!(r.eintraege.iter().all(|e| e.live_bestaetigt));
     assert!(r.eintraege.iter().all(|e| e.live_geprueft == "2026-12-14"));
 }
@@ -80,7 +80,7 @@ fn jede_fundstelle_steht_im_bericht_mit_vermerk_und_zertifikat() {
         assert!(text.contains(&format!("`{}`", f.urteil.name())), "{modul}");
     }
     let a = &b["audit"];
-    assert_eq!(a["im_bericht"], 28);
+    assert_eq!(a["im_bericht"], 34);
     assert!(a["fehlend"].as_array().unwrap().is_empty());
     assert!(a["widersprueche"].as_array().unwrap().is_empty());
 }
@@ -172,6 +172,19 @@ fn echte_fehler_mit_nachfolgenorm() {
             Some("Art. 19 Abs. 1 Satz 2 und Abs. 2 Satz 1 GO"),
         ),
         ("muc_0930:§ 7->by_baybo:Art. 88", Some("Art. 63 BayBO")),
+        ("muc_0055:§ 5 Abs. 2->by_baystatg:Art. 10", None),
+        (
+            "muc_0273:§ 3 Abs. 2->by_bayabfalg:Art. 31",
+            Some("Art. 27 BayAbfG"),
+        ),
+        (
+            "muc_0606:§ 2 Abs. 3->by_bayrso:§ 26 Abs. 7",
+            Some("§ 2 Abs. 7 BayRSO"),
+        ),
+        (
+            "muc_0614:§ 2 Abs. 3->by_baygso:§ 26 Abs. 6",
+            Some("§ 2 Abs. 6 BayGSO"),
+        ),
     ] {
         let f = fundstelle(&r, id);
         assert_eq!(f.urteil, Urteil::EchterFehler, "{id}");

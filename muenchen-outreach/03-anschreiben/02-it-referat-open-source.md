@@ -4,7 +4,7 @@
 
 - **An:** `rit@muenchen.de`
 - **z. Hd.:** Frau Dr. Laura Dornheim, IT-Referentin der Landeshauptstadt München (und Team Open Source / Open Data)
-- **Betreff:** Open-Source-Verweisprüfer für das Münchner Stadtrecht (348 Satzungen in <2 s) & Anregung für Open Data
+- **Betreff:** Open-Source-Verweisprüfer für das Münchner Stadtrecht (348 × 773 × 6.153 Normen in <1 s) & Anregung für Open Data
 - **Anlage:** `01-bereinigungsdossier.pdf` (2 Seiten)
 
 ---
@@ -14,12 +14,12 @@ sehr geehrtes Team im IT-Referat,
 
 die Landeshauptstadt München ist mit "Public Money, Public Code", `muenchen.digital` und dem Open-Data-Portal bundesweit Vorreiterin für offene Verwaltungssoftware. Genau daran knüpft ein kleines Open-Source-Projekt an, das ich gerade für München gebaut und veröffentlicht habe:
 
-**`leanrecht.de/muenchen`** (Live-Ansicht: https://felixgraeber.github.io/leanrecht/muenchen/ · Quellcode: https://github.com/FelixGraeber/leanrecht)
+**`leanrecht.de/muenchen`** (Live-Ansicht: https://leanrecht.vercel.app/muenchen/ · Spiegel: https://felixgraeber.github.io/leanrecht/muenchen/ · Quellcode: https://github.com/FelixGraeber/leanrecht)
 
 Was das Werkzeug heute konkret leistet:
 
-1. **Dreistufige Verweisprüfung in unter 2 Sekunden:** Ein in Rust geschriebener Scanner prüft alle 348 Münchner Satzungen und Verordnungen gegen 36 bayerische Landesgesetze und alle 6.153 Bundesgesetze. Die stärksten Befunde werden zusätzlich als maschinell geprüfte Lean-4-Zertifikate erzeugt (131 Sätze, 0 `sorry`, 0 `native_decide`).
-2. **Konkreter Nutzen für das Stadtrecht:** Im Live-Abgleich gegen `stadt.muenchen.de` (Stand 14.12.2026) wurden 14 städtische Vorschriften mit 21 veralteten Rechtsverweisen bestätigt, darunter die 2026 geänderte Geschäftsordnung des Stadtrats (Nr. A19), die Kita-Gebührensatzung (Nr. 580) und die Zweitwohnungsteuersatzung (Nr. 997). Eine zweiseitige Übersicht habe ich beigefügt und ebenfalls als Hinweis für das Direktorium vorbereitet.
+1. **Dreistufige Verweis- und Rangordnungsprüfung in unter einer Sekunde:** Ein in Rust geschriebener Scanner prüft alle 348 Münchner Satzungen und Verordnungen gegen alle 773 bayerischen Landesgesetze und alle 6.153 Bundesgesetze sowie deterministische Rangordnungs-Invarianten (LStVG-Befristung, Bußgeld-Obergrenzen, unmittelbare EU-Verordnungen). Die stärksten Befunde und 10 deontische Kollisionsfälle sind als maschinell geprüfte Lean-4-Beweise hinterlegt (169 Sätze für München, 0 `sorry`, 0 `native_decide`).
+2. **Konkreter Nutzen für das Stadtrecht:** Im Live-Abgleich gegen `stadt.muenchen.de` (Stand 14.12.2026) wurden 18 städtische Vorschriften mit 25 veralteten Rechtsverweisen bestätigt, darunter erst 2026 geänderte Vorschriften (Geschäftsordnung Nr. A19, Gewerbe- und Bauabfallentsorgungssatzung Nr. 273), die Kita-Gebührensatzung (Nr. 580) und die Zweitwohnungsteuersatzung (Nr. 997). Zudem zeigt die automatische LStVG-Verfallsuhr, dass Nr. 331 (ACVV) am 14.01.2027 (in 31 Tagen) automatisch außer Kraft tritt. Eine zweiseitige Übersicht habe ich beigefügt und ebenfalls als Hinweis für das Direktorium vorbereitet.
 3. **Formal geprüfter Zweitwohnungsteuer-Rechner:** Ein kleiner, vollständig deterministischer Rechner zur Münchner Zweitwohnungsteuersatzung und Art. 3 Abs. 3 BayKAG (inkl. Drittel-Gleitzone und Folgemonatsregel), dessen JavaScript-Kern per Test bitgleich gegen Lean 4 und Rust geprüft ist.
 
 Aus technischer Sicht sehe ich zwei naheliegende Anknüpfungspunkte für das IT-Referat und das Direktorium:

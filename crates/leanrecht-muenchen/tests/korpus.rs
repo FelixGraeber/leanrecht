@@ -207,11 +207,11 @@ fn dreistufiger_scan_auf_dem_echten_korpus() {
         assert!(b.erlassbehoerde.name == "Landeshauptstadt München", "{id}");
     }
     let a = bericht.audit.as_ref().expect("Register geladen");
-    assert_eq!((a.eintraege, a.fundstellen), (19, 28));
+    assert_eq!((a.eintraege, a.fundstellen), (23, 34));
     assert!(a.widersprueche.is_empty(), "{:?}", a.widersprueche);
     if mit_bund {
         assert!(a.fehlend.is_empty(), "{:?}", a.fehlend);
-        assert_eq!(a.im_bericht, 28);
+        assert_eq!(a.im_bericht, 34);
     }
     // BayNatSchG-Altverordnungen tragen den Fortgeltungs-Gegenbeleg und sind nie Hoch.
     assert!(

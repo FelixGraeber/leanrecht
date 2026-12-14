@@ -6,7 +6,7 @@
 <style>
 @page {
   size: A4 portrait;
-  margin: 10mm 13mm 10.5mm 13mm;
+  margin: 9.5mm 12.5mm 9.5mm 12.5mm;
 }
 :root {
   --ink: #1c1b19;
@@ -29,66 +29,64 @@ html, body {
   margin: 0;
   padding: 0;
   color: var(--ink);
-  font: 8.2pt/1.33 var(--sans);
+  font: 7.9pt/1.3 var(--sans);
   -webkit-print-color-adjust: exact;
   print-color-adjust: exact;
 }
 .page-break { page-break-before: always; break-before: page; }
 
-/* Kopfbereich */
 .kopf {
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
   border-bottom: 2px solid var(--accent);
-  padding-bottom: 5pt;
-  margin-bottom: 6.5pt;
+  padding-bottom: 4.5pt;
+  margin-bottom: 5.5pt;
 }
 .marke {
   font-family: var(--serif);
-  font-size: 8.4pt;
+  font-size: 8.2pt;
   font-weight: 700;
   color: var(--accent);
   letter-spacing: 0.03em;
   text-transform: uppercase;
-  margin-bottom: 1.5pt;
+  margin-bottom: 1pt;
 }
 h1 {
   font-family: var(--serif);
-  font-size: 15.8pt;
-  line-height: 1.1;
+  font-size: 15.2pt;
+  line-height: 1.08;
   margin: 0;
   font-weight: 700;
   color: var(--ink);
 }
 .meta-rechts {
   text-align: right;
-  font-size: 7.5pt;
+  font-size: 7.2pt;
   color: var(--ink-2);
-  line-height: 1.32;
+  line-height: 1.3;
 }
 .meta-rechts strong { color: var(--ink); }
 
 .lead {
   font-family: var(--serif);
-  font-size: 8.9pt;
-  line-height: 1.36;
+  font-size: 8.5pt;
+  line-height: 1.34;
   color: var(--ink-2);
-  margin: 0 0 6.5pt 0;
+  margin: 0 0 5.5pt 0;
 }
 
-/* KPI-Band */
 .kpis {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 5.5pt;
-  margin-bottom: 7pt;
+  gap: 5pt;
+  margin-bottom: 5.5pt;
 }
 .kpi {
   background: var(--bg-sunk);
   border: 1px solid var(--rule);
   border-radius: 4pt;
-  padding: 4.5pt 6.5pt;
+  padding: 4pt 6pt;
 }
 .kpi.akzent {
   background: var(--accent-soft);
@@ -96,56 +94,55 @@ h1 {
 }
 .kpi .z {
   font-family: var(--serif);
-  font-size: 12.2pt;
+  font-size: 11.6pt;
   font-weight: 700;
   line-height: 1.05;
   color: var(--ink);
 }
 .kpi.akzent .z { color: var(--accent); }
 .kpi .t {
-  font-size: 7pt;
+  font-size: 6.7pt;
   color: var(--ink-2);
-  margin-top: 1.8pt;
-  line-height: 1.22;
+  margin-top: 1.5pt;
+  line-height: 1.2;
 }
 
 h2 {
   font-family: var(--serif);
-  font-size: 10.6pt;
+  font-size: 10pt;
   font-weight: 700;
-  margin: 5.5pt 0 3.5pt 0;
+  margin: 5pt 0 3pt 0;
   color: var(--ink);
   display: flex;
   align-items: baseline;
-  gap: 5.5pt;
+  gap: 5pt;
 }
 h2 .nr {
   font-family: var(--mono);
-  font-size: 7.4pt;
+  font-size: 7.2pt;
   color: var(--accent);
   font-weight: 700;
 }
 
-/* Haupttabelle */
 table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 7.6pt;
-  line-height: 1.28;
+  font-size: 7.25pt;
+  line-height: 1.25;
 }
 th {
   background: var(--bg-sunk);
   color: var(--ink-2);
   text-align: left;
-  font-size: 6.8pt;
+  font-size: 6.5pt;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  padding: 3.8pt 4.5pt;
+  padding: 3.2pt 4pt;
   border-top: 1px solid var(--rule);
-  border-bottom: 1.2px solid var(--ink-3);
+  border-bottom: 1.1px solid var(--ink-3);
 }
 td {
-  padding: 3.6pt 4.5pt;
+  padding: 3pt 4pt;
   border-bottom: 1px solid var(--rule);
   vertical-align: top;
 }
@@ -155,15 +152,15 @@ tr:last-child td { border-bottom: 1px solid var(--ink-3); }
   font-weight: 700;
   color: var(--accent);
   white-space: nowrap;
-  width: 34pt;
+  width: 32pt;
 }
 .vorschrift-titel { font-weight: 700; color: var(--ink); }
 .sub-url {
   display: block;
   font-family: var(--mono);
-  font-size: 6.6pt;
+  font-size: 6.2pt;
   color: var(--ink-3);
-  margin-top: 1.5pt;
+  margin-top: 1pt;
   word-break: break-all;
 }
 .zitat {
@@ -185,52 +182,55 @@ tr:last-child td { border-bottom: 1px solid var(--ink-3); }
 }
 .hinweis-tag {
   display: inline-block;
-  font-size: 6.7pt;
+  font-size: 6.4pt;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  padding: 0.5pt 3.5pt;
+  padding: 0.4pt 3pt;
   border-radius: 2pt;
   background: var(--warn-soft);
   color: var(--warn);
-  margin-top: 2pt;
+  margin-top: 1.5pt;
 }
 
-/* Hinweise / Boxen */
 .box {
   background: var(--bg-sunk);
   border-left: 2.5pt solid var(--accent);
   border-radius: 0 4pt 4pt 0;
-  padding: 5pt 7.5pt;
-  margin: 5.5pt 0;
-  font-size: 7.7pt;
-  line-height: 1.32;
+  padding: 4.5pt 7pt;
+  margin: 5pt 0;
+  font-size: 7.4pt;
+  line-height: 1.28;
   break-inside: avoid;
+}
+.box.urgent {
+  background: var(--accent-soft);
+  border-left-color: var(--accent);
 }
 .box.ok { border-left-color: var(--ok); background: var(--ok-soft); }
 .box.warn { border-left-color: var(--warn); background: var(--warn-soft); }
 .box strong.label {
-  font-size: 7pt;
+  font-size: 6.8pt;
   text-transform: uppercase;
   letter-spacing: 0.05em;
   color: var(--ink);
   display: block;
-  margin-bottom: 1.5pt;
+  margin-bottom: 1.2pt;
 }
+.box.urgent strong.label { color: var(--accent); }
 
-/* Entwurf Sammel-Änderungssatzung */
 .entwurf {
   border: 1px solid var(--rule);
   border-radius: 4pt;
-  padding: 6pt 8pt;
+  padding: 5pt 7.5pt;
   background: #ffffff;
-  margin-bottom: 6pt;
+  margin-bottom: 5pt;
   break-inside: avoid;
 }
 .entwurf h3 {
   font-family: var(--serif);
-  font-size: 9.2pt;
-  margin: 0 0 3.5pt 0;
+  font-size: 8.8pt;
+  margin: 0 0 3pt 0;
   color: var(--ink);
 }
 .artikel-liste {
@@ -238,42 +238,48 @@ tr:last-child td { border-bottom: 1px solid var(--ink-3); }
   padding: 0;
   list-style: none;
   display: grid;
-  gap: 3pt;
-  font-size: 7.7pt;
-  line-height: 1.3;
+  gap: 2.4pt;
+  font-size: 7.3pt;
+  line-height: 1.26;
 }
 .artikel-liste li strong { color: var(--ink); }
 .artikel-liste code {
   font-family: var(--mono);
-  font-size: 7pt;
+  font-size: 6.7pt;
   background: var(--bg-sunk);
-  padding: 0.5pt 2pt;
+  padding: 0.4pt 2pt;
   border-radius: 2pt;
 }
 
 .zwei-spalten {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 6pt;
-  margin-bottom: 5.5pt;
+  gap: 5.5pt;
+  margin-bottom: 5pt;
+}
+.drei-spalten {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 5pt;
+  margin-bottom: 5pt;
 }
 
 .anhang-tabelle {
-  font-size: 7.3pt;
-  line-height: 1.25;
+  font-size: 7pt;
+  line-height: 1.22;
 }
-.anhang-tabelle th, .anhang-tabelle td { padding: 2.8pt 4pt; }
+.anhang-tabelle th, .anhang-tabelle td { padding: 2.3pt 3.8pt; }
 
 .fuss {
-  margin-top: 6pt;
-  padding-top: 4.5pt;
+  margin-top: 5pt;
+  padding-top: 4pt;
   border-top: 1px solid var(--rule);
-  font-size: 7pt;
+  font-size: 6.7pt;
   color: var(--ink-3);
   display: flex;
   justify-content: space-between;
   gap: 10pt;
-  line-height: 1.3;
+  line-height: 1.26;
   break-inside: avoid;
 }
 .fuss strong { color: var(--ink-2); }
@@ -290,50 +296,57 @@ tr:last-child td { border-bottom: 1px solid var(--ink-3); }
   <div class="meta-rechts">
     <strong>Stand:</strong> 14.12.2026<br>
     <strong>Adressaten:</strong> Direktorium · IT-Referat · Stadtrat<br>
-    <strong>Online:</strong> felixgraeber.github.io/leanrecht/muenchen/
+    <strong>Online:</strong> leanrecht.vercel.app/muenchen/
   </div>
 </header>
 
 <p class="lead">
-  Alle 348 Satzungen und Verordnungen der Landeshauptstadt München (ARS 091620000000) wurden dreistufig gegen 36 bayerische Landesgesetze und 6.153 Bundesgesetze auf Verweisintegrität geprüft. Die 28 stärksten Fundstellen wurden am 14.12.2026 einzeln gegen die veröffentlichten Live-Fassungen auf <strong>stadt.muenchen.de</strong> verifiziert und in Lean 4 formalisiert. Dieses Dossier fasst die 7 wichtigsten Bereinigungspunkte zusammen und liefert fertige Textbausteine für eine redaktionelle Sammelbereinigung.
+  Alle 348 Satzungen und Verordnungen der Landeshauptstadt München (ARS 091620000000) wurden dreistufig gegen alle <strong>773 bayerischen Landesgesetze</strong> und <strong>6.153 Bundesgesetze</strong> geprüft sowie auf Rangordnungs-Invarianten (LStVG-Befristung, Bußgeld-Obergrenzen, EU-Rechtsakte) untersucht. Alle 34 geprüften Fundstellen auf 23 Seiten wurden am 14.12.2026 einzeln gegen die Live-Fassungen auf <strong>stadt.muenchen.de</strong> bestätigt und in Lean 4 formalisiert.
 </p>
 
 <section class="kpis">
   <div class="kpi">
-    <div class="z">348</div>
-    <div class="t">Münchner Satzungen &amp; Verordnungen vollständig geparst (SHA-256)</div>
+    <div class="z">348 × 773 × 6.153</div>
+    <div class="t">Münchner, bayerische &amp; Bundesnormen vollständig geprüft (0,64 s)</div>
   </div>
   <div class="kpi akzent">
-    <div class="z">14 / 21</div>
-    <div class="t">städtische Vorschriften mit 21 live bestätigten Verweisfehlern</div>
+    <div class="z">18 / 25</div>
+    <div class="t">städtische Vorschriften mit 25 live bestätigten Verweisfehlern</div>
+  </div>
+  <div class="kpi akzent">
+    <div class="z">31 Tage</div>
+    <div class="t">Fristwarnung: Nr. 331 ACVV läuft am 14.01.2027 automatisch aus</div>
   </div>
   <div class="kpi">
-    <div class="z">131</div>
-    <div class="t">Lean-4-Sätze (0 sorry, 0 native_decide, 0 eigene Axiome)</div>
-  </div>
-  <div class="kpi">
-    <div class="z">5</div>
-    <div class="t">geprüfte Gegenbelege &amp; Fremdbehörden bewusst ausgeschieden</div>
+    <div class="z">169</div>
+    <div class="t">Lean-4-Sätze für München (0 sorry, 0 native_decide, 0 eigene Axiome)</div>
   </div>
 </section>
 
-<h2><span class="nr">01</span>Die 7 Kernbefunde (live bestätigt auf stadt.muenchen.de am 14.12.2026)</h2>
+<div class="box urgent">
+  <strong class="label">Frist- &amp; Rangordnungshinweis (LStVG-Verfallsuhr, Stichtag 14.12.2026)</strong>
+  <strong>1. Akuter Fristablauf in 31 Tagen (Nr. 331 ACVV):</strong> Nach <strong>§ 6 ACVV</strong> (Alkohol- und Cannabisverbotsverordnung Alter Botanischer Garten / Karl-Stützel-Platz, live v1, <code>.../vorschrift/331/version1/0.html</code>) tritt die Verordnung am <strong>14.01.2027</strong> außer Kraft (4-Jahres-Höchstgrenze nach Art. 30 Abs. 1 Satz 2 LStVG). Falls eine Fortführung beabsichtigt ist, ist vor dem 14.01.2027 ein rechtzeitiger Neuerlass bzw. eine Verlängerung erforderlich.
+  <strong>2. LStVG-Soll-Befristung:</strong> Bei <strong>10 weiteren</strong> bewehrten LStVG-Verordnungen (u. a. Nr. 125, 130, 140, 141, 155, 156, 900) fehlt die nach Art. 50 Abs. 2 Satz 1 LStVG vorgesehene ausdrückliche Geltungsdauer-Klausel (gesetzliche 20-Jahres-Grenze greift automatisch ab 2032).
+  <strong>3. Bußgeld-Obergrenzen:</strong> Bei <strong>Nr. A10 und A11</strong> (fremde Erlassbehörde) überschreitet die alte 100.000-DM-Angabe (51.129,19 €) den Rahmen von Art. 57 Abs. 1 BayNatSchG (50.000 €) um +1.129,19 € (gesetzliche Kappung im Vollzug).
+</div>
+
+<h2><span class="nr">01</span>Die 8 wichtigsten Verweisbefunde (live bestätigt auf stadt.muenchen.de am 14.12.2026)</h2>
 
 <table>
   <thead>
     <tr>
       <th>Nr.</th>
-      <th style="width:23%">Vorschrift &amp; Live-Fassung</th>
+      <th style="width:22%">Vorschrift &amp; Live-Fassung</th>
       <th style="width:34%">Fundstelle &amp; Wortlaut (Auszug)</th>
-      <th style="width:18%">Befund</th>
-      <th style="width:20%">Aktuelle Norm / Bedarf</th>
+      <th style="width:20%">Befund</th>
+      <th style="width:19%">Aktuelle Norm / Bedarf</th>
     </tr>
   </thead>
   <tbody>
     <tr>
       <td class="nr-col">A19</td>
       <td>
-        <span class="vorschrift-titel">Geschäftsordnung des Stadtrats (GeschO)</span><br>
+        <span class="vorschrift-titel">Geschäftsordnung Stadtrat</span><br>
         Fassung 30.09.2026 (v32)
         <span class="sub-url">.../vorschrift/A19/version32/0.html</span>
       </td>
@@ -341,7 +354,20 @@ tr:last-child td { border-bottom: 1px solid var(--ink-3); }
         <strong>§ 4 Nr. 26:</strong> <span class="zitat">"Darlehen nach dem <span class="falsch">Bundessozialhilfegesetz</span> und dem Bundesversorgungsgesetz"</span>
       </td>
       <td>BSHG seit 01.01.2005 aufgehoben; blieb auch in der 2026 geänderten GeschO stehen.</td>
-      <td><span class="nachfolger">SGB XII</span><br>(Hinweis: BVG seit 01.01.2024 im SGB XIV)</td>
+      <td><span class="nachfolger">SGB XII</span><br>(BVG seit 2024 im SGB XIV)</td>
+    </tr>
+    <tr>
+      <td class="nr-col">273</td>
+      <td>
+        <span class="vorschrift-titel">Gewerbe- &amp; BauabfallS</span><br>
+        Fassung 01.07.2026 (v9)
+        <span class="sub-url">.../vorschrift/273/version9/0.html</span>
+      </td>
+      <td>
+        <strong>§ 3 Abs. 2:</strong> <span class="zitat">"<span class="falsch">Art. 31 BayAbfG</span> in der Fassung der Neubekanntmachung vom 09.08.1996 bleibt unberührt."</span>
+      </td>
+      <td>Bereits das BayAbfG 1996 endet mit Art. 30; Art. 31 stammte aus 1991 (Umnummerierung).</td>
+      <td><span class="nachfolger">Art. 27 BayAbfG</span><br>(Beseitigung verbotener Ablagerungen)</td>
     </tr>
     <tr>
       <td class="nr-col">155</td>
@@ -351,10 +377,10 @@ tr:last-child td { border-bottom: 1px solid var(--ink-3); }
         <span class="sub-url">.../vorschrift/155/version2/0.html</span>
       </td>
       <td>
-        <strong>§ 9 Abs. 2:</strong> <span class="zitat">"Andere Bußgeldvorschriften, insbesondere <span class="falsch">§ 55 Abs. 1 Nr. 25 Waffengesetz</span> ... und § 53 Abs. 3 Nr. 5 i. V. m. § 39 Waffengesetz"</span>
+        <strong>§ 9 Abs. 2:</strong> <span class="zitat">"insbesondere <span class="falsch">§ 55 Abs. 1 Nr. 25 Waffengesetz</span> ... und § 53 Abs. 3 Nr. 5 i. V. m. § 39 WaffG"</span>
       </td>
-      <td>§ 55 Abs. 1 WaffG hat heute nur Nrn. 1 bis 4 (Ausnahmen); historische WaffG-Nummerierung.</td>
-      <td><span class="nachfolger">Hinweis streichen oder auf geltendes WaffG umstellen</span> (§ 42, § 53 WaffG)</td>
+      <td>§ 55 Abs. 1 WaffG hat heute nur Nrn. 1 bis 4 (Ausnahmen); historische Nummerierung.</td>
+      <td><span class="nachfolger">Streichen oder anpassen</span> (§ 42, § 53 WaffG)</td>
     </tr>
     <tr>
       <td class="nr-col">840</td>
@@ -364,20 +390,20 @@ tr:last-child td { border-bottom: 1px solid var(--ink-3); }
         <span class="sub-url">.../vorschrift/840/version1/0.html</span>
       </td>
       <td>
-        <strong>§ 9 Abs. 2:</strong> <span class="zitat">"Verstöße gegen § 6 Abs. 1 Ziffer 8 nach <span class="falsch">§ 61 Abs. 1 Nr. 1/Nr. 2 und Abs. 3 KrW-/AbfG</span> mit Geldbuße geahndet werden."</span>
+        <strong>§ 9 Abs. 2:</strong> <span class="zitat">"Verstöße gegen § 6 Abs. 1 Ziff. 8 nach <span class="falsch">§ 61 Abs. 1 Nr. 1/2 und Abs. 3 KrW-/AbfG</span> geahndet"</span>
       </td>
-      <td>KrW-/AbfG zum 01.06.2012 aufgehoben; Bußgeldfundstelle veraltet.</td>
-      <td><span class="nachfolger">§ 69 KrWG</span><br>(Einzeltatbestände fachlich zuordnen)</td>
+      <td>KrW-/AbfG zum 01.06.2012 aufgehoben; Bußgeldverweis ins Leere.</td>
+      <td><span class="nachfolger">§ 69 KrWG</span><br>(Einzeltatbestände prüfen)</td>
     </tr>
     <tr>
       <td class="nr-col">997</td>
       <td>
-        <span class="vorschrift-titel">Zweitwohnungsteuersatzung (ZwStS)</span><br>
+        <span class="vorschrift-titel">ZweitwohnungsteuerS</span><br>
         Fassung 01.01.2022 (v2)
         <span class="sub-url">.../vorschrift/997/version2/0.html</span>
       </td>
       <td>
-        <strong>§ 8 Abs. 1 Satz 2:</strong> <span class="zitat">"Die Anmeldung oder Abmeldung von Personen nach dem <span class="falsch">Bayerischen Meldegesetz</span> gilt als Anzeige ..."</span>
+        <strong>§ 8 Abs. 1 S. 2:</strong> <span class="zitat">"Anmeldung oder Abmeldung nach dem <span class="falsch">Bayerischen Meldegesetz</span> gilt als Anzeige"</span>
       </td>
       <td>BayMeldeG zum 01.11.2015 aufgehoben; im Vollzug durch Formularversand abgemildert.</td>
       <td><span class="nachfolger">§ 17 Bundesmeldegesetz (BMG)</span></td>
@@ -390,14 +416,13 @@ tr:last-child td { border-bottom: 1px solid var(--ink-3); }
         <span class="sub-url">.../vorschrift/580/version6/0.html</span>
       </td>
       <td>
-        <strong>§ 4:</strong> <span class="zitat">"<span class="falsch">§ 58a des Achten Buchs Sozialgesetzbuch</span> ist zum Nachweis des alleinigen Sorgerechts vorzulegen."</span><br>
+        <strong>§ 4:</strong> <span class="zitat">"<span class="falsch">§ 58a SGB VIII</span> zum Nachweis des alleinigen Sorgerechts"</span><br>
         <strong>§ 5 Abs. 2:</strong> <span class="zitat">"(<span class="falsch">Art. 23a Abs. 8 BayKiBiG</span>)"</span>
       </td>
-      <td>§ 58a SGB VIII fehlt.<br>Art. 23a BayKiBiG aufgehoben; Art. 34 Abs. 4 trägt nur Kinder geboren vor 01.01.2025.</td>
+      <td>§ 58a SGB VIII fehlt. Art. 23a BayKiBiG aufgehoben; Art. 34 Abs. 4 trägt nur Geburten vor 01.01.2025.</td>
       <td>
         <span class="nachfolger">§ 4: § 58 Abs. 2 SGB VIII</span><br>
-        <span class="hinweis-tag">Übergang § 5 Abs. 2</span><br>
-        Klarstellung für ab 01.01.2025 Geborene
+        <span class="hinweis-tag">Übergang § 5 Abs. 2</span> ab 2025 klären
       </td>
     </tr>
     <tr>
@@ -408,25 +433,25 @@ tr:last-child td { border-bottom: 1px solid var(--ink-3); }
         <span class="sub-url">.../vorschrift/740/version2/0.html</span>
       </td>
       <td>
-        <strong>§ 2 Abs. 4:</strong> <span class="zitat">"Die Abberufung sowie die Niederlegung des Amtes (<span class="falsch">Art. 19 Abs. 4 GO</span>) ist nur bei Vorliegen eines wichtigen Grundes möglich."</span>
+        <strong>§ 2 Abs. 4:</strong> <span class="zitat">"Abberufung sowie Niederlegung (<span class="falsch">Art. 19 Abs. 4 GO</span>) nur bei wichtigem Grund"</span>
       </td>
-      <td>Art. 19 Abs. 4 GO existiert nicht (echter Zitierfehler; Sachregel in Abs. 1 und 2).</td>
-      <td><span class="nachfolger">Art. 19 Abs. 1 Satz 2 und Abs. 2 Satz 1 GO</span></td>
+      <td>Art. 19 Abs. 4 GO existiert nicht (Sachregel in Abs. 1 und 2).</td>
+      <td><span class="nachfolger">Art. 19 Abs. 1 S. 2, Abs. 2 S. 1 GO</span></td>
     </tr>
     <tr>
       <td class="nr-col">680<br>705</td>
       <td>
-        <span class="vorschrift-titel">FachschulS Schnitt &amp; Entwurf</span> (v1)<br>
-        <span class="vorschrift-titel">FachakademieS Darst. Kunst</span> (v1)
+        <span class="vorschrift-titel">FachschulS / FachakadS</span><br>
+        Nr. 680 (v1) · Nr. 705 (v1)
         <span class="sub-url">.../680/version1/0.html · .../705/version1/0.html</span>
       </td>
       <td>
-        <strong>Nr. 680 § 22 Abs. 3, 4:</strong> <span class="zitat">"<span class="falsch">Art. 54 Abs. 6 Satz 1 / 2 BayEUG</span>"</span><br>
-        <strong>Nr. 705 § 34 Abs. 2:</strong> <span class="zitat">"Rechte nach <span class="falsch">Art. 86 Abs. 9 BayEUG</span>"</span>
+        <strong>Nr. 680 § 22 Abs. 3, 4:</strong> <span class="zitat">"<span class="falsch">Art. 54 Abs. 6 S. 1/2 BayEUG</span>"</span><br>
+        <strong>Nr. 705 § 34 Abs. 2:</strong> <span class="zitat">"<span class="falsch">Art. 86 Abs. 9 BayEUG</span>"</span>
       </td>
       <td>Art. 54 BayEUG hat heute 5 Absätze; Art. 86 BayEUG hat heute 4 Absätze.</td>
       <td>
-        <span class="nachfolger">Nr. 680: Art. 54 Abs. 5 Satz 1, 2 BayEUG</span><br>
+        <span class="nachfolger">Nr. 680: Art. 54 Abs. 5 S. 1, 2</span><br>
         <span class="nachfolger">Nr. 705: Art. 88 Abs. 4 BayEUG</span>
       </td>
     </tr>
@@ -435,7 +460,7 @@ tr:last-child td { border-bottom: 1px solid var(--ink-3); }
 
 <div class="box warn">
   <strong class="label">Rechtliche Einordnung (keine Überzeichnung)</strong>
-  Ein veralteter Verweis führt nicht pauschal zur Unwirksamkeit einer Satzung oder zur Rechtswidrigkeit eines Einzelbescheids; insbesondere bei Nr. 997 (Vollzugspraxis) und Nr. 580 § 5 Abs. 2 (Übergangsregel Art. 34 Abs. 4 BayKiBiG für Geburtsjahrgänge vor 01.01.2025) greift bestehendes Recht oder Verwaltungspraxis. Gleichwohl schaffen präzise Normverweise Rechtsklarheit für Bürgerinnen, Bürger, Gerichte und Fachreferate.
+  Ein veralteter Verweis führt nicht pauschal zur Unwirksamkeit einer Satzung oder zur Rechtswidrigkeit eines Einzelbescheids; insbesondere bei Nr. 997 (Vollzugspraxis) und Nr. 580 § 5 Abs. 2 (Übergangsregel Art. 34 Abs. 4 BayKiBiG für vor 01.01.2025 Geborene) greift bestehendes Recht. Präzise Verweise und rechtzeitige Fristprüfung (Nr. 331 ACVV) sichern jedoch Rechtsklarheit für Verwaltung, Gerichte und Bürgerschaft.
 </div>
 
 <!-- SEITE 2 -->
@@ -444,53 +469,79 @@ tr:last-child td { border-bottom: 1px solid var(--ink-3); }
 <header class="kopf">
   <div>
     <div class="marke">leanrecht.de/muenchen · Seite 2 von 2</div>
-    <h1>Vorschlag zur Sammelbereinigung &amp; Bestand</h1>
+    <h1>Vorschlag zur Sammelbereinigung &amp; vollständiger Bestand</h1>
   </div>
   <div class="meta-rechts">
     <strong>Stand:</strong> 14.12.2026<br>
-    <strong>Prüfbasis:</strong> Live-Fassungen stadt.muenchen.de
+    <strong>Prüfbasis:</strong> Live-Fassungen stadt.muenchen.de &amp; gesetze-bayern.de
   </div>
 </header>
 
 <h2><span class="nr">02</span>Textbausteine für eine redaktionelle Bereinigung</h2>
 
 <div class="entwurf">
-  <h3>A. Entwurf einer Sammel-Änderungssatzung (Satzungen Nr. 580, 680, 705, 740, 840, 997)</h3>
+  <h3>A. Entwurf einer Sammel-Änderungssatzung (Satzungen Nr. 55, 273, 580, 606, 614, 680, 705, 740, 840, 997)</h3>
   <ul class="artikel-liste">
-    <li><strong>Artikel 1 (Kita-Gebührensatzung, Nr. 580):</strong> In § 4 werden die Wörter <code>§ 58a des Achten Buchs Sozialgesetzbuch</code> durch die Wörter <code>§ 58 Abs. 2 des Achten Buchs Sozialgesetzbuch</code> ersetzt. <em>(Prüfhinweis: § 5 Abs. 2 im Hinblick auf ab 01.01.2025 geborene Kinder und Art. 34 Abs. 4 BayKiBiG gesondert prüfen.)</em></li>
-    <li><strong>Artikel 2 (Fachschulsatzung Schnitt und Entwurf, Nr. 680):</strong> In § 22 Abs. 3 wird <code>Art. 54 Abs. 6 Satz 1 BayEUG</code> durch <code>Art. 54 Abs. 5 Satz 1 BayEUG</code> ersetzt; in § 22 Abs. 4 wird <code>Art. 54 Abs. 6 Satz 2 BayEUG</code> durch <code>Art. 54 Abs. 5 Satz 2 BayEUG</code> ersetzt.</li>
-    <li><strong>Artikel 3 (Fachakademiesatzung Otto-Falckenberg-Schule, Nr. 705):</strong> In § 34 Abs. 2 Satz 2 wird <code>Art. 86 Abs. 9 BayEUG</code> durch <code>Art. 88 Abs. 4 BayEUG</code> ersetzt.</li>
-    <li><strong>Artikel 4 (Heimatpflegersatzung, Nr. 740):</strong> In § 2 Abs. 4 wird <code>Art. 19 Abs. 4 GO</code> durch <code>Art. 19 Abs. 1 Satz 2 und Abs. 2 Satz 1 GO</code> ersetzt.</li>
-    <li><strong>Artikel 5 (Ländeanlagesatzung, Nr. 840):</strong> In § 9 Abs. 2 wird der Verweis auf <code>§ 61 Abs. 1 Nr. 1/Nr. 2 und Abs. 3 Kreislaufwirtschafts- und Abfallgesetz</code> nach fachlicher Prüfung der Einzeltatbestände an die einschlägige Bußgeldvorschrift des <code>§ 69 KrWG</code> angepasst.</li>
-    <li><strong>Artikel 6 (Zweitwohnungsteuersatzung, Nr. 997):</strong> In § 8 Abs. 1 Satz 2 werden die Wörter <code>nach dem Bayerischen Meldegesetz</code> durch die Wörter <code>nach § 17 Bundesmeldegesetz</code> ersetzt.</li>
-    <li><strong>Artikel 7 (Inkrafttreten):</strong> Diese Satzung tritt am Tag nach ihrer Bekanntmachung im Amtsblatt der Landeshauptstadt München in Kraft.</li>
+    <li><strong>Artikel 1 (Statistiksatzung, Nr. 55):</strong> In § 5 Abs. 2 wird der Verweis auf den aufgehobenen <code>Art. 10 BayStatG</code> (Statistischer Genehmigungsausschuss) gestrichen bzw. an die heutige Rechtslage angepasst.</li>
+    <li><strong>Artikel 2 (Gewerbe- und Bauabfallentsorgungssatzung, Nr. 273):</strong> In § 3 Abs. 2 wird <code>Art. 31 BayAbfG in der Fassung der Neubekanntmachung vom 09.08.1996</code> durch <code>Art. 27 BayAbfG</code> ersetzt.</li>
+    <li><strong>Artikel 3 (Kita-Gebührensatzung, Nr. 580):</strong> In § 4 wird <code>§ 58a des Achten Buchs Sozialgesetzbuch</code> durch <code>§ 58 Abs. 2 des Achten Buchs Sozialgesetzbuch</code> ersetzt. <em>(Prüfhinweis: § 5 Abs. 2 für ab 01.01.2025 geborene Kinder klarstellen.)</em></li>
+    <li><strong>Artikel 4 (Eingangsklassen an Realschulen / Gymnasien, Nr. 606 &amp; Nr. 614):</strong> In Nr. 606 § 2 Abs. 3 wird <code>§ 26 Abs. 7 RSO</code> durch <code>§ 2 Abs. 7 BayRSO</code> ersetzt; in Nr. 614 § 2 Abs. 3 wird <code>§ 26 Abs. 6 GSO</code> durch <code>§ 2 Abs. 6 BayGSO</code> ersetzt.</li>
+    <li><strong>Artikel 5 (Fachschulsatzung Nr. 680 &amp; Fachakademiesatzung Nr. 705):</strong> In Nr. 680 § 22 Abs. 3, 4 wird <code>Art. 54 Abs. 6 Satz 1 / 2 BayEUG</code> durch <code>Art. 54 Abs. 5 Satz 1 / 2 BayEUG</code> ersetzt; in Nr. 705 § 34 Abs. 2 Satz 2 wird <code>Art. 86 Abs. 9 BayEUG</code> durch <code>Art. 88 Abs. 4 BayEUG</code> ersetzt.</li>
+    <li><strong>Artikel 6 (Heimatpflegersatzung, Nr. 740):</strong> In § 2 Abs. 4 wird <code>Art. 19 Abs. 4 GO</code> durch <code>Art. 19 Abs. 1 Satz 2 und Abs. 2 Satz 1 GO</code> ersetzt.</li>
+    <li><strong>Artikel 7 (Ländeanlagesatzung Nr. 840 &amp; Zweitwohnungsteuersatzung Nr. 997):</strong> In Nr. 840 § 9 Abs. 2 wird <code>§ 61 KrW-/AbfG</code> nach Einzeltatbestandsprüfung an <code>§ 69 KrWG</code> angepasst; in Nr. 997 § 8 Abs. 1 Satz 2 wird <code>nach dem Bayerischen Meldegesetz</code> durch <code>nach § 17 Bundesmeldegesetz</code> ersetzt.</li>
+    <li><strong>Artikel 8 (Inkrafttreten):</strong> Diese Satzung tritt am Tag nach ihrer Bekanntmachung im Amtsblatt der Landeshauptstadt München in Kraft.</li>
   </ul>
 </div>
 
-<div class="zwei-spalten">
-  <div class="box" style="margin:0">
-    <strong class="label">B. Gesonderte Beschlussform: Geschäftsordnung (Nr. A19)</strong>
-    Änderung durch Stadtratsbeschluss nach Art. 45 GO: In § 4 Nr. 26 wird <code>Bundessozialhilfegesetz</code> durch <code>Zwölften Buch Sozialgesetzbuch (SGB XII)</code> ersetzt (optional Mitprüfung von "Bundesversorgungsgesetz").
+<div class="drei-spalten">
+  <div class="box urgent" style="margin:0">
+    <strong class="label">B. Fristprüfung: ACVV (Nr. 331)</strong>
+    Verordnung nach Art. 30 LStVG läuft am <strong>14.01.2027</strong> (31 Tage) aus. Rechtzeitige Entscheidung über Verlängerung oder Auslaufen durch Stadtrat / KVR erforderlich.
   </div>
   <div class="box" style="margin:0">
-    <strong class="label">C. Gesonderte Beschlussform: Verordnung (Nr. 155)</strong>
-    Änderungsverordnung nach LStVG: In § 9 Abs. 2 Dante-StadionV wird der überholte Beispielhinweis auf <code>§ 55 Abs. 1 Nr. 25 Waffengesetz</code> (und <code>§ 53 Abs. 3 Nr. 5 i. V. m. § 39 WaffG</code>) gestrichen oder auf § 42, § 53 WaffG aktualisiert.
+    <strong class="label">C. Geschäftsordnung (Nr. A19)</strong>
+    Stadtratsbeschluss nach Art. 45 GO: In § 4 Nr. 26 wird <code>Bundessozialhilfegesetz</code> durch <code>Zwölften Buch Sozialgesetzbuch (SGB XII)</code> ersetzt (optional BVG mitprüfen).
+  </div>
+  <div class="box" style="margin:0">
+    <strong class="label">D. Verordnung (Nr. 155)</strong>
+    Änderungsverordnung nach LStVG: In § 9 Abs. 2 Dante-StadionV wird der überholte Hinweis auf <code>§ 55 Abs. 1 Nr. 25 WaffG</code> gestrichen oder auf § 42, § 53 WaffG umgestellt.
   </div>
 </div>
 
-<h2><span class="nr">03</span>Übersicht der 6 weiteren live bestätigten Vorschriften</h2>
+<h2><span class="nr">03</span>Übersicht der 9 weiteren live bestätigten Vorschriften (gesamt 18 Satzungen / 25 Fundstellen)</h2>
 
 <table class="anhang-tabelle">
   <thead>
     <tr>
       <th>Nr.</th>
       <th style="width:28%">Vorschrift (Live-Version)</th>
-      <th style="width:14%">Fundstelle(n)</th>
-      <th style="width:26%">Veralteter Verweis</th>
+      <th style="width:13%">Fundstelle(n)</th>
+      <th style="width:27%">Veralteter Verweis</th>
       <th style="width:27%">Aktuelle Norm / Befund</th>
     </tr>
   </thead>
   <tbody>
+    <tr>
+      <td class="nr-col">55</td>
+      <td>Statistiksatzung (v1, 1992)</td>
+      <td>§ 5 Abs. 2</td>
+      <td>Art. 10 BayStatG (Genehmigungsausschuss)</td>
+      <td>Art. 10 BayStatG ersatzlos aufgehoben</td>
+    </tr>
+    <tr>
+      <td class="nr-col">606</td>
+      <td>Eingangsklassen Realschulen (v1, 2014)</td>
+      <td>§ 2 Abs. 3</td>
+      <td>§ 26 Abs. 7 RSO (Bewerberüberhang)</td>
+      <td>§ 2 Abs. 7 BayRSO (§ 26 hat nur 3 Absätze)</td>
+    </tr>
+    <tr>
+      <td class="nr-col">614</td>
+      <td>Eingangsklassen Gymnasien (v1, 2014)</td>
+      <td>§ 2 Abs. 3</td>
+      <td>§ 26 Abs. 6 GSO (Bewerberüberhang)</td>
+      <td>§ 2 Abs. 6 BayGSO (§ 26 hat nur 5 Absätze)</td>
+    </tr>
     <tr>
       <td class="nr-col">51</td>
       <td>SozialhilfeausschussS (v1, 1990)</td>
@@ -524,7 +575,7 @@ tr:last-child td { border-bottom: 1px solid var(--ink-3); }
       <td>Notquartiere-BenutzungsS (v1, 2014)</td>
       <td>§ 1 Abs. 2</td>
       <td>§ 4 DVO zu § 72 BSHG</td>
-      <td>BSHG§72DV 2001 (§ 4 regelt dort Wohnungsbeschaffung, nicht Einrichtungen)</td>
+      <td>BSHG§72DV 2001 (regelt Wohnungsbeschaffung)</td>
     </tr>
     <tr>
       <td class="nr-col">930</td>
@@ -536,14 +587,14 @@ tr:last-child td { border-bottom: 1px solid var(--ink-3); }
   </tbody>
 </table>
 
-<div class="zwei-spalten" style="margin-top:7pt; margin-bottom:0">
+<div class="zwei-spalten" style="margin-top:5.5pt; margin-bottom:0">
   <div class="box ok" style="margin:0">
-    <strong class="label">Bewusst ausgeschlossene Prüffälle (5 Vorschriften)</strong>
-    Im Live-Audit wurden 5 weitere Treffer gezielt als <strong>kein Fehler der Stadt</strong> markiert: <strong>Nr. A10</strong> (Regierung von Oberbayern) und <strong>Nr. A18</strong> (Landratsamt Dachau) stammen von fremden Erlassbehörden; <strong>Nr. 250</strong> und <strong>Nr. 880114</strong> haben Bestandsschutz bzw. Gegenbelege; <strong>Nr. A17</strong> ist ein Herausgeberhinweis. Alle Details stehen transparent im Online-Register.
+    <strong class="label">Bewusst ausgeschiedene Prüffälle (5 Vorschriften + 2 Parser-Fehlalarme)</strong>
+    Im Live-Audit wurden gezielt ausgeschieden: <strong>Nr. A10</strong> (Regierung von Oberbayern) und <strong>Nr. A18</strong> (LRA Dachau) als fremde Erlassbehörden; <strong>Nr. 250</strong> und <strong>Nr. 880114</strong> (Gegenbeleg/Fortgeltung); <strong>Nr. A17</strong> (Herausgeberhinweis) sowie zwei mehrdeutige Komma-Aufzählungen in <strong>Nr. 55 § 1 Abs. 2 Nr. 2</strong> (Art. 22, 23 BayStatG existieren).
   </div>
   <div class="box" style="margin:0; border-left-color: var(--ink-2)">
     <strong class="label">Nachprüfbarkeit &amp; Open-Source-Angebot</strong>
-    Jede Fundstelle ist unter <strong>felixgraeber.github.io/leanrecht/muenchen/</strong> mit SHA-256-Prüfsumme, Byte-Position, Live-Link auf stadt.muenchen.de und Lean-4-Zertifikat einsehbar. Der vollständige Prüfer (Rust + Lean 4, MIT/Apache-2.0) steht der Stadt kostenfrei für eine automatische Vorprüfung künftiger Satzungsentwürfe zur Verfügung.
+    Alle 34 Fundstellen, die LStVG-Verfallsuhr, 10 deontische Normkollisionen und alle 169 Lean-4-Sätze sind öffentlich abrufbar unter <strong>leanrecht.vercel.app/muenchen/</strong> und <strong>felixgraeber.github.io/leanrecht/muenchen/</strong> (Quellcode MIT/Apache-2.0, vollständiger Prüflauf in 0,64 s).
   </div>
 </div>
 

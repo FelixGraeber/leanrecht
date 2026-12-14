@@ -987,7 +987,31 @@ fn scan_satzung<'a>(s: &'a Satzung, kx: &Kontext<'a>) -> Lauf<'a> {
                 (_, true) => Kategorie::BundBussgeld,
                 (_, false) => Kategorie::BundVerweis,
             };
-            let gegenbeleg = gegenbeleg_fuer(s, st, &zitat, &idx.gii_slug);
+            let mut gegenbeleg = gegenbeleg_fuer(s, st, &zitat, &idx.gii_slug);
+            // Mehrdeutige Aufzählung wie „Art. 2, Abs. 2, 22 und 23 BayStatG“: folgt auf eine
+            // Absatzangabe eine hohe Zahl, die im Zielgesetz als eigener Artikel / Paragraf
+            // existiert (z. B. Art. 22, Art. 23), ist ein Absatz-Sprung ein Parser-Fehlalarm.
+            if matches!(gegenbeleg, Gegenbeleg::Keiner)
+                && status == PruefStatus::ZielFehltInVollstaendigemDokument
+                && v.ziel_pfad.nummer.is_none()
+                && let Some(abs) = v.ziel_pfad.absatz.as_deref()
+                && let Some(prefix) = r.einheit.split_whitespace().next()
+            {
+                let alt = format!("{prefix} {abs}");
+                let direkt_genannt = r.fundtext.contains(&format!("Abs. {abs}"))
+                    || r.fundtext.contains(&format!("Absatz {abs}"));
+                if !direkt_genannt
+                    && alt != r.einheit
+                    && idx
+                        .einheit(&alt)
+                        .is_some_and(|e| e.status == EinheitStatus::Aktiv)
+                {
+                    gegenbeleg = Gegenbeleg::HerausgeberHinweis(format!(
+                        "Mehrdeutige Aufzählung im Wortlaut: „{}“ meint mutmaßlich {} (aktiv im Zielgesetz), nicht {} Abs. {}.",
+                        r.fundtext, alt, r.einheit, abs
+                    ));
+                }
+            }
             let konfidenz = if !matches!(gegenbeleg, Gegenbeleg::Keiner)
                 || st.bereich == Bereich::Anlage
                 || r.bezeichnung_uebertragen

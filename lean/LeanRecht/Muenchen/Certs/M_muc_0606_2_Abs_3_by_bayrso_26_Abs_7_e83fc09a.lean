@@ -14,6 +14,8 @@ Festlegung der Zahl der Eingangsklassen an Realschulen § 2 Abs. 3 verweist (Mü
 * Ziel: BayRSO § 26 Abs. 7 — § 26 hat: (1); (2); (3) (SHA-256 `d04d3ccd90a1af8db4fbcfcedfe6b262342b37bf963b0bdd6e415feb33495c98`, Datei `bayrso/par-026.md` SHA-256 `4922c3b64666622c26ec1635de1944309caff89d908a71327e0973781dcb1922`)
 * Fassung des Ziels: Stand unbekannt
 * Gegenbeleg: .keiner
+* Live-Audit 2026-12-14 (https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/606/version1/0.html): `echter_fehler`, Nachfolgenorm § 2 Abs. 7 BayRSO — Durch die Neuordnung der bayerischen Schulordnungen wanderte das Verfahren bei Bewerberüberhang aus § 26 Abs. 7 RSO a. F. in § 2 Abs. 7 BayRSO; § 26 BayRSO hat heute nur 3 Absätze und betrifft das Vorrücken auf Probe.
+* Reichweite: Der Satz beweist den Prüfstatus gegen den gespeicherten Zielindex; das juristische Urteil stammt aus dem Live-Audit, nicht aus Lean.
 -/
 
 namespace LeanRecht.Muenchen.Certs.M_muc_0606_2_Abs_3_by_bayrso_26_Abs_7_e83fc09a
