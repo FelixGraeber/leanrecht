@@ -1,4 +1,20 @@
 {
+  "fixtracker": {
+    "fundstellen": 21,
+    "fundstellen_nach_status": {
+      "behoben": 0,
+      "bestaetigt": 21,
+      "gemeldet": 0,
+      "im_stadtrat": 0
+    },
+    "nach_status": {
+      "behoben": 0,
+      "bestaetigt": 14,
+      "gemeldet": 0,
+      "im_stadtrat": 0
+    },
+    "satzungen": 14
+  },
   "graph": {
     "bayern": [
       {
@@ -183,6 +199,7 @@
       "live_bestaetigt": true,
       "live_geprueft": "2026-12-14",
       "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/155/version2/0.html",
+      "meldestatus": "bestaetigt",
       "nr": "155",
       "urteil": "echter_fehler",
       "zielklarstellung": null
@@ -230,6 +247,7 @@
       "live_bestaetigt": true,
       "live_geprueft": "2026-12-14",
       "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/840/version1/0.html",
+      "meldestatus": "bestaetigt",
       "nr": "840",
       "urteil": "echter_fehler",
       "zielklarstellung": null
@@ -282,6 +300,7 @@
       "live_bestaetigt": true,
       "live_geprueft": "2026-12-14",
       "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/997/version2/0.html",
+      "meldestatus": "bestaetigt",
       "nr": "997",
       "urteil": "echter_fehler",
       "zielklarstellung": null
@@ -360,6 +379,7 @@
       "live_bestaetigt": true,
       "live_geprueft": "2026-12-14",
       "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/580/version6/0.html",
+      "meldestatus": "bestaetigt",
       "nr": "580",
       "urteil": "echter_fehler",
       "zielklarstellung": null
@@ -433,6 +453,7 @@
       "live_bestaetigt": true,
       "live_geprueft": "2026-12-14",
       "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/51/version1/0.html",
+      "meldestatus": "bestaetigt",
       "nr": "51",
       "urteil": "echter_fehler",
       "zielklarstellung": null
@@ -501,6 +522,7 @@
       "live_bestaetigt": true,
       "live_geprueft": "2026-12-14",
       "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/250/version1/0.html",
+      "meldestatus": "bestaetigt",
       "nr": "250",
       "urteil": "gegenbeleg",
       "zielklarstellung": null
@@ -548,6 +570,7 @@
       "live_bestaetigt": true,
       "live_geprueft": "2026-12-14",
       "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/277/version6/0.html",
+      "meldestatus": "bestaetigt",
       "nr": "277",
       "urteil": "echter_fehler",
       "zielklarstellung": null
@@ -642,6 +665,7 @@
       "live_bestaetigt": true,
       "live_geprueft": "2026-12-14",
       "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/591/version1/0.html",
+      "meldestatus": "bestaetigt",
       "nr": "591",
       "urteil": "echter_fehler",
       "zielklarstellung": null
@@ -689,6 +713,7 @@
       "live_bestaetigt": true,
       "live_geprueft": "2026-12-14",
       "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/852/version1/0.html",
+      "meldestatus": "bestaetigt",
       "nr": "852",
       "urteil": "echter_fehler",
       "zielklarstellung": "Ziel ist § 4 der Verordnung zur Durchführung des § 72 BSHG – heute BSHG§72DV 2001 (GII: bshg_72dv_2001), „Verordnung zur Durchführung der Hilfe zur Überwindung besonderer sozialer Schwierigkeiten“ –, nicht das BSHG. Der Scanner erkennt nur den Gesetzesnamen; das Register hält das präzisierte Ziel fest."
@@ -736,6 +761,7 @@
       "live_bestaetigt": true,
       "live_geprueft": "2026-12-14",
       "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/A19/version32/0.html",
+      "meldestatus": "bestaetigt",
       "nr": "A19",
       "urteil": "echter_fehler",
       "zielklarstellung": null
@@ -856,6 +882,7 @@
       "live_bestaetigt": true,
       "live_geprueft": "2026-12-14",
       "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/672/version1/0.html",
+      "meldestatus": "bestaetigt",
       "nr": "672",
       "urteil": "echter_fehler",
       "zielklarstellung": null
@@ -924,6 +951,7 @@
       "live_bestaetigt": true,
       "live_geprueft": "2026-12-14",
       "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/680/version1/0.html",
+      "meldestatus": "bestaetigt",
       "nr": "680",
       "urteil": "echter_fehler",
       "zielklarstellung": null
@@ -976,6 +1004,7 @@
       "live_bestaetigt": true,
       "live_geprueft": "2026-12-14",
       "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/705/version1/0.html",
+      "meldestatus": "bestaetigt",
       "nr": "705",
       "urteil": "echter_fehler",
       "zielklarstellung": null
@@ -1023,6 +1052,7 @@
       "live_bestaetigt": true,
       "live_geprueft": "2026-12-14",
       "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/740/version2/0.html",
+      "meldestatus": "bestaetigt",
       "nr": "740",
       "urteil": "echter_fehler",
       "zielklarstellung": null
@@ -1070,6 +1100,7 @@
       "live_bestaetigt": true,
       "live_geprueft": "2026-12-14",
       "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/930/version1/0.html",
+      "meldestatus": "bestaetigt",
       "nr": "930",
       "urteil": "echter_fehler",
       "zielklarstellung": null
@@ -1112,6 +1143,7 @@
       "live_bestaetigt": true,
       "live_geprueft": "2026-12-14",
       "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/A17/version1/0.html",
+      "meldestatus": "bestaetigt",
       "nr": "A17",
       "urteil": "fehlalarm",
       "zielklarstellung": null
@@ -1169,6 +1201,7 @@
       "live_bestaetigt": true,
       "live_geprueft": "2026-12-14",
       "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/880114/version1/0.html",
+      "meldestatus": "bestaetigt",
       "nr": "880114",
       "urteil": "gegenbeleg",
       "zielklarstellung": null
@@ -1226,6 +1259,7 @@
       "live_bestaetigt": true,
       "live_geprueft": "2026-12-14",
       "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/A10/version1/0.html",
+      "meldestatus": "bestaetigt",
       "nr": "A10",
       "urteil": "gegenbeleg",
       "zielklarstellung": null
@@ -1273,6 +1307,7 @@
       "live_bestaetigt": true,
       "live_geprueft": "2026-12-14",
       "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/A18/version1/0.html",
+      "meldestatus": "bestaetigt",
       "nr": "A18",
       "urteil": "fehlalarm",
       "zielklarstellung": null

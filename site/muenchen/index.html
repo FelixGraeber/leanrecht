@@ -551,10 +551,18 @@ ul.ohne-zuordnung li { overflow-wrap: anywhere; }
 <section class="teil" id="befunde">
   <div class="wrap">
     <div class="teil-kopf">
-      <span class="nr">01 · GEPRÜFTE BEFUNDE</span>
+      <span class="nr">01 · GEPRÜFTE BEFUNDE &amp; FIX-TRACKER</span>
       <h2>28 Fundstellen, live bestätigt und juristisch eingeordnet</h2>
       <p>Der Scanner findet die Textstelle, das Live-Audit ordnet sie ein. „Echter Fehler“ heißt: nachweisbarer Fehler im veröffentlichten Verweis. Eine unwirksame Satzung, ein rechtswidriger Bescheid oder der Wegfall einer Bußgeldbefugnis wären jeweils gesondert nachzuweisen.</p>
     </div>
+    <div class="liste-kopf"><h4>München Fix-Tracker (14 Satzungen · 21 bestätigte Fundstellen)</h4><span class="klein">Stand 14.12.2026</span></div>
+    <div class="kacheln" role="list" aria-label="München Fix-Tracker">
+      <div class="kachel schlecht" role="listitem"><div class="zahl">14</div><div class="was"><strong>Bestätigt</strong> · live geprüft, noch nicht gemeldet (21 Fundstellen)</div></div>
+      <div class="kachel offen" role="listitem"><div class="zahl">0</div><div class="was"><strong>An Stadt gemeldet</strong> · dem Direktorium oder Stadtrat vorgelegt</div></div>
+      <div class="kachel offen" role="listitem"><div class="zahl">0</div><div class="was"><strong>Im Stadtrat</strong> · Antrag oder Änderungssatzung im RIS anhängig</div></div>
+      <div class="kachel gut" role="listitem"><div class="zahl">0</div><div class="was"><strong>Im MüABl. behoben</strong> · bereinigte Fassung bekannt gemacht</div></div>
+    </div>
+    <p class="klein" style="margin:10px 0 18px">Statusquelle: <code>fixtures/muenchen_audit_verifiziert.json</code>. Gezählt werden die 14 städtischen Vorschriften mit bestätigten Verweisfehlern (ohne Gegenbelege und fremde Erlassbehörden). Meldungen an Stadt oder Stadtrat werden nie automatisch versandt.</p>
     <div class="filter" role="group" aria-label="Befunde filtern">
       <div class="chips">
         <span class="label">Urteil</span>
@@ -567,7 +575,7 @@ ul.ohne-zuordnung li { overflow-wrap: anywhere; }
     <p class="treffer" id="treffer" aria-live="polite">19 von 19 Seiten</p>
     <div class="faelle" id="faelle">
 <details class="fall" id="nr-155" data-urteile="echter_fehler" data-fremd="0">
-<summary class="fall-kopf"><span class="badge b-echter_fehler">Echter Fehler</span><span class="fall-titel">Nr. 155 · Dante-StadionV</span><svg class="pfeil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><span class="fall-meta"><span>1 Fundstelle</span><span><span class="abgleich ok">✓ live bestätigt 14.12.2026</span></span></span></summary>
+<summary class="fall-kopf"><span class="badge b-echter_fehler">Echter Fehler</span><span class="fall-titel">Nr. 155 · Dante-StadionV</span><svg class="pfeil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><span class="fall-meta"><span>1 Fundstelle</span><span><span class="abgleich ok">✓ live bestätigt 14.12.2026</span></span><span><span class="st st-Offen">Bestätigt</span></span></span></summary>
 <div class="fall-inhalt">
 <p class="begruendung">§ 9 Abs. 2 nennt § 55 Abs. 1 Nr. 25 WaffG; der heutige Absatz kennt nur Nrn. 1–4 und regelt Ausnahmen.</p>
 <p class="klein">Live-Fassung, geprüft am 14.12.2026: <a href="https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/155/version2/0.html" rel="noopener">stadt.muenchen.de/rathaus/stadtrecht/vorschrift/155/version2/0.html</a></p>
@@ -653,7 +661,7 @@ end LeanRecht.Muenchen.Certs.M_muc_0155_9_Abs_2_waffg_2002_55_Abs_1_Nr_25_9e088c
 </div>
 </details>
 <details class="fall" id="nr-840" data-urteile="echter_fehler" data-fremd="0">
-<summary class="fall-kopf"><span class="badge b-echter_fehler">Echter Fehler</span><span class="fall-titel">Nr. 840 · LändeanlageS</span><svg class="pfeil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><span class="fall-meta"><span>1 Fundstelle</span><span><span class="abgleich ok">✓ live bestätigt 14.12.2026</span></span></span></summary>
+<summary class="fall-kopf"><span class="badge b-echter_fehler">Echter Fehler</span><span class="fall-titel">Nr. 840 · LändeanlageS</span><svg class="pfeil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><span class="fall-meta"><span>1 Fundstelle</span><span><span class="abgleich ok">✓ live bestätigt 14.12.2026</span></span><span><span class="st st-Offen">Bestätigt</span></span></span></summary>
 <div class="fall-inhalt">
 <p class="begruendung">§ 9 Abs. 2 ordnet Verstößen ausdrücklich § 61 KrW-/AbfG zu; das Gesetz ist aufgehoben.</p>
 <p class="klein">Live-Fassung, geprüft am 14.12.2026: <a href="https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/840/version1/0.html" rel="noopener">stadt.muenchen.de/rathaus/stadtrecht/vorschrift/840/version1/0.html</a></p>
@@ -720,7 +728,7 @@ end LeanRecht.Muenchen.Certs.E_muc_0840_9_erlass_krw_abfg_026ca099
 </div>
 </details>
 <details class="fall" id="nr-997" data-urteile="echter_fehler" data-fremd="0">
-<summary class="fall-kopf"><span class="badge b-echter_fehler">Echter Fehler</span><span class="fall-titel">Nr. 997 · ZwStS</span><svg class="pfeil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><span class="fall-meta"><span>1 Fundstelle</span><span><span class="abgleich ok">✓ live bestätigt 14.12.2026</span></span></span></summary>
+<summary class="fall-kopf"><span class="badge b-echter_fehler">Echter Fehler</span><span class="fall-titel">Nr. 997 · ZwStS</span><svg class="pfeil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><span class="fall-meta"><span>1 Fundstelle</span><span><span class="abgleich ok">✓ live bestätigt 14.12.2026</span></span><span><span class="st st-Offen">Bestätigt</span></span></span></summary>
 <div class="fall-inhalt">
 <p class="begruendung">§ 8 Abs. 1 erkennt die Meldung nach dem Bayerischen Meldegesetz als Anzeige an; heute regelt § 17 BMG die An- und Abmeldung. Im Vollzug abgemildert.</p>
 <p class="klein">Live-Fassung, geprüft am 14.12.2026: <a href="https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/997/version2/0.html" rel="noopener">stadt.muenchen.de/rathaus/stadtrecht/vorschrift/997/version2/0.html</a></p>
@@ -787,7 +795,7 @@ end LeanRecht.Muenchen.Certs.E_muc_0997_8_erlass_baymeldeg_debc91a7
 </div>
 </details>
 <details class="fall" id="nr-580" data-urteile="echter_fehler gegenbeleg" data-fremd="0">
-<summary class="fall-kopf"><span class="badge b-echter_fehler">Echter Fehler</span><span class="fall-titel">Nr. 580 · Gebührensatzung</span><svg class="pfeil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><span class="fall-meta"><span>2 Fundstellen</span><span>gemischt: 1 × Echter Fehler, 1 × Gegenbeleg</span><span><span class="abgleich ok">✓ live bestätigt 14.12.2026</span></span></span></summary>
+<summary class="fall-kopf"><span class="badge b-echter_fehler">Echter Fehler</span><span class="fall-titel">Nr. 580 · Gebührensatzung</span><svg class="pfeil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><span class="fall-meta"><span>2 Fundstellen</span><span>gemischt: 1 × Echter Fehler, 1 × Gegenbeleg</span><span><span class="abgleich ok">✓ live bestätigt 14.12.2026</span></span><span><span class="st st-Offen">Bestätigt</span></span></span></summary>
 <div class="fall-inhalt">
 <p class="begruendung">Zwei Urteile in einer Satzung: § 5 Abs. 2 ist für ältere Jahrgänge durch eine Übergangsvorschrift gedeckt, § 4 verweist auf eine nicht mehr existierende Norm.</p>
 <p class="klein">Live-Fassung, geprüft am 14.12.2026: <a href="https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/580/version6/0.html" rel="noopener">stadt.muenchen.de/rathaus/stadtrecht/vorschrift/580/version6/0.html</a></p>
@@ -936,7 +944,7 @@ end LeanRecht.Muenchen.Certs.M_muc_0580_4_sgb_8_58a_e6668f11
 </div>
 </details>
 <details class="fall" id="nr-51" data-urteile="echter_fehler" data-fremd="0">
-<summary class="fall-kopf"><span class="badge b-echter_fehler">Echter Fehler</span><span class="fall-titel">Nr. 51 · SozialhilfeausschussS</span><svg class="pfeil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><span class="fall-meta"><span>2 Fundstellen</span><span><span class="abgleich ok">✓ live bestätigt 14.12.2026</span></span></span></summary>
+<summary class="fall-kopf"><span class="badge b-echter_fehler">Echter Fehler</span><span class="fall-titel">Nr. 51 · SozialhilfeausschussS</span><svg class="pfeil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><span class="fall-meta"><span>2 Fundstellen</span><span><span class="abgleich ok">✓ live bestätigt 14.12.2026</span></span><span><span class="st st-Offen">Bestätigt</span></span></span></summary>
 <div class="fall-inhalt">
 <p class="begruendung">Die Aufgaben des Sozialhilfeausschusses werden weiterhin über BSHG und AGBSHG beschrieben (redaktioneller Fehler).</p>
 <p class="klein">Live-Fassung, geprüft am 14.12.2026: <a href="https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/51/version1/0.html" rel="noopener">stadt.muenchen.de/rathaus/stadtrecht/vorschrift/51/version1/0.html</a></p>
@@ -1059,7 +1067,7 @@ end LeanRecht.Muenchen.Certs.E_muc_0051_1_erlass_agbshg_56873d65
 </div>
 </details>
 <details class="fall" id="nr-277" data-urteile="echter_fehler" data-fremd="0">
-<summary class="fall-kopf"><span class="badge b-echter_fehler">Echter Fehler</span><span class="fall-titel">Nr. 277 · Hausratsperrmüll-, Wertstoff- und Problemmüllsatzung</span><svg class="pfeil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><span class="fall-meta"><span>1 Fundstelle</span><span><span class="abgleich ok">✓ live bestätigt 14.12.2026</span></span></span></summary>
+<summary class="fall-kopf"><span class="badge b-echter_fehler">Echter Fehler</span><span class="fall-titel">Nr. 277 · Hausratsperrmüll-, Wertstoff- und Problemmüllsatzung</span><svg class="pfeil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><span class="fall-meta"><span>1 Fundstelle</span><span><span class="abgleich ok">✓ live bestätigt 14.12.2026</span></span><span><span class="st st-Offen">Bestätigt</span></span></span></summary>
 <div class="fall-inhalt">
 <p class="begruendung">§ 8 Abs. 1 definiert private Haushalte bei Elektroaltgeräten über das aufgehobene KrW-/AbfG (redaktioneller Fehler).</p>
 <p class="klein">Live-Fassung, geprüft am 14.12.2026: <a href="https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/277/version6/0.html" rel="noopener">stadt.muenchen.de/rathaus/stadtrecht/vorschrift/277/version6/0.html</a></p>
@@ -1126,7 +1134,7 @@ end LeanRecht.Muenchen.Certs.E_muc_0277_8_erlass_krw_abfg_93507c30
 </div>
 </details>
 <details class="fall" id="nr-591" data-urteile="echter_fehler" data-fremd="0">
-<summary class="fall-kopf"><span class="badge b-echter_fehler">Echter Fehler</span><span class="fall-titel">Nr. 591 · Heilpädagogische TagesstätteS (Allescherstraße)</span><svg class="pfeil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><span class="fall-meta"><span>3 Fundstellen</span><span><span class="abgleich ok">✓ live bestätigt 14.12.2026</span></span></span></summary>
+<summary class="fall-kopf"><span class="badge b-echter_fehler">Echter Fehler</span><span class="fall-titel">Nr. 591 · Heilpädagogische TagesstätteS (Allescherstraße)</span><svg class="pfeil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><span class="fall-meta"><span>3 Fundstellen</span><span><span class="abgleich ok">✓ live bestätigt 14.12.2026</span></span><span><span class="st st-Offen">Bestätigt</span></span></span></summary>
 <div class="fall-inhalt">
 <p class="begruendung">Aufnahme nach §§ 39, 40 BSHG und Besuchsausschluss nach § 45 Bundesseuchengesetz – operative Kriterien aus aufgehobenen Gesetzen.</p>
 <p class="klein">Live-Fassung, geprüft am 14.12.2026: <a href="https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/591/version1/0.html" rel="noopener">stadt.muenchen.de/rathaus/stadtrecht/vorschrift/591/version1/0.html</a></p>
@@ -1305,7 +1313,7 @@ end LeanRecht.Muenchen.Certs.E_muc_0591_7_erlass_bseuchg_5e797f90
 </div>
 </details>
 <details class="fall" id="nr-852" data-urteile="echter_fehler" data-fremd="0">
-<summary class="fall-kopf"><span class="badge b-echter_fehler">Echter Fehler</span><span class="fall-titel">Nr. 852 · Notquartiere-BenutzungsS</span><svg class="pfeil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><span class="fall-meta"><span>1 Fundstelle</span><span><span class="abgleich ok">✓ live bestätigt 14.12.2026</span></span></span></summary>
+<summary class="fall-kopf"><span class="badge b-echter_fehler">Echter Fehler</span><span class="fall-titel">Nr. 852 · Notquartiere-BenutzungsS</span><svg class="pfeil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><span class="fall-meta"><span>1 Fundstelle</span><span><span class="abgleich ok">✓ live bestätigt 14.12.2026</span></span><span><span class="st st-Offen">Bestätigt</span></span></span></summary>
 <div class="fall-inhalt">
 <p class="begruendung">§ 1 Abs. 2 verweist auf § 4 einer Durchführungsverordnung; „Bundessozialhilfegesetz“ ist nur Teil ihrer Bezeichnung.</p>
 <p class="klein">Live-Fassung, geprüft am 14.12.2026: <a href="https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/852/version1/0.html" rel="noopener">stadt.muenchen.de/rathaus/stadtrecht/vorschrift/852/version1/0.html</a></p>
@@ -1372,7 +1380,7 @@ end LeanRecht.Muenchen.Certs.E_muc_0852_1_erlass_bshg_17ddbd41
 </div>
 </details>
 <details class="fall" id="nr-A19" data-urteile="echter_fehler" data-fremd="0">
-<summary class="fall-kopf"><span class="badge b-echter_fehler">Echter Fehler</span><span class="fall-titel">Nr. A19 · Geschäftsordnung des Stadtrats</span><svg class="pfeil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><span class="fall-meta"><span>1 Fundstelle</span><span><span class="abgleich ok">✓ live bestätigt 14.12.2026</span></span></span></summary>
+<summary class="fall-kopf"><span class="badge b-echter_fehler">Echter Fehler</span><span class="fall-titel">Nr. A19 · Geschäftsordnung des Stadtrats</span><svg class="pfeil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><span class="fall-meta"><span>1 Fundstelle</span><span><span class="abgleich ok">✓ live bestätigt 14.12.2026</span></span><span><span class="st st-Offen">Bestätigt</span></span></span></summary>
 <div class="fall-inhalt">
 <p class="begruendung">Auch die 2026 geänderte Geschäftsordnung nennt in § 4 Nr. 26 bei Darlehen weiterhin das BSHG (redaktioneller Fehler).</p>
 <p class="klein">Live-Fassung, geprüft am 14.12.2026: <a href="https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/A19/version32/0.html" rel="noopener">stadt.muenchen.de/rathaus/stadtrecht/vorschrift/A19/version32/0.html</a></p>
@@ -1439,7 +1447,7 @@ end LeanRecht.Muenchen.Certs.E_muc_A19_4_erlass_bshg_2e59b9af
 </div>
 </details>
 <details class="fall" id="nr-672" data-urteile="echter_fehler" data-fremd="0">
-<summary class="fall-kopf"><span class="badge b-echter_fehler">Echter Fehler</span><span class="fall-titel">Nr. 672 · Schul- und PrüfungsO (Werklehrer/-innen)</span><svg class="pfeil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><span class="fall-meta"><span>4 Fundstellen</span><span><span class="abgleich ok">✓ live bestätigt 14.12.2026</span></span></span></summary>
+<summary class="fall-kopf"><span class="badge b-echter_fehler">Echter Fehler</span><span class="fall-titel">Nr. 672 · Schul- und PrüfungsO (Werklehrer/-innen)</span><svg class="pfeil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><span class="fall-meta"><span>4 Fundstellen</span><span><span class="abgleich ok">✓ live bestätigt 14.12.2026</span></span><span><span class="st st-Offen">Bestätigt</span></span></span></summary>
 <div class="fall-inhalt">
 <p class="begruendung">§§ 30, 36, 42 und 45 verwenden die BayEUG-Gliederung von 1988; die heutigen Art. 33, 40 und 63 regeln anderes.</p>
 <p class="klein">Live-Fassung, geprüft am 14.12.2026: <a href="https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/672/version1/0.html" rel="noopener">stadt.muenchen.de/rathaus/stadtrecht/vorschrift/672/version1/0.html</a></p>
@@ -1738,7 +1746,7 @@ end LeanRecht.Muenchen.Certs.M_muc_0672_45_Abs_4_by_bayeug_Art_40_Abs_5_b185c3e7
 </div>
 </details>
 <details class="fall" id="nr-680" data-urteile="echter_fehler" data-fremd="0">
-<summary class="fall-kopf"><span class="badge b-echter_fehler">Echter Fehler</span><span class="fall-titel">Nr. 680 · FachschulS (Schnitt und Entwurf)</span><svg class="pfeil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><span class="fall-meta"><span>2 Fundstellen</span><span><span class="abgleich ok">✓ live bestätigt 14.12.2026</span></span></span></summary>
+<summary class="fall-kopf"><span class="badge b-echter_fehler">Echter Fehler</span><span class="fall-titel">Nr. 680 · FachschulS (Schnitt und Entwurf)</span><svg class="pfeil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><span class="fall-meta"><span>2 Fundstellen</span><span><span class="abgleich ok">✓ live bestätigt 14.12.2026</span></span><span><span class="st st-Offen">Bestätigt</span></span></span></summary>
 <div class="fall-inhalt">
 <p class="begruendung">§ 22 Abs. 3 und 4 verweisen für die Prüfungswiederholung auf Art. 54 Abs. 6 BayEUG; die Regel steht heute in Abs. 5.</p>
 <p class="klein">Live-Fassung, geprüft am 14.12.2026: <a href="https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/680/version1/0.html" rel="noopener">stadt.muenchen.de/rathaus/stadtrecht/vorschrift/680/version1/0.html</a></p>
@@ -1893,7 +1901,7 @@ end LeanRecht.Muenchen.Certs.M_muc_0680_22_Abs_4_by_bayeug_Art_54_Abs_6_cdb144d6
 </div>
 </details>
 <details class="fall" id="nr-705" data-urteile="echter_fehler" data-fremd="0">
-<summary class="fall-kopf"><span class="badge b-echter_fehler">Echter Fehler</span><span class="fall-titel">Nr. 705 · FachakademieS (Darstellende Kunst, Studien- und PrüfungsS)</span><svg class="pfeil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><span class="fall-meta"><span>1 Fundstelle</span><span><span class="abgleich ok">✓ live bestätigt 14.12.2026</span></span></span></summary>
+<summary class="fall-kopf"><span class="badge b-echter_fehler">Echter Fehler</span><span class="fall-titel">Nr. 705 · FachakademieS (Darstellende Kunst, Studien- und PrüfungsS)</span><svg class="pfeil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><span class="fall-meta"><span>1 Fundstelle</span><span><span class="abgleich ok">✓ live bestätigt 14.12.2026</span></span><span><span class="st st-Offen">Bestätigt</span></span></span></summary>
 <div class="fall-inhalt">
 <p class="begruendung">§ 34 Abs. 2 verweist für Verfahrensrechte auf Art. 86 Abs. 9 BayEUG; Art. 86 hat heute vier Absätze.</p>
 <p class="klein">Live-Fassung, geprüft am 14.12.2026: <a href="https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/705/version1/0.html" rel="noopener">stadt.muenchen.de/rathaus/stadtrecht/vorschrift/705/version1/0.html</a></p>
@@ -1976,7 +1984,7 @@ end LeanRecht.Muenchen.Certs.M_muc_0705_34_Abs_2_by_bayeug_Art_86_Abs_9_05d2fca4
 </div>
 </details>
 <details class="fall" id="nr-740" data-urteile="echter_fehler" data-fremd="0">
-<summary class="fall-kopf"><span class="badge b-echter_fehler">Echter Fehler</span><span class="fall-titel">Nr. 740 · HeimatpflegerS</span><svg class="pfeil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><span class="fall-meta"><span>1 Fundstelle</span><span><span class="abgleich ok">✓ live bestätigt 14.12.2026</span></span></span></summary>
+<summary class="fall-kopf"><span class="badge b-echter_fehler">Echter Fehler</span><span class="fall-titel">Nr. 740 · HeimatpflegerS</span><svg class="pfeil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><span class="fall-meta"><span>1 Fundstelle</span><span><span class="abgleich ok">✓ live bestätigt 14.12.2026</span></span><span><span class="st st-Offen">Bestätigt</span></span></span></summary>
 <div class="fall-inhalt">
 <p class="begruendung">Art. 19 Abs. 4 GO fehlt; die Sachregel ist durch Abs. 1 Satz 2 und Abs. 2 Satz 1 gedeckt (echter Zitierfehler).</p>
 <p class="klein">Live-Fassung, geprüft am 14.12.2026: <a href="https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/740/version2/0.html" rel="noopener">stadt.muenchen.de/rathaus/stadtrecht/vorschrift/740/version2/0.html</a></p>
@@ -2063,7 +2071,7 @@ end LeanRecht.Muenchen.Certs.M_muc_0740_2_Abs_4_by_baygo_Art_19_Abs_4_bd81ba13
 </div>
 </details>
 <details class="fall" id="nr-930" data-urteile="echter_fehler" data-fremd="0">
-<summary class="fall-kopf"><span class="badge b-echter_fehler">Echter Fehler</span><span class="fall-titel">Nr. 930 · Besondere SiedlungsgebieteVO</span><svg class="pfeil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><span class="fall-meta"><span>1 Fundstelle</span><span><span class="abgleich ok">✓ live bestätigt 14.12.2026</span></span></span></summary>
+<summary class="fall-kopf"><span class="badge b-echter_fehler">Echter Fehler</span><span class="fall-titel">Nr. 930 · Besondere SiedlungsgebieteVO</span><svg class="pfeil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><span class="fall-meta"><span>1 Fundstelle</span><span><span class="abgleich ok">✓ live bestätigt 14.12.2026</span></span><span><span class="st st-Offen">Bestätigt</span></span></span></summary>
 <div class="fall-inhalt">
 <p class="begruendung">§ 7 nennt Art. 88 BayBO (Verordnung von 1979); heute regelt Art. 63 BayBO Abweichungen.</p>
 <p class="klein">Live-Fassung, geprüft am 14.12.2026: <a href="https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/930/version1/0.html" rel="noopener">stadt.muenchen.de/rathaus/stadtrecht/vorschrift/930/version1/0.html</a></p>
@@ -2611,7 +2619,7 @@ end LeanRecht.Muenchen.Certs.M_muc_A18_8_Abs_2_by_baywg_Art_74_Abs_6_538b5850
             </select></label>
           <label class="haken breit"><input id="z-antrag" type="checkbox" checked> <span>Fristgerechter Antrag nach Art. 3 Abs. 3 Satz 7 BayKAG (bis zum Ende des Monats nach dem Steuerjahr). Ohne fristgerechten Antrag gibt es keine Milderung.</span></label>
         </div>
-        <p class="klein">Einkommensgrenzen in der am 14.12.2026 geltenden Fassung. Prognose nach Satz 5 und Vorbehalt der Nachforderung (Satz 8) sind nicht modelliert. Keine Steuerauskunft – maßgeblich ist der Bescheid der Stadt.</p>
+        <p class="klein">Einkommensgrenzen in der am 14.12.2026 geltenden Fassung. Prognose nach Satz 5 und Vorbehalt der Nachforderung (Satz 8) sind nicht modelliert. Keine Rechts- oder Steuerberatung (§ 2 RDG, §§ 2, 5 StBerG) – maßgeblich ist allein der Bescheid der Landeshauptstadt München.</p>
         <span class="selbsttest" id="z-selbsttest">Selbsttest läuft …</span>
       </form>
       <div class="ergebnis-zwst">
@@ -2765,7 +2773,7 @@ end LeanRecht.Muenchen.Certs.M_muc_A18_8_Abs_2_by_baywg_Art_74_Abs_6_538b5850
   <div class="wrap">
     <div><strong>leanrecht.de/muenchen</strong> · erzeugt mit <code>leanrecht build-site</code> · Stand 14.12.2026 · <a href="../">zur Bundesseite</a></div>
     <div>Quellen: Stadtrecht der Landeshauptstadt München (stadt.muenchen.de), BAYERN.RECHT (gesetze-bayern.de), gesetze-im-internet.de, OParl-Schnittstelle von muenchen-transparent.de. Alle Daten dieser Seite: <a href="data.json">data.json</a>. Lean: Zertifikate je Befund verlinkt, dazu <a href="zertifikate/Kernel.lean">Kernel.lean</a> und <a href="zertifikate/Zweitwohnungsteuer.lean">Zweitwohnungsteuer.lean</a>.</div>
-    <div class="impressum"><strong>Impressum und Vorbehalt.</strong> Die Angaben nach § 5 DDG und § 18 Abs. 2 MStV werden vor der öffentlichen Freischaltung ergänzt. Diese Seite ist ein Forschungsprojekt und keine Rechtsberatung oder Rechtsdienstleistung (§ 2 RDG). Für die Zweitwohnungsteuer im Einzelfall gilt allein der Bescheid der Landeshauptstadt München.</div>
+    <div class="impressum"><strong>Impressum und Vorbehalt.</strong> Die Angaben nach § 5 DDG und § 18 Abs. 2 MStV werden vor der öffentlichen Freischaltung ergänzt. Diese Seite ist ein offenes Forschungs- und Dokumentationsprojekt und keine Rechtsdienstleistung (§ 2 RDG) sowie keine geschäftsmäßige Hilfeleistung in Steuersachen (§§ 2, 5 StBerG). Meldungen an die Landeshauptstadt München sind Entwürfe und werden nicht automatisch versandt. Für die Zweitwohnungsteuer im Einzelfall gilt allein der Bescheid der Landeshauptstadt München.</div>
   </div>
 </footer>
 

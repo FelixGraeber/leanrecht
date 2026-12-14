@@ -6,7 +6,7 @@
 //! Bundesseite ([`leanrecht_core::site::stil`]). Der ZwSt-Rechner rechnet in JavaScript denselben
 //! Kern wie Lean und Rust; ein Test lässt ihn unter Node gegen das Lean-Gitter laufen.
 
-use crate::audit::{Eintrag, Fundstelle, Register, Urteil};
+use crate::audit::{Eintrag, Fundstelle, Meldestatus, Register, Urteil};
 use crate::zweitwohnungsteuer::{self as zwst, LEAN_BEISPIELE};
 use anyhow::{Context, Result, bail};
 use leanrecht_core::site::{
@@ -166,6 +166,16 @@ fn badge(u: Urteil) -> String {
         u.name(),
         urteil_text(u)
     )
+}
+
+fn meldestatus_pille(m: Meldestatus) -> String {
+    let klasse = match m {
+        Meldestatus::Bestaetigt => "st-Offen",
+        Meldestatus::Gemeldet => "st-Gemeldet",
+        Meldestatus::ImStadtrat => "st-ImEntwurf",
+        Meldestatus::Behoben => "st-Behoben",
+    };
+    format!(r#"<span class="st {klasse}">{}</span>"#, m.anzeige())
 }
 
 /// Das Zitat mit dem markierten Fundtext.
@@ -362,6 +372,9 @@ impl Kontext<'_> {
                 datum_de(&e.live_geprueft)
             ));
         }
+        if e.urteil == Urteil::EchterFehler {
+            meta.push(meldestatus_pille(e.meldestatus));
+        }
         let mut notizen = String::new();
         for (klasse, titel, inhalt) in [
             ("notiz", "Jahrgänge und Übergang", &e.jahrgangsnotiz),
@@ -378,6 +391,21 @@ impl Kontext<'_> {
             notizen.push_str(&format!(
                 r#"<div class="notiz behoerde"><strong>Erlassbehörde</strong><span>{} – nicht die Landeshauptstadt München. Ein Befund hier ist kein Fehler des Münchner Satzungsgebers.</span></div>"#,
                 html(b)
+            ));
+        }
+        if e.urteil == Urteil::EchterFehler
+            && (e.meldestatus_datum.is_some() || e.meldestatus_beleg.is_some())
+        {
+            let mut details = vec![e.meldestatus.anzeige().to_string()];
+            if let Some(d) = &e.meldestatus_datum {
+                details.push(format!("Stand {}", datum_de(d)));
+            }
+            if let Some(b) = &e.meldestatus_beleg {
+                details.push(b.clone());
+            }
+            notizen.push_str(&format!(
+                r#"<div class="notiz ziel"><strong>Fix-Tracker</strong><span>{}</span></div>"#,
+                html(&details.join(" · "))
             ));
         }
         let fundstellen = e
@@ -715,6 +743,46 @@ pub fn bauen(
         })
         .count();
 
+    let tracker_eintraege: Vec<&Eintrag> = register
+        .eintraege
+        .iter()
+        .filter(|e| e.urteil == Urteil::EchterFehler)
+        .collect();
+    let ft_seiten = |m: Meldestatus| {
+        tracker_eintraege
+            .iter()
+            .filter(|e| e.meldestatus == m)
+            .count()
+    };
+    let ft_fundstellen = |m: Meldestatus| -> usize {
+        tracker_eintraege
+            .iter()
+            .filter(|e| e.meldestatus == m)
+            .map(|e| {
+                e.fundstellen
+                    .iter()
+                    .filter(|f| f.urteil == Urteil::EchterFehler)
+                    .count()
+            })
+            .sum()
+    };
+    let fixtracker_daten = json!({
+        "satzungen": tracker_eintraege.len(),
+        "fundstellen": je_urteil(Urteil::EchterFehler),
+        "nach_status": {
+            "bestaetigt": ft_seiten(Meldestatus::Bestaetigt),
+            "gemeldet": ft_seiten(Meldestatus::Gemeldet),
+            "im_stadtrat": ft_seiten(Meldestatus::ImStadtrat),
+            "behoben": ft_seiten(Meldestatus::Behoben),
+        },
+        "fundstellen_nach_status": {
+            "bestaetigt": ft_fundstellen(Meldestatus::Bestaetigt),
+            "gemeldet": ft_fundstellen(Meldestatus::Gemeldet),
+            "im_stadtrat": ft_fundstellen(Meldestatus::ImStadtrat),
+            "behoben": ft_fundstellen(Meldestatus::Behoben),
+        },
+    });
+
     let (graph_html, graph_daten) = graph(&bericht)?;
     let (oparl_treffer, oparl_liste, oparl_daten) = oparl(&oparl_json)?;
     let gitter_zeilen = zwst::gitter().len();
@@ -783,6 +851,7 @@ pub fn bauen(
             "axiome": lean.axiome,
         },
         "register": register_daten,
+        "fixtracker": fixtracker_daten,
         "graph": graph_daten,
         "oparl": oparl_daten,
         "zweitwohnungsteuer": zwst_daten,
@@ -818,6 +887,21 @@ pub fn bauen(
             seiten_mit(Urteil::Gegenbeleg).to_string(),
         ),
         ("SEITEN_FEHLALARM", seiten_fehlalarm.to_string()),
+        ("TRACKER_SATZUNGEN", tracker_eintraege.len().to_string()),
+        (
+            "FT_BESTAETIGT",
+            ft_seiten(Meldestatus::Bestaetigt).to_string(),
+        ),
+        (
+            "FT_BESTAETIGT_F",
+            ft_fundstellen(Meldestatus::Bestaetigt).to_string(),
+        ),
+        ("FT_GEMELDET", ft_seiten(Meldestatus::Gemeldet).to_string()),
+        (
+            "FT_IM_STADTRAT",
+            ft_seiten(Meldestatus::ImStadtrat).to_string(),
+        ),
+        ("FT_BEHOBEN", ft_seiten(Meldestatus::Behoben).to_string()),
         ("FREMD", fremd_satzungen.len().to_string()),
         ("VERWEISE", tausender(zahl(&k["verweise"]))),
         ("BEFUNDE", tausender(zahl(&k["befunde"]))),
@@ -999,6 +1083,14 @@ mod tests {
         assert!(seite.contains("https://risi.muenchen.de/risi/sitzungsvorlage/detail/9954581"));
         assert!(seite.contains("https://risi.muenchen.de/risi/sitzungsvorlage/detail/9875281"));
         assert!(seite.contains("§ 2 RDG"));
+        assert!(seite.contains("§§ 2, 5 StBerG"));
+        assert!(seite.contains("München Fix-Tracker"));
+        assert_eq!(daten["fixtracker"]["satzungen"], 14);
+        assert_eq!(daten["fixtracker"]["fundstellen"], 21);
+        assert_eq!(daten["fixtracker"]["nach_status"]["bestaetigt"], 14);
+        assert_eq!(daten["fixtracker"]["nach_status"]["gemeldet"], 0);
+        assert_eq!(daten["fixtracker"]["nach_status"]["im_stadtrat"], 0);
+        assert_eq!(daten["fixtracker"]["nach_status"]["behoben"], 0);
         assert!(seite.contains("/* ZWST-KERN-ANFANG */"));
         assert_eq!(daten["zweitwohnungsteuer"]["gitter_zeilen"], 1512);
         assert!(out.join("zertifikate/Zweitwohnungsteuer.lean").exists());

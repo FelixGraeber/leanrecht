@@ -58,6 +58,38 @@ pub struct Fundstelle {
     pub begruendung: String,
 }
 
+#[derive(
+    Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Default, Serialize, Deserialize,
+)]
+#[serde(rename_all = "snake_case")]
+pub enum Meldestatus {
+    #[default]
+    Bestaetigt,
+    Gemeldet,
+    ImStadtrat,
+    Behoben,
+}
+
+impl Meldestatus {
+    pub fn name(self) -> &'static str {
+        match self {
+            Self::Bestaetigt => "bestaetigt",
+            Self::Gemeldet => "gemeldet",
+            Self::ImStadtrat => "im_stadtrat",
+            Self::Behoben => "behoben",
+        }
+    }
+
+    pub fn anzeige(self) -> &'static str {
+        match self {
+            Self::Bestaetigt => "Bestätigt",
+            Self::Gemeldet => "An Stadt gemeldet",
+            Self::ImStadtrat => "Im Stadtrat",
+            Self::Behoben => "Im MüABl. behoben",
+        }
+    }
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Eintrag {
     pub nr: String,
@@ -67,6 +99,13 @@ pub struct Eintrag {
     pub live_bestaetigt: bool,
     /// Schwerstes Einzelurteil der Seite (echter Fehler vor Gegenbeleg vor Fehlalarm).
     pub urteil: Urteil,
+    /// Fix-Tracker-Status (nur für Seiten mit `urteil == EchterFehler` relevant).
+    #[serde(default)]
+    pub meldestatus: Meldestatus,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub meldestatus_datum: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub meldestatus_beleg: Option<String>,
     pub kern: String,
     pub erlassbehoerde: Option<String>,
     pub jahrgangsnotiz: Option<String>,
@@ -133,6 +172,13 @@ impl Register {
             let schwerstes = e.fundstellen.iter().map(|f| f.urteil).min();
             if schwerstes != Some(e.urteil) {
                 bail!("Nr. {}: Seitenurteil ≠ schwerstes Einzelurteil", e.nr);
+            }
+            if e.urteil != Urteil::EchterFehler && e.meldestatus != Meldestatus::Bestaetigt {
+                bail!(
+                    "Nr. {}: Meldestatus {} nur für echte Fehler zulässig",
+                    e.nr,
+                    e.meldestatus.name()
+                );
             }
             for f in &e.fundstellen {
                 if !ids.insert(f.befund_id.as_str()) {
@@ -220,5 +266,8 @@ mod tests {
             serde_json::to_string(&Urteil::EchterFehler).unwrap(),
             "\"echter_fehler\""
         );
+        assert_eq!(Meldestatus::default(), Meldestatus::Bestaetigt);
+        assert_eq!(Meldestatus::ImStadtrat.anzeige(), "Im Stadtrat");
+        assert_eq!(Meldestatus::Behoben.anzeige(), "Im MüABl. behoben");
     }
 }

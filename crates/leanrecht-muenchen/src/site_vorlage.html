@@ -114,10 +114,18 @@ ul.ohne-zuordnung li { overflow-wrap: anywhere; }
 <section class="teil" id="befunde">
   <div class="wrap">
     <div class="teil-kopf">
-      <span class="nr">01 · GEPRÜFTE BEFUNDE</span>
+      <span class="nr">01 · GEPRÜFTE BEFUNDE &amp; FIX-TRACKER</span>
       <h2>{{FUNDSTELLEN}} Fundstellen, live bestätigt und juristisch eingeordnet</h2>
       <p>Der Scanner findet die Textstelle, das Live-Audit ordnet sie ein. „Echter Fehler“ heißt: nachweisbarer Fehler im veröffentlichten Verweis. Eine unwirksame Satzung, ein rechtswidriger Bescheid oder der Wegfall einer Bußgeldbefugnis wären jeweils gesondert nachzuweisen.</p>
     </div>
+    <div class="liste-kopf"><h4>München Fix-Tracker ({{TRACKER_SATZUNGEN}} Satzungen · {{ECHT}} bestätigte Fundstellen)</h4><span class="klein">Stand {{STAND}}</span></div>
+    <div class="kacheln" role="list" aria-label="München Fix-Tracker">
+      <div class="kachel schlecht" role="listitem"><div class="zahl">{{FT_BESTAETIGT}}</div><div class="was"><strong>Bestätigt</strong> · live geprüft, noch nicht gemeldet ({{FT_BESTAETIGT_F}} Fundstellen)</div></div>
+      <div class="kachel offen" role="listitem"><div class="zahl">{{FT_GEMELDET}}</div><div class="was"><strong>An Stadt gemeldet</strong> · dem Direktorium oder Stadtrat vorgelegt</div></div>
+      <div class="kachel offen" role="listitem"><div class="zahl">{{FT_IM_STADTRAT}}</div><div class="was"><strong>Im Stadtrat</strong> · Antrag oder Änderungssatzung im RIS anhängig</div></div>
+      <div class="kachel gut" role="listitem"><div class="zahl">{{FT_BEHOBEN}}</div><div class="was"><strong>Im MüABl. behoben</strong> · bereinigte Fassung bekannt gemacht</div></div>
+    </div>
+    <p class="klein" style="margin:10px 0 18px">Statusquelle: <code>fixtures/muenchen_audit_verifiziert.json</code>. Gezählt werden die {{TRACKER_SATZUNGEN}} städtischen Vorschriften mit bestätigten Verweisfehlern (ohne Gegenbelege und fremde Erlassbehörden). Meldungen an Stadt oder Stadtrat werden nie automatisch versandt.</p>
     <div class="filter" role="group" aria-label="Befunde filtern">
       <div class="chips">
         <span class="label">Urteil</span>
@@ -172,7 +180,7 @@ ul.ohne-zuordnung li { overflow-wrap: anywhere; }
             </select></label>
           <label class="haken breit"><input id="z-antrag" type="checkbox" checked> <span>Fristgerechter Antrag nach Art. 3 Abs. 3 Satz 7 BayKAG (bis zum Ende des Monats nach dem Steuerjahr). Ohne fristgerechten Antrag gibt es keine Milderung.</span></label>
         </div>
-        <p class="klein">Einkommensgrenzen in der am {{STAND}} geltenden Fassung. Prognose nach Satz 5 und Vorbehalt der Nachforderung (Satz 8) sind nicht modelliert. Keine Steuerauskunft – maßgeblich ist der Bescheid der Stadt.</p>
+        <p class="klein">Einkommensgrenzen in der am {{STAND}} geltenden Fassung. Prognose nach Satz 5 und Vorbehalt der Nachforderung (Satz 8) sind nicht modelliert. Keine Rechts- oder Steuerberatung (§ 2 RDG, §§ 2, 5 StBerG) – maßgeblich ist allein der Bescheid der Landeshauptstadt München.</p>
         <span class="selbsttest" id="z-selbsttest">Selbsttest läuft …</span>
       </form>
       <div class="ergebnis-zwst">
@@ -266,7 +274,7 @@ ul.ohne-zuordnung li { overflow-wrap: anywhere; }
   <div class="wrap">
     <div><strong>{{DOMAIN}}/muenchen</strong> · erzeugt mit <code>leanrecht build-site</code> · Stand {{STAND}} · <a href="../">zur Bundesseite</a></div>
     <div>Quellen: Stadtrecht der Landeshauptstadt München (stadt.muenchen.de), BAYERN.RECHT (gesetze-bayern.de), gesetze-im-internet.de, OParl-Schnittstelle von muenchen-transparent.de. Alle Daten dieser Seite: <a href="data.json">data.json</a>. Lean: Zertifikate je Befund verlinkt, dazu <a href="zertifikate/Kernel.lean">Kernel.lean</a> und <a href="zertifikate/Zweitwohnungsteuer.lean">Zweitwohnungsteuer.lean</a>.</div>
-    <div class="impressum"><strong>Impressum und Vorbehalt.</strong> Die Angaben nach § 5 DDG und § 18 Abs. 2 MStV werden vor der öffentlichen Freischaltung ergänzt. Diese Seite ist ein Forschungsprojekt und keine Rechtsberatung oder Rechtsdienstleistung (§ 2 RDG). Für die Zweitwohnungsteuer im Einzelfall gilt allein der Bescheid der Landeshauptstadt München.</div>
+    <div class="impressum"><strong>Impressum und Vorbehalt.</strong> Die Angaben nach § 5 DDG und § 18 Abs. 2 MStV werden vor der öffentlichen Freischaltung ergänzt. Diese Seite ist ein offenes Forschungs- und Dokumentationsprojekt und keine Rechtsdienstleistung (§ 2 RDG) sowie keine geschäftsmäßige Hilfeleistung in Steuersachen (§§ 2, 5 StBerG). Meldungen an die Landeshauptstadt München sind Entwürfe und werden nicht automatisch versandt. Für die Zweitwohnungsteuer im Einzelfall gilt allein der Bescheid der Landeshauptstadt München.</div>
   </div>
 </footer>
 
