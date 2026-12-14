@@ -4,6 +4,7 @@ members = [
     "crates/leanrecht-core",
     "crates/leanrecht-cli",
     "crates/leanrecht-fristen",
+    "crates/leanrecht-muenchen",
     "crates/leanrecht-transfer",
 ]
 

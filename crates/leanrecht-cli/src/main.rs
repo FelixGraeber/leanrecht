@@ -205,6 +205,42 @@ enum Cmd {
         #[arg(long, default_value = "fixtures")]
         fixtures_dir: PathBuf,
     },
+    /// Dreistufige Prüfung des Münchner Stadtrechts (München → Freistaat Bayern → Bund):
+    /// interne Verweise und Bußgeldvorschriften, Verweise ins Landes- und Bundesrecht,
+    /// aufgehobene Gesetze, DM-Altbeträge, Blast-Radius und Lean-4-Zertifikate.
+    MuenchenScan {
+        #[arg(long, default_value = "data/muenchen")]
+        muenchen_dir: PathBuf,
+        #[arg(long, default_value = "data/bayern")]
+        bayern_dir: PathBuf,
+        /// Bundesrecht (GII): Verzeichnis mit `xml/` und `gii-toc.xml`.
+        #[arg(long, default_value = "data/gii")]
+        bund_dir: PathBuf,
+        /// Lean-Projekt; Zertifikate landen unter `LeanRecht/Muenchen/Certs/`.
+        #[arg(long)]
+        lean_dir: Option<PathBuf>,
+        #[arg(long, default_value_t = 20)]
+        max_zertifikate: usize,
+        #[arg(long, default_value = "results/muenchen_report.json")]
+        out: PathBuf,
+    },
+    /// Live-Abgleich: aktuelle Stadtratsvorlagen (OParl, muenchen-transparent.de) gegen das
+    /// Register der Münchner Satzungen und Verordnungen.
+    MuenchenOparl {
+        #[arg(long, default_value = "data/muenchen")]
+        muenchen_dir: PathBuf,
+        #[arg(long, default_value = leanrecht_muenchen::oparl::BASIS)]
+        basis: String,
+        /// Nur Papiere, die in den letzten N Tagen angelegt wurden.
+        #[arg(long, default_value_t = 120)]
+        tage: i64,
+        #[arg(long, default_value_t = 40)]
+        max_seiten: usize,
+        #[arg(long, default_value_t = 250)]
+        pause_ms: u64,
+        #[arg(long, default_value = "results/muenchen_oparl_live.json")]
+        out: PathBuf,
+    },
     /// Korpusstatistik und Parse-Zeiten.
     Stats {
         #[arg(long, default_value = "data/gii")]
@@ -878,6 +914,70 @@ fn main() -> Result<()> {
             let server = mcp::Server::neu(&data_dir, &results_dir, &fixtures_dir);
             server.serve(std::io::stdin().lock(), std::io::stdout().lock())?;
         }
+        Cmd::MuenchenScan {
+            muenchen_dir,
+            bayern_dir,
+            bund_dir,
+            lean_dir,
+            max_zertifikate,
+            out,
+        } => {
+            let b = leanrecht_muenchen::muenchen_scan(&leanrecht_muenchen::ScanOptionen {
+                muenchen_dir,
+                bayern_dir,
+                bund_dir,
+                lean_dir,
+                max_zertifikate,
+            })?;
+            json_schreiben(&out, &b)?;
+            muenchen_zusammenfassung(&b);
+            eprintln!("Bericht: {}", out.display());
+        }
+        Cmd::MuenchenOparl {
+            muenchen_dir,
+            basis,
+            tage,
+            max_seiten,
+            pause_ms,
+            out,
+        } => {
+            let satzungen = leanrecht_muenchen::register_laden(&muenchen_dir)?;
+            let opt = leanrecht_muenchen::oparl::OparlOptionen {
+                basis,
+                created_since: leanrecht_muenchen::oparl::datum_heute_minus(tage),
+                max_seiten,
+                pause: Duration::from_millis(pause_ms),
+            };
+            let b = leanrecht_muenchen::oparl::abgleich(&opt, &satzungen)?;
+            json_schreiben(&out, &b)?;
+            println!(
+                "OParl live={} | Seiten {}/{} | Papiere {} | relevant {} | zugeordnet {} | Register {}",
+                b.live,
+                b.seiten_geladen,
+                b.gesamtseiten_laut_server
+                    .map(|x| x.to_string())
+                    .unwrap_or_else(|| "?".into()),
+                b.papiere_geladen,
+                b.papiere_relevant,
+                b.papiere_zugeordnet,
+                b.satzungen_im_register
+            );
+            println!("Endpunkt: {}", b.endpunkt.hinweis);
+            for t in b.treffer.iter().take(20) {
+                let z: Vec<String> = t
+                    .zuordnungen
+                    .iter()
+                    .map(|z| format!("Nr. {} {} ({})", z.stadtrecht_nr, z.kurztitel, z.staerke))
+                    .collect();
+                println!(
+                    "  {} {} → {}",
+                    t.papier.reference.as_deref().unwrap_or("–"),
+                    t.papier.name.chars().take(90).collect::<String>(),
+                    z.join(", ")
+                );
+            }
+            eprintln!("Bericht: {}", out.display());
+        }
         Cmd::Stats { data_dir, out } => {
             let t = Instant::now();
             let files = gii::list_xml(&data_dir)?;
@@ -893,6 +993,63 @@ fn main() -> Result<()> {
         }
     }
     Ok(())
+}
+
+fn muenchen_zusammenfassung(b: &leanrecht_muenchen::Bericht) {
+    let m = &b.muenchen;
+    println!(
+        "München: {}/{} Dateien geparst ({} vollständig), {} Einheiten ({} aktiv, {} weggefallen, {} unbekannt), {} Bußgeldvorschriften in {} Satzungen",
+        m.geparst,
+        m.dateien,
+        m.vollstaendig,
+        m.einheiten,
+        m.einheiten_aktiv,
+        m.einheiten_weggefallen,
+        m.einheiten_unbekannt,
+        m.bussgeldvorschriften,
+        m.mit_bussgeldvorschrift
+    );
+    println!(
+        "Bayern: {} Gesetze ({} vollständig), {} Einheiten | Bund: {} Dokumente",
+        b.bayern.gesetze, b.bayern.vollstaendig, b.bayern.einheiten, b.bund.dokumente
+    );
+    let v = &b.verweise;
+    println!(
+        "Verweise: {} gesamt | intern {} | Bayern {} ({} Satzungen, {} Gesetze) | Bund {} ({} Satzungen, {} Gesetze) | EU {} | unaufgelöst {}",
+        v.gesamt,
+        v.muenchen_intern.gesamt,
+        v.bayern.gesamt,
+        v.bayern.satzungen,
+        v.bayern.ziel_gesetze,
+        v.bund.gesamt,
+        v.bund.satzungen,
+        v.bund.ziel_gesetze,
+        v.eu.gesamt,
+        v.unaufgeloest.gesamt
+    );
+    let s = &b.befunde_statistik;
+    println!(
+        "Befunde: {} | hoch+plausibel {} | durch Gegenprobe abgewertet {} | {:?}",
+        s.gesamt, s.hoch_plausibel, s.verworfen_durch_gegenprobe, s.nach_kategorie
+    );
+    for x in b.top_befunde.iter().take(20) {
+        println!(
+            "  [{}] Nr. {} {} {} — {:?} — „{}“",
+            kurz(x.status),
+            x.satzung_nr,
+            x.satzung_kurztitel,
+            x.stelle,
+            x.kategorie,
+            x.fundtext
+        );
+    }
+    println!(
+        "DM-Beträge: {} | Nennungen aufgehobener Gesetze: {:?} | Lean-Zertifikate: {} | {} ms",
+        b.dm_betraege.len(),
+        b.nennungen_nach_art,
+        b.lean_zertifikate.len(),
+        b.zeiten.gesamt_ms
+    );
 }
 
 fn gegenbeleg_kurz(g: &leanrecht_core::model::Gegenbeleg) -> String {

@@ -776,6 +776,7 @@ dependencies = [
  "anyhow",
  "clap",
  "leanrecht-core",
+ "leanrecht-muenchen",
  "serde",
  "serde_json",
 ]
@@ -800,6 +801,19 @@ dependencies = [
 [[package]]
 name = "leanrecht-fristen"
 version = "0.1.0"
+
+[[package]]
+name = "leanrecht-muenchen"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "leanrecht-core",
+ "rayon",
+ "regex",
+ "reqwest",
+ "serde",
+ "serde_json",
+]
 
 [[package]]
 name = "leanrecht-transfer"
