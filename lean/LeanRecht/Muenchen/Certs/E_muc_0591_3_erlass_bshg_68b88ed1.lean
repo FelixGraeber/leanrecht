@@ -13,6 +13,8 @@ Heilpädagogische TagesstätteS (Allescherstraße) § 3 Abs. 1 nennt dynamisch d
 * Quelle: `data/muenchen/ortsrecht/0591.md` (SHA-256 `b3cb79b10e225c7088cd7790876663549b31bf2f89e490b255d0b098f55d4821`), Bytes [2782, 2807)
 * Aufgehoben ab 20050101 — Nachfolger: Zwölftes Buch Sozialgesetzbuch (SGB XII) — Beleg: aufgehoben durch Art. 68 Abs. 1 Nr. 1 des Gesetzes zur Einordnung des Sozialhilferechts in das Sozialgesetzbuch vom 27.12.2003 (BGBl. I S. 3022) mit Wirkung vom 01.01.2005
 * Gegenbeleg: .keiner
+* Live-Audit 2026-12-14 (https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/591/version1/0.html): `echter_fehler`, Nachfolgenorm § 99 SGB IX — Die Aufnahme knüpft an die Eingliederungshilfe des BSHG an; heute ist das Eingliederungshilferecht des SGB IX einschlägig.
+* Reichweite: Der Satz beweist den Prüfstatus gegen den gespeicherten Zielindex; das juristische Urteil stammt aus dem Live-Audit, nicht aus Lean.
 -/
 
 namespace LeanRecht.Muenchen.Certs.E_muc_0591_3_erlass_bshg_68b88ed1

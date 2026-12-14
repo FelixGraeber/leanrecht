@@ -14,6 +14,8 @@ FachakademieS (Darstellende Kunst, Studien- und PrüfungsS) § 34 Abs. 2 verweis
 * Ziel: BayEUG Art. 86 Abs. 9 — Art. 86 hat: (1); (2); (3); (4) (SHA-256 `5aa3ea105d07e09ad51a5cb598b66cece65c26be1e9504506e30f7955fd37b34`, Datei `bayeug/art-086.md` SHA-256 `c9aaed7a3e9b37e4bde65689045a27ddb42ec680d84e8d09aa24433771a7c622`)
 * Fassung des Ziels: Stand unbekannt
 * Gegenbeleg: .keiner
+* Live-Audit 2026-12-14 (https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/705/version1/0.html): `echter_fehler`, Nachfolgenorm Art. 88 Abs. 4 BayEUG — Die Anhörung bei Ordnungsmaßnahmen regelt heute Art. 88 Abs. 4 BayEUG.
+* Reichweite: Der Satz beweist den Prüfstatus gegen den gespeicherten Zielindex; das juristische Urteil stammt aus dem Live-Audit, nicht aus Lean.
 -/
 
 namespace LeanRecht.Muenchen.Certs.M_muc_0705_34_Abs_2_by_bayeug_Art_86_Abs_9_05d2fca4

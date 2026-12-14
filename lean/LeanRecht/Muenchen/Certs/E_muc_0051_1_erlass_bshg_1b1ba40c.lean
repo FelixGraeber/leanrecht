@@ -13,6 +13,8 @@ SozialhilfeausschussS § 1 Abs. 2 Nr. 1 nennt dynamisch das Bundessozialhilfeges
 * Quelle: `data/muenchen/ortsrecht/0051.md` (SHA-256 `4297a0fa5e3aa854a8aabfdee57ad03e9e3a9fa96a5cc8480f0e7eab8547da8a`), Bytes [1474, 1478)
 * Aufgehoben ab 20050101 — Nachfolger: Zwölftes Buch Sozialgesetzbuch (SGB XII) — Beleg: aufgehoben durch Art. 68 Abs. 1 Nr. 1 des Gesetzes zur Einordnung des Sozialhilferechts in das Sozialgesetzbuch vom 27.12.2003 (BGBl. I S. 3022) mit Wirkung vom 01.01.2005
 * Gegenbeleg: .keiner
+* Live-Audit 2026-12-14 (https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/51/version1/0.html): `echter_fehler`, Nachfolgenorm SGB XII — Der alte Verweis steht im Aufgabenkatalog; für die heutige Zuständigkeit ist das SGB XII maßgeblich.
+* Reichweite: Der Satz beweist den Prüfstatus gegen den gespeicherten Zielindex; das juristische Urteil stammt aus dem Live-Audit, nicht aus Lean.
 -/
 
 namespace LeanRecht.Muenchen.Certs.E_muc_0051_1_erlass_bshg_1b1ba40c

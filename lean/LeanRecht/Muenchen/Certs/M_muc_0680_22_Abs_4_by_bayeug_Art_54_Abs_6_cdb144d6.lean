@@ -14,6 +14,8 @@ FachschulS (Schnitt und Entwurf) § 22 Abs. 4 verweist (München → Freistaat B
 * Ziel: BayEUG Art. 54 Abs. 6 — Art. 54 hat: (1); (2); (3); (4); (5) (SHA-256 `5aa3ea105d07e09ad51a5cb598b66cece65c26be1e9504506e30f7955fd37b34`, Datei `bayeug/art-054.md` SHA-256 `ae34b244c88eae4b5d02fb4353c09e3c5ca37d958926f86532670f1db339bd41`)
 * Fassung des Ziels: Stand unbekannt
 * Gegenbeleg: .keiner
+* Live-Audit 2026-12-14 (https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/680/version1/0.html): `echter_fehler`, Nachfolgenorm Art. 54 Abs. 5 Satz 2 BayEUG — Redaktioneller Fehler mit Nachfolgenorm.
+* Reichweite: Der Satz beweist den Prüfstatus gegen den gespeicherten Zielindex; das juristische Urteil stammt aus dem Live-Audit, nicht aus Lean.
 -/
 
 namespace LeanRecht.Muenchen.Certs.M_muc_0680_22_Abs_4_by_bayeug_Art_54_Abs_6_cdb144d6

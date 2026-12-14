@@ -13,6 +13,8 @@ ZwStS § 8 Abs. 1 nennt dynamisch das Bayerisches Meldegesetz (aufgehoben ab 201
 * Quelle: `data/muenchen/ortsrecht/0997.md` (SHA-256 `ffac5b4a1144dd74c487c96e64836116f8bc35f5f0ada51a6c6e985e5d82dc28`), Bytes [5831, 5854)
 * Aufgehoben ab 20151101 — Nachfolger: Bundesmeldegesetz (BMG), in Kraft seit 01.11.2015 — Beleg: Melderecht seit 01.11.2015 bundeseinheitlich im BMG (Art. 4 MeldFortG i. d. F. des G v. 20.11.2014, BGBl. I S. 1738); das Bayerische Meldegesetz ist außer Kraft
 * Gegenbeleg: .keiner
+* Live-Audit 2026-12-14 (https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/997/version2/0.html): `echter_fehler`, Nachfolgenorm § 17 BMG — Echter Verweisfehler, im Vollzug abgemildert: München versendet nach Anmeldung einer Nebenwohnung regelmäßig das Steuerformular.
+* Reichweite: Der Satz beweist den Prüfstatus gegen den gespeicherten Zielindex; das juristische Urteil stammt aus dem Live-Audit, nicht aus Lean.
 -/
 
 namespace LeanRecht.Muenchen.Certs.E_muc_0997_8_erlass_baymeldeg_debc91a7

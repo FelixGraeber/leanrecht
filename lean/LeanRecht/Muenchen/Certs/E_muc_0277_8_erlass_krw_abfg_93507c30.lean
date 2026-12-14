@@ -13,6 +13,8 @@ Hausratsperrmüll-, Wertstoff- und Problemmüllsatzung § 8 Abs. 1 nennt dynamis
 * Quelle: `data/muenchen/ortsrecht/0277.md` (SHA-256 `aa81fe5a0ae2f2eb76bd714757139d17c29b2bed2abf9892185c830ec26440f6`), Bytes [20770, 20810)
 * Aufgehoben ab 20120601 — Nachfolger: Kreislaufwirtschaftsgesetz (KrWG) — Beleg: aufgehoben durch Art. 6 Abs. 1 Satz 2 des Gesetzes zur Neuordnung des Kreislaufwirtschafts- und Abfallrechts vom 24.02.2012 (BGBl. I S. 212) mit Wirkung vom 01.06.2012
 * Gegenbeleg: .keiner
+* Live-Audit 2026-12-14 (https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/277/version6/0.html): `echter_fehler`, Nachfolgenorm § 3 Nr. 5 ElektroG — Gewichtiger als bei Nr. 250: Das alte Gesetz trägt hier eine Definition. Die einschlägige aktuelle Definition enthält § 3 Nr. 5 ElektroG.
+* Reichweite: Der Satz beweist den Prüfstatus gegen den gespeicherten Zielindex; das juristische Urteil stammt aus dem Live-Audit, nicht aus Lean.
 -/
 
 namespace LeanRecht.Muenchen.Certs.E_muc_0277_8_erlass_krw_abfg_93507c30

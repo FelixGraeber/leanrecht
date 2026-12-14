@@ -13,6 +13,8 @@ SozialhilfeausschussS § 1 Abs. 2 Nr. 2 nennt dynamisch das Gesetz zur Ausführu
 * Quelle: `data/muenchen/ortsrecht/0051.md` (SHA-256 `4297a0fa5e3aa854a8aabfdee57ad03e9e3a9fa96a5cc8480f0e7eab8547da8a`), Bytes [1560, 1566)
 * Aufgehoben ab 20070101 — Nachfolger: Gesetz zur Ausführung der Sozialgesetze (AGSG) vom 08.12.2006 — Beleg: abgelöst durch das Gesetz zur Ausführung der Sozialgesetze (AGSG) vom 08.12.2006 (GVBl. S. 942), in Kraft seit 01.01.2007
 * Gegenbeleg: .keiner
+* Live-Audit 2026-12-14 (https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/51/version1/0.html): `echter_fehler`, Nachfolgenorm AGSG, Teil 10 — Das bayerische Ausführungsrecht zur Sozialhilfe steht heute im AGSG (Teil 10).
+* Reichweite: Der Satz beweist den Prüfstatus gegen den gespeicherten Zielindex; das juristische Urteil stammt aus dem Live-Audit, nicht aus Lean.
 -/
 
 namespace LeanRecht.Muenchen.Certs.E_muc_0051_1_erlass_agbshg_56873d65

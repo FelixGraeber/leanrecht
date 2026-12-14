@@ -13,6 +13,8 @@ Geschäftsordnung des Stadtrats § 4 Nr. 26 nennt dynamisch das Bundessozialhilf
 * Quelle: `data/muenchen/ortsrecht/A19.md` (SHA-256 `3e406904eb6e9e8dac8b452c4d977402538075776b70a19f5a0dc962d4ea17de`), Bytes [14734, 14757)
 * Aufgehoben ab 20050101 — Nachfolger: Zwölftes Buch Sozialgesetzbuch (SGB XII) — Beleg: aufgehoben durch Art. 68 Abs. 1 Nr. 1 des Gesetzes zur Einordnung des Sozialhilferechts in das Sozialgesetzbuch vom 27.12.2003 (BGBl. I S. 3022) mit Wirkung vom 01.01.2005
 * Gegenbeleg: .keiner
+* Live-Audit 2026-12-14 (https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/A19/version32/0.html): `echter_fehler`, Nachfolgenorm SGB XII — Der Wortlaut begründet Prüfbedarf für neue Darlehen; für einen konkreten Zuständigkeitsfehler fehlt ein Vollzugsfall.
+* Reichweite: Der Satz beweist den Prüfstatus gegen den gespeicherten Zielindex; das juristische Urteil stammt aus dem Live-Audit, nicht aus Lean.
 -/
 
 namespace LeanRecht.Muenchen.Certs.E_muc_A19_4_erlass_bshg_2e59b9af

@@ -14,6 +14,8 @@ Dante-StadionV § 9 Abs. 2 verweist (München → Bund) auf § 55 Abs. 1 Nr. 25 
 * Ziel: WaffG 2002 § 55 Abs. 1 Nr. 25 — § 55 hat: (1) Nr. 1, 2, 3, 4; (2); (3); (4); (5); (6) [Bezeichnung nachgestellt (ohne Artikel)] (SHA-256 `cd95b99d28baaecf178cbb520e04917bccb9e8ea03bc4c260d684b409127a922`)
 * Fassung des Ziels: Stand: Zuletzt geändert durch Art. 12 Abs. 20 G v. 22.10.2026 I Nr. 318
 * Gegenbeleg: .keiner
+* Live-Audit 2026-12-14 (https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/155/version2/0.html): `echter_fehler` — Der Fehler sitzt im Hinweis auf weitere Bußgeldvorschriften. Die zitierte Nummer existiert im geltenden § 55 Abs. 1 WaffG nicht; § 9 Abs. 1 nennt für die Stadionverbote eine eigene Grundlage.
+* Reichweite: Der Satz beweist den Prüfstatus gegen den gespeicherten Zielindex; das juristische Urteil stammt aus dem Live-Audit, nicht aus Lean.
 -/
 
 namespace LeanRecht.Muenchen.Certs.M_muc_0155_9_Abs_2_waffg_2002_55_Abs_1_Nr_25_9e088cfa

@@ -13,6 +13,8 @@ Heilpädagogische TagesstätteS (Allescherstraße) § 5 Abs. 3 nennt dynamisch d
 * Quelle: `data/muenchen/ortsrecht/0591.md` (SHA-256 `b3cb79b10e225c7088cd7790876663549b31bf2f89e490b255d0b098f55d4821`), Bytes [5307, 5326)
 * Aufgehoben ab 20010101 — Nachfolger: Infektionsschutzgesetz (IfSG) — Beleg: aufgehoben durch Art. 5 Abs. 1 Nr. 1 des Seuchenrechtsneuordnungsgesetzes vom 20.07.2000 (BGBl. I S. 1045) mit Wirkung vom 01.01.2001
 * Gegenbeleg: .keiner
+* Live-Audit 2026-12-14 (https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/591/version1/0.html): `echter_fehler`, Nachfolgenorm § 34 IfSG — Besuchsausschluss bei meldepflichtigen Krankheiten; heute regelt § 34 IfSG die Gemeinschaftseinrichtungen.
+* Reichweite: Der Satz beweist den Prüfstatus gegen den gespeicherten Zielindex; das juristische Urteil stammt aus dem Live-Audit, nicht aus Lean.
 -/
 
 namespace LeanRecht.Muenchen.Certs.E_muc_0591_5_erlass_bseuchg_06f09077

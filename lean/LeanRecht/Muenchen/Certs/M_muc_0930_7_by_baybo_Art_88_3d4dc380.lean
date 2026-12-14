@@ -14,6 +14,8 @@ Besondere SiedlungsgebieteVO § 7 verweist (München → Freistaat Bayern) auf A
 * Ziel: BayBO Art. 88 — Art. 88 existiert nicht (96 Einheiten, letzte Art. 84) (SHA-256 `05fe076d1e4e47aa673bb33826ddf7ed8dcba07656cc844878d4dc36cecd9723`)
 * Fassung des Ziels: Stand unbekannt
 * Gegenbeleg: .keiner
+* Live-Audit 2026-12-14 (https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/930/version1/0.html): `echter_fehler`, Nachfolgenorm Art. 63 BayBO — Historischer Verweis mit heutigem Zitiermangel: Die datierte Ermächtigungsgrundlage der Präambel belegt keine statische Bindung des operativen § 7.
+* Reichweite: Der Satz beweist den Prüfstatus gegen den gespeicherten Zielindex; das juristische Urteil stammt aus dem Live-Audit, nicht aus Lean.
 -/
 
 namespace LeanRecht.Muenchen.Certs.M_muc_0930_7_by_baybo_Art_88_3d4dc380

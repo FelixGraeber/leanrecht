@@ -11,9 +11,11 @@ HeimatpflegerS § 2 Abs. 4 verweist (München → Freistaat Bayern) auf Art. 19 
 * Fundtext: „Art. 19 Abs. 4 GO“
 * Zitat: „(4) Die Abberufung sowie die Niederlegung des Amtes (Art. 19 Abs. 4 GO) ist nur bei Vorliegen eines wichtigen Grundes möglich.“
 * Quelle: `data/muenchen/ortsrecht/0740.md` (SHA-256 `48d42120580bb344f5bc5661211da7892b9b965ac14ec05cdcf2d19606057309`), Bytes [3527, 3544)
-* Ziel: Gemeindeordnung – GO Art. 19 Abs. 4 — Art. 19 hat: (1); (2); (3) (SHA-256 `bb7dad2f8f1c5ecb634d22a9e64fea8f150c401cb66cb8e91e2ce257e53dc734`, Datei `baygo/art-019.md` SHA-256 `99da6f5cd1b204e165173ee3d22357129200344d8126c1cb575d6807a58a4a1c`)
+* Ziel: BayGO Art. 19 Abs. 4 — Art. 19 hat: (1); (2); (3) (SHA-256 `bb7dad2f8f1c5ecb634d22a9e64fea8f150c401cb66cb8e91e2ce257e53dc734`, Datei `baygo/art-019.md` SHA-256 `99da6f5cd1b204e165173ee3d22357129200344d8126c1cb575d6807a58a4a1c`)
 * Fassung des Ziels: Stand unbekannt
 * Gegenbeleg: .keiner
+* Live-Audit 2026-12-14 (https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/740/version2/0.html): `echter_fehler`, Nachfolgenorm Art. 19 Abs. 1 Satz 2 und Abs. 2 Satz 1 GO — Den wichtigen Grund für die Niederlegung regelt heute Art. 19 Abs. 1 Satz 2 GO, für die Abberufung Abs. 2 Satz 1. Beide Vorgänge nennt die Satzung.
+* Reichweite: Der Satz beweist den Prüfstatus gegen den gespeicherten Zielindex; das juristische Urteil stammt aus dem Live-Audit, nicht aus Lean.
 -/
 
 namespace LeanRecht.Muenchen.Certs.M_muc_0740_2_Abs_4_by_baygo_Art_19_Abs_4_bd81ba13

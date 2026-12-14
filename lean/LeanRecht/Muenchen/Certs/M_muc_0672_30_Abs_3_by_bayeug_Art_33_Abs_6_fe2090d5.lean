@@ -14,6 +14,8 @@ Schul- und PrüfungsO (Werklehrer/ -innen) § 30 Abs. 3 verweist (München → F
 * Ziel: BayEUG Art. 33 Abs. 6 — Art. 33 hat: (1); (2); (3); (4); (5) (SHA-256 `5aa3ea105d07e09ad51a5cb598b66cece65c26be1e9504506e30f7955fd37b34`, Datei `bayeug/art-033.md` SHA-256 `61893b93949b664de2e626cc0c091438d251c5bcf5b2d200c5f5883bab7aafcf`)
 * Fassung des Ziels: Stand unbekannt
 * Gegenbeleg: .keiner
+* Live-Audit 2026-12-14 (https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/672/version1/0.html): `echter_fehler` — Historischer Verweis (Präambel: Fassung 1988), heute redaktionell überholt; Art. 33 BayEUG hat fünf Absätze und einen anderen Gegenstand.
+* Reichweite: Der Satz beweist den Prüfstatus gegen den gespeicherten Zielindex; das juristische Urteil stammt aus dem Live-Audit, nicht aus Lean.
 -/
 
 namespace LeanRecht.Muenchen.Certs.M_muc_0672_30_Abs_3_by_bayeug_Art_33_Abs_6_fe2090d5

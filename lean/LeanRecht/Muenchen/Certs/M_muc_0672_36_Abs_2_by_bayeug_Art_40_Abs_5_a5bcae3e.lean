@@ -14,6 +14,8 @@ Schul- und PrüfungsO (Werklehrer/ -innen) § 36 Abs. 2 verweist (München → F
 * Ziel: BayEUG Art. 40 Abs. 5 — Art. 40 hat: (ungezählt) (SHA-256 `5aa3ea105d07e09ad51a5cb598b66cece65c26be1e9504506e30f7955fd37b34`, Datei `bayeug/art-040.md` SHA-256 `5d8707d5f279984533d5c2ae0da7ef59e8e9b731a473da9cc3fe210eafae0110`)
 * Fassung des Ziels: Stand unbekannt
 * Gegenbeleg: .keiner
+* Live-Audit 2026-12-14 (https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/672/version1/0.html): `echter_fehler` — Historischer Verweis, heute redaktionell überholt; Art. 40 BayEUG ist ungegliedert.
+* Reichweite: Der Satz beweist den Prüfstatus gegen den gespeicherten Zielindex; das juristische Urteil stammt aus dem Live-Audit, nicht aus Lean.
 -/
 
 namespace LeanRecht.Muenchen.Certs.M_muc_0672_36_Abs_2_by_bayeug_Art_40_Abs_5_a5bcae3e

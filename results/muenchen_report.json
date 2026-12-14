@@ -89,7 +89,7 @@
       },
       {
         "slug": "by_baybaukag",
-        "kuerzel": "Baukammerngesetz – BauKaG",
+        "kuerzel": "BauKaG",
         "titel": "Gesetz über die Bayerische Architektenkammer und die Bayerische Ingenieurekammer-Bau",
         "einheiten": 36,
         "weggefallen": 0,
@@ -111,7 +111,7 @@
       },
       {
         "slug": "by_baybezo",
-        "kuerzel": "Bezirksordnung – BezO",
+        "kuerzel": "BezO",
         "titel": "Bezirksordnung für den Freistaat Bayern",
         "einheiten": 114,
         "weggefallen": 2,
@@ -144,7 +144,7 @@
       },
       {
         "slug": "by_baybodenschentschv",
-        "kuerzel": "GVBl. S. 512",
+        "kuerzel": "BodenschEntschV",
         "titel": "Verordnung über die Entschädigung von Mitgliedern der Schätzungsausschüsse",
         "einheiten": 3,
         "weggefallen": 0,
@@ -155,7 +155,7 @@
       },
       {
         "slug": "by_baybodschg",
-        "kuerzel": "GVBl. S. 36",
+        "kuerzel": "BayBodSchG",
         "titel": "Bayerisches Gesetz zur Ausführung des Bundes-Bodenschutzgesetzes",
         "einheiten": 16,
         "weggefallen": 0,
@@ -177,7 +177,7 @@
       },
       {
         "slug": "by_baybofiv",
-        "kuerzel": "GVBl. S. 825",
+        "kuerzel": "BoFiV",
         "titel": "Verordnung über die Ausübung der Fischerei im Bodensee",
         "einheiten": 30,
         "weggefallen": 2,
@@ -188,7 +188,7 @@
       },
       {
         "slug": "by_baydschg",
-        "kuerzel": "BayRS IV S. 354",
+        "kuerzel": "BayDSchG",
         "titel": "Gesetz zum Schutz und zur Pflege der Denkmäler",
         "einheiten": 25,
         "weggefallen": 0,
@@ -232,7 +232,7 @@
       },
       {
         "slug": "by_bayftg",
-        "kuerzel": "Feiertagsgesetz – FTG",
+        "kuerzel": "FTG",
         "titel": "Gesetz über den Schutz der Sonn- und Feiertage",
         "einheiten": 9,
         "weggefallen": 0,
@@ -254,7 +254,7 @@
       },
       {
         "slug": "by_baygastv",
-        "kuerzel": "GVBl. S. 39",
+        "kuerzel": "BayGastV",
         "titel": "Bayerische Verordnung zur Ausführung des Gaststättengesetzes",
         "einheiten": 10,
         "weggefallen": 0,
@@ -265,7 +265,7 @@
       },
       {
         "slug": "by_baygo",
-        "kuerzel": "Gemeindeordnung – GO",
+        "kuerzel": "GO",
         "titel": "Gemeindeordnung für den Freistaat Bayern",
         "einheiten": 135,
         "weggefallen": 7,
@@ -320,7 +320,7 @@
       },
       {
         "slug": "by_baykibig",
-        "kuerzel": "GVBl. S. 236",
+        "kuerzel": "BayKiBiG",
         "titel": "Bayerisches Gesetz zur Bildung, Erziehung und Betreuung von Kindern in Kindergärten, anderen Kindertageseinrichtungen und in Tagespflege",
         "einheiten": 39,
         "weggefallen": 1,
@@ -331,7 +331,7 @@
       },
       {
         "slug": "by_baykwbg",
-        "kuerzel": "GVBl. S. 366; 2014 S. 20",
+        "kuerzel": "KWBG",
         "titel": "Gesetz über kommunale Wahlbeamte und Wahlbeamtinnen",
         "einheiten": 66,
         "weggefallen": 0,
@@ -342,7 +342,7 @@
       },
       {
         "slug": "by_baylstvg",
-        "kuerzel": "BayRS II S. 241",
+        "kuerzel": "LStVG",
         "titel": "Gesetz über das Landesstrafrecht und das Verordnungsrecht auf dem Gebiet der öffentlichen Sicherheit und Ordnung",
         "einheiten": 65,
         "weggefallen": 10,
@@ -353,7 +353,7 @@
       },
       {
         "slug": "by_baynatschg",
-        "kuerzel": "GVBl. S. 82",
+        "kuerzel": "BayNatSchG",
         "titel": "Gesetz über den Schutz der Natur, die Pflege der Landschaft und die Erholung in der freien Natur",
         "einheiten": 72,
         "weggefallen": 3,
@@ -375,7 +375,7 @@
       },
       {
         "slug": "by_baypag",
-        "kuerzel": "Polizeiaufgabengesetz – PAG",
+        "kuerzel": "PAG",
         "titel": "Gesetz über die Aufgaben und Befugnisse der Bayerischen Polizei",
         "einheiten": 109,
         "weggefallen": 0,
@@ -452,7 +452,7 @@
       },
       {
         "slug": "by_bayzwewg2008",
-        "kuerzel": "GVBl. S. 864",
+        "kuerzel": "ZwEWG",
         "titel": "Gesetz über das Verbot der Zweckentfremdung von Wohnraum",
         "einheiten": 7,
         "weggefallen": 0,
@@ -557,15 +557,15 @@
       "LandVerweis": 85
     },
     "nach_konfidenz": {
-      "Hoch": 31,
-      "Mittel": 2,
-      "Niedrig": 130
+      "Hoch": 27,
+      "Mittel": 5,
+      "Niedrig": 131
     },
     "nach_status": {
       "zielAufgehoben": 16,
       "zielFehltInVollstaendigemDokument": 147
     },
-    "hoch_plausibel": 31,
+    "hoch_plausibel": 27,
     "verworfen_durch_gegenprobe": 8
   },
   "top_befunde": [
@@ -619,6 +619,19 @@
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
       },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
+      },
+      "audit": {
+        "urteil": "echter_fehler",
+        "runde": "astra-2026-12-14",
+        "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/840/version1/0.html",
+        "live_geprueft": "2026-12-14",
+        "nachfolgenorm": "§ 69 KrWG",
+        "begruendung": "Das aufgehobene Gesetz ist als heutige Bußgeldfundstelle unbrauchbar. Ob ein Verhalten heute § 69 KrWG erfüllt, hängt vom jeweiligen Tatbestand ab."
+      },
       "lean_modul": "LeanRecht.Muenchen.Certs.E_muc_0840_9_erlass_krw_abfg_026ca099"
     },
     {
@@ -676,6 +689,19 @@
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
       },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
+      },
+      "audit": {
+        "urteil": "echter_fehler",
+        "runde": "astra-2026-12-14",
+        "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/155/version2/0.html",
+        "live_geprueft": "2026-12-14",
+        "nachfolgenorm": null,
+        "begruendung": "Der Fehler sitzt im Hinweis auf weitere Bußgeldvorschriften. Die zitierte Nummer existiert im geltenden § 55 Abs. 1 WaffG nicht; § 9 Abs. 1 nennt für die Stadionverbote eine eigene Grundlage."
+      },
       "lean_modul": "LeanRecht.Muenchen.Certs.M_muc_0155_9_Abs_2_waffg_2002_55_Abs_1_Nr_25_9e088cfa"
     },
     {
@@ -727,6 +753,19 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
+      },
+      "audit": {
+        "urteil": "echter_fehler",
+        "runde": "astra-2026-12-14",
+        "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/51/version1/0.html",
+        "live_geprueft": "2026-12-14",
+        "nachfolgenorm": "SGB XII",
+        "begruendung": "Der alte Verweis steht im Aufgabenkatalog; für die heutige Zuständigkeit ist das SGB XII maßgeblich."
       },
       "lean_modul": "LeanRecht.Muenchen.Certs.E_muc_0051_1_erlass_bshg_1b1ba40c"
     },
@@ -780,6 +819,19 @@
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
       },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
+      },
+      "audit": {
+        "urteil": "echter_fehler",
+        "runde": "astra-2026-12-14",
+        "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/51/version1/0.html",
+        "live_geprueft": "2026-12-14",
+        "nachfolgenorm": "AGSG, Teil 10",
+        "begruendung": "Das bayerische Ausführungsrecht zur Sozialhilfe steht heute im AGSG (Teil 10)."
+      },
       "lean_modul": "LeanRecht.Muenchen.Certs.E_muc_0051_1_erlass_agbshg_56873d65"
     },
     {
@@ -831,6 +883,19 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
+      },
+      "audit": {
+        "urteil": "gegenbeleg",
+        "runde": "astra-2026-12-14",
+        "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/250/version1/0.html",
+        "live_geprueft": "2026-12-14",
+        "nachfolgenorm": "KrWG",
+        "begruendung": "Unberührtheitsklausel: deklaratorisch, das jeweils geltende Bundesabfallrecht gilt ohnehin."
       },
       "lean_modul": "LeanRecht.Muenchen.Certs.E_muc_0250_1_erlass_krw_abfg_7959706f"
     },
@@ -884,6 +949,19 @@
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
       },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
+      },
+      "audit": {
+        "urteil": "gegenbeleg",
+        "runde": "astra-2026-12-14",
+        "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/250/version1/0.html",
+        "live_geprueft": "2026-12-14",
+        "nachfolgenorm": "KrWG",
+        "begruendung": "Unberührtheitsklausel: deklaratorisch, das jeweils geltende Bundesabfallrecht gilt ohnehin."
+      },
       "lean_modul": "LeanRecht.Muenchen.Certs.E_muc_0250_2_erlass_krw_abfg_cf0ee276"
     },
     {
@@ -935,6 +1013,19 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
+      },
+      "audit": {
+        "urteil": "echter_fehler",
+        "runde": "astra-2026-12-14",
+        "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/277/version6/0.html",
+        "live_geprueft": "2026-12-14",
+        "nachfolgenorm": "§ 3 Nr. 5 ElektroG",
+        "begruendung": "Gewichtiger als bei Nr. 250: Das alte Gesetz trägt hier eine Definition. Die einschlägige aktuelle Definition enthält § 3 Nr. 5 ElektroG."
       },
       "lean_modul": "LeanRecht.Muenchen.Certs.E_muc_0277_8_erlass_krw_abfg_93507c30"
     },
@@ -988,6 +1079,19 @@
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
       },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
+      },
+      "audit": {
+        "urteil": "echter_fehler",
+        "runde": "astra-2026-12-14",
+        "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/591/version1/0.html",
+        "live_geprueft": "2026-12-14",
+        "nachfolgenorm": "§ 99 SGB IX",
+        "begruendung": "Die Aufnahme knüpft an die Eingliederungshilfe des BSHG an; heute ist das Eingliederungshilferecht des SGB IX einschlägig."
+      },
       "lean_modul": "LeanRecht.Muenchen.Certs.E_muc_0591_3_erlass_bshg_68b88ed1"
     },
     {
@@ -1039,6 +1143,19 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
+      },
+      "audit": {
+        "urteil": "echter_fehler",
+        "runde": "astra-2026-12-14",
+        "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/591/version1/0.html",
+        "live_geprueft": "2026-12-14",
+        "nachfolgenorm": "§ 34 IfSG",
+        "begruendung": "Besuchsausschluss bei meldepflichtigen Krankheiten; heute regelt § 34 IfSG die Gemeinschaftseinrichtungen."
       },
       "lean_modul": "LeanRecht.Muenchen.Certs.E_muc_0591_5_erlass_bseuchg_06f09077"
     },
@@ -1092,7 +1209,20 @@
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
       },
-      "lean_modul": null
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
+      },
+      "audit": {
+        "urteil": "echter_fehler",
+        "runde": "astra-2026-12-14",
+        "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/591/version1/0.html",
+        "live_geprueft": "2026-12-14",
+        "nachfolgenorm": "§ 34 IfSG",
+        "begruendung": "Wie § 5: operatives Kriterium aus dem aufgehobenen Bundesseuchengesetz."
+      },
+      "lean_modul": "LeanRecht.Muenchen.Certs.E_muc_0591_7_erlass_bseuchg_5e797f90"
     },
     {
       "id": "muc_0852:§ 1#erlass:bshg",
@@ -1143,6 +1273,19 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
+      },
+      "audit": {
+        "urteil": "echter_fehler",
+        "runde": "astra-2026-12-14",
+        "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/852/version1/0.html",
+        "live_geprueft": "2026-12-14",
+        "nachfolgenorm": null,
+        "begruendung": "Echter Verweisfehler, aber das unmittelbare Ziel ist § 4 der Durchführungsverordnung zu § 72 BSHG, nicht das BSHG selbst. Die heutige Verordnung (BSHG§72DV 2001, „Verordnung zur Durchführung der Hilfe zur Überwindung besonderer sozialer Schwierigkeiten“) regelt in § 4 die Erhaltung und Beschaffung einer Wohnung, keine Einrichtungen."
       },
       "lean_modul": "LeanRecht.Muenchen.Certs.E_muc_0852_1_erlass_bshg_17ddbd41"
     },
@@ -1196,6 +1339,19 @@
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
       },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
+      },
+      "audit": {
+        "urteil": "echter_fehler",
+        "runde": "astra-2026-12-14",
+        "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/997/version2/0.html",
+        "live_geprueft": "2026-12-14",
+        "nachfolgenorm": "§ 17 BMG",
+        "begruendung": "Echter Verweisfehler, im Vollzug abgemildert: München versendet nach Anmeldung einer Nebenwohnung regelmäßig das Steuerformular."
+      },
       "lean_modul": "LeanRecht.Muenchen.Certs.E_muc_0997_8_erlass_baymeldeg_debc91a7"
     },
     {
@@ -1248,6 +1404,19 @@
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
       },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
+      },
+      "audit": {
+        "urteil": "echter_fehler",
+        "runde": "astra-2026-12-14",
+        "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/A19/version32/0.html",
+        "live_geprueft": "2026-12-14",
+        "nachfolgenorm": "SGB XII",
+        "begruendung": "Der Wortlaut begründet Prüfbedarf für neue Darlehen; für einen konkreten Zuständigkeitsfehler fehlt ein Vollzugsfall."
+      },
       "lean_modul": "LeanRecht.Muenchen.Certs.E_muc_A19_4_erlass_bshg_2e59b9af"
     },
     {
@@ -1284,7 +1453,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baykibig",
-        "bezeichnung": "GVBl. S. 236",
+        "bezeichnung": "BayKiBiG",
         "einheit": "Art. 23a",
         "pfad": " Abs. 8",
         "source_sha256": "77fa3296df72fa180f304d3880eef275ede07c9a06c1ea9fa4b9dc746ab3347c",
@@ -1304,6 +1473,19 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
+      },
+      "audit": {
+        "urteil": "gegenbeleg",
+        "runde": "astra-2026-12-14",
+        "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/580/version6/0.html",
+        "live_geprueft": "2026-12-14",
+        "nachfolgenorm": "Art. 34 Abs. 4 BayKiBiG (Weiteranwendung)",
+        "begruendung": "Art. 23a BayKiBiG ist aufgehoben; Art. 34 Abs. 4 ordnet seine Weiteranwendung für vor dem 1. Januar 2025 geborene Kinder ausdrücklich an. Für diesen Jahrgangsbereich trägt die Übergangsvorschrift den Verweis."
       },
       "lean_modul": "LeanRecht.Muenchen.Certs.M_muc_0580_5_Abs_2_by_baykibig_Art_23a_Abs_8_ec740980"
     },
@@ -1362,6 +1544,19 @@
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
       },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
+      },
+      "audit": {
+        "urteil": "echter_fehler",
+        "runde": "astra-2026-12-14",
+        "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/672/version1/0.html",
+        "live_geprueft": "2026-12-14",
+        "nachfolgenorm": null,
+        "begruendung": "Historischer Verweis (Präambel: Fassung 1988), heute redaktionell überholt; Art. 33 BayEUG hat fünf Absätze und einen anderen Gegenstand."
+      },
       "lean_modul": "LeanRecht.Muenchen.Certs.M_muc_0672_30_Abs_3_by_bayeug_Art_33_Abs_6_fe2090d5"
     },
     {
@@ -1418,6 +1613,19 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
+      },
+      "audit": {
+        "urteil": "echter_fehler",
+        "runde": "astra-2026-12-14",
+        "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/672/version1/0.html",
+        "live_geprueft": "2026-12-14",
+        "nachfolgenorm": null,
+        "begruendung": "Historischer Verweis, heute redaktionell überholt; Art. 40 BayEUG ist ungegliedert."
       },
       "lean_modul": "LeanRecht.Muenchen.Certs.M_muc_0672_36_Abs_2_by_bayeug_Art_40_Abs_5_a5bcae3e"
     },
@@ -1476,7 +1684,20 @@
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
       },
-      "lean_modul": null
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
+      },
+      "audit": {
+        "urteil": "echter_fehler",
+        "runde": "astra-2026-12-14",
+        "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/672/version1/0.html",
+        "live_geprueft": "2026-12-14",
+        "nachfolgenorm": null,
+        "begruendung": "Historischer Verweis, heute redaktionell überholt; Art. 63 BayEUG hat fünf Absätze."
+      },
+      "lean_modul": "LeanRecht.Muenchen.Certs.M_muc_0672_42_Abs_1_by_bayeug_Art_63_Abs_8_6c349cec"
     },
     {
       "id": "muc_0672:§ 45 Abs. 4->by_bayeug:Art. 40 Abs. 5",
@@ -1533,7 +1754,20 @@
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
       },
-      "lean_modul": null
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
+      },
+      "audit": {
+        "urteil": "echter_fehler",
+        "runde": "astra-2026-12-14",
+        "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/672/version1/0.html",
+        "live_geprueft": "2026-12-14",
+        "nachfolgenorm": null,
+        "begruendung": "Historischer Verweis, heute redaktionell überholt. Die Gültigkeit einer einzelnen Prüfungsentscheidung bleibt offen."
+      },
+      "lean_modul": "LeanRecht.Muenchen.Certs.M_muc_0672_45_Abs_4_by_bayeug_Art_40_Abs_5_b185c3e7"
     },
     {
       "id": "muc_0680:§ 22 Abs. 3->by_bayeug:Art. 54 Abs. 6",
@@ -1589,6 +1823,19 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
+      },
+      "audit": {
+        "urteil": "echter_fehler",
+        "runde": "astra-2026-12-14",
+        "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/680/version1/0.html",
+        "live_geprueft": "2026-12-14",
+        "nachfolgenorm": "Art. 54 Abs. 5 Satz 1 BayEUG",
+        "begruendung": "Redaktioneller Fehler mit Nachfolgenorm: Art. 54 BayEUG hat heute fünf Absätze."
       },
       "lean_modul": "LeanRecht.Muenchen.Certs.M_muc_0680_22_Abs_3_by_bayeug_Art_54_Abs_6_9b83afbf"
     },
@@ -1647,6 +1894,19 @@
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
       },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
+      },
+      "audit": {
+        "urteil": "echter_fehler",
+        "runde": "astra-2026-12-14",
+        "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/680/version1/0.html",
+        "live_geprueft": "2026-12-14",
+        "nachfolgenorm": "Art. 54 Abs. 5 Satz 2 BayEUG",
+        "begruendung": "Redaktioneller Fehler mit Nachfolgenorm."
+      },
       "lean_modul": "LeanRecht.Muenchen.Certs.M_muc_0680_22_Abs_4_by_bayeug_Art_54_Abs_6_cdb144d6"
     },
     {
@@ -1704,6 +1964,19 @@
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
       },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
+      },
+      "audit": {
+        "urteil": "echter_fehler",
+        "runde": "astra-2026-12-14",
+        "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/705/version1/0.html",
+        "live_geprueft": "2026-12-14",
+        "nachfolgenorm": "Art. 88 Abs. 4 BayEUG",
+        "begruendung": "Die Anhörung bei Ordnungsmaßnahmen regelt heute Art. 88 Abs. 4 BayEUG."
+      },
       "lean_modul": "LeanRecht.Muenchen.Certs.M_muc_0705_34_Abs_2_by_bayeug_Art_86_Abs_9_05d2fca4"
     },
     {
@@ -1740,7 +2013,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baygo",
-        "bezeichnung": "Gemeindeordnung – GO",
+        "bezeichnung": "BayGO",
         "einheit": "Art. 19",
         "pfad": " Abs. 4",
         "source_sha256": "bb7dad2f8f1c5ecb634d22a9e64fea8f150c401cb66cb8e91e2ce257e53dc734",
@@ -1760,6 +2033,19 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
+      },
+      "audit": {
+        "urteil": "echter_fehler",
+        "runde": "astra-2026-12-14",
+        "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/740/version2/0.html",
+        "live_geprueft": "2026-12-14",
+        "nachfolgenorm": "Art. 19 Abs. 1 Satz 2 und Abs. 2 Satz 1 GO",
+        "begruendung": "Den wichtigen Grund für die Niederlegung regelt heute Art. 19 Abs. 1 Satz 2 GO, für die Abberufung Abs. 2 Satz 1. Beide Vorgänge nennt die Satzung."
       },
       "lean_modul": "LeanRecht.Muenchen.Certs.M_muc_0740_2_Abs_4_by_baygo_Art_19_Abs_4_bd81ba13"
     },
@@ -1818,6 +2104,19 @@
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
       },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
+      },
+      "audit": {
+        "urteil": "echter_fehler",
+        "runde": "astra-2026-12-14",
+        "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/930/version1/0.html",
+        "live_geprueft": "2026-12-14",
+        "nachfolgenorm": "Art. 63 BayBO",
+        "begruendung": "Historischer Verweis mit heutigem Zitiermangel: Die datierte Ermächtigungsgrundlage der Präambel belegt keine statische Bindung des operativen § 7."
+      },
       "lean_modul": "LeanRecht.Muenchen.Certs.M_muc_0930_7_by_baybo_Art_88_3d4dc380"
     },
     {
@@ -1875,7 +2174,20 @@
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
       },
-      "lean_modul": null
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
+      },
+      "audit": {
+        "urteil": "gegenbeleg",
+        "runde": "astra-2026-12-14",
+        "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/880114/version1/0.html",
+        "live_geprueft": "2026-12-14",
+        "nachfolgenorm": "Art. 58 BayFiG",
+        "begruendung": "Gegenbeleg / Fortgeltung: Die Fundstelle ist veraltet (heute Art. 58 BayFiG), die Verordnung selbst gilt nach Art. 60 Abs. 1 BayNatSchG fort."
+      },
+      "lean_modul": "LeanRecht.Muenchen.Certs.M_muc_880114_4_Nr_5_by_bayfischg_Art_78_6ae77fa1"
     },
     {
       "id": "muc_880132:§ 4 Nr. 3->by_bayfischg:Art. 78",
@@ -1932,7 +2244,12 @@
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
       },
-      "lean_modul": null
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
+      },
+      "lean_modul": "LeanRecht.Muenchen.Certs.M_muc_880132_4_Nr_3_by_bayfischg_Art_78_ac21cd09"
     }
   ],
   "befunde": [
@@ -1986,6 +2303,19 @@
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
       },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
+      },
+      "audit": {
+        "urteil": "echter_fehler",
+        "runde": "astra-2026-12-14",
+        "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/840/version1/0.html",
+        "live_geprueft": "2026-12-14",
+        "nachfolgenorm": "§ 69 KrWG",
+        "begruendung": "Das aufgehobene Gesetz ist als heutige Bußgeldfundstelle unbrauchbar. Ob ein Verhalten heute § 69 KrWG erfüllt, hängt vom jeweiligen Tatbestand ab."
+      },
       "lean_modul": "LeanRecht.Muenchen.Certs.E_muc_0840_9_erlass_krw_abfg_026ca099"
     },
     {
@@ -2043,6 +2373,19 @@
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
       },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
+      },
+      "audit": {
+        "urteil": "echter_fehler",
+        "runde": "astra-2026-12-14",
+        "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/155/version2/0.html",
+        "live_geprueft": "2026-12-14",
+        "nachfolgenorm": null,
+        "begruendung": "Der Fehler sitzt im Hinweis auf weitere Bußgeldvorschriften. Die zitierte Nummer existiert im geltenden § 55 Abs. 1 WaffG nicht; § 9 Abs. 1 nennt für die Stadionverbote eine eigene Grundlage."
+      },
       "lean_modul": "LeanRecht.Muenchen.Certs.M_muc_0155_9_Abs_2_waffg_2002_55_Abs_1_Nr_25_9e088cfa"
     },
     {
@@ -2094,6 +2437,19 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
+      },
+      "audit": {
+        "urteil": "echter_fehler",
+        "runde": "astra-2026-12-14",
+        "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/51/version1/0.html",
+        "live_geprueft": "2026-12-14",
+        "nachfolgenorm": "SGB XII",
+        "begruendung": "Der alte Verweis steht im Aufgabenkatalog; für die heutige Zuständigkeit ist das SGB XII maßgeblich."
       },
       "lean_modul": "LeanRecht.Muenchen.Certs.E_muc_0051_1_erlass_bshg_1b1ba40c"
     },
@@ -2147,6 +2503,19 @@
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
       },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
+      },
+      "audit": {
+        "urteil": "echter_fehler",
+        "runde": "astra-2026-12-14",
+        "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/51/version1/0.html",
+        "live_geprueft": "2026-12-14",
+        "nachfolgenorm": "AGSG, Teil 10",
+        "begruendung": "Das bayerische Ausführungsrecht zur Sozialhilfe steht heute im AGSG (Teil 10)."
+      },
       "lean_modul": "LeanRecht.Muenchen.Certs.E_muc_0051_1_erlass_agbshg_56873d65"
     },
     {
@@ -2198,6 +2567,19 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
+      },
+      "audit": {
+        "urteil": "gegenbeleg",
+        "runde": "astra-2026-12-14",
+        "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/250/version1/0.html",
+        "live_geprueft": "2026-12-14",
+        "nachfolgenorm": "KrWG",
+        "begruendung": "Unberührtheitsklausel: deklaratorisch, das jeweils geltende Bundesabfallrecht gilt ohnehin."
       },
       "lean_modul": "LeanRecht.Muenchen.Certs.E_muc_0250_1_erlass_krw_abfg_7959706f"
     },
@@ -2251,6 +2633,19 @@
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
       },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
+      },
+      "audit": {
+        "urteil": "gegenbeleg",
+        "runde": "astra-2026-12-14",
+        "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/250/version1/0.html",
+        "live_geprueft": "2026-12-14",
+        "nachfolgenorm": "KrWG",
+        "begruendung": "Unberührtheitsklausel: deklaratorisch, das jeweils geltende Bundesabfallrecht gilt ohnehin."
+      },
       "lean_modul": "LeanRecht.Muenchen.Certs.E_muc_0250_2_erlass_krw_abfg_cf0ee276"
     },
     {
@@ -2302,6 +2697,19 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
+      },
+      "audit": {
+        "urteil": "echter_fehler",
+        "runde": "astra-2026-12-14",
+        "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/277/version6/0.html",
+        "live_geprueft": "2026-12-14",
+        "nachfolgenorm": "§ 3 Nr. 5 ElektroG",
+        "begruendung": "Gewichtiger als bei Nr. 250: Das alte Gesetz trägt hier eine Definition. Die einschlägige aktuelle Definition enthält § 3 Nr. 5 ElektroG."
       },
       "lean_modul": "LeanRecht.Muenchen.Certs.E_muc_0277_8_erlass_krw_abfg_93507c30"
     },
@@ -2355,6 +2763,19 @@
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
       },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
+      },
+      "audit": {
+        "urteil": "echter_fehler",
+        "runde": "astra-2026-12-14",
+        "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/591/version1/0.html",
+        "live_geprueft": "2026-12-14",
+        "nachfolgenorm": "§ 99 SGB IX",
+        "begruendung": "Die Aufnahme knüpft an die Eingliederungshilfe des BSHG an; heute ist das Eingliederungshilferecht des SGB IX einschlägig."
+      },
       "lean_modul": "LeanRecht.Muenchen.Certs.E_muc_0591_3_erlass_bshg_68b88ed1"
     },
     {
@@ -2406,6 +2827,19 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
+      },
+      "audit": {
+        "urteil": "echter_fehler",
+        "runde": "astra-2026-12-14",
+        "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/591/version1/0.html",
+        "live_geprueft": "2026-12-14",
+        "nachfolgenorm": "§ 34 IfSG",
+        "begruendung": "Besuchsausschluss bei meldepflichtigen Krankheiten; heute regelt § 34 IfSG die Gemeinschaftseinrichtungen."
       },
       "lean_modul": "LeanRecht.Muenchen.Certs.E_muc_0591_5_erlass_bseuchg_06f09077"
     },
@@ -2459,7 +2893,20 @@
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
       },
-      "lean_modul": null
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
+      },
+      "audit": {
+        "urteil": "echter_fehler",
+        "runde": "astra-2026-12-14",
+        "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/591/version1/0.html",
+        "live_geprueft": "2026-12-14",
+        "nachfolgenorm": "§ 34 IfSG",
+        "begruendung": "Wie § 5: operatives Kriterium aus dem aufgehobenen Bundesseuchengesetz."
+      },
+      "lean_modul": "LeanRecht.Muenchen.Certs.E_muc_0591_7_erlass_bseuchg_5e797f90"
     },
     {
       "id": "muc_0852:§ 1#erlass:bshg",
@@ -2510,6 +2957,19 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
+      },
+      "audit": {
+        "urteil": "echter_fehler",
+        "runde": "astra-2026-12-14",
+        "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/852/version1/0.html",
+        "live_geprueft": "2026-12-14",
+        "nachfolgenorm": null,
+        "begruendung": "Echter Verweisfehler, aber das unmittelbare Ziel ist § 4 der Durchführungsverordnung zu § 72 BSHG, nicht das BSHG selbst. Die heutige Verordnung (BSHG§72DV 2001, „Verordnung zur Durchführung der Hilfe zur Überwindung besonderer sozialer Schwierigkeiten“) regelt in § 4 die Erhaltung und Beschaffung einer Wohnung, keine Einrichtungen."
       },
       "lean_modul": "LeanRecht.Muenchen.Certs.E_muc_0852_1_erlass_bshg_17ddbd41"
     },
@@ -2563,6 +3023,19 @@
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
       },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
+      },
+      "audit": {
+        "urteil": "echter_fehler",
+        "runde": "astra-2026-12-14",
+        "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/997/version2/0.html",
+        "live_geprueft": "2026-12-14",
+        "nachfolgenorm": "§ 17 BMG",
+        "begruendung": "Echter Verweisfehler, im Vollzug abgemildert: München versendet nach Anmeldung einer Nebenwohnung regelmäßig das Steuerformular."
+      },
       "lean_modul": "LeanRecht.Muenchen.Certs.E_muc_0997_8_erlass_baymeldeg_debc91a7"
     },
     {
@@ -2615,6 +3088,19 @@
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
       },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
+      },
+      "audit": {
+        "urteil": "echter_fehler",
+        "runde": "astra-2026-12-14",
+        "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/A19/version32/0.html",
+        "live_geprueft": "2026-12-14",
+        "nachfolgenorm": "SGB XII",
+        "begruendung": "Der Wortlaut begründet Prüfbedarf für neue Darlehen; für einen konkreten Zuständigkeitsfehler fehlt ein Vollzugsfall."
+      },
       "lean_modul": "LeanRecht.Muenchen.Certs.E_muc_A19_4_erlass_bshg_2e59b9af"
     },
     {
@@ -2651,7 +3137,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baykibig",
-        "bezeichnung": "GVBl. S. 236",
+        "bezeichnung": "BayKiBiG",
         "einheit": "Art. 23a",
         "pfad": " Abs. 8",
         "source_sha256": "77fa3296df72fa180f304d3880eef275ede07c9a06c1ea9fa4b9dc746ab3347c",
@@ -2671,6 +3157,19 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
+      },
+      "audit": {
+        "urteil": "gegenbeleg",
+        "runde": "astra-2026-12-14",
+        "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/580/version6/0.html",
+        "live_geprueft": "2026-12-14",
+        "nachfolgenorm": "Art. 34 Abs. 4 BayKiBiG (Weiteranwendung)",
+        "begruendung": "Art. 23a BayKiBiG ist aufgehoben; Art. 34 Abs. 4 ordnet seine Weiteranwendung für vor dem 1. Januar 2025 geborene Kinder ausdrücklich an. Für diesen Jahrgangsbereich trägt die Übergangsvorschrift den Verweis."
       },
       "lean_modul": "LeanRecht.Muenchen.Certs.M_muc_0580_5_Abs_2_by_baykibig_Art_23a_Abs_8_ec740980"
     },
@@ -2729,6 +3228,19 @@
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
       },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
+      },
+      "audit": {
+        "urteil": "echter_fehler",
+        "runde": "astra-2026-12-14",
+        "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/672/version1/0.html",
+        "live_geprueft": "2026-12-14",
+        "nachfolgenorm": null,
+        "begruendung": "Historischer Verweis (Präambel: Fassung 1988), heute redaktionell überholt; Art. 33 BayEUG hat fünf Absätze und einen anderen Gegenstand."
+      },
       "lean_modul": "LeanRecht.Muenchen.Certs.M_muc_0672_30_Abs_3_by_bayeug_Art_33_Abs_6_fe2090d5"
     },
     {
@@ -2785,6 +3297,19 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
+      },
+      "audit": {
+        "urteil": "echter_fehler",
+        "runde": "astra-2026-12-14",
+        "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/672/version1/0.html",
+        "live_geprueft": "2026-12-14",
+        "nachfolgenorm": null,
+        "begruendung": "Historischer Verweis, heute redaktionell überholt; Art. 40 BayEUG ist ungegliedert."
       },
       "lean_modul": "LeanRecht.Muenchen.Certs.M_muc_0672_36_Abs_2_by_bayeug_Art_40_Abs_5_a5bcae3e"
     },
@@ -2843,7 +3368,20 @@
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
       },
-      "lean_modul": null
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
+      },
+      "audit": {
+        "urteil": "echter_fehler",
+        "runde": "astra-2026-12-14",
+        "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/672/version1/0.html",
+        "live_geprueft": "2026-12-14",
+        "nachfolgenorm": null,
+        "begruendung": "Historischer Verweis, heute redaktionell überholt; Art. 63 BayEUG hat fünf Absätze."
+      },
+      "lean_modul": "LeanRecht.Muenchen.Certs.M_muc_0672_42_Abs_1_by_bayeug_Art_63_Abs_8_6c349cec"
     },
     {
       "id": "muc_0672:§ 45 Abs. 4->by_bayeug:Art. 40 Abs. 5",
@@ -2900,7 +3438,20 @@
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
       },
-      "lean_modul": null
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
+      },
+      "audit": {
+        "urteil": "echter_fehler",
+        "runde": "astra-2026-12-14",
+        "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/672/version1/0.html",
+        "live_geprueft": "2026-12-14",
+        "nachfolgenorm": null,
+        "begruendung": "Historischer Verweis, heute redaktionell überholt. Die Gültigkeit einer einzelnen Prüfungsentscheidung bleibt offen."
+      },
+      "lean_modul": "LeanRecht.Muenchen.Certs.M_muc_0672_45_Abs_4_by_bayeug_Art_40_Abs_5_b185c3e7"
     },
     {
       "id": "muc_0680:§ 22 Abs. 3->by_bayeug:Art. 54 Abs. 6",
@@ -2956,6 +3507,19 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
+      },
+      "audit": {
+        "urteil": "echter_fehler",
+        "runde": "astra-2026-12-14",
+        "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/680/version1/0.html",
+        "live_geprueft": "2026-12-14",
+        "nachfolgenorm": "Art. 54 Abs. 5 Satz 1 BayEUG",
+        "begruendung": "Redaktioneller Fehler mit Nachfolgenorm: Art. 54 BayEUG hat heute fünf Absätze."
       },
       "lean_modul": "LeanRecht.Muenchen.Certs.M_muc_0680_22_Abs_3_by_bayeug_Art_54_Abs_6_9b83afbf"
     },
@@ -3014,6 +3578,19 @@
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
       },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
+      },
+      "audit": {
+        "urteil": "echter_fehler",
+        "runde": "astra-2026-12-14",
+        "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/680/version1/0.html",
+        "live_geprueft": "2026-12-14",
+        "nachfolgenorm": "Art. 54 Abs. 5 Satz 2 BayEUG",
+        "begruendung": "Redaktioneller Fehler mit Nachfolgenorm."
+      },
       "lean_modul": "LeanRecht.Muenchen.Certs.M_muc_0680_22_Abs_4_by_bayeug_Art_54_Abs_6_cdb144d6"
     },
     {
@@ -3071,6 +3648,19 @@
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
       },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
+      },
+      "audit": {
+        "urteil": "echter_fehler",
+        "runde": "astra-2026-12-14",
+        "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/705/version1/0.html",
+        "live_geprueft": "2026-12-14",
+        "nachfolgenorm": "Art. 88 Abs. 4 BayEUG",
+        "begruendung": "Die Anhörung bei Ordnungsmaßnahmen regelt heute Art. 88 Abs. 4 BayEUG."
+      },
       "lean_modul": "LeanRecht.Muenchen.Certs.M_muc_0705_34_Abs_2_by_bayeug_Art_86_Abs_9_05d2fca4"
     },
     {
@@ -3107,7 +3697,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baygo",
-        "bezeichnung": "Gemeindeordnung – GO",
+        "bezeichnung": "BayGO",
         "einheit": "Art. 19",
         "pfad": " Abs. 4",
         "source_sha256": "bb7dad2f8f1c5ecb634d22a9e64fea8f150c401cb66cb8e91e2ce257e53dc734",
@@ -3127,6 +3717,19 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
+      },
+      "audit": {
+        "urteil": "echter_fehler",
+        "runde": "astra-2026-12-14",
+        "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/740/version2/0.html",
+        "live_geprueft": "2026-12-14",
+        "nachfolgenorm": "Art. 19 Abs. 1 Satz 2 und Abs. 2 Satz 1 GO",
+        "begruendung": "Den wichtigen Grund für die Niederlegung regelt heute Art. 19 Abs. 1 Satz 2 GO, für die Abberufung Abs. 2 Satz 1. Beide Vorgänge nennt die Satzung."
       },
       "lean_modul": "LeanRecht.Muenchen.Certs.M_muc_0740_2_Abs_4_by_baygo_Art_19_Abs_4_bd81ba13"
     },
@@ -3185,6 +3788,19 @@
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
       },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
+      },
+      "audit": {
+        "urteil": "echter_fehler",
+        "runde": "astra-2026-12-14",
+        "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/930/version1/0.html",
+        "live_geprueft": "2026-12-14",
+        "nachfolgenorm": "Art. 63 BayBO",
+        "begruendung": "Historischer Verweis mit heutigem Zitiermangel: Die datierte Ermächtigungsgrundlage der Präambel belegt keine statische Bindung des operativen § 7."
+      },
       "lean_modul": "LeanRecht.Muenchen.Certs.M_muc_0930_7_by_baybo_Art_88_3d4dc380"
     },
     {
@@ -3242,7 +3858,20 @@
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
       },
-      "lean_modul": null
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
+      },
+      "audit": {
+        "urteil": "gegenbeleg",
+        "runde": "astra-2026-12-14",
+        "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/880114/version1/0.html",
+        "live_geprueft": "2026-12-14",
+        "nachfolgenorm": "Art. 58 BayFiG",
+        "begruendung": "Gegenbeleg / Fortgeltung: Die Fundstelle ist veraltet (heute Art. 58 BayFiG), die Verordnung selbst gilt nach Art. 60 Abs. 1 BayNatSchG fort."
+      },
+      "lean_modul": "LeanRecht.Muenchen.Certs.M_muc_880114_4_Nr_5_by_bayfischg_Art_78_6ae77fa1"
     },
     {
       "id": "muc_880132:§ 4 Nr. 3->by_bayfischg:Art. 78",
@@ -3299,7 +3928,12 @@
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
       },
-      "lean_modul": null
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
+      },
+      "lean_modul": "LeanRecht.Muenchen.Certs.M_muc_880132_4_Nr_3_by_bayfischg_Art_78_ac21cd09"
     },
     {
       "id": "muc_88041:§ 4 Nr. 4->by_bayfischg:Art. 78",
@@ -3356,235 +3990,12 @@
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
       },
-      "lean_modul": null
-    },
-    {
-      "id": "muc_A10:§ 5 Abs. 1 Nr. 7->by_bayfischg:Art. 78",
-      "kategorie": "LandVerweis",
-      "konfidenz": "Hoch",
-      "status": "ZielFehltInVollstaendigemDokument",
-      "satzung_nr": "A10",
-      "satzung_slug": "A10",
-      "satzung_kurztitel": "NaturschutzgebieteV (Schwarzhölzl)",
-      "satzung_titel": "Verordnung über das Naturschutzgebiet “Schwarzhölzl“ in der Landeshauptstadt München und in den Landkreisen Dachau und München",
-      "quelle_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/A10.html",
-      "source_path": "data/muenchen/ortsrecht/A10.md",
-      "source_sha256": "e7f9443f92a35eec9beab3a113dcbd910eb27f3b12c2c3b0c9f99e3efcad3df7",
-      "fassung_gueltig_ab": "1993-12-17",
-      "einheit": "§ 5",
-      "pfad": {
-        "absatz": "1",
-        "satz_heuristik": null,
-        "nummer": "7",
-        "buchstabe": null
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
-      "stelle": "§ 5 Abs. 1 Nr. 7",
-      "bereich": "Normtext",
-      "bussgeld": false,
-      "byte_span": [
-        8389,
-        8396
-      ],
-      "fundtext": "Art. 78",
-      "zitat": "Unterhaltungsmaßnahmen an den Gewässern im gesetzlich zulässigen Umfang und Maßnahmen nach Art. 78 Bayerisches Fischereigesetz mit Zustimmung der Landeshauptstadt München oder des zuständigen Landratsamts sowie die Gewässeraufsicht;",
-      "zeitbindung": "Dynamisch",
-      "funktion": "Sonstig",
-      "ziel": {
-        "stufe": "Bayern",
-        "slug": "by_bayfischg",
-        "bezeichnung": "BayFiG",
-        "einheit": "Art. 78",
-        "pfad": "",
-        "source_sha256": "5f8f8a55f4ed470dd70822df15ff1d95394c89e0ab16f392ce5c486bea9d8143",
-        "fassung_stand": "Stand unbekannt",
-        "vollstaendig": true,
-        "detail": "Art. 78 existiert nicht (69 Einheiten, letzte Art. 69) [Bezeichnung nachgestellt (ohne Artikel)]",
-        "datei": null,
-        "datei_sha256": null
-      },
-      "erlass": null,
-      "gegenbeleg": "Keiner",
-      "gegenprobe": {
-        "rohtext_an_span": "Art. 78",
-        "fundtext_an_span": true,
-        "tabelle": false,
-        "bereichsangabe": false,
-        "statische_fassung_in_der_naehe": false,
-        "plausibel": true,
-        "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
-      },
-      "lean_modul": null
-    },
-    {
-      "id": "muc_A11:§ 5 Abs. 1 Nr. 6->by_bayfischg:Art. 78",
-      "kategorie": "LandVerweis",
-      "konfidenz": "Hoch",
-      "status": "ZielFehltInVollstaendigemDokument",
-      "satzung_nr": "A11",
-      "satzung_slug": "A11",
-      "satzung_kurztitel": "NaturschutzgebieteV (Allacher Lohe)",
-      "satzung_titel": "Verordnung über das Naturschutzgebiet \"Allacher Lohe\" in der Landeshauptstadt München",
-      "quelle_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/A11.html",
-      "source_path": "data/muenchen/ortsrecht/A11.md",
-      "source_sha256": "01f144abc49300acfd3f8ed4031a12a91478692400e08e42ce88891fe49659d0",
-      "fassung_gueltig_ab": "2000-03-24",
-      "einheit": "§ 5",
-      "pfad": {
-        "absatz": "1",
-        "satz_heuristik": null,
-        "nummer": "6",
-        "buchstabe": null
-      },
-      "stelle": "§ 5 Abs. 1 Nr. 6",
-      "bereich": "Normtext",
-      "bussgeld": false,
-      "byte_span": [
-        8484,
-        8491
-      ],
-      "fundtext": "Art. 78",
-      "zitat": "Uferbewuchsentfernung, die über eine plenterartige Entnahme hinausgeht, Ufersicherungsmaßnahmen sowie Maßnahmen nach Art. 78 Bayerisches Fischereigesetz bedürfen der vorherigen Zustimmung der Landeshauptstadt München,",
-      "zeitbindung": "Dynamisch",
-      "funktion": "Sonstig",
-      "ziel": {
-        "stufe": "Bayern",
-        "slug": "by_bayfischg",
-        "bezeichnung": "BayFiG",
-        "einheit": "Art. 78",
-        "pfad": "",
-        "source_sha256": "5f8f8a55f4ed470dd70822df15ff1d95394c89e0ab16f392ce5c486bea9d8143",
-        "fassung_stand": "Stand unbekannt",
-        "vollstaendig": true,
-        "detail": "Art. 78 existiert nicht (69 Einheiten, letzte Art. 69) [Bezeichnung nachgestellt (ohne Artikel)]",
-        "datei": null,
-        "datei_sha256": null
-      },
-      "erlass": null,
-      "gegenbeleg": "Keiner",
-      "gegenprobe": {
-        "rohtext_an_span": "Art. 78",
-        "fundtext_an_span": true,
-        "tabelle": false,
-        "bereichsangabe": false,
-        "statische_fassung_in_der_naehe": false,
-        "plausibel": true,
-        "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
-      },
-      "lean_modul": null
-    },
-    {
-      "id": "muc_A17:§ 6->by_baybo:Art. 88",
-      "kategorie": "LandVerweis",
-      "konfidenz": "Hoch",
-      "status": "ZielFehltInVollstaendigemDokument",
-      "satzung_nr": "A17",
-      "satzung_slug": "A17",
-      "satzung_kurztitel": "Staffel 9 – VO",
-      "satzung_titel": "Verordnung über Mindestabstandsflächen, Dachaufbauten, Abgrabungen und Aufschüttungen sowie die Höhenlage der Gebäude in Gebieten der Baustaffel 9 der Landeshauptstadt München[1]), [2])",
-      "quelle_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/A17.html",
-      "source_path": "data/muenchen/ortsrecht/A17.md",
-      "source_sha256": "e9f6e21806bceac941b09c9ddb35fcf1c0d4ae25fe68461e6f453a6b0f51994d",
-      "fassung_gueltig_ab": "1973-04-12",
-      "einheit": "§ 6",
-      "pfad": {
-        "absatz": null,
-        "satz_heuristik": null,
-        "nummer": null,
-        "buchstabe": null
-      },
-      "stelle": "§ 6",
-      "bereich": "Normtext",
-      "bussgeld": false,
-      "byte_span": [
-        3602,
-        3615
-      ],
-      "fundtext": "Art. 88 BayBO",
-      "zitat": "Für die Erteilung von Befreiungen und Ausnahmen gilt Art. 88 BayBO.",
-      "zeitbindung": "Dynamisch",
-      "funktion": "Sonstig",
-      "ziel": {
-        "stufe": "Bayern",
-        "slug": "by_baybo",
-        "bezeichnung": "BayBO",
-        "einheit": "Art. 88",
-        "pfad": "",
-        "source_sha256": "05fe076d1e4e47aa673bb33826ddf7ed8dcba07656cc844878d4dc36cecd9723",
-        "fassung_stand": "Stand unbekannt",
-        "vollstaendig": true,
-        "detail": "Art. 88 existiert nicht (96 Einheiten, letzte Art. 84)",
-        "datei": null,
-        "datei_sha256": null
-      },
-      "erlass": null,
-      "gegenbeleg": "Keiner",
-      "gegenprobe": {
-        "rohtext_an_span": "Art. 88 BayBO",
-        "fundtext_an_span": true,
-        "tabelle": false,
-        "bereichsangabe": false,
-        "statische_fassung_in_der_naehe": false,
-        "plausibel": true,
-        "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
-      },
-      "lean_modul": null
-    },
-    {
-      "id": "muc_A18:§ 8 Abs. 2->by_baywg:Art. 74 Abs. 6",
-      "kategorie": "LandVerweis",
-      "konfidenz": "Hoch",
-      "status": "ZielFehltInVollstaendigemDokument",
-      "satzung_nr": "A18",
-      "satzung_slug": "A18",
-      "satzung_kurztitel": "Wasserschutzgebiet (Karlsfeld, Feldmoching)",
-      "satzung_titel": "Vollzug der Wassergesetze",
-      "quelle_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/A18.html",
-      "source_path": "data/muenchen/ortsrecht/A18.md",
-      "source_sha256": "757152fcd5dcc17bbedb66e0709ac0fad187b448a454be85eb7f407b8939dcaa",
-      "fassung_gueltig_ab": "2003-08-28",
-      "einheit": "§ 8",
-      "pfad": {
-        "absatz": "2",
-        "satz_heuristik": null,
-        "nummer": null,
-        "buchstabe": null
-      },
-      "stelle": "§ 8 Abs. 2",
-      "bereich": "Normtext",
-      "bussgeld": false,
-      "byte_span": [
-        15262,
-        15282
-      ],
-      "fundtext": "Art. 74 Abs. 6 BayWG",
-      "zitat": "4 WHG und Art. 74 Abs. 6 BayWG zu leisten.",
-      "zeitbindung": "Dynamisch",
-      "funktion": "Sonstig",
-      "ziel": {
-        "stufe": "Bayern",
-        "slug": "by_baywg",
-        "bezeichnung": "BayWG",
-        "einheit": "Art. 74",
-        "pfad": " Abs. 6",
-        "source_sha256": "e473d7497748c11638bfe2fa6c706b32ee4d99bba68122f306177a567070f743",
-        "fassung_stand": "Stand unbekannt",
-        "vollstaendig": true,
-        "detail": "Art. 74 hat: (1); (2); (3); (4); (5)",
-        "datei": "baywg/art-074.md",
-        "datei_sha256": "e6905aa7dae39171854a3c89a7beb287d69db7f7f626aa0a58356602cf1b103c"
-      },
-      "erlass": null,
-      "gegenbeleg": "Keiner",
-      "gegenprobe": {
-        "rohtext_an_span": "Art. 74 Abs. 6 BayWG",
-        "fundtext_an_span": true,
-        "tabelle": false,
-        "bereichsangabe": false,
-        "statische_fassung_in_der_naehe": false,
-        "plausibel": true,
-        "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
-      },
-      "lean_modul": null
+      "lean_modul": "LeanRecht.Muenchen.Certs.M_muc_88041_4_Nr_4_by_bayfischg_Art_78_544f1c8c"
     },
     {
       "id": "muc_0580:§ 4->sgb_8:§ 58a",
@@ -3641,7 +4052,222 @@
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
       },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
+      },
+      "audit": {
+        "urteil": "echter_fehler",
+        "runde": "astra-2026-12-14",
+        "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/580/version6/0.html",
+        "live_geprueft": "2026-12-14",
+        "nachfolgenorm": "§ 58 Abs. 2 SGB VIII",
+        "begruendung": "Für die Bescheinigung über die Alleinsorge steht noch § 58a SGB VIII; die schriftliche Auskunft regelt heute § 58 Abs. 2 SGB VIII."
+      },
+      "lean_modul": "LeanRecht.Muenchen.Certs.M_muc_0580_4_sgb_8_58a_e6668f11"
+    },
+    {
+      "id": "muc_A10:§ 5 Abs. 1 Nr. 7->by_bayfischg:Art. 78",
+      "kategorie": "LandVerweis",
+      "konfidenz": "Mittel",
+      "status": "ZielFehltInVollstaendigemDokument",
+      "satzung_nr": "A10",
+      "satzung_slug": "A10",
+      "satzung_kurztitel": "NaturschutzgebieteV (Schwarzhölzl)",
+      "satzung_titel": "Verordnung über das Naturschutzgebiet “Schwarzhölzl“ in der Landeshauptstadt München und in den Landkreisen Dachau und München",
+      "quelle_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/A10.html",
+      "source_path": "data/muenchen/ortsrecht/A10.md",
+      "source_sha256": "e7f9443f92a35eec9beab3a113dcbd910eb27f3b12c2c3b0c9f99e3efcad3df7",
+      "fassung_gueltig_ab": "1993-12-17",
+      "einheit": "§ 5",
+      "pfad": {
+        "absatz": "1",
+        "satz_heuristik": null,
+        "nummer": "7",
+        "buchstabe": null
+      },
+      "stelle": "§ 5 Abs. 1 Nr. 7",
+      "bereich": "Normtext",
+      "bussgeld": false,
+      "byte_span": [
+        8389,
+        8396
+      ],
+      "fundtext": "Art. 78",
+      "zitat": "Unterhaltungsmaßnahmen an den Gewässern im gesetzlich zulässigen Umfang und Maßnahmen nach Art. 78 Bayerisches Fischereigesetz mit Zustimmung der Landeshauptstadt München oder des zuständigen Landratsamts sowie die Gewässeraufsicht;",
+      "zeitbindung": "Dynamisch",
+      "funktion": "Sonstig",
+      "ziel": {
+        "stufe": "Bayern",
+        "slug": "by_bayfischg",
+        "bezeichnung": "BayFiG",
+        "einheit": "Art. 78",
+        "pfad": "",
+        "source_sha256": "5f8f8a55f4ed470dd70822df15ff1d95394c89e0ab16f392ce5c486bea9d8143",
+        "fassung_stand": "Stand unbekannt",
+        "vollstaendig": true,
+        "detail": "Art. 78 existiert nicht (69 Einheiten, letzte Art. 69) [Bezeichnung nachgestellt (ohne Artikel)]",
+        "datei": null,
+        "datei_sha256": null
+      },
+      "erlass": null,
+      "gegenbeleg": "Keiner",
+      "gegenprobe": {
+        "rohtext_an_span": "Art. 78",
+        "fundtext_an_span": true,
+        "tabelle": false,
+        "bereichsangabe": false,
+        "statische_fassung_in_der_naehe": false,
+        "plausibel": true,
+        "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Regierung von Oberbayern",
+        "fremd": true,
+        "beleg": "erlässt die Regierung von Oberbayern"
+      },
+      "audit": {
+        "urteil": "gegenbeleg",
+        "runde": "astra-2026-12-14",
+        "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/A10/version1/0.html",
+        "live_geprueft": "2026-12-14",
+        "nachfolgenorm": "Art. 58 BayFiG",
+        "begruendung": "Gegenbeleg / Fortgeltung wie bei Nr. 880114. Erlassbehörde ist die Regierung von Oberbayern, nicht die Landeshauptstadt."
+      },
+      "lean_modul": "LeanRecht.Muenchen.Certs.M_muc_A10_5_Abs_1_Nr_7_by_bayfischg_Art_78_7b0bef9d"
+    },
+    {
+      "id": "muc_A11:§ 5 Abs. 1 Nr. 6->by_bayfischg:Art. 78",
+      "kategorie": "LandVerweis",
+      "konfidenz": "Mittel",
+      "status": "ZielFehltInVollstaendigemDokument",
+      "satzung_nr": "A11",
+      "satzung_slug": "A11",
+      "satzung_kurztitel": "NaturschutzgebieteV (Allacher Lohe)",
+      "satzung_titel": "Verordnung über das Naturschutzgebiet \"Allacher Lohe\" in der Landeshauptstadt München",
+      "quelle_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/A11.html",
+      "source_path": "data/muenchen/ortsrecht/A11.md",
+      "source_sha256": "01f144abc49300acfd3f8ed4031a12a91478692400e08e42ce88891fe49659d0",
+      "fassung_gueltig_ab": "2000-03-24",
+      "einheit": "§ 5",
+      "pfad": {
+        "absatz": "1",
+        "satz_heuristik": null,
+        "nummer": "6",
+        "buchstabe": null
+      },
+      "stelle": "§ 5 Abs. 1 Nr. 6",
+      "bereich": "Normtext",
+      "bussgeld": false,
+      "byte_span": [
+        8484,
+        8491
+      ],
+      "fundtext": "Art. 78",
+      "zitat": "Uferbewuchsentfernung, die über eine plenterartige Entnahme hinausgeht, Ufersicherungsmaßnahmen sowie Maßnahmen nach Art. 78 Bayerisches Fischereigesetz bedürfen der vorherigen Zustimmung der Landeshauptstadt München,",
+      "zeitbindung": "Dynamisch",
+      "funktion": "Sonstig",
+      "ziel": {
+        "stufe": "Bayern",
+        "slug": "by_bayfischg",
+        "bezeichnung": "BayFiG",
+        "einheit": "Art. 78",
+        "pfad": "",
+        "source_sha256": "5f8f8a55f4ed470dd70822df15ff1d95394c89e0ab16f392ce5c486bea9d8143",
+        "fassung_stand": "Stand unbekannt",
+        "vollstaendig": true,
+        "detail": "Art. 78 existiert nicht (69 Einheiten, letzte Art. 69) [Bezeichnung nachgestellt (ohne Artikel)]",
+        "datei": null,
+        "datei_sha256": null
+      },
+      "erlass": null,
+      "gegenbeleg": "Keiner",
+      "gegenprobe": {
+        "rohtext_an_span": "Art. 78",
+        "fundtext_an_span": true,
+        "tabelle": false,
+        "bereichsangabe": false,
+        "statische_fassung_in_der_naehe": false,
+        "plausibel": true,
+        "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Regierung von Oberbayern",
+        "fremd": true,
+        "beleg": "erlässt die Regierung von Oberbayern"
+      },
       "lean_modul": null
+    },
+    {
+      "id": "muc_A18:§ 8 Abs. 2->by_baywg:Art. 74 Abs. 6",
+      "kategorie": "LandVerweis",
+      "konfidenz": "Mittel",
+      "status": "ZielFehltInVollstaendigemDokument",
+      "satzung_nr": "A18",
+      "satzung_slug": "A18",
+      "satzung_kurztitel": "Wasserschutzgebiet (Karlsfeld, Feldmoching)",
+      "satzung_titel": "Vollzug der Wassergesetze",
+      "quelle_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/A18.html",
+      "source_path": "data/muenchen/ortsrecht/A18.md",
+      "source_sha256": "757152fcd5dcc17bbedb66e0709ac0fad187b448a454be85eb7f407b8939dcaa",
+      "fassung_gueltig_ab": "2003-08-28",
+      "einheit": "§ 8",
+      "pfad": {
+        "absatz": "2",
+        "satz_heuristik": null,
+        "nummer": null,
+        "buchstabe": null
+      },
+      "stelle": "§ 8 Abs. 2",
+      "bereich": "Normtext",
+      "bussgeld": false,
+      "byte_span": [
+        15262,
+        15282
+      ],
+      "fundtext": "Art. 74 Abs. 6 BayWG",
+      "zitat": "4 WHG und Art. 74 Abs. 6 BayWG zu leisten.",
+      "zeitbindung": "Dynamisch",
+      "funktion": "Sonstig",
+      "ziel": {
+        "stufe": "Bayern",
+        "slug": "by_baywg",
+        "bezeichnung": "BayWG",
+        "einheit": "Art. 74",
+        "pfad": " Abs. 6",
+        "source_sha256": "e473d7497748c11638bfe2fa6c706b32ee4d99bba68122f306177a567070f743",
+        "fassung_stand": "Stand unbekannt",
+        "vollstaendig": true,
+        "detail": "Art. 74 hat: (1); (2); (3); (4); (5)",
+        "datei": "baywg/art-074.md",
+        "datei_sha256": "e6905aa7dae39171854a3c89a7beb287d69db7f7f626aa0a58356602cf1b103c"
+      },
+      "erlass": null,
+      "gegenbeleg": "Keiner",
+      "gegenprobe": {
+        "rohtext_an_span": "Art. 74 Abs. 6 BayWG",
+        "fundtext_an_span": true,
+        "tabelle": false,
+        "bereichsangabe": false,
+        "statische_fassung_in_der_naehe": false,
+        "plausibel": true,
+        "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landratsamt Dachau",
+        "fremd": true,
+        "beleg": "Verordnung des Landratsamtes Dachau"
+      },
+      "audit": {
+        "urteil": "fehlalarm",
+        "runde": "astra-2026-12-14",
+        "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/A18/version1/0.html",
+        "live_geprueft": "2026-12-14",
+        "nachfolgenorm": "Art. 32 BayWG",
+        "begruendung": "Fehlalarm als München-Vorwurf: historischer Verweis in einer Verordnung des Landratsamts Dachau. Aus der alten Fundstelle folgt kein Wegfall des Ausgleichsanspruchs."
+      },
+      "lean_modul": "LeanRecht.Muenchen.Certs.M_muc_A18_8_Abs_2_by_baywg_Art_74_Abs_6_538b5850"
     },
     {
       "id": "muc_0945:§ 17->muc_0945:§ 4 Abs. 2",
@@ -3697,6 +4323,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -3755,6 +4386,11 @@
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
       },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
+      },
       "lean_modul": null
     },
     {
@@ -3791,7 +4427,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baylstvg",
-        "bezeichnung": "BayRS II S. 241",
+        "bezeichnung": "LStVG",
         "einheit": "Art. 19",
         "pfad": " Abs. 8 Nr. 3",
         "source_sha256": "ef74a2897cbc8e1bd7e872913f5f6346c222df2348efec75c75fb4001c0bb530",
@@ -3811,6 +4447,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -3848,7 +4489,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baylstvg",
-        "bezeichnung": "BayRS II S. 241",
+        "bezeichnung": "LStVG",
         "einheit": "Art. 19",
         "pfad": " Abs. 8 Nr. 2",
         "source_sha256": "ef74a2897cbc8e1bd7e872913f5f6346c222df2348efec75c75fb4001c0bb530",
@@ -3868,6 +4509,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -3905,7 +4551,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 9",
         "pfad": " Abs. 4",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -3927,6 +4573,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -3964,7 +4615,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 9",
         "pfad": " Abs. 4",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -3986,6 +4637,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -4023,7 +4679,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 9",
         "pfad": " Abs. 4",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -4045,6 +4701,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -4082,7 +4743,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 9",
         "pfad": " Abs. 4",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -4104,6 +4765,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -4141,7 +4807,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 9",
         "pfad": " Abs. 4",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -4163,6 +4829,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -4200,7 +4871,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 9",
         "pfad": " Abs. 4",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -4222,6 +4893,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -4259,7 +4935,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 9",
         "pfad": " Abs. 4",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -4281,6 +4957,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -4318,7 +4999,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 9",
         "pfad": " Abs. 4",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -4340,6 +5021,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -4377,7 +5063,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 9",
         "pfad": " Abs. 4",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -4399,6 +5085,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -4436,7 +5127,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 9",
         "pfad": " Abs. 4",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -4458,6 +5149,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -4495,7 +5191,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 9",
         "pfad": " Abs. 4",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -4517,6 +5213,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -4554,7 +5255,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 9",
         "pfad": " Abs. 4",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -4576,6 +5277,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -4613,7 +5319,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 9",
         "pfad": " Abs. 4",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -4635,6 +5341,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -4672,7 +5383,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 9",
         "pfad": " Abs. 4",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -4694,6 +5405,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -4731,7 +5447,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 9",
         "pfad": " Abs. 4",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -4753,6 +5469,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -4790,7 +5511,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 9",
         "pfad": " Abs. 4",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -4812,6 +5533,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -4849,7 +5575,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 9",
         "pfad": " Abs. 4",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -4871,6 +5597,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -4908,7 +5639,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 9",
         "pfad": " Abs. 4",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -4930,6 +5661,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -4967,7 +5703,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 9",
         "pfad": " Abs. 4",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -4989,6 +5725,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -5026,7 +5767,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 9",
         "pfad": " Abs. 4",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -5048,6 +5789,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -5085,7 +5831,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 9",
         "pfad": " Abs. 4",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -5107,6 +5853,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -5144,7 +5895,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 9",
         "pfad": " Abs. 4",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -5166,6 +5917,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -5203,7 +5959,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 9",
         "pfad": " Abs. 4",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -5225,6 +5981,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -5262,7 +6023,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 9",
         "pfad": " Abs. 4",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -5284,6 +6045,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -5321,7 +6087,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 9",
         "pfad": " Abs. 4",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -5343,6 +6109,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -5380,7 +6151,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 9",
         "pfad": " Abs. 4",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -5402,6 +6173,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -5439,7 +6215,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 9",
         "pfad": " Abs. 4",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -5461,6 +6237,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -5498,7 +6279,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 9",
         "pfad": " Abs. 4",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -5520,6 +6301,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -5557,7 +6343,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 9",
         "pfad": " Abs. 4",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -5579,6 +6365,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -5616,7 +6407,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 9",
         "pfad": " Abs. 4",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -5638,6 +6429,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -5675,7 +6471,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 9",
         "pfad": " Abs. 4",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -5697,6 +6493,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -5734,7 +6535,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 9",
         "pfad": " Abs. 4",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -5756,6 +6557,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -5793,7 +6599,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 9",
         "pfad": " Abs. 4",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -5815,6 +6621,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -5852,7 +6663,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 9",
         "pfad": " Abs. 4",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -5874,6 +6685,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -5911,7 +6727,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 9",
         "pfad": " Abs. 4",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -5933,6 +6749,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -5970,7 +6791,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 9",
         "pfad": " Abs. 4",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -5992,6 +6813,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -6029,7 +6855,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 9",
         "pfad": " Abs. 4",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -6051,6 +6877,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -6088,7 +6919,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 9",
         "pfad": " Abs. 4",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -6110,6 +6941,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -6147,7 +6983,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 9",
         "pfad": " Abs. 4",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -6169,6 +7005,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -6206,7 +7047,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 9",
         "pfad": " Abs. 4",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -6228,6 +7069,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -6265,7 +7111,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 9",
         "pfad": " Abs. 4",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -6287,6 +7133,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -6324,7 +7175,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 9",
         "pfad": " Abs. 4",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -6346,6 +7197,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -6383,7 +7239,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 9",
         "pfad": " Abs. 4",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -6405,6 +7261,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -6442,7 +7303,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 9",
         "pfad": " Abs. 4",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -6464,6 +7325,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -6501,7 +7367,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 9",
         "pfad": " Abs. 4",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -6523,6 +7389,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -6560,7 +7431,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 9",
         "pfad": " Abs. 4",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -6582,6 +7453,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -6619,7 +7495,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 9",
         "pfad": " Abs. 4",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -6641,6 +7517,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -6678,7 +7559,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 9",
         "pfad": " Abs. 4",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -6700,6 +7581,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -6737,7 +7623,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 7",
         "pfad": " Abs. 3",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -6759,6 +7645,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Regierung von Oberbayern",
+        "fremd": true,
+        "beleg": "erlässt die Regierung von Oberbayern"
       },
       "lean_modul": null
     },
@@ -6796,7 +7687,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 7",
         "pfad": " Abs. 3",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -6818,6 +7709,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Regierung von Oberbayern",
+        "fremd": true,
+        "beleg": "erlässt die Regierung von Oberbayern"
       },
       "lean_modul": null
     },
@@ -6855,7 +7751,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 7",
         "pfad": " Abs. 3",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -6877,6 +7773,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Regierung von Oberbayern",
+        "fremd": true,
+        "beleg": "erlässt die Regierung von Oberbayern"
       },
       "lean_modul": null
     },
@@ -6932,6 +7833,11 @@
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
       },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
+      },
       "lean_modul": null
     },
     {
@@ -6983,6 +7889,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": false,
         "grund": "Tabellenzeile"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -7038,6 +7949,11 @@
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
       },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
+      },
       "lean_modul": null
     },
     {
@@ -7074,7 +7990,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 13c",
         "pfad": " Abs. 1",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -7096,6 +8012,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -7133,7 +8054,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 13c",
         "pfad": " Abs. 2",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -7155,6 +8076,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -7192,7 +8118,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 6d",
         "pfad": "",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -7214,6 +8140,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -7251,7 +8182,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 49a",
         "pfad": "",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -7273,6 +8204,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -7310,7 +8246,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 9",
         "pfad": " Abs. 4",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -7332,6 +8268,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -7369,7 +8310,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 9",
         "pfad": " Abs. 4",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -7391,6 +8332,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -7428,7 +8374,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 9",
         "pfad": " Abs. 4",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -7450,6 +8396,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -7487,7 +8438,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 9",
         "pfad": " Abs. 4",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -7509,6 +8460,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -7546,7 +8502,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 9",
         "pfad": " Abs. 4",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -7568,6 +8524,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -7605,7 +8566,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 9",
         "pfad": " Abs. 4",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -7627,6 +8588,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -7664,7 +8630,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 9",
         "pfad": " Abs. 4",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -7686,6 +8652,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -7723,7 +8694,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 9",
         "pfad": " Abs. 4",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -7745,6 +8716,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -7782,7 +8758,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 9",
         "pfad": " Abs. 4",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -7804,6 +8780,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -7841,7 +8822,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 9",
         "pfad": " Abs. 4",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -7863,6 +8844,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -7900,7 +8886,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 9",
         "pfad": " Abs. 4",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -7922,6 +8908,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -7959,7 +8950,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 9",
         "pfad": " Abs. 4",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -7981,6 +8972,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -8018,7 +9014,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 9",
         "pfad": " Abs. 4",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -8040,6 +9036,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -8077,7 +9078,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 9",
         "pfad": " Abs. 4",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -8099,6 +9100,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -8136,7 +9142,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 9",
         "pfad": " Abs. 4",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -8158,6 +9164,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -8195,7 +9206,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 9",
         "pfad": " Abs. 4",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -8217,6 +9228,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -8254,7 +9270,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 9",
         "pfad": " Abs. 4",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -8276,6 +9292,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -8313,7 +9334,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 9",
         "pfad": " Abs. 4",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -8335,6 +9356,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -8372,7 +9398,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 9",
         "pfad": " Abs. 4",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -8394,6 +9420,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -8431,7 +9462,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 9",
         "pfad": " Abs. 4",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -8453,6 +9484,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -8490,7 +9526,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 9",
         "pfad": " Abs. 4",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -8512,6 +9548,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -8549,7 +9590,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 9",
         "pfad": " Abs. 4",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -8571,6 +9612,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -8608,7 +9654,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 9",
         "pfad": " Abs. 4",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -8630,6 +9676,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -8667,7 +9718,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 9",
         "pfad": " Abs. 4",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -8689,6 +9740,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -8726,7 +9782,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 9",
         "pfad": " Abs. 4",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -8748,6 +9804,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -8785,7 +9846,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 9",
         "pfad": " Abs. 4",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -8807,6 +9868,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -8844,7 +9910,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 9",
         "pfad": " Abs. 4",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -8866,6 +9932,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -8903,7 +9974,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 9",
         "pfad": " Abs. 4",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -8925,6 +9996,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -8962,7 +10038,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 46",
         "pfad": " Abs. 7",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -8984,6 +10060,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -9021,7 +10102,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 46",
         "pfad": " Abs. 6",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -9043,6 +10124,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": false,
         "grund": "Bereichsangabe (nur Endpunkte geprüft)"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -9080,7 +10166,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 9",
         "pfad": " Abs. 4",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -9102,6 +10188,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -9139,7 +10230,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 9",
         "pfad": " Abs. 4",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -9161,6 +10252,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -9198,7 +10294,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 9",
         "pfad": " Abs. 4",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -9220,6 +10316,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -9257,7 +10358,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 9",
         "pfad": " Abs. 4",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -9279,6 +10380,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -9316,7 +10422,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 9",
         "pfad": " Abs. 4",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -9338,6 +10444,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -9375,7 +10486,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 9",
         "pfad": " Abs. 4",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -9397,6 +10508,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -9434,7 +10550,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 46",
         "pfad": " Abs. 7",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -9456,6 +10572,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -9493,7 +10614,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 46",
         "pfad": " Abs. 6",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -9515,6 +10636,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": false,
         "grund": "Bereichsangabe (nur Endpunkte geprüft)"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -9552,7 +10678,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 9",
         "pfad": " Abs. 4",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -9574,6 +10700,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -9611,7 +10742,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 9",
         "pfad": " Abs. 4",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -9633,6 +10764,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -9670,7 +10806,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 9",
         "pfad": " Abs. 4",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -9692,6 +10828,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -9729,7 +10870,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 9",
         "pfad": " Abs. 4",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -9751,6 +10892,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -9788,7 +10934,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 9",
         "pfad": " Abs. 4",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -9810,6 +10956,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -9847,7 +10998,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 9",
         "pfad": " Abs. 4",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -9869,6 +11020,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -9906,7 +11062,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 9",
         "pfad": " Abs. 4",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -9928,6 +11084,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -9965,7 +11126,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 9",
         "pfad": " Abs. 4",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -9987,6 +11148,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -10024,7 +11190,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 9",
         "pfad": " Abs. 4",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -10046,6 +11212,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -10083,7 +11254,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 9",
         "pfad": " Abs. 4",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -10105,6 +11276,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -10142,7 +11318,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 9",
         "pfad": " Abs. 4",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -10164,6 +11340,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -10201,7 +11382,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 9",
         "pfad": " Abs. 4",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -10223,6 +11404,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -10260,7 +11446,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 9",
         "pfad": " Abs. 4",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -10282,6 +11468,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -10319,7 +11510,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 9",
         "pfad": " Abs. 4",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -10341,6 +11532,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -10378,7 +11574,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 7",
         "pfad": " Abs. 2",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -10400,6 +11596,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Regierung von Oberbayern",
+        "fremd": true,
+        "beleg": "erlässt die Regierung von Oberbayern"
       },
       "lean_modul": null
     },
@@ -10437,7 +11638,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 7",
         "pfad": " Abs. 2",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -10459,6 +11660,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Regierung von Oberbayern",
+        "fremd": true,
+        "beleg": "erlässt die Regierung von Oberbayern"
       },
       "lean_modul": null
     },
@@ -10496,7 +11702,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 7",
         "pfad": " Abs. 3",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -10518,6 +11724,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Regierung von Oberbayern",
+        "fremd": true,
+        "beleg": "erlässt die Regierung von Oberbayern"
       },
       "lean_modul": null
     },
@@ -10555,7 +11766,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 7",
         "pfad": " Abs. 2",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -10577,6 +11788,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Regierung von Oberbayern",
+        "fremd": true,
+        "beleg": "erlässt die Regierung von Oberbayern"
       },
       "lean_modul": null
     },
@@ -10614,7 +11830,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 7",
         "pfad": " Abs. 2",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -10636,6 +11852,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Regierung von Oberbayern",
+        "fremd": true,
+        "beleg": "erlässt die Regierung von Oberbayern"
       },
       "lean_modul": null
     },
@@ -10673,7 +11894,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 7",
         "pfad": " Abs. 3",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -10695,6 +11916,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Regierung von Oberbayern",
+        "fremd": true,
+        "beleg": "erlässt die Regierung von Oberbayern"
       },
       "lean_modul": null
     },
@@ -10732,7 +11958,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 7",
         "pfad": " Abs. 2",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -10754,6 +11980,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Regierung von Oberbayern",
+        "fremd": true,
+        "beleg": "erlässt die Regierung von Oberbayern"
       },
       "lean_modul": null
     },
@@ -10791,7 +12022,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 13c",
         "pfad": " Abs. 1",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -10813,6 +12044,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Regierung von Oberbayern",
+        "fremd": true,
+        "beleg": "erlässt die Regierung von Oberbayern"
       },
       "lean_modul": null
     },
@@ -10850,7 +12086,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 13c",
         "pfad": " Abs. 2",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -10872,6 +12108,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Regierung von Oberbayern",
+        "fremd": true,
+        "beleg": "erlässt die Regierung von Oberbayern"
       },
       "lean_modul": null
     },
@@ -10909,7 +12150,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 7",
         "pfad": " Abs. 2",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -10931,6 +12172,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Regierung von Oberbayern",
+        "fremd": true,
+        "beleg": "erlässt die Regierung von Oberbayern"
       },
       "lean_modul": null
     },
@@ -10968,7 +12214,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 7",
         "pfad": " Abs. 3",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -10990,6 +12236,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Regierung von Oberbayern",
+        "fremd": true,
+        "beleg": "erlässt die Regierung von Oberbayern"
       },
       "lean_modul": null
     },
@@ -11027,7 +12278,7 @@
       "ziel": {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 49a",
         "pfad": "",
         "source_sha256": "c59de9f286d1f0f5eb9393fdbeb7cf320839ce0194e27b85fae26dd194878578",
@@ -11050,7 +12301,84 @@
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
       },
+      "erlassbehoerde": {
+        "name": "Regierung von Oberbayern",
+        "fremd": true,
+        "beleg": "erlässt die Regierung von Oberbayern"
+      },
       "lean_modul": null
+    },
+    {
+      "id": "muc_A17:§ 6->by_baybo:Art. 88",
+      "kategorie": "LandVerweis",
+      "konfidenz": "Niedrig",
+      "status": "ZielFehltInVollstaendigemDokument",
+      "satzung_nr": "A17",
+      "satzung_slug": "A17",
+      "satzung_kurztitel": "Staffel 9 – VO",
+      "satzung_titel": "Verordnung über Mindestabstandsflächen, Dachaufbauten, Abgrabungen und Aufschüttungen sowie die Höhenlage der Gebäude in Gebieten der Baustaffel 9 der Landeshauptstadt München[1]), [2])",
+      "quelle_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/A17.html",
+      "source_path": "data/muenchen/ortsrecht/A17.md",
+      "source_sha256": "e9f6e21806bceac941b09c9ddb35fcf1c0d4ae25fe68461e6f453a6b0f51994d",
+      "fassung_gueltig_ab": "1973-04-12",
+      "einheit": "§ 6",
+      "pfad": {
+        "absatz": null,
+        "satz_heuristik": null,
+        "nummer": null,
+        "buchstabe": null
+      },
+      "stelle": "§ 6",
+      "bereich": "Normtext",
+      "bussgeld": false,
+      "byte_span": [
+        3602,
+        3615
+      ],
+      "fundtext": "Art. 88 BayBO",
+      "zitat": "Für die Erteilung von Befreiungen und Ausnahmen gilt Art. 88 BayBO.",
+      "zeitbindung": "Dynamisch",
+      "funktion": "Sonstig",
+      "ziel": {
+        "stufe": "Bayern",
+        "slug": "by_baybo",
+        "bezeichnung": "BayBO",
+        "einheit": "Art. 88",
+        "pfad": "",
+        "source_sha256": "05fe076d1e4e47aa673bb33826ddf7ed8dcba07656cc844878d4dc36cecd9723",
+        "fassung_stand": "Stand unbekannt",
+        "vollstaendig": true,
+        "detail": "Art. 88 existiert nicht (96 Einheiten, letzte Art. 84)",
+        "datei": null,
+        "datei_sha256": null
+      },
+      "erlass": null,
+      "gegenbeleg": {
+        "HerausgeberHinweis": "Titel-Fußnote [1]: Die Baustaffel 9 – VO ist mit dem Außer-Kraft-Treten der StaffelbauO gegenstandslos geworden. Sie wurde in den Anhang aufgenommen, weil sie ebenso wie die Staffelbauordnung für noch nicht abgeschlossene Verfahren weiter von Bedeutung sein kann."
+      },
+      "gegenprobe": {
+        "rohtext_an_span": "Art. 88 BayBO",
+        "fundtext_an_span": true,
+        "tabelle": false,
+        "bereichsangabe": false,
+        "statische_fassung_in_der_naehe": false,
+        "plausibel": true,
+        "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
+      },
+      "audit": {
+        "urteil": "fehlalarm",
+        "runde": "astra-2026-12-14",
+        "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/A17/version1/0.html",
+        "live_geprueft": "2026-12-14",
+        "nachfolgenorm": null,
+        "begruendung": "Fehlalarm als aktueller Münchner Rechtsfehler: Die Stadt führt die Verordnung nur wegen noch nicht abgeschlossener Verfahren im Anhang. Der Scanner erkennt den Hinweis jetzt als Gegenbeleg."
+      },
+      "lean_modul": "LeanRecht.Muenchen.Certs.M_muc_A17_6_by_baybo_Art_88_dd533dca"
     },
     {
       "id": "muc_0225:§ 3 Abs. 1->whg_2009:§ 19g Abs. 5",
@@ -11106,6 +12434,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": false,
         "grund": "Tabellenzeile"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     },
@@ -11164,6 +12497,11 @@
         "plausibel": false,
         "grund": "Tabellenzeile"
       },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
+      },
       "lean_modul": null
     },
     {
@@ -11220,6 +12558,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": false,
         "grund": "Tabellenzeile"
+      },
+      "erlassbehoerde": {
+        "name": "Landratsamt Dachau",
+        "fremd": true,
+        "beleg": "Verordnung des Landratsamtes Dachau"
       },
       "lean_modul": null
     },
@@ -11278,6 +12621,11 @@
         "plausibel": false,
         "grund": "Tabellenzeile"
       },
+      "erlassbehoerde": {
+        "name": "Landratsamt Dachau",
+        "fremd": true,
+        "beleg": "Verordnung des Landratsamtes Dachau"
+      },
       "lean_modul": null
     },
     {
@@ -11335,6 +12683,11 @@
         "plausibel": false,
         "grund": "Tabellenzeile"
       },
+      "erlassbehoerde": {
+        "name": "Landratsamt Dachau",
+        "fremd": true,
+        "beleg": "Verordnung des Landratsamtes Dachau"
+      },
       "lean_modul": null
     },
     {
@@ -11391,6 +12744,11 @@
         "statische_fassung_in_der_naehe": false,
         "plausibel": true,
         "grund": "Rohbytes bestätigen Fundtext; keine Tabelle, kein Bereich, keine statische Fassung"
+      },
+      "erlassbehoerde": {
+        "name": "Landeshauptstadt München",
+        "fremd": false,
+        "beleg": null
       },
       "lean_modul": null
     }
@@ -11951,7 +13309,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baygo",
-        "bezeichnung": "Gemeindeordnung – GO",
+        "bezeichnung": "BayGO",
         "satzungen": 172,
         "satzungen_normtext": 53,
         "satzungen_eingangsformel": 168,
@@ -11961,7 +13319,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "satzungen": 60,
         "satzungen_normtext": 60,
         "satzungen_eingangsformel": 58,
@@ -11991,7 +13349,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baykag",
-        "bezeichnung": "KAG",
+        "bezeichnung": "BayKAG",
         "satzungen": 45,
         "satzungen_normtext": 7,
         "satzungen_eingangsformel": 40,
@@ -12001,7 +13359,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baylstvg",
-        "bezeichnung": "BayRS II S. 241",
+        "bezeichnung": "LStVG",
         "satzungen": 19,
         "satzungen_normtext": 16,
         "satzungen_eingangsformel": 17,
@@ -12071,7 +13429,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baykg",
-        "bezeichnung": "KG",
+        "bezeichnung": "BayKG",
         "satzungen": 2,
         "satzungen_normtext": 2,
         "satzungen_eingangsformel": 1,
@@ -12101,7 +13459,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baykibig",
-        "bezeichnung": "GVBl. S. 236",
+        "bezeichnung": "BayKiBiG",
         "satzungen": 2,
         "satzungen_normtext": 2,
         "satzungen_eingangsformel": 0,
@@ -12111,7 +13469,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_bayzwewg2008",
-        "bezeichnung": "GVBl. S. 864",
+        "bezeichnung": "ZwEWG",
         "satzungen": 1,
         "satzungen_normtext": 1,
         "satzungen_eingangsformel": 1,
@@ -12131,7 +13489,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baykwbg",
-        "bezeichnung": "GVBl. S. 366; 2014 S. 20",
+        "bezeichnung": "KWBG",
         "satzungen": 1,
         "satzungen_normtext": 0,
         "satzungen_eingangsformel": 1,
@@ -12141,7 +13499,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_bayftg",
-        "bezeichnung": "Feiertagsgesetz – FTG",
+        "bezeichnung": "BayFTG",
         "satzungen": 1,
         "satzungen_normtext": 0,
         "satzungen_eingangsformel": 1,
@@ -12671,11 +14029,23 @@
         "verweise": 1
       }
     ],
+    "bund_familien": [
+      {
+        "stufe": "Bund",
+        "slug": "sgb",
+        "bezeichnung": "SGB (alle Bücher)",
+        "satzungen": 20,
+        "satzungen_normtext": 20,
+        "satzungen_eingangsformel": 4,
+        "satzungen_bussgeld": 0,
+        "verweise": 76
+      }
+    ],
     "bayern_normen": [
       {
         "stufe": "Bayern",
         "slug": "by_baygo",
-        "bezeichnung": "Gemeindeordnung – GO",
+        "bezeichnung": "BayGO",
         "einheit": "Art. 23",
         "satzungen": 162,
         "verweise": 166,
@@ -12684,7 +14054,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baygo",
-        "bezeichnung": "Gemeindeordnung – GO",
+        "bezeichnung": "BayGO",
         "einheit": "Art. 24",
         "satzungen": 95,
         "verweise": 137,
@@ -12693,7 +14063,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 52",
         "satzungen": 54,
         "verweise": 117,
@@ -12702,7 +14072,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 49",
         "satzungen": 53,
         "verweise": 57,
@@ -12711,7 +14081,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 37",
         "satzungen": 52,
         "verweise": 52,
@@ -12720,7 +14090,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 9",
         "satzungen": 49,
         "verweise": 96,
@@ -12738,7 +14108,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baykag",
-        "bezeichnung": "KAG",
+        "bezeichnung": "BayKAG",
         "einheit": "Art. 2",
         "satzungen": 34,
         "verweise": 42,
@@ -12747,7 +14117,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baykag",
-        "bezeichnung": "KAG",
+        "bezeichnung": "BayKAG",
         "einheit": "Art. 8",
         "satzungen": 23,
         "verweise": 23,
@@ -12756,7 +14126,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baykag",
-        "bezeichnung": "KAG",
+        "bezeichnung": "BayKAG",
         "einheit": "Art. 1",
         "satzungen": 22,
         "verweise": 22,
@@ -12783,7 +14153,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baygo",
-        "bezeichnung": "Gemeindeordnung – GO",
+        "bezeichnung": "BayGO",
         "einheit": "Art. 20a",
         "satzungen": 13,
         "verweise": 24,
@@ -12792,7 +14162,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 26",
         "satzungen": 12,
         "verweise": 12,
@@ -12810,7 +14180,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baygo",
-        "bezeichnung": "Gemeindeordnung – GO",
+        "bezeichnung": "BayGO",
         "einheit": "Art. 88",
         "satzungen": 10,
         "verweise": 36,
@@ -12819,7 +14189,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baylstvg",
-        "bezeichnung": "BayRS II S. 241",
+        "bezeichnung": "LStVG",
         "einheit": "Art. 23",
         "satzungen": 10,
         "verweise": 29,
@@ -12864,7 +14234,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baygo",
-        "bezeichnung": "Gemeindeordnung – GO",
+        "bezeichnung": "BayGO",
         "einheit": "Art. 43",
         "satzungen": 8,
         "verweise": 44,
@@ -12873,7 +14243,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baygo",
-        "bezeichnung": "Gemeindeordnung – GO",
+        "bezeichnung": "BayGO",
         "einheit": "Art. 60",
         "satzungen": 8,
         "verweise": 14,
@@ -12882,7 +14252,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baygo",
-        "bezeichnung": "Gemeindeordnung – GO",
+        "bezeichnung": "BayGO",
         "einheit": "Art. 18",
         "satzungen": 8,
         "verweise": 9,
@@ -12900,7 +14270,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baylstvg",
-        "bezeichnung": "BayRS II S. 241",
+        "bezeichnung": "LStVG",
         "einheit": "Art. 19",
         "satzungen": 7,
         "verweise": 26,
@@ -12909,7 +14279,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baygo",
-        "bezeichnung": "Gemeindeordnung – GO",
+        "bezeichnung": "BayGO",
         "einheit": "Art. 19",
         "satzungen": 7,
         "verweise": 13,
@@ -12918,7 +14288,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baygo",
-        "bezeichnung": "Gemeindeordnung – GO",
+        "bezeichnung": "BayGO",
         "einheit": "Art. 39",
         "satzungen": 7,
         "verweise": 13,
@@ -12927,7 +14297,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baylstvg",
-        "bezeichnung": "BayRS II S. 241",
+        "bezeichnung": "LStVG",
         "einheit": "Art. 38",
         "satzungen": 7,
         "verweise": 11,
@@ -12936,7 +14306,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 57",
         "satzungen": 6,
         "verweise": 18,
@@ -12954,7 +14324,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baygo",
-        "bezeichnung": "Gemeindeordnung – GO",
+        "bezeichnung": "BayGO",
         "einheit": "Art. 49",
         "satzungen": 5,
         "verweise": 12,
@@ -12963,7 +14333,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baygo",
-        "bezeichnung": "Gemeindeordnung – GO",
+        "bezeichnung": "BayGO",
         "einheit": "Art. 20",
         "satzungen": 5,
         "verweise": 8,
@@ -12990,7 +14360,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 56",
         "satzungen": 4,
         "verweise": 7,
@@ -12999,7 +14369,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baykag",
-        "bezeichnung": "KAG",
+        "bezeichnung": "BayKAG",
         "einheit": "Art. 13",
         "satzungen": 4,
         "verweise": 6,
@@ -13044,7 +14414,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baygo",
-        "bezeichnung": "Gemeindeordnung – GO",
+        "bezeichnung": "BayGO",
         "einheit": "Art. 21",
         "satzungen": 4,
         "verweise": 4,
@@ -13053,7 +14423,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baygo",
-        "bezeichnung": "Gemeindeordnung – GO",
+        "bezeichnung": "BayGO",
         "einheit": "Art. 22",
         "satzungen": 4,
         "verweise": 4,
@@ -13062,7 +14432,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 43",
         "satzungen": 4,
         "verweise": 4,
@@ -13125,7 +14495,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baygo",
-        "bezeichnung": "Gemeindeordnung – GO",
+        "bezeichnung": "BayGO",
         "einheit": "Art. 32",
         "satzungen": 3,
         "verweise": 13,
@@ -13134,7 +14504,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baygo",
-        "bezeichnung": "Gemeindeordnung – GO",
+        "bezeichnung": "BayGO",
         "einheit": "Art. 47a",
         "satzungen": 3,
         "verweise": 13,
@@ -13143,7 +14513,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 7",
         "satzungen": 3,
         "verweise": 13,
@@ -13161,7 +14531,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baygo",
-        "bezeichnung": "Gemeindeordnung – GO",
+        "bezeichnung": "BayGO",
         "einheit": "Art. 18a",
         "satzungen": 3,
         "verweise": 7,
@@ -13170,7 +14540,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baykag",
-        "bezeichnung": "KAG",
+        "bezeichnung": "BayKAG",
         "einheit": "Art. 10",
         "satzungen": 3,
         "verweise": 7,
@@ -13188,7 +14558,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 51",
         "satzungen": 3,
         "verweise": 4,
@@ -13215,7 +14585,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baygo",
-        "bezeichnung": "Gemeindeordnung – GO",
+        "bezeichnung": "BayGO",
         "einheit": "Art. 15",
         "satzungen": 3,
         "verweise": 3,
@@ -13224,7 +14594,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 31",
         "satzungen": 3,
         "verweise": 3,
@@ -13260,7 +14630,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baygo",
-        "bezeichnung": "Gemeindeordnung – GO",
+        "bezeichnung": "BayGO",
         "einheit": "Art. 37",
         "satzungen": 2,
         "verweise": 11,
@@ -13278,7 +14648,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baygo",
-        "bezeichnung": "Gemeindeordnung – GO",
+        "bezeichnung": "BayGO",
         "einheit": "Art. 33",
         "satzungen": 2,
         "verweise": 7,
@@ -13287,7 +14657,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baygo",
-        "bezeichnung": "Gemeindeordnung – GO",
+        "bezeichnung": "BayGO",
         "einheit": "Art. 86",
         "satzungen": 2,
         "verweise": 6,
@@ -13296,7 +14666,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 46",
         "satzungen": 2,
         "verweise": 6,
@@ -13305,7 +14675,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baygo",
-        "bezeichnung": "Gemeindeordnung – GO",
+        "bezeichnung": "BayGO",
         "einheit": "Art. 52",
         "satzungen": 2,
         "verweise": 5,
@@ -13314,7 +14684,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baygo",
-        "bezeichnung": "Gemeindeordnung – GO",
+        "bezeichnung": "BayGO",
         "einheit": "Art. 53",
         "satzungen": 2,
         "verweise": 5,
@@ -13323,7 +14693,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baygo",
-        "bezeichnung": "Gemeindeordnung – GO",
+        "bezeichnung": "BayGO",
         "einheit": "Art. 35",
         "satzungen": 2,
         "verweise": 4,
@@ -13332,7 +14702,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baygo",
-        "bezeichnung": "Gemeindeordnung – GO",
+        "bezeichnung": "BayGO",
         "einheit": "Art. 48",
         "satzungen": 2,
         "verweise": 4,
@@ -13341,7 +14711,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baykag",
-        "bezeichnung": "KAG",
+        "bezeichnung": "BayKAG",
         "einheit": "Art. 5",
         "satzungen": 2,
         "verweise": 4,
@@ -13350,7 +14720,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baylstvg",
-        "bezeichnung": "BayRS II S. 241",
+        "bezeichnung": "LStVG",
         "einheit": "Art. 23b",
         "satzungen": 2,
         "verweise": 4,
@@ -13359,7 +14729,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baylstvg",
-        "bezeichnung": "BayRS II S. 241",
+        "bezeichnung": "LStVG",
         "einheit": "Art. 30",
         "satzungen": 2,
         "verweise": 4,
@@ -13368,7 +14738,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 13c",
         "satzungen": 2,
         "verweise": 4,
@@ -13386,7 +14756,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baygo",
-        "bezeichnung": "Gemeindeordnung – GO",
+        "bezeichnung": "BayGO",
         "einheit": "Art. 36",
         "satzungen": 2,
         "verweise": 3,
@@ -13395,7 +14765,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baygo",
-        "bezeichnung": "Gemeindeordnung – GO",
+        "bezeichnung": "BayGO",
         "einheit": "Art. 38",
         "satzungen": 2,
         "verweise": 3,
@@ -13404,7 +14774,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baygo",
-        "bezeichnung": "Gemeindeordnung – GO",
+        "bezeichnung": "BayGO",
         "einheit": "Art. 47",
         "satzungen": 2,
         "verweise": 3,
@@ -13467,7 +14837,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baygo",
-        "bezeichnung": "Gemeindeordnung – GO",
+        "bezeichnung": "BayGO",
         "einheit": "Art. 59",
         "satzungen": 2,
         "verweise": 2,
@@ -13485,7 +14855,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baykag",
-        "bezeichnung": "KAG",
+        "bezeichnung": "BayKAG",
         "einheit": "Art. 3",
         "satzungen": 2,
         "verweise": 2,
@@ -13494,7 +14864,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 12",
         "satzungen": 2,
         "verweise": 2,
@@ -13503,7 +14873,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 45",
         "satzungen": 2,
         "verweise": 2,
@@ -13512,7 +14882,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 49a",
         "satzungen": 2,
         "verweise": 2,
@@ -13521,7 +14891,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 6",
         "satzungen": 2,
         "verweise": 2,
@@ -13548,7 +14918,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baygo",
-        "bezeichnung": "Gemeindeordnung – GO",
+        "bezeichnung": "BayGO",
         "einheit": "Art. 46",
         "satzungen": 1,
         "verweise": 9,
@@ -13557,7 +14927,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baykg",
-        "bezeichnung": "KG",
+        "bezeichnung": "BayKG",
         "einheit": "Art. 3",
         "satzungen": 1,
         "verweise": 8,
@@ -13566,7 +14936,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 22",
         "satzungen": 1,
         "verweise": 6,
@@ -13575,7 +14945,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_bayzwewg2008",
-        "bezeichnung": "GVBl. S. 864",
+        "bezeichnung": "ZwEWG",
         "einheit": "Art. 2a",
         "satzungen": 1,
         "verweise": 6,
@@ -13593,7 +14963,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baygo",
-        "bezeichnung": "Gemeindeordnung – GO",
+        "bezeichnung": "BayGO",
         "einheit": "Art. 54",
         "satzungen": 1,
         "verweise": 5,
@@ -13602,7 +14972,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baykag",
-        "bezeichnung": "KAG",
+        "bezeichnung": "BayKAG",
         "einheit": "Art. 5a",
         "satzungen": 1,
         "verweise": 5,
@@ -13629,7 +14999,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baygo",
-        "bezeichnung": "Gemeindeordnung – GO",
+        "bezeichnung": "BayGO",
         "einheit": "Art. 31",
         "satzungen": 1,
         "verweise": 4,
@@ -13638,7 +15008,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_bayzwewg2008",
-        "bezeichnung": "GVBl. S. 864",
+        "bezeichnung": "ZwEWG",
         "einheit": "Art. 4",
         "satzungen": 1,
         "verweise": 4,
@@ -13683,7 +15053,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baygo",
-        "bezeichnung": "Gemeindeordnung – GO",
+        "bezeichnung": "BayGO",
         "einheit": "Art. 103",
         "satzungen": 1,
         "verweise": 3,
@@ -13692,7 +15062,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baygo",
-        "bezeichnung": "Gemeindeordnung – GO",
+        "bezeichnung": "BayGO",
         "einheit": "Art. 40",
         "satzungen": 1,
         "verweise": 3,
@@ -13701,7 +15071,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baygo",
-        "bezeichnung": "Gemeindeordnung – GO",
+        "bezeichnung": "BayGO",
         "einheit": "Art. 51",
         "satzungen": 1,
         "verweise": 3,
@@ -13710,7 +15080,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baygo",
-        "bezeichnung": "Gemeindeordnung – GO",
+        "bezeichnung": "BayGO",
         "einheit": "Art. 66",
         "satzungen": 1,
         "verweise": 3,
@@ -13719,7 +15089,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baykg",
-        "bezeichnung": "KG",
+        "bezeichnung": "BayKG",
         "einheit": "Art. 5",
         "satzungen": 1,
         "verweise": 3,
@@ -13728,7 +15098,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baylstvg",
-        "bezeichnung": "BayRS II S. 241",
+        "bezeichnung": "LStVG",
         "einheit": "Art. 18",
         "satzungen": 1,
         "verweise": 3,
@@ -13755,7 +15125,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_bayzwewg2008",
-        "bezeichnung": "GVBl. S. 864",
+        "bezeichnung": "ZwEWG",
         "einheit": "Art. 3",
         "satzungen": 1,
         "verweise": 3,
@@ -13845,7 +15215,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baygo",
-        "bezeichnung": "Gemeindeordnung – GO",
+        "bezeichnung": "BayGO",
         "einheit": "Art. 68",
         "satzungen": 1,
         "verweise": 2,
@@ -13854,7 +15224,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baygo",
-        "bezeichnung": "Gemeindeordnung – GO",
+        "bezeichnung": "BayGO",
         "einheit": "Art. 7",
         "satzungen": 1,
         "verweise": 2,
@@ -13872,7 +15242,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baykg",
-        "bezeichnung": "KG",
+        "bezeichnung": "BayKG",
         "einheit": "Art. 10",
         "satzungen": 1,
         "verweise": 2,
@@ -13881,7 +15251,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baykg",
-        "bezeichnung": "KG",
+        "bezeichnung": "BayKG",
         "einheit": "Art. 9",
         "satzungen": 1,
         "verweise": 2,
@@ -13890,7 +15260,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baylstvg",
-        "bezeichnung": "BayRS II S. 241",
+        "bezeichnung": "LStVG",
         "einheit": "Art. 16",
         "satzungen": 1,
         "verweise": 2,
@@ -13899,7 +15269,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baylstvg",
-        "bezeichnung": "BayRS II S. 241",
+        "bezeichnung": "LStVG",
         "einheit": "Art. 28",
         "satzungen": 1,
         "verweise": 2,
@@ -13908,7 +15278,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 3",
         "satzungen": 1,
         "verweise": 2,
@@ -13953,7 +15323,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_bayzwewg2008",
-        "bezeichnung": "GVBl. S. 864",
+        "bezeichnung": "ZwEWG",
         "einheit": "Art. 1",
         "satzungen": 1,
         "verweise": 2,
@@ -13962,7 +15332,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_bayzwewg2008",
-        "bezeichnung": "GVBl. S. 864",
+        "bezeichnung": "ZwEWG",
         "einheit": "Art. 5",
         "satzungen": 1,
         "verweise": 2,
@@ -14115,7 +15485,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_bayftg",
-        "bezeichnung": "Feiertagsgesetz – FTG",
+        "bezeichnung": "BayFTG",
         "einheit": "Art. 2",
         "satzungen": 1,
         "verweise": 1,
@@ -14133,7 +15503,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baygo",
-        "bezeichnung": "Gemeindeordnung – GO",
+        "bezeichnung": "BayGO",
         "einheit": "Art. 100",
         "satzungen": 1,
         "verweise": 1,
@@ -14142,7 +15512,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baygo",
-        "bezeichnung": "Gemeindeordnung – GO",
+        "bezeichnung": "BayGO",
         "einheit": "Art. 102",
         "satzungen": 1,
         "verweise": 1,
@@ -14151,7 +15521,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baygo",
-        "bezeichnung": "Gemeindeordnung – GO",
+        "bezeichnung": "BayGO",
         "einheit": "Art. 104",
         "satzungen": 1,
         "verweise": 1,
@@ -14160,7 +15530,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baygo",
-        "bezeichnung": "Gemeindeordnung – GO",
+        "bezeichnung": "BayGO",
         "einheit": "Art. 106",
         "satzungen": 1,
         "verweise": 1,
@@ -14169,7 +15539,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baygo",
-        "bezeichnung": "Gemeindeordnung – GO",
+        "bezeichnung": "BayGO",
         "einheit": "Art. 41",
         "satzungen": 1,
         "verweise": 1,
@@ -14178,7 +15548,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baygo",
-        "bezeichnung": "Gemeindeordnung – GO",
+        "bezeichnung": "BayGO",
         "einheit": "Art. 45",
         "satzungen": 1,
         "verweise": 1,
@@ -14187,7 +15557,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baygo",
-        "bezeichnung": "Gemeindeordnung – GO",
+        "bezeichnung": "BayGO",
         "einheit": "Art. 50",
         "satzungen": 1,
         "verweise": 1,
@@ -14196,7 +15566,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baygo",
-        "bezeichnung": "Gemeindeordnung – GO",
+        "bezeichnung": "BayGO",
         "einheit": "Art. 57",
         "satzungen": 1,
         "verweise": 1,
@@ -14205,7 +15575,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baygo",
-        "bezeichnung": "Gemeindeordnung – GO",
+        "bezeichnung": "BayGO",
         "einheit": "Art. 58",
         "satzungen": 1,
         "verweise": 1,
@@ -14214,7 +15584,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baygo",
-        "bezeichnung": "Gemeindeordnung – GO",
+        "bezeichnung": "BayGO",
         "einheit": "Art. 63",
         "satzungen": 1,
         "verweise": 1,
@@ -14223,7 +15593,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baygo",
-        "bezeichnung": "Gemeindeordnung – GO",
+        "bezeichnung": "BayGO",
         "einheit": "Art. 65",
         "satzungen": 1,
         "verweise": 1,
@@ -14232,7 +15602,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baygo",
-        "bezeichnung": "Gemeindeordnung – GO",
+        "bezeichnung": "BayGO",
         "einheit": "Art. 67",
         "satzungen": 1,
         "verweise": 1,
@@ -14241,7 +15611,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baygo",
-        "bezeichnung": "Gemeindeordnung – GO",
+        "bezeichnung": "BayGO",
         "einheit": "Art. 70",
         "satzungen": 1,
         "verweise": 1,
@@ -14250,7 +15620,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baygo",
-        "bezeichnung": "Gemeindeordnung – GO",
+        "bezeichnung": "BayGO",
         "einheit": "Art. 72",
         "satzungen": 1,
         "verweise": 1,
@@ -14259,7 +15629,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baygo",
-        "bezeichnung": "Gemeindeordnung – GO",
+        "bezeichnung": "BayGO",
         "einheit": "Art. 8",
         "satzungen": 1,
         "verweise": 1,
@@ -14268,7 +15638,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baygo",
-        "bezeichnung": "Gemeindeordnung – GO",
+        "bezeichnung": "BayGO",
         "einheit": "Art. 96",
         "satzungen": 1,
         "verweise": 1,
@@ -14286,7 +15656,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baykag",
-        "bezeichnung": "KAG",
+        "bezeichnung": "BayKAG",
         "einheit": "Art. 18",
         "satzungen": 1,
         "verweise": 1,
@@ -14295,7 +15665,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baykg",
-        "bezeichnung": "KG",
+        "bezeichnung": "BayKG",
         "einheit": "Art. 1",
         "satzungen": 1,
         "verweise": 1,
@@ -14304,7 +15674,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baykg",
-        "bezeichnung": "KG",
+        "bezeichnung": "BayKG",
         "einheit": "Art. 20",
         "satzungen": 1,
         "verweise": 1,
@@ -14313,7 +15683,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baykg",
-        "bezeichnung": "KG",
+        "bezeichnung": "BayKG",
         "einheit": "Art. 6",
         "satzungen": 1,
         "verweise": 1,
@@ -14322,7 +15692,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baykibig",
-        "bezeichnung": "GVBl. S. 236",
+        "bezeichnung": "BayKiBiG",
         "einheit": "Art. 2",
         "satzungen": 1,
         "verweise": 1,
@@ -14331,7 +15701,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baykibig",
-        "bezeichnung": "GVBl. S. 236",
+        "bezeichnung": "BayKiBiG",
         "einheit": "Art. 23a",
         "satzungen": 1,
         "verweise": 1,
@@ -14340,7 +15710,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baykwbg",
-        "bezeichnung": "GVBl. S. 366; 2014 S. 20",
+        "bezeichnung": "KWBG",
         "einheit": "Art. 45",
         "satzungen": 1,
         "verweise": 1,
@@ -14349,7 +15719,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baykwbg",
-        "bezeichnung": "GVBl. S. 366; 2014 S. 20",
+        "bezeichnung": "KWBG",
         "einheit": "Art. 46",
         "satzungen": 1,
         "verweise": 1,
@@ -14358,7 +15728,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baylstvg",
-        "bezeichnung": "BayRS II S. 241",
+        "bezeichnung": "LStVG",
         "einheit": "Art. 27",
         "satzungen": 1,
         "verweise": 1,
@@ -14367,7 +15737,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baylstvg",
-        "bezeichnung": "BayRS II S. 241",
+        "bezeichnung": "LStVG",
         "einheit": "Art. 42",
         "satzungen": 1,
         "verweise": 1,
@@ -14376,7 +15746,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baylstvg",
-        "bezeichnung": "BayRS II S. 241",
+        "bezeichnung": "LStVG",
         "einheit": "Art. 54",
         "satzungen": 1,
         "verweise": 1,
@@ -14385,7 +15755,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baylstvg",
-        "bezeichnung": "BayRS II S. 241",
+        "bezeichnung": "LStVG",
         "einheit": "Art. 62",
         "satzungen": 1,
         "verweise": 1,
@@ -14394,7 +15764,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 10",
         "satzungen": 1,
         "verweise": 1,
@@ -14403,7 +15773,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 18",
         "satzungen": 1,
         "verweise": 1,
@@ -14412,7 +15782,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 21",
         "satzungen": 1,
         "verweise": 1,
@@ -14421,7 +15791,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_baynatschg",
-        "bezeichnung": "GVBl. S. 82",
+        "bezeichnung": "BayNatSchG",
         "einheit": "Art. 6d",
         "satzungen": 1,
         "verweise": 1,
@@ -14610,7 +15980,7 @@
       {
         "stufe": "Bayern",
         "slug": "by_bayzwewg2008",
-        "bezeichnung": "GVBl. S. 864",
+        "bezeichnung": "ZwEWG",
         "einheit": "Art. 2",
         "satzungen": 1,
         "verweise": 1,
@@ -16941,6 +18311,28 @@
     {
       "datei": "muenchen/ortsrecht/0997.md",
       "fundstelle": "§ 11 Satz 2 ZwStS",
+      "zitat": "Abweichend von § 5 und § 6 Abs. 1 und 2 gilt für das Jahr 2006:",
+      "datei_sha256": "ffac5b4a1144dd74c487c96e64836116f8bc35f5f0ada51a6c6e985e5d82dc28",
+      "byte_span": [
+        7458,
+        7524
+      ],
+      "gefunden": true
+    },
+    {
+      "datei": "muenchen/ortsrecht/0997.md",
+      "fundstelle": "§ 11 Satz 3 ZwStS",
+      "zitat": "Die Steuerpflicht entsteht am 01. Februar.",
+      "datei_sha256": "ffac5b4a1144dd74c487c96e64836116f8bc35f5f0ada51a6c6e985e5d82dc28",
+      "byte_span": [
+        7591,
+        7633
+      ],
+      "gefunden": true
+    },
+    {
+      "datei": "muenchen/ortsrecht/0997.md",
+      "fundstelle": "§ 11 Satz 4 ZwStS",
       "zitat": "Der Jahresbetrag beträgt 11/12 der sich aus §§ 4 und 5 ergebenden Beträge.",
       "datei_sha256": "ffac5b4a1144dd74c487c96e64836116f8bc35f5f0ada51a6c6e985e5d82dc28",
       "byte_span": [
@@ -17012,6 +18404,17 @@
       "byte_span": [
         1613,
         1767
+      ],
+      "gefunden": true
+    },
+    {
+      "datei": "bayern/baykag/art-003.md",
+      "fundstelle": "Art. 3 Abs. 3 Satz 8 BayKAG",
+      "zitat": "Sie stehen in den Fällen des Satzes 5 unter dem Vorbehalt der Nachforderung.",
+      "datei_sha256": "b519dec9c058fcecabdade0b0ebee20cbe8aa94ab1dcadf33a62ef964a5e3afc",
+      "byte_span": [
+        1768,
+        1845
       ],
       "gefunden": true
     }
@@ -17098,6 +18501,18 @@
       "hinweis": "kuratiert; vor Veröffentlichung extern gegen die amtliche Quelle prüfen"
     }
   ],
+  "audit": {
+    "eintraege": 19,
+    "fundstellen": 28,
+    "im_bericht": 28,
+    "nach_urteil": {
+      "echter_fehler": 21,
+      "fehlalarm": 2,
+      "gegenbeleg": 5
+    },
+    "fehlend": [],
+    "widersprueche": []
+  },
   "lean_zertifikate": [
     "LeanRecht.Muenchen.Certs.E_muc_0051_1_erlass_agbshg_56873d65",
     "LeanRecht.Muenchen.Certs.E_muc_0051_1_erlass_bshg_1b1ba40c",
@@ -17106,25 +18521,35 @@
     "LeanRecht.Muenchen.Certs.E_muc_0277_8_erlass_krw_abfg_93507c30",
     "LeanRecht.Muenchen.Certs.E_muc_0591_3_erlass_bshg_68b88ed1",
     "LeanRecht.Muenchen.Certs.E_muc_0591_5_erlass_bseuchg_06f09077",
+    "LeanRecht.Muenchen.Certs.E_muc_0591_7_erlass_bseuchg_5e797f90",
     "LeanRecht.Muenchen.Certs.E_muc_0840_9_erlass_krw_abfg_026ca099",
     "LeanRecht.Muenchen.Certs.E_muc_0852_1_erlass_bshg_17ddbd41",
     "LeanRecht.Muenchen.Certs.E_muc_0997_8_erlass_baymeldeg_debc91a7",
     "LeanRecht.Muenchen.Certs.E_muc_A19_4_erlass_bshg_2e59b9af",
     "LeanRecht.Muenchen.Certs.M_muc_0155_9_Abs_2_waffg_2002_55_Abs_1_Nr_25_9e088cfa",
+    "LeanRecht.Muenchen.Certs.M_muc_0580_4_sgb_8_58a_e6668f11",
     "LeanRecht.Muenchen.Certs.M_muc_0580_5_Abs_2_by_baykibig_Art_23a_Abs_8_ec740980",
     "LeanRecht.Muenchen.Certs.M_muc_0672_30_Abs_3_by_bayeug_Art_33_Abs_6_fe2090d5",
     "LeanRecht.Muenchen.Certs.M_muc_0672_36_Abs_2_by_bayeug_Art_40_Abs_5_a5bcae3e",
+    "LeanRecht.Muenchen.Certs.M_muc_0672_42_Abs_1_by_bayeug_Art_63_Abs_8_6c349cec",
+    "LeanRecht.Muenchen.Certs.M_muc_0672_45_Abs_4_by_bayeug_Art_40_Abs_5_b185c3e7",
     "LeanRecht.Muenchen.Certs.M_muc_0680_22_Abs_3_by_bayeug_Art_54_Abs_6_9b83afbf",
     "LeanRecht.Muenchen.Certs.M_muc_0680_22_Abs_4_by_bayeug_Art_54_Abs_6_cdb144d6",
     "LeanRecht.Muenchen.Certs.M_muc_0705_34_Abs_2_by_bayeug_Art_86_Abs_9_05d2fca4",
     "LeanRecht.Muenchen.Certs.M_muc_0740_2_Abs_4_by_baygo_Art_19_Abs_4_bd81ba13",
-    "LeanRecht.Muenchen.Certs.M_muc_0930_7_by_baybo_Art_88_3d4dc380"
+    "LeanRecht.Muenchen.Certs.M_muc_0930_7_by_baybo_Art_88_3d4dc380",
+    "LeanRecht.Muenchen.Certs.M_muc_880114_4_Nr_5_by_bayfischg_Art_78_6ae77fa1",
+    "LeanRecht.Muenchen.Certs.M_muc_880132_4_Nr_3_by_bayfischg_Art_78_ac21cd09",
+    "LeanRecht.Muenchen.Certs.M_muc_88041_4_Nr_4_by_bayfischg_Art_78_544f1c8c",
+    "LeanRecht.Muenchen.Certs.M_muc_A10_5_Abs_1_Nr_7_by_bayfischg_Art_78_7b0bef9d",
+    "LeanRecht.Muenchen.Certs.M_muc_A17_6_by_baybo_Art_88_dd533dca",
+    "LeanRecht.Muenchen.Certs.M_muc_A18_8_Abs_2_by_baywg_Art_74_Abs_6_538b5850"
   ],
   "zeiten": {
-    "muenchen_ms": 30,
+    "muenchen_ms": 34,
     "bayern_ms": 20,
-    "bund_ms": 587,
-    "scan_ms": 39,
-    "gesamt_ms": 681
+    "bund_ms": 530,
+    "scan_ms": 38,
+    "gesamt_ms": 628
   }
 }

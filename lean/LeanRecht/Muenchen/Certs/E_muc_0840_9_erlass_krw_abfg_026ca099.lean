@@ -13,6 +13,8 @@ LändeanlageS § 9 Abs. 2 nennt dynamisch das Kreislaufwirtschafts- und Abfallge
 * Quelle: `data/muenchen/ortsrecht/0840.md` (SHA-256 `5455cc4dffe4deafa6621dc4cd9184c702cceece418d4ba5ada7398d47458b10`), Bytes [8265, 8303)
 * Aufgehoben ab 20120601 — Nachfolger: Kreislaufwirtschaftsgesetz (KrWG) — Beleg: aufgehoben durch Art. 6 Abs. 1 Satz 2 des Gesetzes zur Neuordnung des Kreislaufwirtschafts- und Abfallrechts vom 24.02.2012 (BGBl. I S. 212) mit Wirkung vom 01.06.2012
 * Gegenbeleg: .keiner
+* Live-Audit 2026-12-14 (https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/840/version1/0.html): `echter_fehler`, Nachfolgenorm § 69 KrWG — Das aufgehobene Gesetz ist als heutige Bußgeldfundstelle unbrauchbar. Ob ein Verhalten heute § 69 KrWG erfüllt, hängt vom jeweiligen Tatbestand ab.
+* Reichweite: Der Satz beweist den Prüfstatus gegen den gespeicherten Zielindex; das juristische Urteil stammt aus dem Live-Audit, nicht aus Lean.
 -/
 
 namespace LeanRecht.Muenchen.Certs.E_muc_0840_9_erlass_krw_abfg_026ca099

@@ -13,6 +13,8 @@ ReinhaltungsV § 1 Abs. 3 nennt dynamisch das Kreislaufwirtschafts- und Abfallge
 * Quelle: `data/muenchen/ortsrecht/0250.md` (SHA-256 `37c898aa8ba46df135a8bdcce61bc4563b3562259903466788fc9cb8eceb0e0a`), Bytes [2104, 2144)
 * Aufgehoben ab 20120601 — Nachfolger: Kreislaufwirtschaftsgesetz (KrWG) — Beleg: aufgehoben durch Art. 6 Abs. 1 Satz 2 des Gesetzes zur Neuordnung des Kreislaufwirtschafts- und Abfallrechts vom 24.02.2012 (BGBl. I S. 212) mit Wirkung vom 01.06.2012
 * Gegenbeleg: .keiner
+* Live-Audit 2026-12-14 (https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/250/version1/0.html): `gegenbeleg`, Nachfolgenorm KrWG — Unberührtheitsklausel: deklaratorisch, das jeweils geltende Bundesabfallrecht gilt ohnehin.
+* Reichweite: Der Satz beweist den Prüfstatus gegen den gespeicherten Zielindex; das juristische Urteil stammt aus dem Live-Audit, nicht aus Lean.
 -/
 
 namespace LeanRecht.Muenchen.Certs.E_muc_0250_1_erlass_krw_abfg_7959706f

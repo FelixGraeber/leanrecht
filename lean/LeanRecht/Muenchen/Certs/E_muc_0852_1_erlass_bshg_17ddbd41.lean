@@ -13,6 +13,8 @@ Notquartiere-BenutzungsS § 1 Abs. 2 nennt dynamisch das Bundessozialhilfegesetz
 * Quelle: `data/muenchen/ortsrecht/0852.md` (SHA-256 `a23362672d734c226cdcf49a4afae2f67bc7e9bb9c5006cd4d4a2731c65a41ab`), Bytes [1876, 1899)
 * Aufgehoben ab 20050101 — Nachfolger: Zwölftes Buch Sozialgesetzbuch (SGB XII) — Beleg: aufgehoben durch Art. 68 Abs. 1 Nr. 1 des Gesetzes zur Einordnung des Sozialhilferechts in das Sozialgesetzbuch vom 27.12.2003 (BGBl. I S. 3022) mit Wirkung vom 01.01.2005
 * Gegenbeleg: .keiner
+* Live-Audit 2026-12-14 (https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/852/version1/0.html): `echter_fehler` — Echter Verweisfehler, aber das unmittelbare Ziel ist § 4 der Durchführungsverordnung zu § 72 BSHG, nicht das BSHG selbst. Die heutige Verordnung (BSHG§72DV 2001, „Verordnung zur Durchführung der Hilfe zur Überwindung besonderer sozialer Schwierigkeiten“) regelt in § 4 die Erhaltung und Beschaffung einer Wohnung, keine Einrichtungen.
+* Reichweite: Der Satz beweist den Prüfstatus gegen den gespeicherten Zielindex; das juristische Urteil stammt aus dem Live-Audit, nicht aus Lean.
 -/
 
 namespace LeanRecht.Muenchen.Certs.E_muc_0852_1_erlass_bshg_17ddbd41
