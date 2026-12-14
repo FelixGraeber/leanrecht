@@ -9,6 +9,7 @@ pub mod audit;
 pub mod bayern;
 pub mod erlasse;
 pub mod gliederung;
+pub mod kollisionen;
 pub mod lean;
 pub mod oparl;
 pub mod register;
@@ -154,6 +155,8 @@ pub struct Bericht {
     pub erlassregister: Vec<RegisterZeile>,
     /// Abgleich mit dem Register live geprüfter Befunde (falls geladen).
     pub audit: Option<audit::Abgleich>,
+    /// Normenhierarchie- und Kollisionsprüfung (Stufe B + Pilot Stufe C).
+    pub kollisionen: kollisionen::KollisionsBericht,
     pub lean_zertifikate: Vec<String>,
     pub zeiten: Zeiten,
 }
@@ -462,6 +465,7 @@ pub fn muenchen_scan(opt: &ScanOptionen) -> Result<Bericht> {
         .collect();
 
     let audit_abgleich = register.as_ref().map(|r| r.abgleichen(&erg.befunde));
+    let kollisionen = kollisionen::pruefen(&satzungen, kollisionen::Datum::neu(2026, 12, 14));
     Ok(Bericht {
         schema: "leanrecht.muenchen.v1",
         stichtag: erlasse::STICHTAG,
@@ -487,6 +491,7 @@ pub fn muenchen_scan(opt: &ScanOptionen) -> Result<Bericht> {
         zweitwohnungsteuer_wortlaut: wortlaut,
         erlassregister,
         audit: audit_abgleich,
+        kollisionen,
         lean_zertifikate: module,
         zeiten: Zeiten {
             muenchen_ms: t_muc,

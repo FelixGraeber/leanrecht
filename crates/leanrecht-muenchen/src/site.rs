@@ -70,11 +70,12 @@ static AXIOM: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?m)^\s*(axiom|opa
 struct LeanMuenchen {
     kernel: usize,
     zwst: usize,
+    kollisionen: usize,
     zertifikate: usize,
     sorry: usize,
     native: usize,
     axiome: usize,
-    /// Dateiname → (Pfad, Satznamen); alle Zertifikate plus Kernel und Zweitwohnungsteuer.
+    /// Dateiname → (Pfad, Satznamen); alle Zertifikate plus Kernel, Zweitwohnungsteuer und Kollisionen.
     dateien: BTreeMap<String, (PathBuf, Vec<String>)>,
     zertifikat_dateien: usize,
 }
@@ -85,6 +86,7 @@ impl LeanMuenchen {
         let mut pfade = vec![
             wurzel.join("Kernel.lean"),
             wurzel.join("Zweitwohnungsteuer.lean"),
+            wurzel.join("Kollisionen.lean"),
         ];
         let certs = wurzel.join("Certs");
         let mut zert: Vec<PathBuf> = std::fs::read_dir(&certs)
@@ -111,6 +113,7 @@ impl LeanMuenchen {
             match name.as_str() {
                 "Kernel.lean" => s.kernel += saetze.len(),
                 "Zweitwohnungsteuer.lean" => s.zwst += saetze.len(),
+                "Kollisionen.lean" => s.kollisionen += saetze.len(),
                 _ => s.zertifikate += saetze.len(),
             }
             s.dateien.insert(name, (p, saetze));
@@ -119,7 +122,7 @@ impl LeanMuenchen {
     }
 
     fn saetze(&self) -> usize {
-        self.kernel + self.zwst + self.zertifikate
+        self.kernel + self.zwst + self.kollisionen + self.zertifikate
     }
 }
 
@@ -892,6 +895,357 @@ fn optionen(werte: impl Iterator<Item = (String, String)>, gewaehlt: &str) -> St
         .collect()
 }
 
+fn euro_cent_de(c: u64) -> String {
+    format!("{},{:02} €", tausender(c / 100), c % 100)
+}
+
+fn koll_urteil_meta(u: &str) -> (&'static str, &'static str, &'static str) {
+    match u {
+        "echte_kollision" => ("Echte Kollision", "b-echter_fehler", "kollision"),
+        "spannungsfeld" => ("Spannungsfeld", "b-gegenbeleg", "spannung"),
+        "verfassungskonform_einzuschraenken" => {
+            ("Verfassungskonform auszulegen", "b-gegenbeleg", "spannung")
+        }
+        "durch_oeffnungsklausel_gedeckt" => ("Durch Öffnungsklausel gedeckt", "b-ok", "gedeckt"),
+        "konform" => ("Konform", "b-ok", "gedeckt"),
+        _ => ("Geprüft", "b-fehlalarm", "gedeckt"),
+    }
+}
+
+fn rang_anzeige(r: &str) -> &'static str {
+    match r {
+        "eu" => "EU-Recht",
+        "grundgesetz" => "Grundgesetz",
+        "bund" => "Bundesrecht",
+        "bayern" => "Bayerisches Recht",
+        _ => "Höherrangiges Recht",
+    }
+}
+
+fn modalitaet_anzeige(m: &str) -> &'static str {
+    match m {
+        "verbot" => "Verbot",
+        "gebot" => "Gebot",
+        "erlaubnis" => "Erlaubnis",
+        "sanktion" => "Sanktion",
+        "begrenzung" => "Begrenzung",
+        _ => "Regelung",
+    }
+}
+
+fn kollisionen_html(bericht: &Value) -> Result<(String, Value)> {
+    let k = &bericht["kollisionen"];
+    if !k.is_object() {
+        bail!("Bericht: kollisionen fehlt");
+    }
+    let z = &k["zusammenfassung"];
+    let faelle = k["deontische_faelle"]
+        .as_array()
+        .context("kollisionen.deontische_faelle fehlt")?;
+    let lstvg = k["lstvg_verfallsuhr"]
+        .as_array()
+        .context("kollisionen.lstvg_verfallsuhr fehlt")?;
+    let bussgelder = k["bussgeld_obergrenzen"]
+        .as_array()
+        .context("kollisionen.bussgeld_obergrenzen fehlt")?;
+    let eu_akte = k["eu_bezuege"]
+        .as_array()
+        .context("kollisionen.eu_bezuege fehlt")?;
+    let erm = &k["ermaechtigungen"];
+
+    let n_koll = faelle
+        .iter()
+        .filter(|f| text(&f["urteil"]) == "echte_kollision")
+        .count();
+    let n_span = faelle
+        .iter()
+        .filter(|f| {
+            matches!(
+                text(&f["urteil"]),
+                "spannungsfeld" | "verfassungskonform_einzuschraenken"
+            )
+        })
+        .count();
+    let n_ged = faelle.len().saturating_sub(n_koll + n_span);
+
+    let mut karten = String::new();
+    for f in faelle {
+        let urteil_raw = text(&f["urteil"]);
+        let (u_label, u_cls, gruppe) = koll_urteil_meta(urteil_raw);
+        let rang = rang_anzeige(text(&f["hoehere_ebene"]));
+        let lean_voll = text(&f["lean_satz"]);
+        let lean_kurz = lean_voll.rsplit('.').next().unwrap_or(lean_voll);
+        let sha_kurz = text(&f["source_sha256"]).get(..12).unwrap_or("");
+        let zitat_ok = f["zitat_gefunden"].as_bool() == Some(true);
+        karten.push_str(&format!(
+            r#"<article class="koll-karte" data-koll-gruppe="{gruppe}">
+  <div class="koll-kopf">
+    <div class="koll-kopf-links">
+      <span class="badge {u_cls}">{u_label}</span>
+      <span class="pille neutral">{rang}</span>
+      <strong>Nr. {nr} · {kurztitel}</strong>
+      <span class="klein">{stelle}</span>
+    </div>
+    <a class="klein" href="{url}" rel="noopener">Stadtrecht Nr. {nr} ↗</a>
+  </div>
+  <div class="koll-vergleich">
+    <div class="koll-box">
+      <div class="koll-box-kopf"><span class="klabel">Münchner Norm</span><span class="mod-tag mod-{m_mod_raw}">{m_mod}</span></div>
+      <p>{m_reg}</p>
+    </div>
+    <div class="koll-box hoeher">
+      <div class="koll-box-kopf"><span class="klabel">{h_norm}</span><span class="mod-tag mod-{h_mod_raw}">{h_mod}</span></div>
+      <p>{h_reg}</p>
+    </div>
+  </div>
+  <div class="koll-zeuge"><strong>Konkreter Fall (Zeuge)</strong><span>{zeuge}</span></div>
+  <div class="koll-gegen"><strong>Gegenbeleg &amp; Einordnung</strong><span>{gegen}</span></div>
+  <div class="koll-fuss">
+    <span class="klein">Lean 4: <a href="zertifikate/Kollisionen.lean"><code>{lean_kurz}</code></a></span>
+    <span class="klein">SHA-256 <code>{sha_kurz}</code>{verif}</span>
+  </div>
+</article>
+"#,
+            gruppe = html(gruppe),
+            u_cls = u_cls,
+            u_label = html(u_label),
+            rang = html(rang),
+            nr = html(text(&f["nr"])),
+            kurztitel = html(text(&f["kurztitel"])),
+            stelle = html(text(&f["stelle"])),
+            url = html(text(&f["quelle_url"])),
+            m_mod_raw = html(text(&f["muenchen_modalitaet"])),
+            m_mod = html(modalitaet_anzeige(text(&f["muenchen_modalitaet"]))),
+            m_reg = html(text(&f["muenchen_regelung"])),
+            h_norm = html(text(&f["hoehere_norm"])),
+            h_mod_raw = html(text(&f["hoehere_modalitaet"])),
+            h_mod = html(modalitaet_anzeige(text(&f["hoehere_modalitaet"]))),
+            h_reg = html(text(&f["hoehere_regelung"])),
+            zeuge = html(text(&f["zeuge"])),
+            gegen = html(text(&f["gegenbeleg_und_einordnung"])),
+            lean_kurz = html(lean_kurz),
+            sha_kurz = html(sha_kurz),
+            verif = if zitat_ok {
+                " · ✓ Zitat im Volltext verifiziert"
+            } else {
+                ""
+            },
+        ));
+    }
+
+    let mut bg_zeilen = String::new();
+    for b in bussgelder {
+        let konform = b["konform"].as_bool() == Some(true);
+        let ueb = zahl(&b["ueberschreitung_euro_cent"]);
+        let diff = if konform {
+            "konform".to_string()
+        } else {
+            format!("+{}", euro_cent_de(ueb))
+        };
+        let beh = b["fremde_behoerde"]
+            .as_str()
+            .map(|s| format!(" ({s})"))
+            .unwrap_or_default();
+        let lean_k = text(&b["lean_satz"]).rsplit('.').next().unwrap_or_default();
+        bg_zeilen.push_str(&format!(
+            r#"<tr class="{cls}">
+  <td><a href="{url}" rel="noopener"><strong>Nr. {nr}</strong></a> · {kt}{beh}</td>
+  <td>{bt} ({eur})</td>
+  <td>{og} € ({ogn})</td>
+  <td class="num"><strong>{diff}</strong></td>
+  <td><a href="zertifikate/Kollisionen.lean"><code>{lean_k}</code></a><div class="klein">{hinw}</div></td>
+</tr>
+"#,
+            cls = if konform { "" } else { "zeile-warn" },
+            url = html(text(&b["quelle_url"])),
+            nr = html(text(&b["nr"])),
+            kt = html(text(&b["kurztitel"])),
+            beh = html(&beh),
+            bt = html(text(&b["betrag_text"])),
+            eur = html(&euro_cent_de(zahl(&b["betrag_euro_cent"]))),
+            og = tausender(zahl(&b["gesetzliche_obergrenze_euro"])),
+            ogn = html(text(&b["obergrenze_norm"])),
+            diff = html(&diff),
+            lean_k = html(lean_k),
+            hinw = html(text(&b["hinweis"])),
+        ));
+    }
+
+    let mut eu_zeilen = String::new();
+    for e in eu_akte {
+        let unm = e["unmittelbare_geltung"].as_bool() == Some(true);
+        let satz: Vec<&str> = e["satzungen"]
+            .as_array()
+            .into_iter()
+            .flatten()
+            .filter_map(Value::as_str)
+            .collect();
+        eu_zeilen.push_str(&format!(
+            r#"<tr>
+  <td><code>{celex}</code></td>
+  <td><a href="{url}" rel="noopener"><strong>{bez}</strong> ↗</a></td>
+  <td><span class="pille {pcls}">{art}</span></td>
+  <td>{satz}</td>
+  <td class="klein">{hinw}</td>
+</tr>
+"#,
+            celex = html(text(&e["celex"])),
+            url = html(text(&e["eurlex_url"])),
+            bez = html(text(&e["bezeichnung"])),
+            pcls = if unm { "" } else { "neutral" },
+            art = if unm {
+                "Verordnung (Art. 288 AEUV)"
+            } else {
+                "Richtlinie"
+            },
+            satz = html(&satz.join(", ")),
+            hinw = html(text(&e["hinweis"])),
+        ));
+    }
+
+    let mut grundlagen_chips = String::new();
+    if let Some(map) = erm["nach_grundlage"].as_object() {
+        let mut paare: Vec<(&str, u64)> = map.iter().map(|(k, v)| (k.as_str(), zahl(v))).collect();
+        paare.sort_by(|a, b| b.1.cmp(&a.1).then(a.0.cmp(b.0)));
+        for (g, n) in paare {
+            grundlagen_chips.push_str(&format!(
+                r#"<span class="norm-chip">{} · {}</span>"#,
+                html(g),
+                n
+            ));
+        }
+    }
+    let hist = erm["historische_eingangsformeln"]
+        .as_array()
+        .map(Vec::as_slice)
+        .unwrap_or(&[]);
+    let mut hist_zeilen = String::new();
+    for h in hist {
+        hist_zeilen.push_str(&format!(
+            r#"<tr>
+  <td><a href="{url}" rel="noopener"><strong>Nr. {nr}</strong></a> · {kt}</td>
+  <td>{norm}</td>
+  <td class="klein">{hinw}</td>
+</tr>
+"#,
+            url = html(text(&h["quelle_url"])),
+            nr = html(text(&h["nr"])),
+            kt = html(text(&h["kurztitel"])),
+            norm = html(text(&h["norm"])),
+            hinw = html(text(&h["hinweis"])),
+        ));
+    }
+
+    // Für die LStVG-Verfallsuhr im SVG: dringendste (Nr. 331) zuerst, Ausnahme (Nr. 445) zuletzt.
+    let mut lstvg_sort: Vec<&Value> = lstvg.iter().collect();
+    lstvg_sort.sort_by(|a, b| {
+        let prio = |v: &Value| match text(&v["urteil"]) {
+            "abgelaufen" => 0u8,
+            "laeuft_bald_ab" => 1,
+            "unbewehrt_oder_ausnahme" => 3,
+            _ => 2,
+        };
+        prio(a)
+            .cmp(&prio(b))
+            .then_with(|| {
+                a["resttage"]
+                    .as_i64()
+                    .unwrap_or(99999)
+                    .cmp(&b["resttage"].as_i64().unwrap_or(99999))
+            })
+            .then_with(|| text(&a["nr"]).cmp(text(&b["nr"])))
+    });
+
+    let html_out = format!(
+        r#"<div class="kacheln" role="list" aria-label="Normkollisionen Kennzahlen">
+  <div class="kachel schlecht" role="listitem"><div class="zahl">{n_koll}<small> / {n_faelle}</small></div><div class="was"><strong>Echte Normkollisionen</strong> im Pilot (dazu {n_span} Spannungsfelder, {n_ged} gedeckt/konform)</div></div>
+  <div class="kachel schlecht" role="listitem"><div class="zahl">31<small> Tage</small></div><div class="was"><strong>LStVG-Verfallsuhr</strong> · Nr. 331 ACVV läuft am 14.01.2027 aus ({ohne_soll} weitere ohne Soll-Klausel)</div></div>
+  <div class="kachel offen" role="listitem"><div class="zahl">{bg_ueb}<small> / {bg_ges}</small></div><div class="was"><strong>Bußgeld-Obergrenzen</strong> überschritten (A10 &amp; A11: 100.000 DM = +1.129,19 € über 50.000 €)</div></div>
+  <div class="kachel" role="listitem"><div class="zahl">{eu_ges}<small> ({eu_vo} VO)</small></div><div class="was"><strong>EU-Rechtsakte</strong> im Stadtrecht ({eu_vo} unmittelbar geltende Verordnungen nach Art. 288 AEUV)</div></div>
+</div>
+
+<div class="koll-wrap">
+  <div class="sankey-wrap" style="margin-top:18px">
+    <div class="liste-kopf"><h4>LStVG-Verfallsuhr ({lstvg_n} Verordnungen · Stichtag {stichtag})</h4><span class="klein" id="lstvg-info">Zeile anklicken oder überfahren für Frist- und Rechtsgrundlagen-Details</span></div>
+    <div class="sankey-scroll"><svg id="lstvg-svg" viewBox="0 0 920 510" role="img" aria-labelledby="lstvg-svg-titel"><title id="lstvg-svg-titel">Laufzeiten der 18 Münchner LStVG-Verordnungen bis zum gesetzlichen Höchstende nach Art. 50 Abs. 2 und Art. 30 Abs. 1 Satz 2 LStVG</title></svg></div>
+    <div class="legende">
+      <span><i class="flaeche"></i>Läuft bald ab (Nr. 331 ACVV: 14.01.2027)</span>
+      <span><i class="flaeche-ok"></i>Befristet im Normtext</span>
+      <span><i class="flaeche-warn"></i>Gesetzliche 20-Jahres-Höchstgrenze (Soll-Klausel fehlt)</span>
+      <span><i class="flaeche-offen"></i>Unbewehrt / Ausnahme (Art. 50 Abs. 2, 3 LStVG)</span>
+    </div>
+  </div>
+</div>
+
+<div class="unterkopf"><span class="nr">DEONTISCHER PILOT · 10 GEPRÜFTE FÄLLE</span><h3>Münchner Norm gegen höherrangiges Recht (EU, Grundgesetz, Bund, Bayern)</h3></div>
+<p class="klein" style="margin:-4px 0 14px">Jeder Fall enthält einen konkreten Anwendungsfall (Zeuge), einen verpflichtenden Gegenbeleg auf Öffnungsklauseln und einen maschinengeprüften Satz in <a href="zertifikate/Kollisionen.lean"><code>Kollisionen.lean</code></a>.</p>
+<div class="filter" role="group" aria-label="Normkollisionen filtern">
+  <div class="chips">
+    <span class="label">Einordnung</span>
+    <button class="chip" type="button" data-koll-filter="alle" aria-pressed="true">Alle Fälle<span class="n">{n_faelle}</span></button>
+    <button class="chip" type="button" data-koll-filter="kollision" aria-pressed="false">Echte Kollision<span class="n">{n_koll}</span></button>
+    <button class="chip" type="button" data-koll-filter="spannung" aria-pressed="false">Spannungsfeld / Verfassung<span class="n">{n_span}</span></button>
+    <button class="chip" type="button" data-koll-filter="gedeckt" aria-pressed="false">Öffnungsklausel / Konform<span class="n">{n_ged}</span></button>
+  </div>
+</div>
+<div class="koll-liste" id="koll-liste">
+{karten}
+</div>
+
+<div class="koll-details-gruppe">
+  <details class="mehr">
+    <summary>Bußgeld-Obergrenzen im Stadtrecht ({bg_ges} explizite Beträge · {bg_ueb} Überschreitungen)</summary>
+    <div class="koll-table-wrap"><table class="koll-table">
+      <thead><tr><th>Vorschrift</th><th>Im Wortlaut</th><th>Gesetzliche Obergrenze</th><th class="num">Abweichung</th><th>Lean-4-Beweis &amp; Einordnung</th></tr></thead>
+      <tbody>{bg_zeilen}</tbody>
+    </table></div>
+  </details>
+  <details class="mehr">
+    <summary>EU-Rechtsakte im Münchner Stadtrecht ({eu_ges} Akte · {eu_vo} unmittelbar geltende Verordnungen)</summary>
+    <div class="koll-table-wrap"><table class="koll-table">
+      <thead><tr><th>CELEX</th><th>EU-Rechtsakt (EUR-Lex)</th><th>Wirkung</th><th>Münchner Satzungen</th><th>Einordnung</th></tr></thead>
+      <tbody>{eu_zeilen}</tbody>
+    </table></div>
+  </details>
+  <details class="mehr">
+    <summary>Ermächtigungsgrundlagen &amp; historische Eingangsformeln ({mit_ef}/{ges_s} Satzungen · {hist_n} historische Grundlagen)</summary>
+    <div style="display:grid;gap:12px;margin-top:10px">
+      <div class="norm-chips">{grundlagen_chips}</div>
+      <div class="koll-table-wrap"><table class="koll-table">
+        <thead><tr><th>Vorschrift</th><th>Zitierte historische Grundlage</th><th>Einordnung</th></tr></thead>
+        <tbody>{hist_zeilen}</tbody>
+      </table></div>
+    </div>
+  </details>
+</div>"#,
+        n_koll = n_koll,
+        n_faelle = faelle.len(),
+        n_span = n_span,
+        n_ged = n_ged,
+        ohne_soll = zahl(&z["lstvg_ohne_soll_befristung"]),
+        bg_ueb = zahl(&z["bussgeld_ueberschreitungen"]),
+        bg_ges = zahl(&z["bussgeld_geprueft"]),
+        eu_ges = zahl(&z["eu_rechtsakte"]),
+        eu_vo = zahl(&z["eu_verordnungen_unmittelbar"]),
+        lstvg_n = lstvg.len(),
+        stichtag = datum_de(text(&k["stichtag"])),
+        karten = karten,
+        bg_zeilen = bg_zeilen,
+        eu_zeilen = eu_zeilen,
+        mit_ef = zahl(&erm["mit_eingangsformel"]),
+        ges_s = zahl(&erm["satzungen_gesamt"]),
+        hist_n = hist.len(),
+        grundlagen_chips = grundlagen_chips,
+        hist_zeilen = hist_zeilen,
+    );
+
+    let seiten_koll = json!({
+        "stichtag": text(&k["stichtag"]),
+        "lstvg": lstvg_sort,
+    });
+    Ok((html_out, seiten_koll))
+}
+
 /// Schreibt `out/index.html`, `out/data.json` und `out/zertifikate/` und gibt jede Datei mit
 /// ihrer Größe zurück.
 pub fn bauen(
@@ -998,6 +1352,7 @@ pub fn bauen(
     });
 
     let (graph_html, graph_daten, explorer_daten) = graph(&bericht, &register, &kontext)?;
+    let (koll_html, koll_seiten_daten) = kollisionen_html(&bericht)?;
     let fluss = fluss_daten(&bericht, &register);
     let buehne = buehne_daten(&register, &kontext)?;
     let (oparl_treffer, oparl_liste, oparl_daten) = oparl(&oparl_json)?;
@@ -1060,6 +1415,7 @@ pub fn bauen(
             "saetze": lean.saetze(),
             "kernel": lean.kernel,
             "zweitwohnungsteuer": lean.zwst,
+            "kollisionen": lean.kollisionen,
             "zertifikate": lean.zertifikate,
             "zertifikat_dateien": lean.zertifikat_dateien,
             "sorry": lean.sorry,
@@ -1069,6 +1425,7 @@ pub fn bauen(
         "register": register_daten,
         "fixtracker": fixtracker_daten,
         "graph": graph_daten,
+        "kollisionen": bericht["kollisionen"],
         "oparl": oparl_daten,
         "zweitwohnungsteuer": zwst_daten,
     });
@@ -1077,6 +1434,7 @@ pub fn bauen(
         "fluss": fluss,
         "explorer": explorer_daten,
         "buehne": buehne,
+        "kollisionen": koll_seiten_daten,
     });
 
     let pruef_s = zahl(&bericht["zeiten"]["gesamt_ms"]) as f64 / 1000.0;
@@ -1090,6 +1448,7 @@ pub fn bauen(
         ("SCAN_S", dezimal(pruef_s, 1)),
         ("SAETZE", tausender(lean.saetze() as u64)),
         ("SAETZE_ZWST", lean.zwst.to_string()),
+        ("SAETZE_KOLLISIONEN", lean.kollisionen.to_string()),
         ("SAETZE_ZERT", lean.zertifikate.to_string()),
         ("SAETZE_KERNEL", lean.kernel.to_string()),
         ("ZERT_DATEIEN", lean.zertifikat_dateien.to_string()),
@@ -1152,6 +1511,7 @@ pub fn bauen(
             ),
         ),
         ("GRAPH", graph_html),
+        ("KOLLISIONEN", koll_html),
         ("OPARL_DATUM", datum_de(text(&oparl_json["abgerufen_am"]))),
         ("OPARL_SEIT", datum_de(text(&oparl_json["created_since"]))),
         (
@@ -1309,6 +1669,14 @@ mod tests {
         assert!(seite.contains("id=\"b-svg\""));
         assert!(seite.contains("id=\"fluss-svg\""));
         assert!(seite.contains("id=\"gesetz-detail\""));
+        assert!(seite.contains("id=\"kollisionen\""));
+        assert!(seite.contains("id=\"lstvg-svg\""));
+        assert!(seite.contains("Kollisionen.lean"));
+        assert_eq!(daten["kollisionen"]["zusammenfassung"]["lstvg_gesamt"], 18);
+        assert_eq!(
+            daten["kollisionen"]["zusammenfassung"]["deontische_faelle_gesamt"],
+            10
+        );
         assert_eq!(daten["fixtracker"]["satzungen"], 14);
         assert_eq!(daten["fixtracker"]["fundstellen"], 21);
         assert_eq!(daten["fixtracker"]["nach_status"]["bestaetigt"], 14);
@@ -1318,12 +1686,13 @@ mod tests {
         assert!(seite.contains("/* ZWST-KERN-ANFANG */"));
         assert_eq!(daten["zweitwohnungsteuer"]["gitter_zeilen"], 1512);
         assert!(out.join("zertifikate/Zweitwohnungsteuer.lean").exists());
+        assert!(out.join("zertifikate/Kollisionen.lean").exists());
         assert_eq!(
             dateien
                 .iter()
                 .filter(|(p, _)| p.starts_with(out.join("zertifikate")))
                 .count(),
-            daten["lean"]["zertifikat_dateien"].as_u64().unwrap() as usize + 2
+            daten["lean"]["zertifikat_dateien"].as_u64().unwrap() as usize + 3
         );
         assert_eq!(daten["lean"]["sorry"], 0);
         assert_eq!(daten["lean"]["native_decide"], 0);

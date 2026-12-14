@@ -149,13 +149,88 @@ pub const BAYERN_ALIASE: &[(&str, &[&str], &[&str])] = &[
         &["ZwEWG"],
         &["Gesetz über das Verbot der Zweckentfremdung von Wohnraum"],
     ),
+    (
+        "bayglkrwo",
+        &["GLKrWO"],
+        &["Gemeinde- und Landkreiswahlordnung"],
+    ),
+    (
+        "bayglkrwg",
+        &["GLKrWG"],
+        &["Gemeinde- und Landkreiswahlgesetz"],
+    ),
+    ("baybfso2023", &["BFSO"], &["Berufsfachschulordnung"]),
+    ("bayfso", &["FSO"], &["Fachschulordnung"]),
+    ("baystatg", &["BayStatG"], &["Bayerisches Statistikgesetz"]),
+    ("bayebv", &["EBV"], &["Eigenbetriebsverordnung"]),
+    (
+        "bayfoboso",
+        &["FOBOSO"],
+        &["Fachober- und Berufsoberschulordnung"],
+    ),
+    ("baybestv", &["BestV"], &["Bestattungsverordnung"]),
+    (
+        "bayladschlg",
+        &["BayLadSchlG"],
+        &["Bayerisches Ladenschlussgesetz"],
+    ),
+    (
+        "baykommhvdoppik",
+        &["KommHV-Doppik"],
+        &["Kommunalhaushaltsverordnung-Doppik"],
+    ),
+    ("baykommhv", &["KommHV"], &["Kommunalhaushaltsverordnung"]),
+    (
+        "bayversg08",
+        &["BayVersG"],
+        &["Bayerisches Versammlungsgesetz"],
+    ),
+    (
+        "bayagsg",
+        &["AGSG"],
+        &["Gesetz zur Ausführung der Sozialgesetze"],
+    ),
+    (
+        "bayavkibig",
+        &["AVBayKiBiG"],
+        &["Ausführungsverordnung zum Bayerischen Kinderbildungs- und -betreuungsgesetz"],
+    ),
+    ("bayscho2016", &["BaySchO"], &["Bayerische Schulordnung"]),
+    (
+        "bayvstaettv",
+        &["VStättV"],
+        &["Versammlungsstättenverordnung"],
+    ),
+    ("baybso", &["BSO"], &["Berufsschulordnung"]),
+    ("baygso", &["GSO"], &["Gymnasialschulordnung"]),
+    ("bayrso", &["RSO"], &["Realschulordnung"]),
+    ("baykag", &["KAG", "BayKAG"], &["Kommunales Abgabengesetz"]),
+    (
+        "bayeug",
+        &["BayEUG"],
+        &["Gesetz über das Erziehungs- und Unterrichtswesen"],
+    ),
+];
+
+/// Zu allgemeine Gattungsbegriffe, die nie allein als Gesetzesname aufgelöst werden dürfen
+/// (z. B. beginnt der Titel von BayFideiAufhV mit „# Verordnung,“).
+const GENERISCHE_NAMEN: &[&str] = &[
+    "verordnung",
+    "gesetz",
+    "gesetzes",
+    "satzung",
+    "anordnung",
+    "bekanntmachung",
+    "richtlinie",
+    "richtlinien",
+    "verwaltungsvorschrift",
 ];
 
 fn ueberschreiben_name(reg: &mut GesetzRegistry, name: &str, slug: &str) {
     let name = clean_ws(name);
     for v in genitiv_varianten(&name) {
         let k = norm_key(&v);
-        if k.len() < 5 {
+        if k.len() < 5 || GENERISCHE_NAMEN.contains(&k.as_str()) {
             continue;
         }
         reg.namen.insert(k, vec![slug.to_string()]);
@@ -211,7 +286,41 @@ pub fn muenchen_register(bund: &GesetzRegistry, bayern: &[Landesgesetz]) -> Gese
 
 /// Bundesrechtliche Kurzbezeichnungen, die der GII-Titel nicht trägt, die das Münchner
 /// Stadtrecht aber verwendet (KJHG = Achtes Buch Sozialgesetzbuch).
-pub const BUND_ALIASE: &[(&str, &str)] = &[("KJHG", "sgb_8")];
+pub const BUND_ALIASE: &[(&str, &str)] =
+    &[("KJHG", "sgb_8"), ("EGBGB", "bgbeg"), ("Grundgesetz", "gg")];
+
+/// Münchner interne Kurztitel, die häufig in Querverweisen zwischen Satzungen stehen.
+pub const MUENCHEN_ALIASE: &[(&str, &[&str], &[&str])] = &[
+    (
+        "muc_A19",
+        &["GeschO"],
+        &[
+            "Geschäftsordnung des Stadtrats",
+            "Geschäftsordnung des Stadtrates",
+        ],
+    ),
+    (
+        "muc_0020",
+        &["BA-Satzung"],
+        &[
+            "Bezirksausschuss-Satzung",
+            "Satzung für die Bezirksausschüsse der Landeshauptstadt München",
+        ],
+    ),
+    (
+        "muc_A3",
+        &["BA-GeschO"],
+        &["Geschäftsordnung für die Bezirksausschüsse"],
+    ),
+    ("muc_0901", &["BaumschutzV"], &["Baumschutzverordnung"]),
+    ("muc_0810", &["GrünanlagenS"], &["Grünanlagensatzung"]),
+    ("muc_0997", &["ZwStS"], &["Zweitwohnungsteuersatzung"]),
+    (
+        "muc_0022",
+        &[],
+        &["Satzung über den Migrationsbeirat der Landeshauptstadt München"],
+    ),
+];
 
 static LANGNAME: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"\(([^()]{6,140}?)(?:\s+[-–]\s+([^()]{2,30}))?\)\s*$").unwrap());
@@ -268,6 +377,20 @@ pub fn muenchen_namen(reg: &mut GesetzRegistry, satzungen: &[Satzung]) {
             }
         }
         name_hinzufuegen(reg, &st.kopf_titel, &slug);
+    }
+    for (slug, kuerzel, namen) in MUENCHEN_ALIASE {
+        if !reg.slugs.contains_key(*slug) {
+            continue;
+        }
+        for k in *kuerzel {
+            if !reg.kuerzel.contains_key(*k) {
+                reg.kuerzel
+                    .insert((*k).to_string(), vec![(*slug).to_string()]);
+            }
+        }
+        for n in *namen {
+            name_hinzufuegen(reg, n, slug);
+        }
     }
 }
 

@@ -22805,15 +22805,15 @@
     "bereiche": {
       "Fristen": 177,
       "Kernel": 10,
-      "Muenchen": 131,
+      "Muenchen": 165,
       "Transfer": 155,
       "Zertifikate": 173
     },
-    "dateien": 87,
+    "dateien": 90,
     "eigene_axiome": 0,
     "kernel_theoreme": 10,
     "repeal_satz": "theorem repeal_trifft_jeden_zitierenden (s : Rechtsstand) (slug enbez : String)\n    (d : DokumentIndex) (v : Verweis) (hd : s.dokument slug = some d)\n    (hv : d.vollstaendig = true) (he : ∃ e ∈ d.einheiten, e.enbez = enbez)\n    (hz : v.zeitbindung = .dynamisch) (heb : v.zielEbene = .intern ∨ v.zielEbene = .externBund)\n    (hs : v.zielSlug = slug) (hn : v.zielEinheit = enbez) :\n    pruefeImStand (anwendeOp s slug (.repealParagraf enbez)) v = .zielAufgehoben :=",
-    "theoreme": 646,
+    "theoreme": 680,
     "verbotene": 0,
     "zertifikat_dateien": 43
   },

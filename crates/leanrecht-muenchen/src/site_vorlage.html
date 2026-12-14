@@ -40,7 +40,7 @@ button.gesetz-zeile .num { text-align: right; font-variant-numeric: tabular-nums
 
 /* Interaktive Beweisbühne (00) */
 .buehne { background: var(--bg-elev); border: 1px solid var(--rule); border-radius: 14px; padding: 18px; box-shadow: var(--shadow); display: grid; gap: 16px; }
-.buehne > *, .sankey-wrap > * { min-width: 0; }
+.buehne > *, .sankey-wrap > *, .koll-wrap > * { min-width: 0; }
 @media (max-width: 560px) { .buehne { padding: 12px; } }
 .buehne-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
 .btab { font: inherit; font-size: .84rem; font-weight: 500; border: 1px solid var(--rule-strong); background: var(--bg); color: var(--ink-2); padding: 6px 12px; border-radius: 999px; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; transition: background .12s, border-color .12s, color .12s; }
@@ -70,7 +70,50 @@ button.gesetz-zeile .num { text-align: right; font-variant-numeric: tabular-nums
 .sankey-wrap svg.hovering .sankey-band { opacity: .22; }
 .sankey-wrap svg.hovering .sankey-band.aktiv { opacity: .92; }
 .legende i.flaeche-ok { height: 10px; border: 0; background: var(--ok); opacity: .65; border-radius: 2px; }
+.legende i.flaeche-warn { height: 10px; border: 0; background: var(--warn); opacity: .75; border-radius: 2px; }
 .legende i.flaeche-offen { height: 10px; border: 0; background: var(--muted); opacity: .55; border-radius: 2px; }
+
+/* Normkollisionen & Rangordnung (04) */
+.wegweiser { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 780px) { .wegweiser { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 500px) { .wegweiser { grid-template-columns: minmax(0, 1fr); } }
+.kopf .nav { min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.kopf .nav::-webkit-scrollbar { display: none; }
+#kollisionen .filter { position: static; }
+.koll-wrap { display: grid; gap: 14px; }
+.koll-details-gruppe > * { min-width: 0; }
+.badge.b-ok { background: var(--ok-soft); color: var(--ok); }
+.koll-liste { display: grid; gap: 14px; margin-top: 14px; }
+.koll-karte { background: var(--bg-elev); border: 1px solid var(--rule); border-radius: 12px; padding: 16px; display: grid; gap: 12px; min-width: 0; }
+.koll-karte[hidden] { display: none; }
+.koll-karte > * { min-width: 0; }
+.koll-kopf { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: space-between; }
+.koll-kopf-links { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; min-width: 0; }
+.koll-kopf-links strong { font-family: var(--serif); font-size: 1.06rem; }
+.koll-vergleich { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+@media (max-width: 740px) { .koll-vergleich { grid-template-columns: minmax(0, 1fr); } }
+.koll-box { background: var(--bg); border: 1px solid var(--rule); border-radius: 9px; padding: 10px 12px; display: grid; gap: 6px; align-content: start; min-width: 0; }
+.koll-box.hoeher { background: var(--bg-sunk); }
+.koll-box-kopf { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: space-between; }
+.koll-box .klabel { font-family: var(--mono); font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-3); font-weight: 600; overflow-wrap: anywhere; }
+.koll-box p { margin: 0; font-size: .89rem; line-height: 1.48; color: var(--ink); overflow-wrap: anywhere; }
+.mod-tag { font-family: var(--mono); font-size: .7rem; font-weight: 700; text-transform: uppercase; padding: 2px 7px; border-radius: 999px; background: var(--bg-sunk); color: var(--ink-2); border: 1px solid var(--rule); white-space: nowrap; }
+.mod-tag.mod-verbot, .mod-tag.mod-sanktion { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+.mod-tag.mod-erlaubnis { background: var(--ok-soft); color: var(--ok); border-color: transparent; }
+.mod-tag.mod-gebot, .mod-tag.mod-begrenzung { background: var(--warn-soft); color: var(--warn); border-color: transparent; }
+.koll-zeuge { border-left: 3px solid var(--accent); background: var(--bg); border-radius: 0 8px 8px 0; padding: 8px 12px; font-size: .88rem; display: grid; gap: 3px; }
+.koll-gegen { border-left: 3px solid var(--warn); background: var(--warn-soft); border-radius: 0 8px 8px 0; padding: 8px 12px; font-size: .88rem; display: grid; gap: 3px; }
+.koll-zeuge strong, .koll-gegen strong { font-size: .73rem; text-transform: uppercase; letter-spacing: .07em; color: var(--ink-2); }
+.koll-fuss { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; justify-content: space-between; border-top: 1px solid var(--rule); padding-top: 9px; }
+.koll-details-gruppe { display: grid; gap: 12px; margin-top: 18px; }
+.koll-table-wrap { overflow-x: auto; margin-top: 10px; }
+.koll-table { width: 100%; border-collapse: collapse; font-size: .86rem; min-width: 540px; }
+.koll-table th, .koll-table td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.koll-table th { font-family: var(--mono); font-size: .74rem; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-3); }
+.koll-table td.num, .koll-table th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.koll-table tr.zeile-warn td { background: var(--accent-soft); }
+.lstvg-row { cursor: pointer; }
+.lstvg-row:hover .lstvg-bg { fill: var(--bg-sunk); }
 .explorer-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 16px; align-items: start; }
 @media (max-width: 900px) { .explorer-grid { grid-template-columns: minmax(0, 1fr); } }
 .ebenen-listen { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
@@ -129,7 +172,8 @@ ul.ohne-zuordnung li { overflow-wrap: anywhere; }
       <a href="#so-funktionierts">Beweis-Beispiel</a>
       <a href="#befunde">Befunde</a>
       <a href="#zwst">Zweitwohnungsteuer</a>
-      <a href="#graph">Graph</a>
+      <a href="#graph" class="opt">Graph</a>
+      <a href="#kollisionen" class="opt">Kollisionen</a>
       <a href="#oparl" class="opt">OParl</a>
       <a href="#methodik" class="opt">Methodik</a>
     </nav>
@@ -155,15 +199,16 @@ ul.ohne-zuordnung li { overflow-wrap: anywhere; }
     </div>
     <div class="beweisleiste">
       <span class="pille"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>{{ZERT_DATEIEN}} Münchner Befund-Zertifikate</span>
-      <span class="pille neutral">Zweitwohnungsteuer {{SAETZE_ZWST}} Sätze · Zertifikate {{SAETZE_ZERT}} · Kernel {{SAETZE_KERNEL}}</span>
+      <span class="pille neutral">Zweitwohnungsteuer {{SAETZE_ZWST}} · Kollisionen {{SAETZE_KOLLISIONEN}} · Zertifikate {{SAETZE_ZERT}} · Kernel {{SAETZE_KERNEL}}</span>
       <span class="pille neutral">{{VERWEISE}} Verweise · {{BEFUNDE}} Befunde · {{HOCH}} hoch und gegengeprüft</span>
     </div>
     <nav class="wegweiser" aria-label="Abschnitte">
       <a href="#befunde"><span class="nr">01</span><strong>Geprüfte Befunde</strong><span class="t">{{SEITEN}} Seiten, {{FUNDSTELLEN}} Fundstellen, je mit Live-Link und Zertifikat</span></a>
       <a href="#zwst"><span class="nr">02</span><strong>Zweitwohnungsteuer</strong><span class="t">ZwStS + Art. 3 Abs. 3 BayKAG, bitgleich mit Lean</span></a>
       <a href="#graph"><span class="nr">03</span><strong>3-Ebenen-Graph</strong><span class="t">Welche Landes- und Bundesgesetze München trägt</span></a>
-      <a href="#oparl"><span class="nr">04</span><strong>OParl-Monitor</strong><span class="t">{{OPARL_PAPIERE}} Stadtratspapiere gegen das Register</span></a>
-      <a href="#methodik"><span class="nr">05</span><strong>Methodik</strong><span class="t">Reichweite, Grenzen, Vorbehalt</span></a>
+      <a href="#kollisionen"><span class="nr">04</span><strong>Normkollisionen</strong><span class="t">Rangordnung, LStVG-Verfallsuhr, Bußgelder, EU</span></a>
+      <a href="#oparl"><span class="nr">05</span><strong>OParl-Monitor</strong><span class="t">{{OPARL_PAPIERE}} Stadtratspapiere gegen das Register</span></a>
+      <a href="#methodik"><span class="nr">06</span><strong>Methodik</strong><span class="t">Reichweite, Grenzen, Vorbehalt</span></a>
     </nav>
   </div>
 </section>
@@ -316,10 +361,21 @@ ul.ohne-zuordnung li { overflow-wrap: anywhere; }
   </div>
 </section>
 
+<section class="teil" id="kollisionen">
+  <div class="wrap">
+    <div class="teil-kopf">
+      <span class="nr">04 · NORMKOLLISIONEN &amp; RANGORDNUNG</span>
+      <h2>Wo Münchner Ortsrecht auf EU, Grundgesetz, Bund und Bayern trifft</h2>
+      <p>Neben Verweislücken prüft leanrecht deterministische Rangordnungs-Invarianten über alle {{SATZUNGEN}} Münchner Vorschriften (LStVG-Befristung, Bußgeld-Obergrenzen, unmittelbare EU-Verordnungen, Eingangsformeln) und beweist im deontischen Pilot zehn reale Konfliktfälle mit Zeugen und Gegenbeleg in Lean 4.</p>
+    </div>
+{{KOLLISIONEN}}
+  </div>
+</section>
+
 <section class="teil" id="oparl">
   <div class="wrap">
     <div class="teil-kopf">
-      <span class="nr">04 · OPARL-MONITOR</span>
+      <span class="nr">05 · OPARL-MONITOR</span>
       <h2>Stadtratspapiere gegen das Register</h2>
       <p>Live-Abruf der OParl-Schnittstelle von muenchen-transparent.de am {{OPARL_DATUM}} (Papiere seit {{OPARL_SEIT}}). Ein Papier ist „relevant“, wenn es eine Satzung oder Verordnung erlässt, ändert oder aufhebt; „zugeordnet“, wenn es eindeutig eine Vorschrift des Registers trifft.</p>
     </div>
@@ -349,7 +405,7 @@ ul.ohne-zuordnung li { overflow-wrap: anywhere; }
 <section class="teil" id="methodik">
   <div class="wrap">
     <div class="teil-kopf">
-      <span class="nr">05 · METHODIK</span>
+      <span class="nr">06 · METHODIK</span>
       <h2>Was bewiesen ist – und was nicht</h2>
     </div>
     <div class="zwei">
@@ -376,7 +432,7 @@ ul.ohne-zuordnung li { overflow-wrap: anywhere; }
 <footer>
   <div class="wrap">
     <div><strong>{{DOMAIN}}/muenchen</strong> · erzeugt mit <code>leanrecht build-site</code> · Stand {{STAND}} · <a href="../">zur Bundesseite</a></div>
-    <div>Quellen: Stadtrecht der Landeshauptstadt München (stadt.muenchen.de), BAYERN.RECHT (gesetze-bayern.de), gesetze-im-internet.de, OParl-Schnittstelle von muenchen-transparent.de. Alle Daten dieser Seite: <a href="data.json">data.json</a>. Lean: Zertifikate je Befund verlinkt, dazu <a href="zertifikate/Kernel.lean">Kernel.lean</a> und <a href="zertifikate/Zweitwohnungsteuer.lean">Zweitwohnungsteuer.lean</a>.</div>
+    <div>Quellen: Stadtrecht der Landeshauptstadt München (stadt.muenchen.de), BAYERN.RECHT (gesetze-bayern.de), gesetze-im-internet.de, OParl-Schnittstelle von muenchen-transparent.de. Alle Daten dieser Seite: <a href="data.json">data.json</a>. Lean: Zertifikate je Befund verlinkt, dazu <a href="zertifikate/Kernel.lean">Kernel.lean</a>, <a href="zertifikate/Zweitwohnungsteuer.lean">Zweitwohnungsteuer.lean</a> und <a href="zertifikate/Kollisionen.lean">Kollisionen.lean</a>.</div>
     <div class="impressum"><strong>Impressum und Vorbehalt.</strong> Die Angaben nach § 5 DDG und § 18 Abs. 2 MStV werden vor der öffentlichen Freischaltung ergänzt. Diese Seite ist ein offenes Forschungs- und Dokumentationsprojekt und keine Rechtsdienstleistung (§ 2 RDG) sowie keine geschäftsmäßige Hilfeleistung in Steuersachen (§§ 2, 5 StBerG). Meldungen an die Landeshauptstadt München sind Entwürfe und werden nicht automatisch versandt. Für die Zweitwohnungsteuer im Einzelfall gilt allein der Bescheid der Landeshauptstadt München.</div>
   </div>
 </footer>
@@ -1037,6 +1093,90 @@ var ZK = (function () {
       b.addEventListener("click", function () { zeigeGesetz(b.getAttribute("data-slug")); });
     });
     if (D.explorer && D.explorer.length) zeigeGesetz(D.explorer[0].slug);
+  })();
+
+  /* 04 Normkollisionen: LStVG-Verfallsuhr SVG & Filter */
+  (function () {
+    var k = D.kollisionen, svg = $("lstvg-svg");
+    if (k && k.lstvg && k.lstvg.length && svg) {
+      var rows = k.lstvg;
+      var W = 920, rowH = 25, topY = 34, botPad = 24;
+      var H = topY + rows.length * rowH + botPad;
+      svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+      var x0 = 244, x1 = 720, yMin = 2005, yMax = 2045;
+      function parseYr(iso) {
+        if (!iso) return null;
+        var p = iso.split("-");
+        if (p.length < 3) return null;
+        return Number(p[0]) + (Number(p[1]) - 1) / 12 + (Number(p[2]) - 1) / 365.25;
+      }
+      function datumDe(iso) {
+        if (!iso) return "–";
+        var p = iso.split("-");
+        return p.length === 3 ? p[2] + "." + p[1] + "." + p[0] : iso;
+      }
+      function px(yr) {
+        var c = Math.max(yMin, Math.min(yMax, yr));
+        return x0 + (c - yMin) / (yMax - yMin) * (x1 - x0);
+      }
+      /* Jahres-Gitter 2005..2045 */
+      for (var y = yMin; y <= yMax; y += 5) {
+        var gx = px(y);
+        svg.appendChild(svgEl("line", { x1: gx, y1: topY - 8, x2: gx, y2: H - botPad + 4, stroke: "var(--rule)", "stroke-width": 1 }));
+        svg.appendChild(svgEl("text", { x: gx, y: 18, "text-anchor": "middle", "font-family": "var(--mono)", "font-size": 10.5, fill: "var(--ink-3)" }, String(y)));
+      }
+      svg.appendChild(svgEl("text", { x: 8, y: 18, "font-family": "var(--mono)", "font-size": 10.5, "font-weight": 700, fill: "var(--ink-3)" }, "VERORDNUNG (LSTVG)"));
+      svg.appendChild(svgEl("text", { x: x1 + 22, y: 18, "font-family": "var(--mono)", "font-size": 10.5, "font-weight": 700, fill: "var(--ink-3)" }, "FRIST / STATUS"));
+
+      /* Stichtag-Linie */
+      var heuteYr = parseYr(k.stichtag) || 2026.95;
+      var hx = px(heuteYr);
+      svg.appendChild(svgEl("line", { x1: hx, y1: topY - 10, x2: hx, y2: H - botPad + 6, stroke: "var(--accent)", "stroke-width": 1.6, "stroke-dasharray": "4 3" }));
+      svg.appendChild(svgEl("text", { x: hx, y: H - 6, "text-anchor": "middle", "font-family": "var(--mono)", "font-size": 10, "font-weight": 700, fill: "var(--accent)" }, "Heute " + datumDe(k.stichtag)));
+
+      rows.forEach(function (r, idx) {
+        var ry = topY + idx * rowH;
+        var g = svgEl("g", { "class": "lstvg-row" });
+        g.appendChild(svgEl("rect", { "class": "lstvg-bg", x: 0, y: ry, width: W, height: rowH, rx: 4, fill: "transparent" }));
+        var titel = r.kurztitel.length > 24 ? r.kurztitel.slice(0, 23) + "…" : r.kurztitel;
+        var isUrgent = r.urteil === "laeuft_bald_ab" || r.urteil === "abgelaufen";
+        var isAusn = r.urteil === "unbewehrt_oder_ausnahme";
+        var isFehltSoll = !isUrgent && !isAusn && r.fehlt_soll_befristung;
+        var col = isUrgent ? "var(--accent)" : (isAusn ? "var(--muted)" : (isFehltSoll ? "var(--warn)" : "var(--ok)"));
+
+        g.appendChild(svgEl("text", { x: 8, y: ry + 16, "font-family": "var(--mono)", "font-size": 10.5, "font-weight": 700, fill: isUrgent ? "var(--accent)" : "var(--ink-2)" }, "Nr. " + r.nr));
+        g.appendChild(svgEl("text", { x: 64, y: ry + 16, "font-size": 11.5, "font-weight": isUrgent ? 700 : 500, fill: isUrgent ? "var(--accent)" : "var(--ink)" }, titel));
+
+        var sYr = parseYr(r.inkraft_am) || 2015;
+        var eYr = parseYr(r.wirksames_ende) || (sYr + r.max_jahre);
+        var sx = px(sYr), ex = Math.max(sx + 6, px(eYr));
+        var barAttrs = { x: sx, y: ry + 7, width: ex - sx, height: 10, rx: 3, fill: col, opacity: isAusn ? "0.45" : (isFehltSoll ? "0.62" : "0.86") };
+        if (isFehltSoll) { barAttrs["stroke"] = "var(--warn)"; barAttrs["stroke-dasharray"] = "4 2"; barAttrs["stroke-width"] = 1.2; }
+        g.appendChild(svgEl("rect", barAttrs));
+        g.appendChild(svgEl("circle", { cx: ex, cy: ry + 12, r: isUrgent ? 4.5 : 3, fill: col }));
+
+        var rechtsText = isUrgent
+          ? datumDe(r.wirksames_ende) + " (" + r.resttage + " Tage!)"
+          : (isAusn ? "Ausnahme (unbewehrt)" : datumDe(r.wirksames_ende) + (isFehltSoll ? " · ohne Klausel" : " · befristet"));
+        g.appendChild(svgEl("text", { x: x1 + 22, y: ry + 16, "font-family": "var(--mono)", "font-size": 10, "font-weight": isUrgent ? 700 : 500, fill: isUrgent ? "var(--accent)" : "var(--ink-2)" }, rechtsText));
+
+        var infoTxt = "Nr. " + r.nr + " " + r.kurztitel + " · in Kraft ab " + datumDe(r.inkraft_am) +
+          " · Höchstlaufzeit " + r.max_jahre + " J. (" + (r.ist_art30 ? "Art. 30 Abs. 1 S. 2 LStVG" : "Art. 50 Abs. 2 LStVG") + ") · " + r.hinweis;
+        g.addEventListener("mouseenter", function () { $("lstvg-info").textContent = infoTxt; });
+        g.addEventListener("click", function () { $("lstvg-info").textContent = infoTxt; });
+        svg.appendChild(g);
+      });
+    }
+
+    var kChips = Array.prototype.slice.call(document.querySelectorAll("[data-koll-filter]"));
+    var kKarten = Array.prototype.slice.call(document.querySelectorAll("#koll-liste > .koll-karte"));
+    function filterKoll(f) {
+      kKarten.forEach(function (el) {
+        el.hidden = !(f === "alle" || el.getAttribute("data-koll-gruppe") === f);
+      });
+      kChips.forEach(function (c) { c.setAttribute("aria-pressed", String(c.getAttribute("data-koll-filter") === f)); });
+    }
+    kChips.forEach(function (c) { c.addEventListener("click", function () { filterKoll(c.getAttribute("data-koll-filter")); }); });
   })();
 
   /* Selbsttest gegen die Lean-Beispiele */

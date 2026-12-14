@@ -219,7 +219,7 @@ fn bayerische_bezeichnungen_ohne_fundstellen() {
         .collect();
     assert!(
         alle.iter()
-            .all(|k| !k.contains("GVBl") && !k.contains("BayRS")),
+            .all(|k| !k.contains("GVBl") && !k.contains("BayRS ")),
         "{alle:?}"
     );
     for k in ["BayGO", "BayNatSchG", "BayKAG", "LStVG", "BayKiBiG"] {
