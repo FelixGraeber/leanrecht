@@ -1,8 +1,10 @@
 # Checks and GitHub Pages deployment for leanrecht.de.
 #
 # The GII corpus (data/gii, ~290 MB) is not in the repository and is not fetched here; the
-# full-corpus tests skip without it. The site is rebuilt from the committed results/, lean/,
-# fixtures/ and meldungen/ and must match the committed site/ byte for byte.
+# full-corpus tests skip without it. The site — the federal page and site/muenchen/ — is rebuilt
+# from the committed results/ (incl. muenchen_report.json, muenchen_oparl_live.json), lean/,
+# fixtures/ (incl. muenchen_audit_verifiziert.json) and meldungen/; it must match the committed
+# site/ byte for byte, and a second build must reproduce the first.
 name: ci-pages
 
 on:
@@ -30,7 +32,7 @@ jobs:
       - uses: Swatinem/rust-cache@v2
       - run: cargo fmt --all --check
       - run: cargo clippy --workspace --all-targets -- -D warnings
-      # Node (vorinstalliert) prüft den Fristen-Kern der Seite gegen den Rust-Spiegel.
+      # Node (vorinstalliert) prüft den Fristen- und den ZwSt-Kern der Seiten gegen Rust.
       - run: node --version
       - run: cargo test --workspace --release
 
@@ -63,8 +65,14 @@ jobs:
         run: >-
           ./target/release/leanrecht build-site --results-dir results --lean-dir lean
           --fixtures-dir fixtures --meldungen-dir meldungen --out site
-      - name: committed site/ is up to date
+      - name: committed site/ (incl. site/muenchen/) is up to date
         run: git diff --exit-code --stat -- site && test -z "$(git status --porcelain -- site)"
+      - name: second build is byte-identical
+        run: |
+          ./target/release/leanrecht build-site --results-dir results --lean-dir lean \
+            --fixtures-dir fixtures --meldungen-dir meldungen --out "$RUNNER_TEMP/site2"
+          diff -r site "$RUNNER_TEMP/site2"
+          test -f site/muenchen/index.html && test -f site/muenchen/data.json
       - uses: actions/configure-pages@v5
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
       - uses: actions/upload-pages-artifact@v3

@@ -1,0 +1,1411 @@
+{
+  "graph": {
+    "bayern": [
+      {
+        "gesetz": "BayGO",
+        "satzungen": 172,
+        "titel": "Gemeindeordnung für den Freistaat Bayern"
+      },
+      {
+        "gesetz": "BayNatSchG",
+        "satzungen": 60,
+        "titel": "Gesetz über den Schutz der Natur, die Pflege der Landschaft und die Erholung in der freien Natur"
+      },
+      {
+        "gesetz": "BayBO",
+        "satzungen": 58,
+        "titel": "Bayerische Bauordnung"
+      },
+      {
+        "gesetz": "BayEUG",
+        "satzungen": 54,
+        "titel": "Bayerisches Gesetz über das Erziehungs- und Unterrichtswesen"
+      },
+      {
+        "gesetz": "BayKAG",
+        "satzungen": 45,
+        "titel": "Kommunalabgabengesetz"
+      },
+      {
+        "gesetz": "LStVG",
+        "satzungen": 19,
+        "titel": "Gesetz über das Landesstrafrecht und das Verordnungsrecht auf dem Gebiet der öffentlichen Sicherheit und Ordnung"
+      },
+      {
+        "gesetz": "BayVwVfG",
+        "satzungen": 14,
+        "titel": "Bayerisches Verwaltungsverfahrensgesetz"
+      },
+      {
+        "gesetz": "BayStrWG",
+        "satzungen": 13,
+        "titel": "Bayerisches Straßen- und Wegegesetz"
+      },
+      {
+        "gesetz": "BayKG",
+        "satzungen": 2,
+        "titel": "Kostengesetz"
+      }
+    ],
+    "bund": [
+      {
+        "gesetz": "SGB",
+        "satzungen": 20,
+        "titel": "Sozialgesetzbuch, alle Bücher (Vereinigungsmenge)"
+      },
+      {
+        "gesetz": "AO",
+        "satzungen": 16,
+        "titel": "gesetze-im-internet.de/ao_1977"
+      },
+      {
+        "gesetz": "BauGB",
+        "satzungen": 13,
+        "titel": "gesetze-im-internet.de/bbaug"
+      },
+      {
+        "gesetz": "BGB",
+        "satzungen": 3,
+        "titel": "gesetze-im-internet.de/bgb"
+      },
+      {
+        "gesetz": "OWiG",
+        "satzungen": 2,
+        "titel": "gesetze-im-internet.de/owig_1968"
+      }
+    ]
+  },
+  "kennzahlen": {
+    "bayern_gesetze": 36,
+    "befunde": 163,
+    "bund_gesetze": 6153,
+    "fremde_erlassbehoerde": [
+      "A10",
+      "A11",
+      "A13",
+      "A18"
+    ],
+    "fundstellen_nach_urteil": {
+      "echter_fehler": 21,
+      "fehlalarm": 2,
+      "gegenbeleg": 5
+    },
+    "hoch_plausibel": 27,
+    "live_bestaetigt": 28,
+    "pruefung_ms": 628,
+    "register_fundstellen": 28,
+    "register_seiten": 19,
+    "satzungen": 348,
+    "verweise": 6415
+  },
+  "lean": {
+    "axiome": 0,
+    "kernel": 16,
+    "native_decide": 0,
+    "saetze": 131,
+    "sorry": 0,
+    "zertifikat_dateien": 30,
+    "zertifikate": 60,
+    "zweitwohnungsteuer": 55
+  },
+  "oparl": {
+    "abgerufen_am": "2026-12-14",
+    "created_since": "2026-08-16",
+    "papiere_geladen": 1116,
+    "papiere_relevant": 40,
+    "papiere_zugeordnet": 2,
+    "relevant_ohne_zuordnung": 38,
+    "seiten_geladen": 12,
+    "treffer": [
+      {
+        "kurztitel": "ACVV",
+        "reference": "26-32/V01301",
+        "risi": "https://risi.muenchen.de/risi/sitzungsvorlage/detail/9875281",
+        "stadtrecht_nr": "331",
+        "staerke": "mittel",
+        "titel": "Taskforce Bahnhofsviertel - Finanzierung und weitere Maßnahmen",
+        "vorlage": "9875281",
+        "web": "https://www.muenchen-transparent.de/antraege/9875281"
+      },
+      {
+        "kurztitel": "GeodatenService-Gebührensatzung",
+        "reference": "26-32/V01398",
+        "risi": "https://risi.muenchen.de/risi/sitzungsvorlage/detail/9954581",
+        "stadtrecht_nr": "831",
+        "staerke": "mittel",
+        "titel": "Satzung zur Änderung der Satzung über die Gebühren für die Benutzung des GeodatenService der Landeshauptstadt München (GeodatenService-Gebührensatzung)",
+        "vorlage": "9954581",
+        "web": "https://www.muenchen-transparent.de/antraege/9954581"
+      }
+    ]
+  },
+  "register": [
+    {
+      "belege": [
+        {
+          "art": "stadtrecht",
+          "titel": "Stadtrecht Nr. 155 (live, Version 2)",
+          "url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/155/version2/0.html"
+        },
+        {
+          "art": "gii",
+          "titel": "§ 55 WaffG",
+          "url": "https://www.gesetze-im-internet.de/waffg_2002/__55.html"
+        }
+      ],
+      "erlassbehoerde": null,
+      "fundstellen": [
+        {
+          "befund_id": "muc_0155:§ 9 Abs. 2->waffg_2002:§ 55 Abs. 1 Nr. 25",
+          "begruendung": "Der Fehler sitzt im Hinweis auf weitere Bußgeldvorschriften. Die zitierte Nummer existiert im geltenden § 55 Abs. 1 WaffG nicht; § 9 Abs. 1 nennt für die Stadionverbote eine eigene Grundlage.",
+          "nachfolgenorm": null,
+          "scan": {
+            "byte_span": [
+              6301,
+              6320
+            ],
+            "fundtext": "§ 55 Abs. 1 Nr. 25",
+            "kategorie": "BundBussgeld",
+            "konfidenz": "Hoch",
+            "lean_modul": "LeanRecht.Muenchen.Certs.M_muc_0155_9_Abs_2_waffg_2002_55_Abs_1_Nr_25_9e088cfa",
+            "source_sha256": "8e40a068e5ed36e4be20f2fd7657ef7ed9d15821f29046345aac552b4de21161",
+            "status": "ZielFehltInVollstaendigemDokument",
+            "zertifikat": "zertifikate/M_muc_0155_9_Abs_2_waffg_2002_55_Abs_1_Nr_25_9e088cfa.lean"
+          },
+          "stelle": "§ 9 Abs. 2",
+          "urteil": "echter_fehler",
+          "zitiert": "§ 55 Abs. 1 Nr. 25 WaffG"
+        }
+      ],
+      "jahrgangsnotiz": null,
+      "kern": "§ 9 Abs. 2 nennt § 55 Abs. 1 Nr. 25 WaffG; der heutige Absatz kennt nur Nrn. 1–4 und regelt Ausnahmen.",
+      "kurztitel": "Dante-StadionV",
+      "live_bestaetigt": true,
+      "live_geprueft": "2026-12-14",
+      "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/155/version2/0.html",
+      "nr": "155",
+      "urteil": "echter_fehler",
+      "zielklarstellung": null
+    },
+    {
+      "belege": [
+        {
+          "art": "stadtrecht",
+          "titel": "Stadtrecht Nr. 840 (live, Version 1)",
+          "url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/840/version1/0.html"
+        },
+        {
+          "art": "gii",
+          "titel": "§ 69 KrWG",
+          "url": "https://www.gesetze-im-internet.de/krwg/__69.html"
+        }
+      ],
+      "erlassbehoerde": null,
+      "fundstellen": [
+        {
+          "befund_id": "muc_0840:§ 9#erlass:krw_abfg",
+          "begruendung": "Das aufgehobene Gesetz ist als heutige Bußgeldfundstelle unbrauchbar. Ob ein Verhalten heute § 69 KrWG erfüllt, hängt vom jeweiligen Tatbestand ab.",
+          "nachfolgenorm": "§ 69 KrWG",
+          "scan": {
+            "byte_span": [
+              8265,
+              8303
+            ],
+            "fundtext": "Kreislaufwirtschafts- und Abfallgesetz",
+            "kategorie": "AufgehobenesGesetzBussgeld",
+            "konfidenz": "Hoch",
+            "lean_modul": "LeanRecht.Muenchen.Certs.E_muc_0840_9_erlass_krw_abfg_026ca099",
+            "source_sha256": "5455cc4dffe4deafa6621dc4cd9184c702cceece418d4ba5ada7398d47458b10",
+            "status": "ZielAufgehoben",
+            "zertifikat": "zertifikate/E_muc_0840_9_erlass_krw_abfg_026ca099.lean"
+          },
+          "stelle": "§ 9 Abs. 2",
+          "urteil": "echter_fehler",
+          "zitiert": "§ 61 Kreislaufwirtschafts- und Abfallgesetz"
+        }
+      ],
+      "jahrgangsnotiz": null,
+      "kern": "§ 9 Abs. 2 ordnet Verstößen ausdrücklich § 61 KrW-/AbfG zu; das Gesetz ist aufgehoben.",
+      "kurztitel": "LändeanlageS",
+      "live_bestaetigt": true,
+      "live_geprueft": "2026-12-14",
+      "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/840/version1/0.html",
+      "nr": "840",
+      "urteil": "echter_fehler",
+      "zielklarstellung": null
+    },
+    {
+      "belege": [
+        {
+          "art": "stadtrecht",
+          "titel": "Stadtrecht Nr. 997 (live, Version 2)",
+          "url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/997/version2/0.html"
+        },
+        {
+          "art": "gii",
+          "titel": "§ 17 BMG",
+          "url": "https://www.gesetze-im-internet.de/bmg/__17.html"
+        },
+        {
+          "art": "stadtrecht",
+          "titel": "Steuerauskunft der Stadt München",
+          "url": "https://stadt.muenchen.de/service/info/zweitwohnungsteuer/1074722/n0/"
+        }
+      ],
+      "erlassbehoerde": null,
+      "fundstellen": [
+        {
+          "befund_id": "muc_0997:§ 8#erlass:baymeldeg",
+          "begruendung": "Echter Verweisfehler, im Vollzug abgemildert: München versendet nach Anmeldung einer Nebenwohnung regelmäßig das Steuerformular.",
+          "nachfolgenorm": "§ 17 BMG",
+          "scan": {
+            "byte_span": [
+              5831,
+              5854
+            ],
+            "fundtext": "Bayerischen Meldegesetz",
+            "kategorie": "AufgehobenesGesetz",
+            "konfidenz": "Hoch",
+            "lean_modul": "LeanRecht.Muenchen.Certs.E_muc_0997_8_erlass_baymeldeg_debc91a7",
+            "source_sha256": "ffac5b4a1144dd74c487c96e64836116f8bc35f5f0ada51a6c6e985e5d82dc28",
+            "status": "ZielAufgehoben",
+            "zertifikat": "zertifikate/E_muc_0997_8_erlass_baymeldeg_debc91a7.lean"
+          },
+          "stelle": "§ 8 Abs. 1",
+          "urteil": "echter_fehler",
+          "zitiert": "Bayerisches Meldegesetz"
+        }
+      ],
+      "jahrgangsnotiz": null,
+      "kern": "§ 8 Abs. 1 erkennt die Meldung nach dem Bayerischen Meldegesetz als Anzeige an; heute regelt § 17 BMG die An- und Abmeldung. Im Vollzug abgemildert.",
+      "kurztitel": "ZwStS",
+      "live_bestaetigt": true,
+      "live_geprueft": "2026-12-14",
+      "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/997/version2/0.html",
+      "nr": "997",
+      "urteil": "echter_fehler",
+      "zielklarstellung": null
+    },
+    {
+      "belege": [
+        {
+          "art": "stadtrecht",
+          "titel": "Stadtrecht Nr. 580 (live, Version 6)",
+          "url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/580/version6/0.html"
+        },
+        {
+          "art": "gesetze_bayern",
+          "titel": "Art. 23a BayKiBiG (aufgehoben)",
+          "url": "https://www.gesetze-bayern.de/Content/Document/BayKiBiG-23a"
+        },
+        {
+          "art": "gesetze_bayern",
+          "titel": "Art. 34 Abs. 4 BayKiBiG",
+          "url": "https://www.gesetze-bayern.de/Content/Document/BayKiBiG-34"
+        },
+        {
+          "art": "gii",
+          "titel": "§ 58 SGB VIII",
+          "url": "https://www.gesetze-im-internet.de/sgb_8/__58.html"
+        }
+      ],
+      "erlassbehoerde": null,
+      "fundstellen": [
+        {
+          "befund_id": "muc_0580:§ 5 Abs. 2->by_baykibig:Art. 23a Abs. 8",
+          "begruendung": "Art. 23a BayKiBiG ist aufgehoben; Art. 34 Abs. 4 ordnet seine Weiteranwendung für vor dem 1. Januar 2025 geborene Kinder ausdrücklich an. Für diesen Jahrgangsbereich trägt die Übergangsvorschrift den Verweis.",
+          "nachfolgenorm": "Art. 34 Abs. 4 BayKiBiG (Weiteranwendung)",
+          "scan": {
+            "byte_span": [
+              9121,
+              9136
+            ],
+            "fundtext": "Art. 23a Abs. 8",
+            "kategorie": "LandVerweis",
+            "konfidenz": "Hoch",
+            "lean_modul": "LeanRecht.Muenchen.Certs.M_muc_0580_5_Abs_2_by_baykibig_Art_23a_Abs_8_ec740980",
+            "source_sha256": "80daf29aaf3912fa6d1669662dd202466ef2dea0227b4192083d8df17c891278",
+            "status": "ZielAufgehoben",
+            "zertifikat": "zertifikate/M_muc_0580_5_Abs_2_by_baykibig_Art_23a_Abs_8_ec740980.lean"
+          },
+          "stelle": "§ 5 Abs. 2",
+          "urteil": "gegenbeleg",
+          "zitiert": "Art. 23a Abs. 8 BayKiBiG"
+        },
+        {
+          "befund_id": "muc_0580:§ 4->sgb_8:§ 58a",
+          "begruendung": "Für die Bescheinigung über die Alleinsorge steht noch § 58a SGB VIII; die schriftliche Auskunft regelt heute § 58 Abs. 2 SGB VIII.",
+          "nachfolgenorm": "§ 58 Abs. 2 SGB VIII",
+          "scan": {
+            "byte_span": [
+              7057,
+              7097
+            ],
+            "fundtext": "§ 58a des Achten Buchs Sozialgesetzbuch",
+            "kategorie": "BundVerweis",
+            "konfidenz": "Hoch",
+            "lean_modul": "LeanRecht.Muenchen.Certs.M_muc_0580_4_sgb_8_58a_e6668f11",
+            "source_sha256": "80daf29aaf3912fa6d1669662dd202466ef2dea0227b4192083d8df17c891278",
+            "status": "ZielFehltInVollstaendigemDokument",
+            "zertifikat": "zertifikate/M_muc_0580_4_sgb_8_58a_e6668f11.lean"
+          },
+          "stelle": "§ 4",
+          "urteil": "echter_fehler",
+          "zitiert": "§ 58a SGB VIII"
+        }
+      ],
+      "jahrgangsnotiz": "§ 5 Abs. 2 (100-€-Gebührenregel): Für vor dem 01.01.2025 geborene Kinder ist Art. 23a BayKiBiG nach Art. 34 Abs. 4 BayKiBiG weiter anzuwenden – Gegenbeleg. Für ab dem 01.01.2025 geborene Kinder trägt keine Übergangsvorschrift den Verweis.",
+      "kern": "Zwei Urteile in einer Satzung: § 5 Abs. 2 ist für ältere Jahrgänge durch eine Übergangsvorschrift gedeckt, § 4 verweist auf eine nicht mehr existierende Norm.",
+      "kurztitel": "Gebührensatzung",
+      "live_bestaetigt": true,
+      "live_geprueft": "2026-12-14",
+      "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/580/version6/0.html",
+      "nr": "580",
+      "urteil": "echter_fehler",
+      "zielklarstellung": null
+    },
+    {
+      "belege": [
+        {
+          "art": "stadtrecht",
+          "titel": "Stadtrecht Nr. 51 (live, Version 1)",
+          "url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/51/version1/0.html"
+        },
+        {
+          "art": "gii",
+          "titel": "SGB XII",
+          "url": "https://www.gesetze-im-internet.de/sgb_12/"
+        },
+        {
+          "art": "gesetze_bayern",
+          "titel": "AGSG",
+          "url": "https://www.gesetze-bayern.de/Content/Document/BayAGSG"
+        }
+      ],
+      "erlassbehoerde": null,
+      "fundstellen": [
+        {
+          "befund_id": "muc_0051:§ 1#erlass:bshg",
+          "begruendung": "Der alte Verweis steht im Aufgabenkatalog; für die heutige Zuständigkeit ist das SGB XII maßgeblich.",
+          "nachfolgenorm": "SGB XII",
+          "scan": {
+            "byte_span": [
+              1474,
+              1478
+            ],
+            "fundtext": "BSHG",
+            "kategorie": "AufgehobenesGesetz",
+            "konfidenz": "Hoch",
+            "lean_modul": "LeanRecht.Muenchen.Certs.E_muc_0051_1_erlass_bshg_1b1ba40c",
+            "source_sha256": "4297a0fa5e3aa854a8aabfdee57ad03e9e3a9fa96a5cc8480f0e7eab8547da8a",
+            "status": "ZielAufgehoben",
+            "zertifikat": "zertifikate/E_muc_0051_1_erlass_bshg_1b1ba40c.lean"
+          },
+          "stelle": "§ 1",
+          "urteil": "echter_fehler",
+          "zitiert": "§§ 1, 8 und 10 BSHG"
+        },
+        {
+          "befund_id": "muc_0051:§ 1#erlass:agbshg",
+          "begruendung": "Das bayerische Ausführungsrecht zur Sozialhilfe steht heute im AGSG (Teil 10).",
+          "nachfolgenorm": "AGSG, Teil 10",
+          "scan": {
+            "byte_span": [
+              1560,
+              1566
+            ],
+            "fundtext": "AGBSHG",
+            "kategorie": "AufgehobenesGesetz",
+            "konfidenz": "Hoch",
+            "lean_modul": "LeanRecht.Muenchen.Certs.E_muc_0051_1_erlass_agbshg_56873d65",
+            "source_sha256": "4297a0fa5e3aa854a8aabfdee57ad03e9e3a9fa96a5cc8480f0e7eab8547da8a",
+            "status": "ZielAufgehoben",
+            "zertifikat": "zertifikate/E_muc_0051_1_erlass_agbshg_56873d65.lean"
+          },
+          "stelle": "§ 1",
+          "urteil": "echter_fehler",
+          "zitiert": "AGBSHG"
+        }
+      ],
+      "jahrgangsnotiz": null,
+      "kern": "Die Aufgaben des Sozialhilfeausschusses werden weiterhin über BSHG und AGBSHG beschrieben (redaktioneller Fehler).",
+      "kurztitel": "SozialhilfeausschussS",
+      "live_bestaetigt": true,
+      "live_geprueft": "2026-12-14",
+      "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/51/version1/0.html",
+      "nr": "51",
+      "urteil": "echter_fehler",
+      "zielklarstellung": null
+    },
+    {
+      "belege": [
+        {
+          "art": "stadtrecht",
+          "titel": "Stadtrecht Nr. 250 (live, Version 1)",
+          "url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/250/version1/0.html"
+        },
+        {
+          "art": "gii",
+          "titel": "KrWG",
+          "url": "https://www.gesetze-im-internet.de/krwg/"
+        }
+      ],
+      "erlassbehoerde": null,
+      "fundstellen": [
+        {
+          "befund_id": "muc_0250:§ 1#erlass:krw_abfg",
+          "begruendung": "Unberührtheitsklausel: deklaratorisch, das jeweils geltende Bundesabfallrecht gilt ohnehin.",
+          "nachfolgenorm": "KrWG",
+          "scan": {
+            "byte_span": [
+              2104,
+              2144
+            ],
+            "fundtext": "Kreislaufwirtschafts- und Abfallgesetzes",
+            "kategorie": "AufgehobenesGesetz",
+            "konfidenz": "Hoch",
+            "lean_modul": "LeanRecht.Muenchen.Certs.E_muc_0250_1_erlass_krw_abfg_7959706f",
+            "source_sha256": "37c898aa8ba46df135a8bdcce61bc4563b3562259903466788fc9cb8eceb0e0a",
+            "status": "ZielAufgehoben",
+            "zertifikat": "zertifikate/E_muc_0250_1_erlass_krw_abfg_7959706f.lean"
+          },
+          "stelle": "§ 1 Abs. 3",
+          "urteil": "gegenbeleg",
+          "zitiert": "Kreislaufwirtschafts- und Abfallgesetz (unberührt)"
+        },
+        {
+          "befund_id": "muc_0250:§ 2#erlass:krw_abfg",
+          "begruendung": "Unberührtheitsklausel: deklaratorisch, das jeweils geltende Bundesabfallrecht gilt ohnehin.",
+          "nachfolgenorm": "KrWG",
+          "scan": {
+            "byte_span": [
+              2605,
+              2645
+            ],
+            "fundtext": "Kreislaufwirtschafts- und Abfallgesetzes",
+            "kategorie": "AufgehobenesGesetz",
+            "konfidenz": "Hoch",
+            "lean_modul": "LeanRecht.Muenchen.Certs.E_muc_0250_2_erlass_krw_abfg_cf0ee276",
+            "source_sha256": "37c898aa8ba46df135a8bdcce61bc4563b3562259903466788fc9cb8eceb0e0a",
+            "status": "ZielAufgehoben",
+            "zertifikat": "zertifikate/E_muc_0250_2_erlass_krw_abfg_cf0ee276.lean"
+          },
+          "stelle": "§ 2 Abs. 2",
+          "urteil": "gegenbeleg",
+          "zitiert": "Kreislaufwirtschafts- und Abfallgesetz (unberührt)"
+        }
+      ],
+      "jahrgangsnotiz": null,
+      "kern": "§§ 1 Abs. 3 und 2 Abs. 2 erklären Bundesabfallrecht lediglich für unberührt. Der Name ist veraltet, eine Regelungslücke folgt daraus nicht.",
+      "kurztitel": "ReinhaltungsV",
+      "live_bestaetigt": true,
+      "live_geprueft": "2026-12-14",
+      "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/250/version1/0.html",
+      "nr": "250",
+      "urteil": "gegenbeleg",
+      "zielklarstellung": null
+    },
+    {
+      "belege": [
+        {
+          "art": "stadtrecht",
+          "titel": "Stadtrecht Nr. 277 (live, Version 6)",
+          "url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/277/version6/0.html"
+        },
+        {
+          "art": "gii",
+          "titel": "§ 3 ElektroG",
+          "url": "https://www.gesetze-im-internet.de/elektrog_2015/__3.html"
+        }
+      ],
+      "erlassbehoerde": null,
+      "fundstellen": [
+        {
+          "befund_id": "muc_0277:§ 8#erlass:krw_abfg",
+          "begruendung": "Gewichtiger als bei Nr. 250: Das alte Gesetz trägt hier eine Definition. Die einschlägige aktuelle Definition enthält § 3 Nr. 5 ElektroG.",
+          "nachfolgenorm": "§ 3 Nr. 5 ElektroG",
+          "scan": {
+            "byte_span": [
+              20770,
+              20810
+            ],
+            "fundtext": "Kreislaufwirtschafts- und Abfallgesetzes",
+            "kategorie": "AufgehobenesGesetz",
+            "konfidenz": "Hoch",
+            "lean_modul": "LeanRecht.Muenchen.Certs.E_muc_0277_8_erlass_krw_abfg_93507c30",
+            "source_sha256": "aa81fe5a0ae2f2eb76bd714757139d17c29b2bed2abf9892185c830ec26440f6",
+            "status": "ZielAufgehoben",
+            "zertifikat": "zertifikate/E_muc_0277_8_erlass_krw_abfg_93507c30.lean"
+          },
+          "stelle": "§ 8 Abs. 1",
+          "urteil": "echter_fehler",
+          "zitiert": "Kreislaufwirtschafts- und Abfallgesetz (Definition)"
+        }
+      ],
+      "jahrgangsnotiz": null,
+      "kern": "§ 8 Abs. 1 definiert private Haushalte bei Elektroaltgeräten über das aufgehobene KrW-/AbfG (redaktioneller Fehler).",
+      "kurztitel": "Hausratsperrmüll-, Wertstoff- und Problemmüllsatzung",
+      "live_bestaetigt": true,
+      "live_geprueft": "2026-12-14",
+      "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/277/version6/0.html",
+      "nr": "277",
+      "urteil": "echter_fehler",
+      "zielklarstellung": null
+    },
+    {
+      "belege": [
+        {
+          "art": "stadtrecht",
+          "titel": "Stadtrecht Nr. 591 (live, Version 1)",
+          "url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/591/version1/0.html"
+        },
+        {
+          "art": "gii",
+          "titel": "§ 99 SGB IX",
+          "url": "https://www.gesetze-im-internet.de/sgb_9_2018/__99.html"
+        },
+        {
+          "art": "gii",
+          "titel": "§ 34 IfSG",
+          "url": "https://www.gesetze-im-internet.de/ifsg/__34.html"
+        }
+      ],
+      "erlassbehoerde": null,
+      "fundstellen": [
+        {
+          "befund_id": "muc_0591:§ 3#erlass:bshg",
+          "begruendung": "Die Aufnahme knüpft an die Eingliederungshilfe des BSHG an; heute ist das Eingliederungshilferecht des SGB IX einschlägig.",
+          "nachfolgenorm": "§ 99 SGB IX",
+          "scan": {
+            "byte_span": [
+              2782,
+              2807
+            ],
+            "fundtext": "Bundessozialhilfegesetzes",
+            "kategorie": "AufgehobenesGesetz",
+            "konfidenz": "Hoch",
+            "lean_modul": "LeanRecht.Muenchen.Certs.E_muc_0591_3_erlass_bshg_68b88ed1",
+            "source_sha256": "b3cb79b10e225c7088cd7790876663549b31bf2f89e490b255d0b098f55d4821",
+            "status": "ZielAufgehoben",
+            "zertifikat": "zertifikate/E_muc_0591_3_erlass_bshg_68b88ed1.lean"
+          },
+          "stelle": "§ 3",
+          "urteil": "echter_fehler",
+          "zitiert": "§§ 39, 40 BSHG"
+        },
+        {
+          "befund_id": "muc_0591:§ 5#erlass:bseuchg",
+          "begruendung": "Besuchsausschluss bei meldepflichtigen Krankheiten; heute regelt § 34 IfSG die Gemeinschaftseinrichtungen.",
+          "nachfolgenorm": "§ 34 IfSG",
+          "scan": {
+            "byte_span": [
+              5307,
+              5326
+            ],
+            "fundtext": "Bundesseuchengesetz",
+            "kategorie": "AufgehobenesGesetz",
+            "konfidenz": "Hoch",
+            "lean_modul": "LeanRecht.Muenchen.Certs.E_muc_0591_5_erlass_bseuchg_06f09077",
+            "source_sha256": "b3cb79b10e225c7088cd7790876663549b31bf2f89e490b255d0b098f55d4821",
+            "status": "ZielAufgehoben",
+            "zertifikat": "zertifikate/E_muc_0591_5_erlass_bseuchg_06f09077.lean"
+          },
+          "stelle": "§ 5",
+          "urteil": "echter_fehler",
+          "zitiert": "§ 45 Bundesseuchengesetz"
+        },
+        {
+          "befund_id": "muc_0591:§ 7#erlass:bseuchg",
+          "begruendung": "Wie § 5: operatives Kriterium aus dem aufgehobenen Bundesseuchengesetz.",
+          "nachfolgenorm": "§ 34 IfSG",
+          "scan": {
+            "byte_span": [
+              7515,
+              7536
+            ],
+            "fundtext": "Bundesseuchengesetzes",
+            "kategorie": "AufgehobenesGesetz",
+            "konfidenz": "Hoch",
+            "lean_modul": "LeanRecht.Muenchen.Certs.E_muc_0591_7_erlass_bseuchg_5e797f90",
+            "source_sha256": "b3cb79b10e225c7088cd7790876663549b31bf2f89e490b255d0b098f55d4821",
+            "status": "ZielAufgehoben",
+            "zertifikat": "zertifikate/E_muc_0591_7_erlass_bseuchg_5e797f90.lean"
+          },
+          "stelle": "§ 7",
+          "urteil": "echter_fehler",
+          "zitiert": "§ 45 Bundesseuchengesetz"
+        }
+      ],
+      "jahrgangsnotiz": null,
+      "kern": "Aufnahme nach §§ 39, 40 BSHG und Besuchsausschluss nach § 45 Bundesseuchengesetz – operative Kriterien aus aufgehobenen Gesetzen.",
+      "kurztitel": "Heilpädagogische TagesstätteS (Allescherstraße)",
+      "live_bestaetigt": true,
+      "live_geprueft": "2026-12-14",
+      "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/591/version1/0.html",
+      "nr": "591",
+      "urteil": "echter_fehler",
+      "zielklarstellung": null
+    },
+    {
+      "belege": [
+        {
+          "art": "stadtrecht",
+          "titel": "Stadtrecht Nr. 852 (live, Version 1)",
+          "url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/852/version1/0.html"
+        },
+        {
+          "art": "gii",
+          "titel": "§ 4 BSHG§72DV 2001 (Erhaltung und Beschaffung einer Wohnung)",
+          "url": "https://www.gesetze-im-internet.de/bshg_72dv_2001/__4.html"
+        }
+      ],
+      "erlassbehoerde": null,
+      "fundstellen": [
+        {
+          "befund_id": "muc_0852:§ 1#erlass:bshg",
+          "begruendung": "Echter Verweisfehler, aber das unmittelbare Ziel ist § 4 der Durchführungsverordnung zu § 72 BSHG, nicht das BSHG selbst. Die heutige Verordnung (BSHG§72DV 2001, „Verordnung zur Durchführung der Hilfe zur Überwindung besonderer sozialer Schwierigkeiten“) regelt in § 4 die Erhaltung und Beschaffung einer Wohnung, keine Einrichtungen.",
+          "nachfolgenorm": null,
+          "scan": {
+            "byte_span": [
+              1876,
+              1899
+            ],
+            "fundtext": "Bundessozialhilfegesetz",
+            "kategorie": "AufgehobenesGesetz",
+            "konfidenz": "Hoch",
+            "lean_modul": "LeanRecht.Muenchen.Certs.E_muc_0852_1_erlass_bshg_17ddbd41",
+            "source_sha256": "a23362672d734c226cdcf49a4afae2f67bc7e9bb9c5006cd4d4a2731c65a41ab",
+            "status": "ZielAufgehoben",
+            "zertifikat": "zertifikate/E_muc_0852_1_erlass_bshg_17ddbd41.lean"
+          },
+          "stelle": "§ 1 Abs. 2",
+          "urteil": "echter_fehler",
+          "zitiert": "§ 4 der Verordnung zur Durchführung des § 72 BSHG"
+        }
+      ],
+      "jahrgangsnotiz": null,
+      "kern": "§ 1 Abs. 2 verweist auf § 4 einer Durchführungsverordnung; „Bundessozialhilfegesetz“ ist nur Teil ihrer Bezeichnung.",
+      "kurztitel": "Notquartiere-BenutzungsS",
+      "live_bestaetigt": true,
+      "live_geprueft": "2026-12-14",
+      "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/852/version1/0.html",
+      "nr": "852",
+      "urteil": "echter_fehler",
+      "zielklarstellung": "Ziel ist § 4 der Verordnung zur Durchführung des § 72 BSHG – heute BSHG§72DV 2001 (GII: bshg_72dv_2001), „Verordnung zur Durchführung der Hilfe zur Überwindung besonderer sozialer Schwierigkeiten“ –, nicht das BSHG. Der Scanner erkennt nur den Gesetzesnamen; das Register hält das präzisierte Ziel fest."
+    },
+    {
+      "belege": [
+        {
+          "art": "stadtrecht",
+          "titel": "Stadtrecht Nr. A19 (live, Version 32)",
+          "url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/A19/version32/0.html"
+        },
+        {
+          "art": "gii",
+          "titel": "SGB XII",
+          "url": "https://www.gesetze-im-internet.de/sgb_12/"
+        }
+      ],
+      "erlassbehoerde": null,
+      "fundstellen": [
+        {
+          "befund_id": "muc_A19:§ 4#erlass:bshg",
+          "begruendung": "Der Wortlaut begründet Prüfbedarf für neue Darlehen; für einen konkreten Zuständigkeitsfehler fehlt ein Vollzugsfall.",
+          "nachfolgenorm": "SGB XII",
+          "scan": {
+            "byte_span": [
+              14734,
+              14757
+            ],
+            "fundtext": "Bundessozialhilfegesetz",
+            "kategorie": "AufgehobenesGesetz",
+            "konfidenz": "Hoch",
+            "lean_modul": "LeanRecht.Muenchen.Certs.E_muc_A19_4_erlass_bshg_2e59b9af",
+            "source_sha256": "3e406904eb6e9e8dac8b452c4d977402538075776b70a19f5a0dc962d4ea17de",
+            "status": "ZielAufgehoben",
+            "zertifikat": "zertifikate/E_muc_A19_4_erlass_bshg_2e59b9af.lean"
+          },
+          "stelle": "§ 4 Nr. 26",
+          "urteil": "echter_fehler",
+          "zitiert": "Bundessozialhilfegesetz"
+        }
+      ],
+      "jahrgangsnotiz": null,
+      "kern": "Auch die 2026 geänderte Geschäftsordnung nennt in § 4 Nr. 26 bei Darlehen weiterhin das BSHG (redaktioneller Fehler).",
+      "kurztitel": "Geschäftsordnung des Stadtrats",
+      "live_bestaetigt": true,
+      "live_geprueft": "2026-12-14",
+      "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/A19/version32/0.html",
+      "nr": "A19",
+      "urteil": "echter_fehler",
+      "zielklarstellung": null
+    },
+    {
+      "belege": [
+        {
+          "art": "stadtrecht",
+          "titel": "Stadtrecht Nr. 672 (live, Version 1)",
+          "url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/672/version1/0.html"
+        },
+        {
+          "art": "gesetze_bayern",
+          "titel": "Art. 33 BayEUG",
+          "url": "https://www.gesetze-bayern.de/Content/Document/BayEUG-33"
+        },
+        {
+          "art": "gesetze_bayern",
+          "titel": "Art. 40 BayEUG",
+          "url": "https://www.gesetze-bayern.de/Content/Document/BayEUG-40"
+        },
+        {
+          "art": "gesetze_bayern",
+          "titel": "Art. 63 BayEUG",
+          "url": "https://www.gesetze-bayern.de/Content/Document/BayEUG-63"
+        }
+      ],
+      "erlassbehoerde": null,
+      "fundstellen": [
+        {
+          "befund_id": "muc_0672:§ 30 Abs. 3->by_bayeug:Art. 33 Abs. 6",
+          "begruendung": "Historischer Verweis (Präambel: Fassung 1988), heute redaktionell überholt; Art. 33 BayEUG hat fünf Absätze und einen anderen Gegenstand.",
+          "nachfolgenorm": null,
+          "scan": {
+            "byte_span": [
+              27948,
+              27975
+            ],
+            "fundtext": "Art. 33 Abs.6 Satz 1 BayEUG",
+            "kategorie": "LandVerweis",
+            "konfidenz": "Hoch",
+            "lean_modul": "LeanRecht.Muenchen.Certs.M_muc_0672_30_Abs_3_by_bayeug_Art_33_Abs_6_fe2090d5",
+            "source_sha256": "aef684499d6bd9364a57af0131fcb6dfafaff54bb0a83b6097fa889f7dc2f16f",
+            "status": "ZielFehltInVollstaendigemDokument",
+            "zertifikat": "zertifikate/M_muc_0672_30_Abs_3_by_bayeug_Art_33_Abs_6_fe2090d5.lean"
+          },
+          "stelle": "§ 30 Abs. 3",
+          "urteil": "echter_fehler",
+          "zitiert": "Art. 33 Abs. 6 Satz 1 BayEUG"
+        },
+        {
+          "befund_id": "muc_0672:§ 36 Abs. 2->by_bayeug:Art. 40 Abs. 5",
+          "begruendung": "Historischer Verweis, heute redaktionell überholt; Art. 40 BayEUG ist ungegliedert.",
+          "nachfolgenorm": null,
+          "scan": {
+            "byte_span": [
+              32200,
+              32240
+            ],
+            "fundtext": "Art. 40 Abs. 5 Satz 3 2. Halbsatz BayEUG",
+            "kategorie": "LandVerweis",
+            "konfidenz": "Hoch",
+            "lean_modul": "LeanRecht.Muenchen.Certs.M_muc_0672_36_Abs_2_by_bayeug_Art_40_Abs_5_a5bcae3e",
+            "source_sha256": "aef684499d6bd9364a57af0131fcb6dfafaff54bb0a83b6097fa889f7dc2f16f",
+            "status": "ZielFehltInVollstaendigemDokument",
+            "zertifikat": "zertifikate/M_muc_0672_36_Abs_2_by_bayeug_Art_40_Abs_5_a5bcae3e.lean"
+          },
+          "stelle": "§ 36 Abs. 2",
+          "urteil": "echter_fehler",
+          "zitiert": "Art. 40 Abs. 5 Satz 3 BayEUG"
+        },
+        {
+          "befund_id": "muc_0672:§ 42 Abs. 1->by_bayeug:Art. 63 Abs. 8",
+          "begruendung": "Historischer Verweis, heute redaktionell überholt; Art. 63 BayEUG hat fünf Absätze.",
+          "nachfolgenorm": null,
+          "scan": {
+            "byte_span": [
+              34778,
+              34806
+            ],
+            "fundtext": "Art. 63 Abs. 8 Satz 2 BayEUG",
+            "kategorie": "LandVerweis",
+            "konfidenz": "Hoch",
+            "lean_modul": "LeanRecht.Muenchen.Certs.M_muc_0672_42_Abs_1_by_bayeug_Art_63_Abs_8_6c349cec",
+            "source_sha256": "aef684499d6bd9364a57af0131fcb6dfafaff54bb0a83b6097fa889f7dc2f16f",
+            "status": "ZielFehltInVollstaendigemDokument",
+            "zertifikat": "zertifikate/M_muc_0672_42_Abs_1_by_bayeug_Art_63_Abs_8_6c349cec.lean"
+          },
+          "stelle": "§ 42 Abs. 1",
+          "urteil": "echter_fehler",
+          "zitiert": "Art. 63 Abs. 8 Satz 2 BayEUG"
+        },
+        {
+          "befund_id": "muc_0672:§ 45 Abs. 4->by_bayeug:Art. 40 Abs. 5",
+          "begruendung": "Historischer Verweis, heute redaktionell überholt. Die Gültigkeit einer einzelnen Prüfungsentscheidung bleibt offen.",
+          "nachfolgenorm": null,
+          "scan": {
+            "byte_span": [
+              38047,
+              38068
+            ],
+            "fundtext": "Art. 40 Abs. 5 BayEUG",
+            "kategorie": "LandVerweis",
+            "konfidenz": "Hoch",
+            "lean_modul": "LeanRecht.Muenchen.Certs.M_muc_0672_45_Abs_4_by_bayeug_Art_40_Abs_5_b185c3e7",
+            "source_sha256": "aef684499d6bd9364a57af0131fcb6dfafaff54bb0a83b6097fa889f7dc2f16f",
+            "status": "ZielFehltInVollstaendigemDokument",
+            "zertifikat": "zertifikate/M_muc_0672_45_Abs_4_by_bayeug_Art_40_Abs_5_b185c3e7.lean"
+          },
+          "stelle": "§ 45 Abs. 4",
+          "urteil": "echter_fehler",
+          "zitiert": "Art. 40 Abs. 5 BayEUG"
+        }
+      ],
+      "jahrgangsnotiz": null,
+      "kern": "§§ 30, 36, 42 und 45 verwenden die BayEUG-Gliederung von 1988; die heutigen Art. 33, 40 und 63 regeln anderes.",
+      "kurztitel": "Schul- und PrüfungsO (Werklehrer/-innen)",
+      "live_bestaetigt": true,
+      "live_geprueft": "2026-12-14",
+      "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/672/version1/0.html",
+      "nr": "672",
+      "urteil": "echter_fehler",
+      "zielklarstellung": null
+    },
+    {
+      "belege": [
+        {
+          "art": "stadtrecht",
+          "titel": "Stadtrecht Nr. 680 (live, Version 1)",
+          "url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/680/version1/0.html"
+        },
+        {
+          "art": "gesetze_bayern",
+          "titel": "Art. 54 BayEUG",
+          "url": "https://www.gesetze-bayern.de/Content/Document/BayEUG-54"
+        }
+      ],
+      "erlassbehoerde": null,
+      "fundstellen": [
+        {
+          "befund_id": "muc_0680:§ 22 Abs. 3->by_bayeug:Art. 54 Abs. 6",
+          "begruendung": "Redaktioneller Fehler mit Nachfolgenorm: Art. 54 BayEUG hat heute fünf Absätze.",
+          "nachfolgenorm": "Art. 54 Abs. 5 Satz 1 BayEUG",
+          "scan": {
+            "byte_span": [
+              22957,
+              22985
+            ],
+            "fundtext": "Art. 54 Abs. 6 Satz 1 BayEUG",
+            "kategorie": "LandVerweis",
+            "konfidenz": "Hoch",
+            "lean_modul": "LeanRecht.Muenchen.Certs.M_muc_0680_22_Abs_3_by_bayeug_Art_54_Abs_6_9b83afbf",
+            "source_sha256": "bd4e6a2e760caf1cb92a75fdea35ccda1661d2e6e35e81e32b00b93fcfca55e9",
+            "status": "ZielFehltInVollstaendigemDokument",
+            "zertifikat": "zertifikate/M_muc_0680_22_Abs_3_by_bayeug_Art_54_Abs_6_9b83afbf.lean"
+          },
+          "stelle": "§ 22 Abs. 3",
+          "urteil": "echter_fehler",
+          "zitiert": "Art. 54 Abs. 6 Satz 1 BayEUG"
+        },
+        {
+          "befund_id": "muc_0680:§ 22 Abs. 4->by_bayeug:Art. 54 Abs. 6",
+          "begruendung": "Redaktioneller Fehler mit Nachfolgenorm.",
+          "nachfolgenorm": "Art. 54 Abs. 5 Satz 2 BayEUG",
+          "scan": {
+            "byte_span": [
+              23170,
+              23198
+            ],
+            "fundtext": "Art. 54 Abs. 6 Satz 2 BayEUG",
+            "kategorie": "LandVerweis",
+            "konfidenz": "Hoch",
+            "lean_modul": "LeanRecht.Muenchen.Certs.M_muc_0680_22_Abs_4_by_bayeug_Art_54_Abs_6_cdb144d6",
+            "source_sha256": "bd4e6a2e760caf1cb92a75fdea35ccda1661d2e6e35e81e32b00b93fcfca55e9",
+            "status": "ZielFehltInVollstaendigemDokument",
+            "zertifikat": "zertifikate/M_muc_0680_22_Abs_4_by_bayeug_Art_54_Abs_6_cdb144d6.lean"
+          },
+          "stelle": "§ 22 Abs. 4",
+          "urteil": "echter_fehler",
+          "zitiert": "Art. 54 Abs. 6 Satz 2 BayEUG"
+        }
+      ],
+      "jahrgangsnotiz": null,
+      "kern": "§ 22 Abs. 3 und 4 verweisen für die Prüfungswiederholung auf Art. 54 Abs. 6 BayEUG; die Regel steht heute in Abs. 5.",
+      "kurztitel": "FachschulS (Schnitt und Entwurf)",
+      "live_bestaetigt": true,
+      "live_geprueft": "2026-12-14",
+      "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/680/version1/0.html",
+      "nr": "680",
+      "urteil": "echter_fehler",
+      "zielklarstellung": null
+    },
+    {
+      "belege": [
+        {
+          "art": "stadtrecht",
+          "titel": "Stadtrecht Nr. 705 (live, Version 1)",
+          "url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/705/version1/0.html"
+        },
+        {
+          "art": "gesetze_bayern",
+          "titel": "Art. 86 BayEUG",
+          "url": "https://www.gesetze-bayern.de/Content/Document/BayEUG-86"
+        },
+        {
+          "art": "gesetze_bayern",
+          "titel": "Art. 88 BayEUG",
+          "url": "https://www.gesetze-bayern.de/Content/Document/BayEUG-88"
+        }
+      ],
+      "erlassbehoerde": null,
+      "fundstellen": [
+        {
+          "befund_id": "muc_0705:§ 34 Abs. 2->by_bayeug:Art. 86 Abs. 9",
+          "begruendung": "Die Anhörung bei Ordnungsmaßnahmen regelt heute Art. 88 Abs. 4 BayEUG.",
+          "nachfolgenorm": "Art. 88 Abs. 4 BayEUG",
+          "scan": {
+            "byte_span": [
+              32236,
+              32257
+            ],
+            "fundtext": "Art. 86 Abs. 9 BayEUG",
+            "kategorie": "LandVerweis",
+            "konfidenz": "Hoch",
+            "lean_modul": "LeanRecht.Muenchen.Certs.M_muc_0705_34_Abs_2_by_bayeug_Art_86_Abs_9_05d2fca4",
+            "source_sha256": "54db172df1fd4e87673b1a3275508fca76b51c044be0c28fa7f976b23ca8a127",
+            "status": "ZielFehltInVollstaendigemDokument",
+            "zertifikat": "zertifikate/M_muc_0705_34_Abs_2_by_bayeug_Art_86_Abs_9_05d2fca4.lean"
+          },
+          "stelle": "§ 34 Abs. 2",
+          "urteil": "echter_fehler",
+          "zitiert": "Art. 86 Abs. 9 BayEUG"
+        }
+      ],
+      "jahrgangsnotiz": null,
+      "kern": "§ 34 Abs. 2 verweist für Verfahrensrechte auf Art. 86 Abs. 9 BayEUG; Art. 86 hat heute vier Absätze.",
+      "kurztitel": "FachakademieS (Darstellende Kunst, Studien- und PrüfungsS)",
+      "live_bestaetigt": true,
+      "live_geprueft": "2026-12-14",
+      "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/705/version1/0.html",
+      "nr": "705",
+      "urteil": "echter_fehler",
+      "zielklarstellung": null
+    },
+    {
+      "belege": [
+        {
+          "art": "stadtrecht",
+          "titel": "Stadtrecht Nr. 740 (live, Version 2)",
+          "url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/740/version2/0.html"
+        },
+        {
+          "art": "gesetze_bayern",
+          "titel": "Art. 19 GO",
+          "url": "https://www.gesetze-bayern.de/Content/Document/BayGO-19"
+        }
+      ],
+      "erlassbehoerde": null,
+      "fundstellen": [
+        {
+          "befund_id": "muc_0740:§ 2 Abs. 4->by_baygo:Art. 19 Abs. 4",
+          "begruendung": "Den wichtigen Grund für die Niederlegung regelt heute Art. 19 Abs. 1 Satz 2 GO, für die Abberufung Abs. 2 Satz 1. Beide Vorgänge nennt die Satzung.",
+          "nachfolgenorm": "Art. 19 Abs. 1 Satz 2 und Abs. 2 Satz 1 GO",
+          "scan": {
+            "byte_span": [
+              3527,
+              3544
+            ],
+            "fundtext": "Art. 19 Abs. 4 GO",
+            "kategorie": "LandVerweis",
+            "konfidenz": "Hoch",
+            "lean_modul": "LeanRecht.Muenchen.Certs.M_muc_0740_2_Abs_4_by_baygo_Art_19_Abs_4_bd81ba13",
+            "source_sha256": "48d42120580bb344f5bc5661211da7892b9b965ac14ec05cdcf2d19606057309",
+            "status": "ZielFehltInVollstaendigemDokument",
+            "zertifikat": "zertifikate/M_muc_0740_2_Abs_4_by_baygo_Art_19_Abs_4_bd81ba13.lean"
+          },
+          "stelle": "§ 2 Abs. 4",
+          "urteil": "echter_fehler",
+          "zitiert": "Art. 19 Abs. 4 GO"
+        }
+      ],
+      "jahrgangsnotiz": null,
+      "kern": "Art. 19 Abs. 4 GO fehlt; die Sachregel ist durch Abs. 1 Satz 2 und Abs. 2 Satz 1 gedeckt (echter Zitierfehler).",
+      "kurztitel": "HeimatpflegerS",
+      "live_bestaetigt": true,
+      "live_geprueft": "2026-12-14",
+      "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/740/version2/0.html",
+      "nr": "740",
+      "urteil": "echter_fehler",
+      "zielklarstellung": null
+    },
+    {
+      "belege": [
+        {
+          "art": "stadtrecht",
+          "titel": "Stadtrecht Nr. 930 (live, Version 1)",
+          "url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/930/version1/0.html"
+        },
+        {
+          "art": "gesetze_bayern",
+          "titel": "Art. 63 BayBO",
+          "url": "https://www.gesetze-bayern.de/Content/Document/BayBO-63"
+        }
+      ],
+      "erlassbehoerde": null,
+      "fundstellen": [
+        {
+          "befund_id": "muc_0930:§ 7->by_baybo:Art. 88",
+          "begruendung": "Historischer Verweis mit heutigem Zitiermangel: Die datierte Ermächtigungsgrundlage der Präambel belegt keine statische Bindung des operativen § 7.",
+          "nachfolgenorm": "Art. 63 BayBO",
+          "scan": {
+            "byte_span": [
+              5348,
+              5361
+            ],
+            "fundtext": "Art. 88 BayBO",
+            "kategorie": "LandVerweis",
+            "konfidenz": "Hoch",
+            "lean_modul": "LeanRecht.Muenchen.Certs.M_muc_0930_7_by_baybo_Art_88_3d4dc380",
+            "source_sha256": "5fc82381b07f5bd1b0a223aea4811efca045e090fe17f114d374bbf80aa545fc",
+            "status": "ZielFehltInVollstaendigemDokument",
+            "zertifikat": "zertifikate/M_muc_0930_7_by_baybo_Art_88_3d4dc380.lean"
+          },
+          "stelle": "§ 7",
+          "urteil": "echter_fehler",
+          "zitiert": "Art. 88 BayBO"
+        }
+      ],
+      "jahrgangsnotiz": null,
+      "kern": "§ 7 nennt Art. 88 BayBO (Verordnung von 1979); heute regelt Art. 63 BayBO Abweichungen.",
+      "kurztitel": "Besondere SiedlungsgebieteVO",
+      "live_bestaetigt": true,
+      "live_geprueft": "2026-12-14",
+      "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/930/version1/0.html",
+      "nr": "930",
+      "urteil": "echter_fehler",
+      "zielklarstellung": null
+    },
+    {
+      "belege": [
+        {
+          "art": "stadtrecht",
+          "titel": "Stadtrecht Nr. A17 (live, Version 1)",
+          "url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/A17/version1/0.html"
+        }
+      ],
+      "erlassbehoerde": null,
+      "fundstellen": [
+        {
+          "befund_id": "muc_A17:§ 6->by_baybo:Art. 88",
+          "begruendung": "Fehlalarm als aktueller Münchner Rechtsfehler: Die Stadt führt die Verordnung nur wegen noch nicht abgeschlossener Verfahren im Anhang. Der Scanner erkennt den Hinweis jetzt als Gegenbeleg.",
+          "nachfolgenorm": null,
+          "scan": {
+            "byte_span": [
+              3602,
+              3615
+            ],
+            "fundtext": "Art. 88 BayBO",
+            "kategorie": "LandVerweis",
+            "konfidenz": "Niedrig",
+            "lean_modul": "LeanRecht.Muenchen.Certs.M_muc_A17_6_by_baybo_Art_88_dd533dca",
+            "source_sha256": "e9f6e21806bceac941b09c9ddb35fcf1c0d4ae25fe68461e6f453a6b0f51994d",
+            "status": "ZielFehltInVollstaendigemDokument",
+            "zertifikat": "zertifikate/M_muc_A17_6_by_baybo_Art_88_dd533dca.lean"
+          },
+          "stelle": "§ 6",
+          "urteil": "fehlalarm",
+          "zitiert": "Art. 88 BayBO"
+        }
+      ],
+      "jahrgangsnotiz": null,
+      "kern": "Art. 88 BayBO steht noch in § 6, aber Fußnote 1 erklärt die Verordnung ausdrücklich für gegenstandslos (Herausgeberhinweis).",
+      "kurztitel": "Staffel 9 – VO",
+      "live_bestaetigt": true,
+      "live_geprueft": "2026-12-14",
+      "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/A17/version1/0.html",
+      "nr": "A17",
+      "urteil": "fehlalarm",
+      "zielklarstellung": null
+    },
+    {
+      "belege": [
+        {
+          "art": "stadtrecht",
+          "titel": "Stadtrecht Nr. 880114 (live, Version 1)",
+          "url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/880114/version1/0.html"
+        },
+        {
+          "art": "gesetze_bayern",
+          "titel": "Art. 58 BayFiG",
+          "url": "https://www.gesetze-bayern.de/Content/Document/BayFischG-58"
+        },
+        {
+          "art": "gesetze_bayern",
+          "titel": "Art. 60 BayNatSchG",
+          "url": "https://www.gesetze-bayern.de/Content/Document/BayNatSchG-60"
+        },
+        {
+          "art": "gesetze_bayern",
+          "titel": "Art. 78 FischG a. F. (GVBl. 1986)",
+          "url": "https://www.verkuendung-bayern.de/files/gvbl/1986/15/gvbl-1986-15.pdf"
+        }
+      ],
+      "erlassbehoerde": null,
+      "fundstellen": [
+        {
+          "befund_id": "muc_880114:§ 4 Nr. 5->by_bayfischg:Art. 78",
+          "begruendung": "Gegenbeleg / Fortgeltung: Die Fundstelle ist veraltet (heute Art. 58 BayFiG), die Verordnung selbst gilt nach Art. 60 Abs. 1 BayNatSchG fort.",
+          "nachfolgenorm": "Art. 58 BayFiG",
+          "scan": {
+            "byte_span": [
+              5638,
+              5645
+            ],
+            "fundtext": "Art. 78",
+            "kategorie": "LandVerweis",
+            "konfidenz": "Hoch",
+            "lean_modul": "LeanRecht.Muenchen.Certs.M_muc_880114_4_Nr_5_by_bayfischg_Art_78_6ae77fa1",
+            "source_sha256": "8d16c46ba9a605b33d0155db9bae9e973f42a2d94265ccffbd494f7c39eaa791",
+            "status": "ZielFehltInVollstaendigemDokument",
+            "zertifikat": "zertifikate/M_muc_880114_4_Nr_5_by_bayfischg_Art_78_6ae77fa1.lean"
+          },
+          "stelle": "§ 4 Nr. 5",
+          "urteil": "gegenbeleg",
+          "zitiert": "Art. 78 Bayerisches Fischereigesetz"
+        }
+      ],
+      "jahrgangsnotiz": null,
+      "kern": "Art. 78 Fischereigesetz bezeichnete zur Erlasszeit konkrete Gewässermaßnahmen; Art. 60 Abs. 1 BayNatSchG erhält alte Schutzverordnungen aufrecht.",
+      "kurztitel": "Biedersteiner Kanal mit begleitendem Gehölzbestand, SchutzV",
+      "live_bestaetigt": true,
+      "live_geprueft": "2026-12-14",
+      "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/880114/version1/0.html",
+      "nr": "880114",
+      "urteil": "gegenbeleg",
+      "zielklarstellung": null
+    },
+    {
+      "belege": [
+        {
+          "art": "stadtrecht",
+          "titel": "Stadtrecht Nr. A10 (live, Version 1)",
+          "url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/A10/version1/0.html"
+        },
+        {
+          "art": "gesetze_bayern",
+          "titel": "Art. 58 BayFiG",
+          "url": "https://www.gesetze-bayern.de/Content/Document/BayFischG-58"
+        },
+        {
+          "art": "gesetze_bayern",
+          "titel": "Art. 60 BayNatSchG",
+          "url": "https://www.gesetze-bayern.de/Content/Document/BayNatSchG-60"
+        },
+        {
+          "art": "gesetze_bayern",
+          "titel": "Art. 57 BayNatSchG",
+          "url": "https://www.gesetze-bayern.de/Content/Document/BayNatSchG-57"
+        }
+      ],
+      "erlassbehoerde": "Regierung von Oberbayern",
+      "fundstellen": [
+        {
+          "befund_id": "muc_A10:§ 5 Abs. 1 Nr. 7->by_bayfischg:Art. 78",
+          "begruendung": "Gegenbeleg / Fortgeltung wie bei Nr. 880114. Erlassbehörde ist die Regierung von Oberbayern, nicht die Landeshauptstadt.",
+          "nachfolgenorm": "Art. 58 BayFiG",
+          "scan": {
+            "byte_span": [
+              8389,
+              8396
+            ],
+            "fundtext": "Art. 78",
+            "kategorie": "LandVerweis",
+            "konfidenz": "Mittel",
+            "lean_modul": "LeanRecht.Muenchen.Certs.M_muc_A10_5_Abs_1_Nr_7_by_bayfischg_Art_78_7b0bef9d",
+            "source_sha256": "e7f9443f92a35eec9beab3a113dcbd910eb27f3b12c2c3b0c9f99e3efcad3df7",
+            "status": "ZielFehltInVollstaendigemDokument",
+            "zertifikat": "zertifikate/M_muc_A10_5_Abs_1_Nr_7_by_bayfischg_Art_78_7b0bef9d.lean"
+          },
+          "stelle": "§ 5 Abs. 1 Nr. 7",
+          "urteil": "gegenbeleg",
+          "zitiert": "Art. 78 Bayerisches Fischereigesetz"
+        }
+      ],
+      "jahrgangsnotiz": null,
+      "kern": "Wie Nr. 880114 (Art. 78 FischG → Art. 58 BayFiG, Fortgeltung nach Art. 60 Abs. 1 BayNatSchG); erlassen von der Regierung von Oberbayern.",
+      "kurztitel": "NaturschutzgebieteV (Schwarzhölzl)",
+      "live_bestaetigt": true,
+      "live_geprueft": "2026-12-14",
+      "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/A10/version1/0.html",
+      "nr": "A10",
+      "urteil": "gegenbeleg",
+      "zielklarstellung": null
+    },
+    {
+      "belege": [
+        {
+          "art": "stadtrecht",
+          "titel": "Stadtrecht Nr. A18 (live, Version 1)",
+          "url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/A18/version1/0.html"
+        },
+        {
+          "art": "gesetze_bayern",
+          "titel": "Art. 32 BayWG",
+          "url": "https://www.gesetze-bayern.de/Content/Document/BayWG-32"
+        }
+      ],
+      "erlassbehoerde": "Landratsamt Dachau",
+      "fundstellen": [
+        {
+          "befund_id": "muc_A18:§ 8 Abs. 2->by_baywg:Art. 74 Abs. 6",
+          "begruendung": "Fehlalarm als München-Vorwurf: historischer Verweis in einer Verordnung des Landratsamts Dachau. Aus der alten Fundstelle folgt kein Wegfall des Ausgleichsanspruchs.",
+          "nachfolgenorm": "Art. 32 BayWG",
+          "scan": {
+            "byte_span": [
+              15262,
+              15282
+            ],
+            "fundtext": "Art. 74 Abs. 6 BayWG",
+            "kategorie": "LandVerweis",
+            "konfidenz": "Mittel",
+            "lean_modul": "LeanRecht.Muenchen.Certs.M_muc_A18_8_Abs_2_by_baywg_Art_74_Abs_6_538b5850",
+            "source_sha256": "757152fcd5dcc17bbedb66e0709ac0fad187b448a454be85eb7f407b8939dcaa",
+            "status": "ZielFehltInVollstaendigemDokument",
+            "zertifikat": "zertifikate/M_muc_A18_8_Abs_2_by_baywg_Art_74_Abs_6_538b5850.lean"
+          },
+          "stelle": "§ 8 Abs. 2",
+          "urteil": "fehlalarm",
+          "zitiert": "Art. 74 Abs. 6 BayWG"
+        }
+      ],
+      "jahrgangsnotiz": null,
+      "kern": "§ 8 Abs. 2 führt Art. 74 Abs. 6 BayWG a. F. an; heute ist Art. 32 BayWG einschlägig. Erlassbehörde war das Landratsamt Dachau.",
+      "kurztitel": "Wasserschutzgebiet (Karlsfeld, Feldmoching)",
+      "live_bestaetigt": true,
+      "live_geprueft": "2026-12-14",
+      "live_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/A18/version1/0.html",
+      "nr": "A18",
+      "urteil": "fehlalarm",
+      "zielklarstellung": null
+    }
+  ],
+  "schema": "leanrecht.muenchen.site/1",
+  "stand": "2026-12-14",
+  "zweitwohnungsteuer": {
+    "gitter_zeilen": 1512,
+    "selbsttest": [
+      {
+        "antrag": true,
+        "art": 0,
+        "einkuenfte": 3200000,
+        "eintritt": null,
+        "gemeinsam": false,
+        "jahr": 2026,
+        "miete": 100000,
+        "satz": "beispiel_ledig_32000",
+        "viertelcent": 400000,
+        "wegfall": null
+      },
+      {
+        "antrag": true,
+        "art": 0,
+        "einkuenfte": 3548000,
+        "eintritt": null,
+        "gemeinsam": false,
+        "jahr": 2026,
+        "miete": 100000,
+        "satz": "beispiel_schwelle_35480",
+        "viertelcent": 864000,
+        "wegfall": null
+      },
+      {
+        "antrag": true,
+        "art": 0,
+        "einkuenfte": 3547999,
+        "eintritt": null,
+        "gemeinsam": false,
+        "jahr": 2026,
+        "miete": 100000,
+        "satz": "beispiel_schwelle_35480",
+        "viertelcent": 863996,
+        "wegfall": null
+      },
+      {
+        "antrag": true,
+        "art": 0,
+        "einkuenfte": 3224000,
+        "eintritt": null,
+        "gemeinsam": false,
+        "jahr": 2021,
+        "miete": 100000,
+        "satz": "beispiel_schwelle_2021_32240",
+        "viertelcent": 432000,
+        "wegfall": null
+      },
+      {
+        "antrag": true,
+        "art": 0,
+        "einkuenfte": 3223999,
+        "eintritt": null,
+        "gemeinsam": false,
+        "jahr": 2021,
+        "miete": 100000,
+        "satz": "beispiel_schwelle_2021_32240",
+        "viertelcent": 431996,
+        "wegfall": null
+      },
+      {
+        "antrag": true,
+        "art": 0,
+        "einkuenfte": 4000000,
+        "eintritt": null,
+        "gemeinsam": true,
+        "jahr": 2026,
+        "miete": 100000,
+        "satz": "beispiel_ehegatten_40000",
+        "viertelcent": 400000,
+        "wegfall": null
+      },
+      {
+        "antrag": false,
+        "art": 0,
+        "einkuenfte": 2000000,
+        "eintritt": null,
+        "gemeinsam": false,
+        "jahr": 2026,
+        "miete": 100000,
+        "satz": "beispiel_ohne_antrag",
+        "viertelcent": 864000,
+        "wegfall": null
+      },
+      {
+        "antrag": true,
+        "art": 0,
+        "einkuenfte": 3300000,
+        "eintritt": [
+          7,
+          1
+        ],
+        "gemeinsam": false,
+        "jahr": 2026,
+        "miete": 100000,
+        "satz": "beispiel_teiljahr_juli",
+        "viertelcent": 360000,
+        "wegfall": null
+      },
+      {
+        "antrag": false,
+        "art": 0,
+        "einkuenfte": 0,
+        "eintritt": null,
+        "gemeinsam": false,
+        "jahr": 2006,
+        "miete": 100000,
+        "satz": "paragraph11_beispiel",
+        "viertelcent": 396000,
+        "wegfall": null
+      },
+      {
+        "antrag": false,
+        "art": 1,
+        "einkuenfte": 0,
+        "eintritt": null,
+        "gemeinsam": false,
+        "jahr": 2026,
+        "miete": 111111,
+        "satz": "beispiel_bruttokalt_abrundung",
+        "viertelcent": 863928,
+        "wegfall": null
+      }
+    ]
+  }
+}

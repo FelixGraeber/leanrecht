@@ -24,6 +24,17 @@ use std::path::{Path, PathBuf};
 use std::sync::LazyLock;
 
 const VORLAGE: &str = include_str!("site_vorlage.html");
+
+/// The stylesheet of the main page (between `<style>` and `</style>`), so sub-pages such as
+/// `muenchen/` share the same design tokens, light/dark scheme and components.
+pub fn stil() -> &'static str {
+    let start = VORLAGE.find("<style>").expect("<style> in der Vorlage") + "<style>".len();
+    let ende = VORLAGE[start..]
+        .find("</style>")
+        .expect("</style> in der Vorlage");
+    &VORLAGE[start..start + ende]
+}
+
 /// Longest quote shown per finding (characters around the citation).
 const ZITAT_FENSTER: usize = 420;
 /// Lines of a certificate excerpt before only the theorems are kept.
@@ -82,7 +93,7 @@ pub struct LeanStand {
     /// `audit.sh` asks the kernel for).
     pub theoreme: usize,
     pub kernel_theoreme: usize,
-    /// Source theorems per area: Kernel, Zertifikate, Transfer, Fristen.
+    /// Source theorems per area: Kernel, Zertifikate, Transfer, Fristen, Muenchen.
     pub bereiche: BTreeMap<String, usize>,
     /// `.lean` files under `LeanRecht/`.
     pub dateien: usize,
@@ -156,6 +167,8 @@ impl LeanStand {
             let rel = d.strip_prefix(&wurzel).unwrap_or(d).to_string_lossy();
             let bereich = if rel.starts_with("Certs") {
                 "Zertifikate"
+            } else if rel.starts_with("Muenchen") {
+                "Muenchen"
             } else if rel.starts_with("Transfer") {
                 "Transfer"
             } else if rel.starts_with("Fristen") {
@@ -1234,7 +1247,8 @@ pub fn daten(q: &Quellen, domain: &str) -> Result<Value> {
     }))
 }
 
-fn html(s: &str) -> String {
+/// HTML escaping for text and attribute values.
+pub fn html(s: &str) -> String {
     s.replace('&', "&amp;")
         .replace('<', "&lt;")
         .replace('>', "&gt;")
@@ -1268,6 +1282,7 @@ pub fn bauen(q: &Quellen, out: &Path, domain: &str) -> Result<Vec<(PathBuf, usiz
         ("SAETZE_ZERT", bereich("Zertifikate")),
         ("SAETZE_TRANSFER", bereich("Transfer")),
         ("SAETZE_FRISTEN", bereich("Fristen")),
+        ("SAETZE_MUENCHEN", bereich("Muenchen")),
         ("ZERT_DATEIEN", q.lean.zertifikat_dateien.to_string()),
         ("SORRY", q.lean.verbotene.to_string()),
         ("AXIOME", q.lean.eigene_axiome.to_string()),
@@ -1381,7 +1396,7 @@ static PLATZHALTER: LazyLock<Regex> =
 
 /// Fills every `{{NAME}}` in one pass, so inserted values are never scanned again. A placeholder
 /// without a value is an error, as is a value no placeholder uses.
-fn platzhalter_fuellen(vorlage: &str, werte: &BTreeMap<&str, String>) -> Result<String> {
+pub fn platzhalter_fuellen(vorlage: &str, werte: &BTreeMap<&str, String>) -> Result<String> {
     let mut fehlend = BTreeSet::new();
     let mut benutzt = BTreeSet::new();
     let seite = PLATZHALTER.replace_all(vorlage, |c: &regex::Captures| match werte.get(&c[1]) {
@@ -1414,7 +1429,7 @@ fn laenge(v: &Value) -> String {
 }
 
 /// Removes a generated output directory and creates it empty, so no stale file survives.
-fn neu_anlegen(dir: &Path) -> Result<()> {
+pub fn neu_anlegen(dir: &Path) -> Result<()> {
     if dir.exists() {
         std::fs::remove_dir_all(dir).with_context(|| format!("{}", dir.display()))?;
     }

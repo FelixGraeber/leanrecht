@@ -706,6 +706,33 @@ fn main() -> Result<()> {
                 quellen.lean.theoreme,
                 t.elapsed().as_millis()
             );
+            // München: nur versionierte Eingaben (Bericht, OParl-Lauf, Live-Register, Lean).
+            let t = Instant::now();
+            let mdir = out.join("muenchen");
+            let dateien = leanrecht_muenchen::site::bauen(
+                &results_dir,
+                &lean_dir,
+                &fixtures_dir,
+                &mdir,
+                &domain,
+            )?;
+            let zdir = mdir.join("zertifikate");
+            let (lean, haupt): (Vec<_>, Vec<_>) =
+                dateien.iter().partition(|(p, _)| p.starts_with(&zdir));
+            for (pfad, bytes) in &haupt {
+                println!("  {:<40} {:>9} Bytes", pfad.display(), bytes);
+            }
+            println!(
+                "  {:<40} {:>9} Bytes ({} Lean-Dateien)",
+                format!("{}/", zdir.display()),
+                lean.iter().map(|(_, b)| b).sum::<usize>(),
+                lean.len()
+            );
+            println!(
+                "Site für {domain}/muenchen: {} Dateien | {} ms",
+                dateien.len(),
+                t.elapsed().as_millis()
+            );
         }
         Cmd::Meldungen {
             data_dir,

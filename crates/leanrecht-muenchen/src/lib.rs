@@ -13,6 +13,7 @@ pub mod lean;
 pub mod oparl;
 pub mod register;
 pub mod scan;
+pub mod site;
 pub mod stadtrecht;
 pub mod text;
 pub mod zweitwohnungsteuer;

@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>leanrecht.de/muenchen – Münchner Stadtrecht, formal geprüft</title>
+<meta name="description" content="leanrecht prüft alle {{SATZUNGEN}} Münchner Satzungen und Verordnungen dreistufig gegen {{BAYERN}} bayerische und {{BUND}} Bundesgesetze – mit Lean-4-Beweisen, Live-Audit und Zweitwohnungsteuer-Rechner.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%238c1c13'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' text-anchor='middle' fill='%23fff'%3E%C2%A7%3C/text%3E%3C/svg%3E">
+<style>{{STIL}}
+/* München */
+details.fall > summary.fall-kopf { list-style: none; }
+details.fall > summary.fall-kopf::-webkit-details-marker { display: none; }
+details.fall[open] > summary .pfeil { transform: rotate(180deg); }
+.fall[hidden] { display: none; }
+.fundstellen { display: grid; gap: 18px; }
+.befund .kopfzeile { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline; }
+.befund .kopfzeile .badge { grid-row: auto; margin-top: 0; }
+.notiz { border-left: 3px solid var(--warn); background: var(--warn-soft); color: var(--ink); border-radius: 0 8px 8px 0; padding: 10px 12px; font-size: .92rem; display: grid; gap: 4px; }
+.notiz.ziel { border-left-color: var(--ink-3); background: var(--bg-sunk); }
+.notiz.behoerde { border-left-color: var(--muted); background: var(--muted-soft); }
+.notiz strong { font-size: .76rem; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-2); }
+.urteilsleiste { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+.ebenen { display: grid; grid-template-columns: minmax(0, .8fr) 28px minmax(0, 1.2fr) 28px minmax(0, 1.2fr); gap: 10px; align-items: start; }
+.ebenen > * { min-width: 0; }
+.ebene { background: var(--bg-elev); border: 1px solid var(--rule); border-radius: 12px; padding: 14px; display: grid; gap: 10px; align-content: start; }
+.ebene h3 { font-size: 1.15rem; }
+.ebene .sub { font-size: .82rem; color: var(--ink-3); margin: 0; }
+.ebene .gross { font-family: var(--serif); font-size: 2.2rem; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
+.pfeil-ebene { align-self: center; justify-self: center; color: var(--ink-3); font-size: 1.4rem; line-height: 1; }
+.gesetz-zeile { display: grid; grid-template-columns: minmax(0, 7.5em) minmax(0, 1fr) 2.6em; gap: 8px; align-items: center; font-size: .86rem; }
+.gesetz-zeile b { font-family: var(--mono); font-size: .8rem; font-weight: 600; overflow-wrap: anywhere; }
+.gesetz-zeile .spur { height: 10px; background: var(--bg-sunk); border-radius: 5px; overflow: hidden; }
+.gesetz-zeile .fuell { display: block; height: 100%; background: var(--accent); opacity: .75; border-radius: 0 4px 4px 0; }
+.gesetz-zeile.bund .fuell { background: var(--ink-2); }
+.gesetz-zeile .num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+@media (max-width: 860px) {
+  .ebenen { grid-template-columns: minmax(0, 1fr); }
+  .pfeil-ebene { transform: rotate(90deg); }
+}
+.ergebnis-zwst { display: grid; gap: 14px; }
+.zeile-wert { display: flex; justify-content: space-between; gap: 12px; font-size: .9rem; border-bottom: 1px solid var(--rule); padding: 6px 0; }
+.zeile-wert:last-child { border-bottom: 0; }
+.zeile-wert span:first-child { color: var(--ink-2); }
+.zeile-wert span:last-child { font-variant-numeric: tabular-nums; font-weight: 600; text-align: right; }
+.zeile-wert.summe span:last-child { color: var(--accent); }
+.diagramm .mit { fill: none; stroke: var(--accent); stroke-width: 2.4; stroke-linejoin: round; }
+.diagramm .ohne { fill: none; stroke: var(--ink); stroke-width: 1.6; }
+.diagramm .zone { fill: var(--accent); opacity: .08; }
+.diagramm .grenze-l { stroke: var(--ink-3); stroke-width: 1; stroke-dasharray: 2 3; }
+.legende i.mit { border-top: 2px solid var(--accent); }
+.legende i.ohne { border-top: 2px solid var(--ink); }
+.oparl-liste { display: grid; gap: 10px; }
+.papier { background: var(--bg-elev); border: 1px solid var(--rule); border-left: 4px solid var(--ok); border-radius: 10px; padding: 14px 16px; display: grid; gap: 8px; min-width: 0; }
+.papier > * { min-width: 0; }
+.papier h4 { font-family: var(--serif); font-size: 1.05rem; text-transform: none; letter-spacing: 0; color: var(--ink); margin: 0; overflow-wrap: anywhere; }
+.papier p { margin: 0; font-size: .88rem; color: var(--ink-2); overflow-wrap: anywhere; }
+.links { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: .86rem; }
+ul.ohne-zuordnung { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: .86rem; color: var(--ink-2); }
+ul.ohne-zuordnung li { overflow-wrap: anywhere; }
+.zurueck { font-weight: 600; }
+.feld[hidden] { display: none; }
+@media (min-width: 561px) { .fall-kopf > .badge { min-width: 9.2em; text-align: center; } }
+.fall-inhalt p.klein, .belege a, .zitat-quelle a { overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<header class="kopf">
+  <div class="wrap">
+    <a class="marke" href="../" aria-label="leanrecht.de, zur Bundesseite"><span class="p" aria-hidden="true">§</span>leanrecht</a>
+    <nav class="nav" aria-label="Abschnitte">
+      <a href="../" class="zurueck">Bund</a>
+      <a href="#befunde">Befunde</a>
+      <a href="#zwst">Zweitwohnungsteuer</a>
+      <a href="#graph">Graph</a>
+      <a href="#oparl" class="opt">OParl</a>
+      <a href="#methodik" class="opt">Methodik</a>
+    </nav>
+    <button class="thema" id="thema" type="button" aria-label="Farbschema wechseln" title="Hell/Dunkel">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="oben">
+<section class="hero">
+  <div class="wrap">
+    <p class="kicker">leanrecht.de/muenchen · Landeshauptstadt München · Stand {{STAND}}</p>
+    <h1>Münchner Stadtrecht, <em>formal geprüft</em> – über drei Ebenen.</h1>
+    <p class="lead">Jede Münchner Satzung und Verordnung wird gegen das bayerische Landesrecht und das Bundesrecht geprüft: Gibt es die zitierte Norm heute noch? Jeder Befund trägt SHA-256, Byte-Stelle und Fassung; die stärksten sind als Lean-4-Sätze bewiesen. Ein unabhängiger Prüfagent hat die {{FUNDSTELLEN}} stärksten Fundstellen am {{STAND}} live gegen stadt.muenchen.de abgeglichen.</p>
+    <div class="kpis" role="list">
+      <div class="kpi akzent" role="listitem"><div class="zahl">{{SATZUNGEN}}</div><div class="was">Münchner Satzungen und Verordnungen, vollständig geparst und per SHA-256 gesichert</div></div>
+      <div class="kpi" role="listitem"><div class="zahl">{{BAYERN}}</div><div class="was">bayerische Gesetze als zweite Ebene (gesetze-bayern.de)</div></div>
+      <div class="kpi" role="listitem"><div class="zahl">{{BUND}}</div><div class="was">Bundesgesetze als dritte Ebene – die 3-Ebenen-Prüfung läuft in {{SCAN_S}} s</div></div>
+      <div class="kpi" role="listitem"><div class="zahl">{{SAETZE}}</div><div class="was">Lean-4-Sätze für München: {{SORRY}} <code>sorry</code>, {{NATIVE}} <code>native_decide</code>, {{AXIOME}} eigene Axiome</div></div>
+      <div class="kpi akzent" role="listitem"><div class="zahl">{{BESTAETIGT}}<small>/{{FUNDSTELLEN}}</small></div><div class="was">geprüfte Fundstellen auf {{SEITEN}} Seiten am {{STAND}} live auf stadt.muenchen.de bestätigt</div></div>
+      <div class="kpi" role="listitem"><div class="zahl">{{ECHT}}<small> · {{GEGENBELEG}} · {{FEHLALARM}}</small></div><div class="was">echte Fehler · Gegenbeleg oder Übergang · Fehlalarm (je Fundstelle)</div></div>
+    </div>
+    <div class="beweisleiste">
+      <span class="pille"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>{{ZERT_DATEIEN}} Münchner Befund-Zertifikate</span>
+      <span class="pille neutral">Zweitwohnungsteuer {{SAETZE_ZWST}} Sätze · Zertifikate {{SAETZE_ZERT}} · Kernel {{SAETZE_KERNEL}}</span>
+      <span class="pille neutral">{{VERWEISE}} Verweise · {{BEFUNDE}} Befunde · {{HOCH}} hoch und gegengeprüft</span>
+    </div>
+    <nav class="wegweiser" aria-label="Abschnitte">
+      <a href="#befunde"><span class="nr">01</span><strong>Geprüfte Befunde</strong><span class="t">{{SEITEN}} Seiten, {{FUNDSTELLEN}} Fundstellen, je mit Live-Link und Zertifikat</span></a>
+      <a href="#zwst"><span class="nr">02</span><strong>Zweitwohnungsteuer</strong><span class="t">ZwStS + Art. 3 Abs. 3 BayKAG, bitgleich mit Lean</span></a>
+      <a href="#graph"><span class="nr">03</span><strong>3-Ebenen-Graph</strong><span class="t">Welche Landes- und Bundesgesetze München trägt</span></a>
+      <a href="#oparl"><span class="nr">04</span><strong>OParl-Monitor</strong><span class="t">{{OPARL_PAPIERE}} Stadtratspapiere gegen das Register</span></a>
+      <a href="#methodik"><span class="nr">05</span><strong>Methodik</strong><span class="t">Reichweite, Grenzen, Vorbehalt</span></a>
+    </nav>
+  </div>
+</section>
+
+<section class="teil" id="befunde">
+  <div class="wrap">
+    <div class="teil-kopf">
+      <span class="nr">01 · GEPRÜFTE BEFUNDE</span>
+      <h2>{{FUNDSTELLEN}} Fundstellen, live bestätigt und juristisch eingeordnet</h2>
+      <p>Der Scanner findet die Textstelle, das Live-Audit ordnet sie ein. „Echter Fehler“ heißt: nachweisbarer Fehler im veröffentlichten Verweis. Eine unwirksame Satzung, ein rechtswidriger Bescheid oder der Wegfall einer Bußgeldbefugnis wären jeweils gesondert nachzuweisen.</p>
+    </div>
+    <div class="filter" role="group" aria-label="Befunde filtern">
+      <div class="chips">
+        <span class="label">Urteil</span>
+        <button class="chip" type="button" data-filter="alle" aria-pressed="true">Alle geprüft<span class="n">{{SEITEN}}</span></button>
+        <button class="chip" type="button" data-filter="echter_fehler" aria-pressed="false">Echte Fehler<span class="n">{{SEITEN_ECHT}}</span></button>
+        <button class="chip" type="button" data-filter="gegenbeleg" aria-pressed="false">Gegenbeleg / Übergang<span class="n">{{SEITEN_GEGENBELEG}}</span></button>
+        <button class="chip" type="button" data-filter="fehlalarm" aria-pressed="false">Fehlalarm / Fremde Behörde<span class="n">{{SEITEN_FEHLALARM}}</span></button>
+      </div>
+    </div>
+    <p class="treffer" id="treffer" aria-live="polite">{{SEITEN}} von {{SEITEN}} Seiten</p>
+    <div class="faelle" id="faelle">
+{{KARTEN}}
+    </div>
+  </div>
+</section>
+
+<section class="teil" id="zwst">
+  <div class="wrap">
+    <div class="teil-kopf">
+      <span class="nr">02 · ZWEITWOHNUNGSTEUER</span>
+      <h2>Rechner: ZwStS München und Art. 3 Abs. 3 BayKAG</h2>
+      <p>Derselbe Rechenkern wie in Lean (<code>Zweitwohnungsteuer.lean</code>, {{SAETZE_ZWST}} Sätze) und Rust: ganzzahlig in Cent, Bemessungsgrundlage in vollen Euro, Teiljahr exakt in Viertelcent. <code>gitter_bitgleich</code> beweist {{GITTER}} Gitterpunkte im Kernel; ein Node-Test prüft diesen JavaScript-Kern gegen Rust.</p>
+    </div>
+    <div class="rechner">
+      <form class="panel" id="zwst-form" onsubmit="return false">
+        <div class="formular">
+          <label class="feld"><span>Steuerjahr (2006–2021: 9 %, ab 2022: 18 %)</span>
+            <select id="z-jahr">{{JAHR_OPTIONEN}}</select></label>
+          <label class="feld"><span>Mietart (§ 4 ZwStS)</span>
+            <select id="z-art">
+              <option value="0">Nettokaltmiete</option>
+              <option value="1">Bruttokaltmiete (−10 %)</option>
+              <option value="2">Bruttowarmmiete (−20 %)</option>
+            </select></label>
+          <label class="feld"><span>Monatsmiete in €</span>
+            <input id="z-miete" type="number" inputmode="decimal" min="0" step="0.01" value="1000"></label>
+          <label class="feld"><span>Zweitwohnung seit</span>
+            <select id="z-eintritt">
+              <option value="0">vor dem Steuerjahr</option>
+              <option value="1">im Steuerjahr (Folgemonatsregel)</option>
+            </select></label>
+          <label class="feld" id="z-einzug-feld" hidden><span>Einzug am (Tag · Monat)</span>
+            <span class="reihe"><input id="z-tag" type="number" min="1" max="31" value="1" aria-label="Tag"><select id="z-monat" aria-label="Monat">{{MONAT_OPTIONEN}}</select></span></label>
+          <label class="feld"><span>Weggefallen im Monat (§ 6 Abs. 3)</span>
+            <select id="z-wegfall"><option value="0">besteht fort</option>{{MONAT_OPTIONEN}}</select></label>
+          <label class="feld"><span>Maßgebliche Einkünfte in € (Art. 3 Abs. 3 Satz 4–5)</span>
+            <input id="z-einkuenfte" type="number" inputmode="decimal" min="0" step="1" value="32000"></label>
+          <label class="feld"><span>Familienstand (Satz 2–3)</span>
+            <select id="z-gemeinsam">
+              <option value="0">allein (29.000 €)</option>
+              <option value="1">Ehe/Partnerschaft (37.000 €)</option>
+            </select></label>
+          <label class="haken breit"><input id="z-antrag" type="checkbox" checked> <span>Fristgerechter Antrag nach Art. 3 Abs. 3 Satz 7 BayKAG (bis zum Ende des Monats nach dem Steuerjahr). Ohne fristgerechten Antrag gibt es keine Milderung.</span></label>
+        </div>
+        <p class="klein">Einkommensgrenzen in der am {{STAND}} geltenden Fassung. Prognose nach Satz 5 und Vorbehalt der Nachforderung (Satz 8) sind nicht modelliert. Keine Steuerauskunft – maßgeblich ist der Bescheid der Stadt.</p>
+        <span class="selbsttest" id="z-selbsttest">Selbsttest läuft …</span>
+      </form>
+      <div class="ergebnis-zwst">
+        <div class="panel">
+          <div class="ende-gross" id="z-ergebnis"><small>Festgesetzte Steuer</small>–</div>
+          <div id="z-tabelle"></div>
+          <ol class="weg" id="z-weg"></ol>
+        </div>
+        <div class="diagramm" id="z-diagramm">
+          <svg id="z-svg" viewBox="0 0 640 300" role="img" aria-labelledby="z-svg-titel"><title id="z-svg-titel">Festgesetzte Steuer in Abhängigkeit von den Einkünften</title></svg>
+          <div class="legende">
+            <span><i class="mit"></i>mit fristgerechtem Antrag (Drittel-Gleitzone)</span>
+            <span><i class="ohne"></i>ohne Antrag: volle Steuer</span>
+          </div>
+        </div>
+        <p class="klein" id="z-gleitzone"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="teil" id="graph">
+  <div class="wrap">
+    <div class="teil-kopf">
+      <span class="nr">03 · 3-EBENEN-ABHÄNGIGKEITSGRAPH</span>
+      <h2>Welche Gesetze das Münchner Stadtrecht trägt</h2>
+      <p>Jede Zahl zählt die Münchner Satzungen und Verordnungen, die das Gesetz mindestens einmal ausdrücklich zitieren (Eingangsformel oder Normtext). Ändert der Landtag oder der Bundestag eines dieser Gesetze, sind diese Satzungen der Prüfumfang.</p>
+    </div>
+{{GRAPH}}
+  </div>
+</section>
+
+<section class="teil" id="oparl">
+  <div class="wrap">
+    <div class="teil-kopf">
+      <span class="nr">04 · OPARL-MONITOR</span>
+      <h2>Stadtratspapiere gegen das Register</h2>
+      <p>Live-Abruf der OParl-Schnittstelle von muenchen-transparent.de am {{OPARL_DATUM}} (Papiere seit {{OPARL_SEIT}}). Ein Papier ist „relevant“, wenn es eine Satzung oder Verordnung erlässt, ändert oder aufhebt; „zugeordnet“, wenn es eindeutig eine Vorschrift des Registers trifft.</p>
+    </div>
+    <div class="kacheln">
+      <div class="kachel"><div class="zahl">{{OPARL_PAPIERE}}</div><div class="was">Papiere geladen ({{OPARL_SEITEN}} Seiten)</div></div>
+      <div class="kachel offen"><div class="zahl">{{OPARL_RELEVANT}}</div><div class="was">betreffen Satzungsrecht</div></div>
+      <div class="kachel gut"><div class="zahl">{{OPARL_ZUGEORDNET}}</div><div class="was">einer Vorschrift zugeordnet</div></div>
+      <div class="kachel"><div class="zahl">{{OPARL_OHNE}}</div><div class="was">ohne Zuordnung (neue Satzungen oder unklare Titel)</div></div>
+    </div>
+    <div class="unterkopf"><span class="nr">ZUGEORDNET</span><h3>Vorlagen, die geltendes Stadtrecht ändern</h3></div>
+    <div class="oparl-liste">
+{{OPARL_TREFFER}}
+    </div>
+    <details class="mehr" style="margin-top:18px">
+      <summary>{{OPARL_OHNE}} relevante Papiere ohne Zuordnung</summary>
+      <ul class="ohne-zuordnung">
+{{OPARL_LISTE}}
+      </ul>
+    </details>
+    <div class="vertrag" style="margin-top:18px">
+      <p><strong>Methodik.</strong> Zuordnung über Kurztitel, amtlichen Titel und Stadtrecht-Nummer; die Stärke „mittel“ heißt Kurztitel-Treffer im Papiertitel. Ein Treffer ist ein Prüfhinweis, kein Rechtsänderungsnachweis: Für eine behauptete Änderung zählen Bekanntmachung im Amtsblatt und Inkrafttreten. Die RIS-Links folgen der Vorlagen-ID der Schnittstelle.</p>
+      <p><strong>Vorbehalt.</strong> Keine Rechtsdienstleistung im Sinne von § 2 RDG; leanrecht prüft Verweisintegrität, nicht die Rechtmäßigkeit städtischer Entscheidungen. Angaben nach § 5 DDG und § 18 Abs. 2 MStV werden vor der öffentlichen Freischaltung ergänzt.</p>
+    </div>
+  </div>
+</section>
+
+<section class="teil" id="methodik">
+  <div class="wrap">
+    <div class="teil-kopf">
+      <span class="nr">05 · METHODIK</span>
+      <h2>Was bewiesen ist – und was nicht</h2>
+    </div>
+    <div class="zwei">
+      <ol class="schritte">
+        <li><div><strong>Parsen</strong><span>{{SATZUNGEN}} Vorschriften aus dem amtlichen Stadtrecht, gegliedert bis Absatz, Nummer und Buchstabe; Eingangsformel, Fußnoten, Erlassbehörde und Fassung werden getrennt erfasst.</span></div></li>
+        <li><div><strong>Auflösen</strong><span>Jeder Verweis wird München, Bayern oder dem Bund zugeordnet; aufgehobene Gesetze (BSHG, KrW-/AbfG, Bayerisches Meldegesetz …) stehen in einem kuratierten Register.</span></div></li>
+        <li><div><strong>Prüfen und gegenprüfen</strong><span>Vierwertiger Prüfstatus, nie binär. Statische Fassungen, Übergangsvorschriften, Fortgeltungsanordnungen, Herausgeberhinweise und fremde Erlassbehörden senken die Einstufung; die Rohbytes werden an der Byte-Stelle gegengeprüft.</span></div></li>
+        <li><div><strong>Beweisen</strong><span>Lean 4 beweist im Kernel den Prüfstatus gegen den gespeicherten Zielindex (<code>decide +kernel</code>). Das juristische Urteil stammt aus dem Live-Audit, nicht aus Lean.</span></div></li>
+      </ol>
+      <div>
+        <div class="liste-kopf"><h4>Ehrliche Grenzen</h4></div>
+        <ul class="grenzen">
+          <li><strong>Zertifikat ≠ Rechtsfolge.</strong> Ein Zertifikat belegt den Prüfstatus für den gespeicherten Index und die eingegebenen Annahmen – nicht, dass eine Satzung unwirksam oder ein Bescheid rechtswidrig ist.</li>
+          <li><strong>Erlassbehörde.</strong> Das Stadtrecht führt auch Verordnungen der Regierung von Oberbayern und benachbarter Landratsämter; Befunde dort sind kein Fehler des Münchner Satzungsgebers (bei {{FREMD}} Vorschriften mit Befunden erkannt).</li>
+          <li><strong>Jahrgänge und Übergänge.</strong> Eine Übergangsvorschrift kann einen Verweis für einen Teil der Fälle tragen (Nr. 580: vor dem 01.01.2025 geborene Kinder) – das Register hält das je Fundstelle fest.</li>
+          <li><strong>Zweitwohnungsteuer.</strong> Steuersatz je Steuerjahr (9 % bis 2021, 18 % ab 2022) und § 11 für 2006 sind modelliert; Einkommensgrenzen nur in geltender Fassung.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><strong>{{DOMAIN}}/muenchen</strong> · erzeugt mit <code>leanrecht build-site</code> · Stand {{STAND}} · <a href="../">zur Bundesseite</a></div>
+    <div>Quellen: Stadtrecht der Landeshauptstadt München (stadt.muenchen.de), BAYERN.RECHT (gesetze-bayern.de), gesetze-im-internet.de, OParl-Schnittstelle von muenchen-transparent.de. Alle Daten dieser Seite: <a href="data.json">data.json</a>. Lean: Zertifikate je Befund verlinkt, dazu <a href="zertifikate/Kernel.lean">Kernel.lean</a> und <a href="zertifikate/Zweitwohnungsteuer.lean">Zweitwohnungsteuer.lean</a>.</div>
+    <div class="impressum"><strong>Impressum und Vorbehalt.</strong> Die Angaben nach § 5 DDG und § 18 Abs. 2 MStV werden vor der öffentlichen Freischaltung ergänzt. Diese Seite ist ein Forschungsprojekt und keine Rechtsberatung oder Rechtsdienstleistung (§ 2 RDG). Für die Zweitwohnungsteuer im Einzelfall gilt allein der Bescheid der Landeshauptstadt München.</div>
+  </div>
+</footer>
+
+<script type="application/json" id="daten">{{DATEN}}</script>
+<script>
+/* ZWST-KERN-ANFANG */
+var ZK = (function () {
+  "use strict";
+  // Spiegel von LeanRecht.Muenchen.Zweitwohnungsteuer: ganze Zahlen, Nat-Subtraktion, Abrunden.
+  function steuersatzProzent(jahr) { return jahr < 2022 ? 9 : 18; }
+  function prozent(art) { return [100, 90, 80][art]; }
+  function bemessung(art, jahresmieteCent) { return Math.floor(jahresmieteCent * prozent(art) / 10000); }
+  function jahressteuer(jahr, b) { return steuersatzProzent(jahr) * b; }
+  function beginn(jahr, eintritt) {
+    if (jahr === 2006) {
+      if (!eintritt) return 2;
+      var m6 = eintritt[0], t6 = eintritt[1];
+      return (m6 < 2 || (m6 === 2 && t6 === 1)) ? 2 : m6 + 1;
+    }
+    if (!eintritt) return 1;
+    return (eintritt[0] === 1 && eintritt[1] === 1) ? 1 : eintritt[0] + 1;
+  }
+  function monate(jahr, eintritt, wegfall) {
+    var b = beginn(jahr, eintritt);
+    var ende = wegfall == null ? 12 : wegfall;
+    return b <= ende ? ende + 1 - b : 0;
+  }
+  function teilsteuerViertelcent(jahr, b, m) { return Math.floor(steuersatzProzent(jahr) / 3) * (b * m); }
+  function grenze(gemeinsam) { return gemeinsam ? 3700000 : 2900000; }
+  function kappung(e, g) { return Math.floor(Math.max(e - g, 0) / 3); }
+  function festgesetzt(antrag, s, e, g) {
+    if (!antrag) return s;
+    if (e <= g) return 0;
+    return Math.min(s, kappung(e, g));
+  }
+  function festgesetztViertel(antrag, t, e, g) {
+    if (!antrag) return t;
+    if (e <= g) return 0;
+    return Math.min(t, 4 * kappung(e, g));
+  }
+  function rechnen(x) {
+    var b = bemessung(x.art, 12 * x.miete);
+    var s = jahressteuer(x.jahr, b);
+    var mo = monate(x.jahr, x.eintritt, x.wegfall);
+    var t = teilsteuerViertelcent(x.jahr, b, mo);
+    var g = grenze(x.gemeinsam);
+    return { b: b, p: steuersatzProzent(x.jahr), s: s, mo: mo, beginn: beginn(x.jahr, x.eintritt), t: t, g: g,
+             k: kappung(x.einkuenfte, g), f: festgesetztViertel(x.antrag, t, x.einkuenfte, g) };
+  }
+  return { steuersatzProzent: steuersatzProzent, bemessung: bemessung, jahressteuer: jahressteuer, beginn: beginn,
+           monate: monate, teilsteuerViertelcent: teilsteuerViertelcent, grenze: grenze, kappung: kappung,
+           festgesetzt: festgesetzt, festgesetztViertel: festgesetztViertel, rechnen: rechnen };
+})();
+/* ZWST-KERN-ENDE */
+</script>
+<script>
+(function () {
+  "use strict";
+  var D = JSON.parse(document.getElementById("daten").textContent);
+  function $(id) { return document.getElementById(id); }
+
+  /* Farbschema (gleicher Schlüssel wie die Bundesseite) */
+  var wurzel = document.documentElement;
+  try { var gespeichert = localStorage.getItem("leanrecht-thema"); if (gespeichert) wurzel.setAttribute("data-theme", gespeichert); } catch (e) {}
+  $("thema").addEventListener("click", function () {
+    var dunkel = wurzel.getAttribute("data-theme") === "dark" ||
+      (!wurzel.getAttribute("data-theme") && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    var neu = dunkel ? "light" : "dark";
+    wurzel.setAttribute("data-theme", neu);
+    try { localStorage.setItem("leanrecht-thema", neu); } catch (e) {}
+  });
+
+  /* Lean-Auszüge einfärben (gleiche Regeln wie die Bundesseite) */
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  Array.prototype.forEach.call(document.querySelectorAll("pre.lean code"), function (el) {
+    el.innerHTML = esc(el.textContent)
+      .replace(/(\/-[\s\S]*?-\/|--[^\n]*)/g, '<span class="c">$1</span>')
+      .replace(/^(theorem|def|namespace|end|open|import|set_option)\b/gm, '<span class="k">$1</span>')
+      .replace(/\b(by decide)\b(?![^<]*<\/span>)/g, '<span class="k">$1</span>');
+  });
+
+  /* 01 Filter */
+  var chips = Array.prototype.slice.call(document.querySelectorAll("[data-filter]"));
+  var karten = Array.prototype.slice.call(document.querySelectorAll("#faelle > .fall"));
+  function filtern(f) {
+    var n = 0;
+    karten.forEach(function (k) {
+      var urteile = (k.getAttribute("data-urteile") || "").split(" ");
+      var sichtbar = f === "alle" || urteile.indexOf(f) >= 0 || (f === "fehlalarm" && k.getAttribute("data-fremd") === "1");
+      k.hidden = !sichtbar;
+      if (sichtbar) n++;
+    });
+    chips.forEach(function (c) { c.setAttribute("aria-pressed", String(c.getAttribute("data-filter") === f)); });
+    $("treffer").textContent = n + " von " + karten.length + " Seiten";
+  }
+  chips.forEach(function (c) { c.addEventListener("click", function () { filtern(c.getAttribute("data-filter")); }); });
+
+  /* 02 Zweitwohnungsteuer */
+  function tausender(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "."); }
+  function euroCent(c) { var neg = c < 0; c = Math.abs(c); return (neg ? "−" : "") + tausender(Math.floor(c / 100)) + "," + String(c % 100).padStart(2, "0") + " €"; }
+  function euroViertel(v) {
+    var c = Math.floor(v / 4), r = v % 4;
+    return euroCent(c) + (r ? " (exakt " + tausender(Math.floor(c / 100)) + "," + String(c % 100).padStart(2, "0") + ["", "25", "5", "75"][r] + " €)" : "");
+  }
+  function zahl(id) { var x = parseFloat(String($(id).value).replace(",", ".")); return isFinite(x) && x > 0 ? x : 0; }
+  function eingaben() {
+    var imJahr = $("z-eintritt").value === "1";
+    var weg = parseInt($("z-wegfall").value, 10);
+    var tag = Math.min(31, Math.max(1, parseInt($("z-tag").value, 10) || 1));
+    return {
+      jahr: parseInt($("z-jahr").value, 10), art: parseInt($("z-art").value, 10),
+      miete: Math.round(zahl("z-miete") * 100), gemeinsam: $("z-gemeinsam").value === "1",
+      einkuenfte: Math.round(zahl("z-einkuenfte") * 100), antrag: $("z-antrag").checked,
+      eintritt: imJahr ? [parseInt($("z-monat").value, 10), tag] : null, wegfall: weg > 0 ? weg : null
+    };
+  }
+  var MONATE = ["", "Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
+  function zeile(a, b, summe) { return '<div class="zeile-wert' + (summe ? " summe" : "") + '"><span>' + a + "</span><span>" + b + "</span></div>"; }
+  function svgEl(name, attrs, text) {
+    var e = document.createElementNS("http://www.w3.org/2000/svg", name);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function zeichnen(x, r) {
+    var svg = $("z-svg");
+    while (svg.lastChild && svg.lastChild.nodeName !== "title") svg.removeChild(svg.lastChild);
+    var W = 640, H = 300, L = 62, R = 16, T = 18, B = 42;
+    var g = r.g, t = r.t;
+    var voll = g + 3 * Math.ceil(t / 4);
+    var x0 = Math.max(0, g - 300000), x1 = Math.max(voll + 300000, g + 600000);
+    var yMax = Math.max(t, 4) * 1.15;
+    function px(e) { return L + (e - x0) / (x1 - x0) * (W - L - R); }
+    function py(v) { return T + (1 - v / yMax) * (H - T - B); }
+    var schritte = 160, d = "";
+    for (var i = 0; i <= schritte; i++) {
+      var e = Math.round(x0 + (x1 - x0) * i / schritte);
+      d += (i ? "L" : "M") + px(e).toFixed(1) + " " + py(ZK.festgesetztViertel(true, t, e, g)).toFixed(1);
+    }
+    // Achse in runden Euro-Schritten, höchstens sechs Striche.
+    var stufe = [1000, 2000, 2500, 5000, 10000, 20000, 25000, 50000, 100000, 200000, 250000, 500000, 1000000]
+      .map(function (s) { return s * 100; }).filter(function (s) { return (x1 - x0) / s <= 6; })[0] || 100000000;
+    for (var ex = Math.ceil(x0 / stufe) * stufe; ex <= x1; ex += stufe) {
+      svg.appendChild(svgEl("line", { x1: px(ex), x2: px(ex), y1: T, y2: H - B, "class": "gitter" }));
+      svg.appendChild(svgEl("text", { x: px(ex), y: H - B + 16, "text-anchor": "middle" }, tausender(ex / 100) + " €"));
+    }
+    [0, 0.5, 1].forEach(function (q) {
+      var v = t * q;
+      svg.appendChild(svgEl("line", { x1: L, x2: W - R, y1: py(v), y2: py(v), "class": q ? "gitter" : "null" }));
+      svg.appendChild(svgEl("text", { x: L - 6, y: py(v) + 4, "text-anchor": "end" }, euroCent(Math.floor(v / 4)).replace(",00", "")));
+    });
+    if (x.antrag && voll > g) svg.appendChild(svgEl("rect", { x: px(g), y: T, width: Math.max(0, px(voll) - px(g)), height: H - T - B, "class": "zone" }));
+    svg.appendChild(svgEl("line", { x1: px(g), x2: px(g), y1: T, y2: H - B, "class": "grenze-l" }));
+    svg.appendChild(svgEl("text", { x: px(g) + 4, y: T + 12, "class": "titel" }, "Grenze " + tausender(g / 100) + " €"));
+    if (voll > g) {
+      svg.appendChild(svgEl("line", { x1: px(voll), x2: px(voll), y1: T, y2: H - B, "class": "grenze-l" }));
+      svg.appendChild(svgEl("text", { x: px(voll) - 4, y: T + 26, "text-anchor": "end", "class": "titel" }, "volle Steuer ab " + euroCent(voll).replace(",00", "")));
+    }
+    svg.appendChild(svgEl("path", { d: "M" + px(x0) + " " + py(t) + "L" + px(x1) + " " + py(t), "class": "ohne" }));
+    svg.appendChild(svgEl("path", { d: d, "class": "mit" }));
+    var ein = Math.min(Math.max(x.einkuenfte, x0), x1);
+    svg.appendChild(svgEl("line", { x1: px(ein), x2: px(ein), y1: T, y2: H - B, "class": "cursor" }));
+    svg.appendChild(svgEl("circle", { cx: px(ein), cy: py(r.f), r: 5, "class": "punkt" }));
+    svg.appendChild(svgEl("text", { x: L, y: H - 6, "class": "titel" }, "Maßgebliche Einkünfte"));
+    $("z-gleitzone").textContent = t > 0
+      ? "Gleitzone: Mit fristgerechtem Antrag steigt die Steuer ab " + tausender(g / 100) + " € um höchstens ein Drittel jedes weiteren Euros und erreicht die volle Steuer von " + euroViertel(t) + " bei " + euroCent(voll).replace(",00", "") + " (Lean: volle_steuer_ab, gleitender_einstieg)."
+      : "Keine Steuerpflicht in diesem Zeitraum.";
+  }
+  function berechnen() {
+    $("z-einzug-feld").hidden = $("z-eintritt").value !== "1";
+    var x = eingaben(), r = ZK.rechnen(x);
+    $("z-ergebnis").innerHTML = "<small>Festgesetzte Steuer " + x.jahr + "</small>" + euroViertel(r.f);
+    var h = "";
+    h += zeile("Bemessungsgrundlage (§ 4: " + ["netto kalt", "brutto kalt −10 %", "brutto warm −20 %"][x.art] + ", volle Euro)", tausender(r.b) + " €");
+    h += zeile("Steuersatz § 5 (" + (x.jahr < 2022 ? "bis 2021" : "ab 2022") + ")", r.p + " %");
+    h += zeile("Jahressteuer", euroCent(r.s));
+    h += zeile("Monate der Steuerpflicht (§ 6" + (x.jahr === 2006 ? ", § 11" : "") + ")", r.mo + (r.mo ? " (" + MONATE[r.beginn] + " – " + MONATE[x.wegfall || 12] + ")" : ""));
+    h += zeile("Teiljahresbetrag", euroViertel(r.t));
+    h += zeile("Einkommensgrenze (Art. 3 Abs. 3 Satz 2–3)", euroCent(r.g));
+    h += zeile("Drittelkappung (Satz 6)", x.einkuenfte > r.g ? euroCent(r.k) : "–");
+    h += zeile("Festgesetzt", euroViertel(r.f), true);
+    $("z-tabelle").innerHTML = h;
+    var w = [];
+    w.push("Jahresmiete " + euroCent(12 * x.miete) + " → Bemessungsgrundlage " + tausender(r.b) + ' € <span class="norm">§ 4 Abs. 2, 4 ZwStS · bemessung_abgerundet</span>');
+    w.push(r.p + " % × " + tausender(r.b) + " € = " + euroCent(r.s) + ' <span class="norm">§ 5 ZwStS · steuersatzProzent, jahressteuer_exakt</span>');
+    if (x.eintritt) w.push("Einzug am " + x.eintritt[1] + ". " + MONATE[x.eintritt[0]] + " → Steuerpflicht ab 1. " + MONATE[r.beginn] + ' <span class="norm">§ 6 Abs. 2 ZwStS · VG München M 10 K 21.1982 · vg_muenchen_folgemonat</span>');
+    if (x.jahr === 2006) w.push('2006: Besteuerungszeitraum Februar bis Dezember <span class="norm">§ 11 ZwStS · monate_2006, paragraph11_beispiel</span>');
+    if (!x.antrag) w.push('Kein fristgerechter Antrag → volle Steuer <span class="norm">Art. 3 Abs. 3 Satz 7 BayKAG · ohne_antrag_volle_steuer</span>');
+    else if (x.einkuenfte <= r.g) w.push('Einkünfte bis zur Grenze → keine Steuer <span class="norm">Art. 3 Abs. 3 Satz 2 BayKAG · keine_steuer_bis_grenze</span>');
+    else w.push("Höchstens ein Drittel von " + euroCent(x.einkuenfte - r.g) + ' <span class="norm">Art. 3 Abs. 3 Satz 6 BayKAG · festgesetzt_hoechstens_drittel</span>');
+    $("z-weg").innerHTML = w.map(function (s) { return "<li><div>" + s + "</div></li>"; }).join("");
+    zeichnen(x, r);
+  }
+  ["z-jahr", "z-art", "z-miete", "z-eintritt", "z-tag", "z-monat", "z-wegfall", "z-einkuenfte", "z-gemeinsam", "z-antrag"].forEach(function (id) {
+    $(id).addEventListener("input", berechnen);
+    $(id).addEventListener("change", berechnen);
+  });
+  berechnen();
+
+  /* Selbsttest gegen die Lean-Beispiele */
+  var fehler = 0;
+  D.zwst.selbsttest.forEach(function (f) {
+    var r = ZK.rechnen({ jahr: f.jahr, art: f.art, miete: f.miete, gemeinsam: f.gemeinsam, einkuenfte: f.einkuenfte,
+                         antrag: f.antrag, eintritt: f.eintritt, wegfall: f.wegfall });
+    if (r.f !== f.viertelcent) fehler++;
+  });
+  var st = $("z-selbsttest");
+  st.className = "selbsttest " + (fehler ? "fehler" : "ok");
+  st.textContent = fehler ? "Selbsttest: " + fehler + " Abweichungen" : "Selbsttest: " + D.zwst.selbsttest.length + "/" + D.zwst.selbsttest.length + " Lean-Beispiele stimmen";
+})();
+</script>
+</body>
+</html>
