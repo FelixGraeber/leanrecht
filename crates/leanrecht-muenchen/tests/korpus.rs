@@ -52,6 +52,33 @@ fn muenchner_register_vollstaendig_geparst() {
             .iter()
             .all(|s| s.unvollstaendig_grund.is_some())
     );
+    // Erlassbehörde: nur die Regierung von Oberbayern und Landratsämter sind fremd.
+    let fremd: Vec<(&str, &str)> = satzungen
+        .iter()
+        .filter(|s| s.erlassbehoerde.fremd)
+        .map(|s| (s.nr.as_str(), s.erlassbehoerde.name.as_str()))
+        .collect();
+    assert!(
+        fremd.contains(&("A10", "Regierung von Oberbayern")),
+        "{fremd:?}"
+    );
+    assert!(fremd.contains(&("A18", "Landratsamt Dachau")), "{fremd:?}");
+    assert!(
+        fremd.contains(&("A15", "Regierung von Oberbayern")),
+        "{fremd:?}"
+    );
+    assert_eq!(fremd.len(), 13, "{fremd:?}");
+    for nr in ["225", "300", "880114", "997"] {
+        let s = satzungen.iter().find(|s| s.nr == nr).unwrap();
+        assert!(!s.erlassbehoerde.fremd, "{nr}: {:?}", s.erlassbehoerde);
+    }
+    // Titel-Fußnote „gegenstandslos“: A16 und A17 tragen einen satzungsweiten Hinweis.
+    let hinweis: Vec<&str> = satzungen
+        .iter()
+        .filter(|s| s.titel_hinweis.is_some())
+        .map(|s| s.nr.as_str())
+        .collect();
+    assert_eq!(hinweis, ["A16", "A17"]);
     // ZwStS: §§ 1–11 erkannt.
     let zwst = satzungen.iter().find(|s| s.nr == "997").unwrap();
     assert!(zwst.vollstaendig);
@@ -80,6 +107,7 @@ fn dreistufiger_scan_auf_dem_echten_korpus() {
         bund_dir: d.join("gii"),
         lean_dir: None,
         max_zertifikate: 0,
+        audit_register: Some(wurzel().join("fixtures/muenchen_audit_verifiziert.json")),
     })
     .unwrap();
     let mit_bund = d.join("gii/xml").is_dir();
@@ -145,6 +173,41 @@ fn dreistufiger_scan_auf_dem_echten_korpus() {
     ) && (b.zitat.contains("Waffengesetz")
         || b.zitat.contains("OWiG")
         || b.zitat.contains("Ordnungswidrigkeiten"))));
+    // Live-Audit-Regressionen (Register vom 14.12.2026).
+    let befund = |id: &str| bericht.befunde.iter().find(|b| b.id == id);
+    let a17 = befund("muc_A17:§ 6->by_baybo:Art. 88").expect("A17 § 6");
+    assert_eq!(a17.konfidenz, Konfidenz::Niedrig);
+    assert!(matches!(
+        &a17.gegenbeleg,
+        leanrecht_core::model::Gegenbeleg::HerausgeberHinweis(t) if t.contains("gegenstandslos")
+    ));
+    let a10 = befund("muc_A10:§ 5 Abs. 1 Nr. 7->by_bayfischg:Art. 78").expect("A10");
+    assert_eq!(a10.erlassbehoerde.name, "Regierung von Oberbayern");
+    assert_ne!(a10.konfidenz, Konfidenz::Hoch);
+    let a18 = befund("muc_A18:§ 8 Abs. 2->by_baywg:Art. 74 Abs. 6").expect("A18");
+    assert_eq!(a18.erlassbehoerde.name, "Landratsamt Dachau");
+    assert_ne!(a18.konfidenz, Konfidenz::Hoch);
+    for id in [
+        "muc_0840:§ 9#erlass:krw_abfg",
+        "muc_0997:§ 8#erlass:baymeldeg",
+        "muc_A19:§ 4#erlass:bshg",
+        "muc_0680:§ 22 Abs. 3->by_bayeug:Art. 54 Abs. 6",
+        "muc_0705:§ 34 Abs. 2->by_bayeug:Art. 86 Abs. 9",
+        "muc_0740:§ 2 Abs. 4->by_baygo:Art. 19 Abs. 4",
+        "muc_0580:§ 5 Abs. 2->by_baykibig:Art. 23a Abs. 8",
+    ] {
+        let b = befund(id).unwrap_or_else(|| panic!("{id} fehlt"));
+        assert_eq!(b.konfidenz, Konfidenz::Hoch, "{id}");
+        assert!(b.audit.is_some(), "{id}: kein Register-Vermerk");
+        assert!(b.erlassbehoerde.name == "Landeshauptstadt München", "{id}");
+    }
+    let a = bericht.audit.as_ref().expect("Register geladen");
+    assert_eq!((a.eintraege, a.fundstellen), (19, 28));
+    assert!(a.widersprueche.is_empty(), "{:?}", a.widersprueche);
+    if mit_bund {
+        assert!(a.fehlend.is_empty(), "{:?}", a.fehlend);
+        assert_eq!(a.im_bericht, 28);
+    }
     // BayNatSchG-Altverordnungen tragen den Fortgeltungs-Gegenbeleg und sind nie Hoch.
     assert!(
         bericht

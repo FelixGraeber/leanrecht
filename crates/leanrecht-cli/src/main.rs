@@ -219,8 +219,12 @@ enum Cmd {
         /// Lean-Projekt; Zertifikate landen unter `LeanRecht/Muenchen/Certs/`.
         #[arg(long)]
         lean_dir: Option<PathBuf>,
-        #[arg(long, default_value_t = 20)]
+        /// Höchstzahl der Zertifikate; jede Fundstelle des Live-Registers wird immer zertifiziert.
+        #[arg(long, default_value_t = 32)]
         max_zertifikate: usize,
+        /// Register der live geprüften Befunde; leer lassen mit `--audit-register ""`.
+        #[arg(long, default_value = "fixtures/muenchen_audit_verifiziert.json")]
+        audit_register: PathBuf,
         #[arg(long, default_value = "results/muenchen_report.json")]
         out: PathBuf,
     },
@@ -920,6 +924,7 @@ fn main() -> Result<()> {
             bund_dir,
             lean_dir,
             max_zertifikate,
+            audit_register,
             out,
         } => {
             let b = leanrecht_muenchen::muenchen_scan(&leanrecht_muenchen::ScanOptionen {
@@ -928,6 +933,7 @@ fn main() -> Result<()> {
                 bund_dir,
                 lean_dir,
                 max_zertifikate,
+                audit_register: (!audit_register.as_os_str().is_empty()).then_some(audit_register),
             })?;
             json_schreiben(&out, &b)?;
             muenchen_zusammenfassung(&b);
@@ -1041,6 +1047,12 @@ fn muenchen_zusammenfassung(b: &leanrecht_muenchen::Bericht) {
             x.stelle,
             x.kategorie,
             x.fundtext
+        );
+    }
+    if let Some(a) = &b.audit {
+        println!(
+            "Live-Register: {} Seiten, {} Fundstellen, {} im Bericht, {:?}, fehlend {:?}, Widersprüche {:?}",
+            a.eintraege, a.fundstellen, a.im_bericht, a.nach_urteil, a.fehlend, a.widersprueche
         );
     }
     println!(

@@ -57,6 +57,14 @@ static VOM_ZEILE: LazyLock<Regex> = LazyLock::new(|| {
 });
 static KURZ_IN_KLAMMERN: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"\(([^()]*?)\s+[-–]\s+([^()\s]{2,30})\s*\)\s*$").unwrap());
+/// Fremde Erlassbehörde im Vorspann: das Stadtrecht führt auch Verordnungen der Regierung von
+/// Oberbayern und benachbarter Landratsämter (Schutzgebiete über die Stadtgrenze).
+static ERLASSBEHOERDE: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r"erl(?:ä|ae)sst (?:die |das )?(Regierung von [A-ZÄÖÜ][\wäöüß-]+|Landratsamt(?:es)? [A-ZÄÖÜ][\wäöüß-]+)|^(?:Rechts)?[Vv]erordnung (?:des (Landratsamt(?:es)? [A-ZÄÖÜ][\wäöüß-]+)|der (Regierung von [A-ZÄÖÜ][\wäöüß-]+))").unwrap()
+});
+static TITEL_FUSSNOTE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\[(\d{1,3})\]").unwrap());
+static GEGENSTANDSLOS: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"(?i)\bgegenstandslos\b").unwrap());
 static BUSSGELD_TITEL: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"(?i)ordnungswidrig|bußgeld|zuwiderhandlung|geldbuße").unwrap());
 static BUSSGELD_TEXT: LazyLock<Regex> = LazyLock::new(|| {
@@ -157,6 +165,10 @@ pub struct Satzung {
     pub bytes: usize,
     pub mueabl_historie: Vec<MueAblEintrag>,
     pub eingangsformel: Option<Textstelle>,
+    pub erlassbehoerde: Erlassbehoerde,
+    /// Fußnote am Titel, nach der die ganze Vorschrift gegenstandslos ist (Herausgeberhinweis
+    /// der Stadt, z. B. A17: „… mit dem Außer-Kraft-Treten der StaffelbauO gegenstandslos“).
+    pub titel_hinweis: Option<String>,
     pub einheiten: Vec<EinheitInfo>,
     pub bussgeldvorschriften: Vec<Bussgeldvorschrift>,
     pub vollstaendig: bool,
@@ -167,6 +179,47 @@ pub struct Satzung {
     pub stellen: Vec<Stelle>,
     #[serde(skip)]
     pub roh: String,
+}
+
+/// Wer die Vorschrift erlassen hat.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct Erlassbehoerde {
+    /// „Landeshauptstadt München“, „Regierung von Oberbayern“, „Landratsamt Dachau“.
+    pub name: String,
+    /// Nicht die Stadt selbst: Befunde sind dann kein Fehler des Münchner Satzungsgebers.
+    pub fremd: bool,
+    /// Wortlaut im Vorspann, aus dem die fremde Behörde stammt.
+    pub beleg: Option<String>,
+}
+
+pub const LANDESHAUPTSTADT: &str = "Landeshauptstadt München";
+
+/// Erlassbehörde aus dem Vorspann (Titel- und Eingangszeilen vor der ersten Einheit). Die
+/// Eingangsformel kann über mehrere Zeilen laufen, daher zusätzlich auf dem verbundenen Text.
+pub fn erlassbehoerde(vorspann: &[&str]) -> Erlassbehoerde {
+    let verbunden = clean_ws(&vorspann.join(" ").replace('\u{ad}', ""));
+    let treffer = vorspann
+        .iter()
+        .find_map(|z| ERLASSBEHOERDE.captures(z.trim()))
+        .or_else(|| ERLASSBEHOERDE.captures(&verbunden));
+    match treffer {
+        Some(c) => Erlassbehoerde {
+            name: c
+                .iter()
+                .skip(1)
+                .flatten()
+                .next()
+                .map(|m| m.as_str().replacen("Landratsamtes", "Landratsamt", 1))
+                .unwrap_or_default(),
+            fremd: true,
+            beleg: c.get(0).map(|m| clean_ws(m.as_str())),
+        },
+        None => Erlassbehoerde {
+            name: LANDESHAUPTSTADT.into(),
+            fremd: false,
+            beleg: None,
+        },
+    }
 }
 
 impl Satzung {
@@ -593,6 +646,7 @@ pub fn parse_satzung(roh: &str, dateiname: &str, pfad: &str) -> Result<Satzung> 
         .captures(&titel)
         .map(|c| c[2].trim_end_matches(['.', ',']).to_string())
         .unwrap_or_else(|| kopf.kopf_titel.clone());
+    let erlassbehoerde = erlassbehoerde(&vorspann.iter().map(|l| l.text).collect::<Vec<_>>());
 
     // Einheiten gliedern.
     let slug = dateiname.to_string();
@@ -744,6 +798,21 @@ pub fn parse_satzung(roh: &str, dateiname: &str, pfad: &str) -> Result<Satzung> 
         });
     }
     stellen.sort_by_key(|s| s.zeile.0);
+    // Titel-Fußnote „gegenstandslos“: Herausgeberhinweis für die ganze Vorschrift. Gesucht wird
+    // die Fußnotenzeile selbst (auch ohne erkannte Einheiten oder Fußnotenblock, z. B. A16).
+    let titel_hinweis = TITEL_FUSSNOTE.captures_iter(&titel).find_map(|m| {
+        let marke = format!("[{}]", &m[1]);
+        z.iter()
+            .skip(k0)
+            .map(|l| l.text.trim())
+            .find(|t| t.starts_with(&marke))
+            .filter(|t| GEGENSTANDSLOS.is_match(t))
+            .map(|t| {
+                // Marker im Stadtrecht: „[1])“ – die schließende Klammer gehört zum Marker.
+                let rest = t[marke.len()..].trim_start_matches(')');
+                format!("Titel-Fußnote {marke}: {}", clean_ws(rest))
+            })
+    });
 
     // Vollständigkeit: TOC-Einträge (leere Einheit direkt vor einer weiteren) fallen weg;
     // verbleibende Doppelbezeichnungen unter §/Art. machen den Index unvollständig.
@@ -830,6 +899,8 @@ pub fn parse_satzung(roh: &str, dateiname: &str, pfad: &str) -> Result<Satzung> 
         bytes: roh.len(),
         mueabl_historie,
         eingangsformel,
+        erlassbehoerde,
+        titel_hinweis,
         einheiten: infos,
         bussgeldvorschriften,
         vollstaendig,

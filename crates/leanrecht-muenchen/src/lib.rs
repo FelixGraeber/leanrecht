@@ -5,6 +5,7 @@
 //! Quelle, Byte-Span, Fassungsstand und einen ausdrücklichen Gegenbeleg; die stärksten
 //! Befunde werden als Lean-4-Zertifikate unter `lean/LeanRecht/Muenchen/Certs/` bewiesen.
 
+pub mod audit;
 pub mod bayern;
 pub mod erlasse;
 pub mod gliederung;
@@ -31,7 +32,10 @@ pub struct ScanOptionen {
     pub bayern_dir: PathBuf,
     pub bund_dir: PathBuf,
     pub lean_dir: Option<PathBuf>,
+    /// Höchstzahl der Zertifikate insgesamt; Register-Fundstellen werden immer zertifiziert.
     pub max_zertifikate: usize,
+    /// Register der live geprüften Befunde (`fixtures/muenchen_audit_verifiziert.json`).
+    pub audit_register: Option<PathBuf>,
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -147,6 +151,8 @@ pub struct Bericht {
     pub unaufgeloeste_bezeichnungen: Vec<(String, usize)>,
     pub zweitwohnungsteuer_wortlaut: Vec<zweitwohnungsteuer::Wortlautbeleg>,
     pub erlassregister: Vec<RegisterZeile>,
+    /// Abgleich mit dem Register live geprüfter Befunde (falls geladen).
+    pub audit: Option<audit::Abgleich>,
     pub lean_zertifikate: Vec<String>,
     pub zeiten: Zeiten,
 }
@@ -291,25 +297,42 @@ pub fn muenchen_scan(opt: &ScanOptionen) -> Result<Bericht> {
     let mut erg = scan::scannen(&satzungen, &kx);
     let t_scan = t3.elapsed().as_millis();
 
-    // Lean-Zertifikate für die stärksten, gegengeprüften Befunde.
+    let register = opt
+        .audit_register
+        .as_deref()
+        .map(audit::Register::laden)
+        .transpose()?;
+    if let Some(r) = &register {
+        for b in &mut erg.befunde {
+            b.audit = r.vermerk(&b.id);
+        }
+    }
+
+    // Lean-Zertifikate: zuerst jede Fundstelle des Live-Registers (gleich welches Urteil), dann
+    // die stärksten gegengeprüften Befunde (höchstens zwei je Satzung) bis `max_zertifikate`.
     let mut module = Vec::new();
     if let Some(lean_dir) = &opt.lean_dir {
         let nach_slug: HashMap<&str, &Satzung> =
             satzungen.iter().map(|s| (s.slug.as_str(), s)).collect();
         let mut behalten = BTreeSet::new();
         let mut je_satzung: HashMap<String, usize> = HashMap::new();
-        let mut n = 0;
-        for b in erg.befunde.iter_mut() {
-            if n >= opt.max_zertifikate {
-                break;
-            }
-            let plausibel = b.gegenprobe.as_ref().is_some_and(|g| g.plausibel);
-            if b.konfidenz != Konfidenz::Hoch || !plausibel || !b.status.ist_bruch() {
+        let mut reihenfolge: Vec<usize> = (0..erg.befunde.len())
+            .filter(|&i| erg.befunde[i].audit.is_some())
+            .collect();
+        reihenfolge.extend((0..erg.befunde.len()).filter(|&i| {
+            let b = &erg.befunde[i];
+            b.audit.is_none()
+                && b.konfidenz == Konfidenz::Hoch
+                && b.gegenprobe.as_ref().is_some_and(|g| g.plausibel)
+        }));
+        for i in reihenfolge {
+            let b = &mut erg.befunde[i];
+            let aus_register = b.audit.is_some();
+            if !b.status.ist_bruch() {
                 continue;
             }
-            // Vielfalt: höchstens zwei Zertifikate je Satzung.
             let zaehler = je_satzung.entry(b.satzung_slug.clone()).or_default();
-            if *zaehler >= 2 {
+            if !aus_register && (behalten.len() >= opt.max_zertifikate || *zaehler >= 2) {
                 continue;
             }
             let Some(quelle) = nach_slug.get(b.satzung_slug.as_str()) else {
@@ -331,7 +354,6 @@ pub fn muenchen_scan(opt: &ScanOptionen) -> Result<Bericht> {
                 b.lean_modul = Some(z.modul.clone());
                 behalten.insert(z.datei.clone());
                 *zaehler += 1;
-                n += 1;
             }
         }
         lean::alte_entfernen(lean_dir, &behalten)?;
@@ -438,6 +460,7 @@ pub fn muenchen_scan(opt: &ScanOptionen) -> Result<Bericht> {
         })
         .collect();
 
+    let audit_abgleich = register.as_ref().map(|r| r.abgleichen(&erg.befunde));
     Ok(Bericht {
         schema: "leanrecht.muenchen.v1",
         stichtag: erlasse::STICHTAG,
@@ -462,6 +485,7 @@ pub fn muenchen_scan(opt: &ScanOptionen) -> Result<Bericht> {
         unaufgeloeste_bezeichnungen: erg.unaufgeloest.into_iter().take(60).collect(),
         zweitwohnungsteuer_wortlaut: wortlaut,
         erlassregister,
+        audit: audit_abgleich,
         lean_zertifikate: module,
         zeiten: Zeiten {
             muenchen_ms: t_muc,

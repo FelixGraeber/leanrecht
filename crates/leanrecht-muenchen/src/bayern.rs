@@ -28,8 +28,24 @@ static README_ZEILE: LazyLock<Regex> =
 static README_URL: LazyLock<Regex> = LazyLock::new(|| {
     Regex::new(r"<(https://www\.gesetze-bayern\.de/Content/Document/([A-Za-z0-9_\-]+))>").unwrap()
 });
+/// Zweite Titelzeile „(Bayerisches Naturschutzgesetz – BayNatSchG)“ bzw. „(KAG)“; Fundstellen
+/// wie „(GVBl. S. 82)“ oder „(BayRS II S. 241)“ sind keine Kurzbezeichnung.
 static KUERZEL_ZEILE: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"^\(([^()]{2,30})\)$").unwrap());
+    LazyLock::new(|| Regex::new(r"^\(([^()]{2,140})\)$").unwrap());
+static FUNDSTELLE: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"^(?:GVBl\.|BayRS|BayBS|GBl\.|S\. \d)").unwrap());
+
+/// „Bayerisches Naturschutzgesetz – BayNatSchG“ → (Some("Bayerisches Naturschutzgesetz"),
+/// "BayNatSchG"); „KAG“ → (None, "KAG").
+fn kurzbezeichnung(zeile: &str) -> (Option<String>, String) {
+    match zeile
+        .rsplit_once(" – ")
+        .or_else(|| zeile.rsplit_once(" - "))
+    {
+        Some((lang, kurz)) => (Some(clean_ws(lang)), clean_ws(kurz)),
+        None => (None, clean_ws(zeile)),
+    }
+}
 static ZULETZT: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"zuletzt (?:durch|am)[^.]*?geändert worden ist").unwrap());
 
@@ -47,8 +63,10 @@ pub struct Landesgesetz {
     /// Verzeichnisname („baykag“).
     pub verzeichnis: String,
     pub titel: String,
-    /// Kurzbezeichnung aus dem Titel („KAG“).
+    /// Kurzbezeichnung aus dem Titel („KAG“, „BayNatSchG“).
     pub kuerzel: Option<String>,
+    /// Amtliche Kurzform des Titels vor dem Kürzel („Bayerisches Naturschutzgesetz“).
+    pub kurztitel: Option<String>,
     /// Dokumentkennung von gesetze-bayern.de („BayKAG“).
     pub dokument_id: Option<String>,
     pub quelle_url: Option<String>,
@@ -107,11 +125,17 @@ pub fn parse_verzeichnis(dir: &Path) -> Result<Landesgesetz> {
         .and_then(|l| l.strip_prefix("# "))
         .map(clean_ws)
         .unwrap_or_else(|| verzeichnis.clone());
-    let kuerzel = tz
+    let (kurztitel, kuerzel) = tz
         .iter()
         .skip(1)
         .take(3)
-        .find_map(|l| KUERZEL_ZEILE.captures(l).map(|c| clean_ws(&c[1])));
+        .find_map(|l| {
+            KUERZEL_ZEILE
+                .captures(l)
+                .filter(|c| !FUNDSTELLE.is_match(&c[1]))
+                .map(|c| kurzbezeichnung(&c[1]))
+        })
+        .map_or((None, None), |(lang, kurz)| (lang, Some(kurz)));
     let fassung_stand = tz
         .iter()
         .find(|l| ZULETZT.is_match(l))
@@ -239,10 +263,14 @@ pub fn parse_verzeichnis(dir: &Path) -> Result<Landesgesetz> {
         .iter()
         .filter(|e| e.status == EinheitStatus::Weggefallen)
         .count();
-    let jurabk = kuerzel
-        .clone()
-        .or_else(|| dokument_id.clone())
-        .unwrap_or_else(|| verzeichnis.clone());
+    // Anzeige: zwei- und dreibuchstabige Landeskürzel („GO“, „KAG“, „KG“) kollidieren mit
+    // Bundesbezeichnungen; dann gilt die Dokumentkennung von gesetze-bayern.de („BayGO“).
+    let jurabk = match (&kuerzel, &dokument_id) {
+        (Some(k), Some(d)) if k.chars().count() <= 3 && *d == format!("Bay{k}") => d.clone(),
+        (Some(k), _) => k.clone(),
+        (None, Some(d)) => d.clone(),
+        (None, None) => verzeichnis.clone(),
+    };
     let index = NormIndex {
         bjnr_doknr: dokument_id
             .clone()
@@ -269,6 +297,7 @@ pub fn parse_verzeichnis(dir: &Path) -> Result<Landesgesetz> {
         verzeichnis,
         titel,
         kuerzel,
+        kurztitel,
         dokument_id,
         quelle_url,
         fassung_stand,
@@ -310,6 +339,22 @@ mod tests {
     }
 
     #[test]
+    fn kurzbezeichnung_statt_fundstelle() {
+        assert_eq!(
+            kurzbezeichnung("Bayerisches Naturschutzgesetz – BayNatSchG"),
+            (
+                Some("Bayerisches Naturschutzgesetz".into()),
+                "BayNatSchG".into()
+            )
+        );
+        assert_eq!(kurzbezeichnung("KAG"), (None, "KAG".into()));
+        for f in ["GVBl. S. 82", "BayRS II S. 241", "GVBl. S. 366; 2014 S. 20"] {
+            assert!(FUNDSTELLE.is_match(f), "{f}");
+        }
+        assert!(!FUNDSTELLE.is_match("Gemeindeordnung – GO"));
+    }
+
+    #[test]
     fn verzeichnis_mit_wegfall_und_absaetzen() {
         let base = std::env::temp_dir().join(format!("leanrecht_by_{}", std::process::id()));
         let dir = base.join("baytestg");
@@ -333,6 +378,7 @@ mod tests {
         let g = parse_verzeichnis(&dir).unwrap();
         assert!(g.vollstaendig, "{:?}", g.unvollstaendig_grund);
         assert_eq!(g.kuerzel.as_deref(), Some("TestG"));
+        assert_eq!(g.kurztitel, None);
         assert_eq!(g.dokument_id.as_deref(), Some("BayTestG"));
         assert_eq!(g.index.gii_slug, "by_baytestg");
         assert_eq!(g.weggefallen, 1);

@@ -179,6 +179,9 @@ pub fn muenchen_register(bund: &GesetzRegistry, bayern: &[Landesgesetz]) -> Gese
         info.jurabk = g.kuerzel.clone();
         info.titel = Some(g.titel.clone());
         ueberschreiben_name(&mut reg, &g.titel, &slug);
+        if let Some(t) = &g.kurztitel {
+            ueberschreiben_name(&mut reg, t, &slug);
+        }
         if let Some(k) = &g.kuerzel {
             ueberschreiben_kuerzel(&mut reg, k, &slug);
         }

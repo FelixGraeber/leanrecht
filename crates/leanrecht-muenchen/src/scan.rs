@@ -14,7 +14,7 @@
 use crate::bayern::Landesgesetz;
 use crate::erlasse::{self, Nennungsart, STICHTAG, ToterErlass};
 use crate::register::{ist_bayern, ist_muenchen};
-use crate::stadtrecht::{Bereich, Satzung, Stelle, nummer_von};
+use crate::stadtrecht::{Bereich, Erlassbehoerde, Satzung, Stelle, nummer_von};
 use crate::text::{ausschnitt, satz_um};
 use leanrecht_core::citations::{Bezeichnung, GesetzRegistry, RohVerweis, extrahiere};
 use leanrecht_core::gii::clean_ws;
@@ -442,6 +442,11 @@ pub struct Befund {
     pub erlass: Option<ErlassInfo>,
     pub gegenbeleg: Gegenbeleg,
     pub gegenprobe: Option<Gegenprobe>,
+    /// Wer die Vorschrift erlassen hat; bei fremder Behörde kein Münchner Satzungsfehler.
+    pub erlassbehoerde: Erlassbehoerde,
+    /// Urteil aus dem Register live geprüfter Befunde, falls vorhanden.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub audit: Option<crate::audit::Vermerk>,
     pub lean_modul: Option<String>,
     #[serde(skip)]
     pub verweis: Option<Verweis>,
@@ -646,7 +651,28 @@ pub fn ziel_detail(idx: &NormIndex, einheit: &str, p: &Pfad) -> String {
     }
 }
 
+/// Satzungsweiter Herausgeberhinweis: Titel-Fußnote „gegenstandslos“ (A16, A17).
+fn titel_gegenbeleg(satzung: &Satzung) -> Option<Gegenbeleg> {
+    satzung
+        .titel_hinweis
+        .as_ref()
+        .map(|h| Gegenbeleg::HerausgeberHinweis(ausschnitt(h, 0, 280).to_string()))
+}
+
+/// Fremde Erlassbehörde: höchstens „Mittel“ — der Befund trifft nicht den Münchner
+/// Satzungsgeber.
+fn fremd_gedeckelt(s: &Satzung, k: Konfidenz) -> Konfidenz {
+    if s.erlassbehoerde.fremd && k == Konfidenz::Hoch {
+        Konfidenz::Mittel
+    } else {
+        k
+    }
+}
+
 fn gegenbeleg_fuer(satzung: &Satzung, st: &Stelle, satz: &str, ziel: &str) -> Gegenbeleg {
+    if let Some(g) = titel_gegenbeleg(satzung) {
+        return g;
+    }
     if let Some(f) = erlasse::LANDES_FORTGELTUNG
         .iter()
         .find(|f| f.ziel_slug == ziel && satzung.vom.as_deref().is_some_and(|v| v < f.erlassen_vor))
@@ -763,6 +789,8 @@ fn befund_basis(
         erlass: None,
         gegenbeleg,
         gegenprobe: None,
+        erlassbehoerde: s.erlassbehoerde.clone(),
+        audit: None,
         lean_modul: None,
         verweis: None,
     }
@@ -811,9 +839,10 @@ fn scan_satzung<'a>(s: &'a Satzung, kx: &Kontext<'a>) -> Lauf<'a> {
             }
             let zeit = Zeitbindung::Dynamisch;
             let status = pruefe_erlass(Some(t.erlass), &zeit, STICHTAG);
-            let gegenbeleg = match t.erlass.fortgeltung {
-                Some(f) => Gegenbeleg::Fortgeltungsanordnung(f.into()),
-                None => Gegenbeleg::Keiner,
+            let gegenbeleg = match (titel_gegenbeleg(s), t.erlass.fortgeltung) {
+                (Some(g), _) => g,
+                (None, Some(f)) => Gegenbeleg::Fortgeltungsanordnung(f.into()),
+                (None, None) => Gegenbeleg::Keiner,
             };
             let konfidenz = if !matches!(gegenbeleg, Gegenbeleg::Keiner) {
                 Konfidenz::Niedrig
@@ -822,6 +851,7 @@ fn scan_satzung<'a>(s: &'a Satzung, kx: &Kontext<'a>) -> Lauf<'a> {
             } else {
                 Konfidenz::Mittel
             };
+            let konfidenz = fremd_gedeckelt(s, konfidenz);
             let kategorie = if st.bussgeld {
                 Kategorie::AufgehobenesGesetzBussgeld
             } else {
@@ -982,6 +1012,7 @@ fn scan_satzung<'a>(s: &'a Satzung, kx: &Kontext<'a>) -> Lauf<'a> {
             } else {
                 Konfidenz::Mittel
             };
+            let konfidenz = fremd_gedeckelt(s, konfidenz);
             let ziel_pfad_anz = v.ziel_pfad.anzeige();
             let id = format!(
                 "muc_{}:{}{}->{}:{}{}",
@@ -1123,6 +1154,8 @@ pub struct BlastNorm {
 pub struct BlastRadius {
     pub bayern_gesetze: Vec<BlastGesetz>,
     pub bund_gesetze: Vec<BlastGesetz>,
+    /// Gesetzesfamilien als Vereinigungsmenge der Satzungen (SGB: alle Bücher zusammen).
+    pub bund_familien: Vec<BlastGesetz>,
     pub bayern_normen: Vec<BlastNorm>,
     pub bund_normen: Vec<BlastNorm>,
 }
@@ -1189,6 +1222,9 @@ pub fn scannen<'a>(satzungen: &'a [Satzung], kx: &Kontext<'a>) -> ScanErgebnis {
     }
 }
 
+/// Bundesgesetzfamilien, deren Bücher im GII-Korpus eigene Kennungen tragen (`sgb_1` … `sgb_12`).
+const BUND_FAMILIEN: &[(&str, &str)] = &[("sgb_", "SGB (alle Bücher)")];
+
 fn blast_radius(verweise: &[VerweisEintrag], kx: &Kontext<'_>) -> BlastRadius {
     #[derive(Default)]
     struct G {
@@ -1238,6 +1274,29 @@ fn blast_radius(verweise: &[VerweisEintrag], kx: &Kontext<'_>) -> BlastRadius {
         )
     };
     let mut out = BlastRadius::default();
+    for (praefix, name) in BUND_FAMILIEN {
+        let mut f = G::default();
+        for (_, g) in gesetze
+            .iter()
+            .filter(|((st, sl), _)| *st == Stufe::Bund && sl.starts_with(praefix))
+        {
+            f.alle.extend(g.alle.iter().cloned());
+            f.normtext.extend(g.normtext.iter().cloned());
+            f.eingang.extend(g.eingang.iter().cloned());
+            f.bussgeld.extend(g.bussgeld.iter().cloned());
+            f.verweise += g.verweise;
+        }
+        out.bund_familien.push(BlastGesetz {
+            stufe: Stufe::Bund,
+            slug: praefix.trim_end_matches('_').to_string(),
+            bezeichnung: name.to_string(),
+            satzungen: f.alle.len(),
+            satzungen_normtext: f.normtext.len(),
+            satzungen_eingangsformel: f.eingang.len(),
+            satzungen_bussgeld: f.bussgeld.len(),
+            verweise: f.verweise,
+        });
+    }
     for ((stufe, slug), g) in &gesetze {
         let e = BlastGesetz {
             stufe: *stufe,

@@ -82,6 +82,32 @@ fn kopf(s: &mut String, b: &Befund, modul: &str, titel: &str) {
         );
     }
     let _ = writeln!(s, "* Gegenbeleg: {}", kommentar(&gegenbeleg(&b.gegenbeleg)));
+    if b.erlassbehoerde.fremd {
+        let _ = writeln!(
+            s,
+            "* Erlassbehörde: {} (nicht die Landeshauptstadt)",
+            kommentar(&b.erlassbehoerde.name)
+        );
+    }
+    if let Some(a) = &b.audit {
+        let _ = writeln!(
+            s,
+            "* Live-Audit {} ({}): `{}`{} — {}",
+            a.live_geprueft,
+            a.live_url,
+            a.urteil.name(),
+            a.nachfolgenorm
+                .as_ref()
+                .map(|n| format!(", Nachfolgenorm {}", kommentar(n)))
+                .unwrap_or_default(),
+            kommentar(&a.begruendung)
+        );
+        let _ = writeln!(
+            s,
+            "* Reichweite: Der Satz beweist den Prüfstatus gegen den gespeicherten Zielindex; das \
+             juristische Urteil stammt aus dem Live-Audit, nicht aus Lean."
+        );
+    }
     let _ = writeln!(s, "-/\n");
     let _ = writeln!(
         s,
