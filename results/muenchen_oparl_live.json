@@ -1,0 +1,455 @@
+{
+  "abgerufen_am": "2026-12-14",
+  "live": true,
+  "endpunkt": {
+    "system": "https://www.muenchen-transparent.de/oparl/v1.0",
+    "body": "https://www.muenchen-transparent.de/oparl/v1.0/body/0",
+    "paper_laut_body": "https://www.muenchen-transparent.de/oparl/v1.0/list/paper",
+    "paper_laut_body_status": 404,
+    "paper_liste": "https://www.muenchen-transparent.de/oparl/v1.0/body/0/list/paper",
+    "hinweis": "Papierliste laut Body (https://www.muenchen-transparent.de/oparl/v1.0/list/paper) antwortet mit HTTP 404 ohne JSON; verwendet wird https://www.muenchen-transparent.de/oparl/v1.0/body/0/list/paper"
+  },
+  "created_since": "2026-08-16",
+  "max_seiten": 40,
+  "seiten_geladen": 12,
+  "gesamtseiten_laut_server": 12,
+  "papiere_geladen": 1116,
+  "papiere_relevant": 40,
+  "papiere_zugeordnet": 2,
+  "satzungen_im_register": 348,
+  "zuordnungen_je_satzung": {
+    "331 (ACVV)": 1,
+    "831 (GeodatenService-Gebührensatzung)": 1
+  },
+  "treffer": [
+    {
+      "papier": {
+        "id": "https://www.muenchen-transparent.de/oparl/v1.0/paper/9875281",
+        "name": "Taskforce Bahnhofsviertel - Finanzierung und weitere Maßnahmen\n\nErlass einer Verordnung über das Verbot des Konsums und des Mitführens alkoholischer Getränke sowie von Cannabisprodukten auf öffentlichen Flächen im Bereich des Alten Botanischen Gartens und des Karl-Stützel-Platzes (Alkohol- und Cannabisverbotsverordnung – ACVV)\n\nErlass einer Verordnung über das Verbot des Konsums und des Mitführens alkoholischer Getränke auf öffentlichen Flächen im Bereich des Hauptbahnhofes (Alkoholverbotsverordnung – AVV)\n\nErlass einer Verordnung über die Einrichtung einer Verbotszone über das Führen von Waffen und Messern im Bereich Alter Botanischer Garten / Karl-Stützel-Platz und dessen unmittelbarer Umgebung in München (Waffen- und\nMesserverbotszonenverordnung Alter Botanischer Garten – WMVZ ABG VO)",
+        "reference": "26-32/V01301",
+        "paper_type": "Stadtratsvorlage",
+        "date": null,
+        "created": "2026-10-28T06:40:18+01:00",
+        "modified": "2026-10-28T06:40:18+01:00",
+        "web": "https://www.muenchen-transparent.de/antraege/9875281"
+      },
+      "zuordnungen": [
+        {
+          "stadtrecht_nr": "331",
+          "kurztitel": "ACVV",
+          "titel": "Verordnung der Landeshauptstadt München über das Verbot des Konsums und des Mitführens alkoholischer Getränke sowie von Cannabisprodukten auf öffentlichen Flächen im Bereich des Alten Botanischen Gartens und des Karl-Stützel-Platzes (Alkohol- und Cannabisverbotsverordnung – ACVV)",
+          "quelle_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/331.html",
+          "gueltig_ab": "2025-01-15",
+          "grund": "Kurztitel „ACVV“ im Titel",
+          "staerke": "mittel"
+        }
+      ]
+    },
+    {
+      "papier": {
+        "id": "https://www.muenchen-transparent.de/oparl/v1.0/paper/9954581",
+        "name": "Satzung zur Änderung der Satzung über die Gebühren\nfür die Benutzung des GeodatenService der\nLandeshauptstadt München\n(GeodatenService-Gebührensatzung)",
+        "reference": "26-32/V01398",
+        "paper_type": "Stadtratsvorlage",
+        "date": null,
+        "created": "2026-10-28T06:29:08+01:00",
+        "modified": "2026-10-28T06:29:08+01:00",
+        "web": "https://www.muenchen-transparent.de/antraege/9954581"
+      },
+      "zuordnungen": [
+        {
+          "stadtrecht_nr": "831",
+          "kurztitel": "GeodatenService-Gebührensatzung",
+          "titel": "Satzung über die Gebühren für die Benutzung des GeodatenService der Landeshauptstadt München (GeodatenService-Gebührensatzung)",
+          "quelle_url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/831.html",
+          "gueltig_ab": "2022-05-01",
+          "grund": "Kurztitel „GeodatenService-Gebührensatzung“ im Titel",
+          "staerke": "mittel"
+        }
+      ]
+    }
+  ],
+  "relevant_ohne_zuordnung": [
+    {
+      "id": "https://www.muenchen-transparent.de/oparl/v1.0/paper/9402010",
+      "name": "Erhaltungssatzung in Obersendling - Verdrängung bekämpfen",
+      "reference": "20-26/A06048",
+      "paper_type": "Stadtratsantrag",
+      "date": null,
+      "created": "2026-10-07T03:39:49+02:00",
+      "modified": "2026-10-07T03:39:49+02:00",
+      "web": "https://www.muenchen-transparent.de/antraege/9402010"
+    },
+    {
+      "id": "https://www.muenchen-transparent.de/oparl/v1.0/paper/9548305",
+      "name": "Möbliertes Wohnen in Erhaltungssatzungsgebieten unter Genehmigungsvorbehalt stellen",
+      "reference": "20-26/A06396",
+      "paper_type": "Stadtratsantrag",
+      "date": null,
+      "created": "2026-08-18T19:30:19+02:00",
+      "modified": "2026-08-18T19:30:19+02:00",
+      "web": "https://www.muenchen-transparent.de/antraege/9548305"
+    },
+    {
+      "id": "https://www.muenchen-transparent.de/oparl/v1.0/paper/9627734",
+      "name": "Erhaltungssatzung für die Heimstättensiedlung",
+      "reference": "20-26/E03359",
+      "paper_type": "Stadtratsantrag",
+      "date": null,
+      "created": "2026-10-08T17:46:45+02:00",
+      "modified": "2026-10-08T17:46:45+02:00",
+      "web": "https://www.muenchen-transparent.de/antraege/9627734"
+    },
+    {
+      "id": "https://www.muenchen-transparent.de/oparl/v1.0/paper/9697243",
+      "name": "Vollzug der Naturschutzgesetze:\nErlass der Verordnung über den Schutz des Landschaftsbestandteils\n„Hochspannungsleitungstrasse im Truderinger Wald“",
+      "reference": "26-32/V00459",
+      "paper_type": "Stadtratsvorlage",
+      "date": null,
+      "created": "2026-11-27T21:00:37+01:00",
+      "modified": "2026-11-27T21:00:37+01:00",
+      "web": "https://www.muenchen-transparent.de/antraege/9697243"
+    },
+    {
+      "id": "https://www.muenchen-transparent.de/oparl/v1.0/paper/9704881",
+      "name": "Satzung zur Änderung der Satzung über die Gebühren für Sondernutzungen auf öffentlichen Straßen der Landeshauptstadt München (Sondernutzungsgebührensatzung – SoNuGebS –) sowie Ergänzung der Richtlinien für Sondernutzungen an den öffentlichen Straßen der Landeshauptstadt München (Sondernutzungsrichtlinien - SoNuRL)",
+      "reference": "26-32/V00573",
+      "paper_type": "Stadtratsvorlage",
+      "date": null,
+      "created": "2026-10-28T06:33:57+01:00",
+      "modified": "2026-10-28T06:33:57+01:00",
+      "web": "https://www.muenchen-transparent.de/antraege/9704881"
+    },
+    {
+      "id": "https://www.muenchen-transparent.de/oparl/v1.0/paper/9707116",
+      "name": "Märkte München (MM);\nErhöhung der Gebührensätze für das\nBetriebsgelände Großmarkthalle;\nSatzung zur Änderung der Satzung über die\nGebühren für die Benutzung der Märkte München\nder Landeshauptstadt München\n(Märkte München-Gebührensatzung),\nhier: Gebührenverzeichnis für die Benutzung\nder Märkte München (MM) –\nBetriebsgelände Großmarkthalle und Schlachthof",
+      "reference": "26-32/V00596",
+      "paper_type": "Stadtratsvorlage",
+      "date": null,
+      "created": "2026-10-28T06:26:41+01:00",
+      "modified": "2026-10-28T06:26:41+01:00",
+      "web": "https://www.muenchen-transparent.de/antraege/9707116"
+    },
+    {
+      "id": "https://www.muenchen-transparent.de/oparl/v1.0/paper/9714419",
+      "name": "Bericht über die Entwicklung der öffentlichen Grünanlagen\n\nSatzung zur Änderung der Satzung über die Benutzung \nder städtischen öffentlichen Grünanlagen \n(Grünanlagensatzung)",
+      "reference": "26-32/V00678",
+      "paper_type": "Stadtratsvorlage",
+      "date": null,
+      "created": "2026-10-28T05:15:12+01:00",
+      "modified": "2026-10-28T05:15:12+01:00",
+      "web": "https://www.muenchen-transparent.de/antraege/9714419"
+    },
+    {
+      "id": "https://www.muenchen-transparent.de/oparl/v1.0/paper/9726069",
+      "name": "Vollzug des Bayerischen Feuerwehrgesetzes BayFwG;\nSatzung zur Änderung der Satzung über Aufwendungs- und Kostenersatz für Einsätze und andere Leistungen der Feuerwehr der Landeshauptstadt München (Feuerwehr-Aufwendungs- und Kostenersatzsatzung - FwAKS), Satzung zur Änderung der Satzung über die Feuerwehr in der Landeshauptstadt München (Feuerwehrsatzung), sowie Satzung zur Änderung der Satzung über die Erhebung von Verwaltungskosten für Amtshandlungen im eigenen Wirkungskreis der Landeshauptstadt München (Kostensatzung)",
+      "reference": "26-32/V00759",
+      "paper_type": "Stadtratsvorlage",
+      "date": null,
+      "created": "2026-10-28T06:38:34+01:00",
+      "modified": "2026-10-28T06:38:34+01:00",
+      "web": "https://www.muenchen-transparent.de/antraege/9726069"
+    },
+    {
+      "id": "https://www.muenchen-transparent.de/oparl/v1.0/paper/9759703",
+      "name": "Überprüfung eines Erlasses einer Erhaltungssatzung nach § 172 Abs. 1 Satz 1 Nr. 2 BauGB im Stadtbezirk 19 (Thalkirchen – Obersendling – Forstenried – Fürstenried – Solln)",
+      "reference": "26-32/V00909",
+      "paper_type": "Stadtratsvorlage",
+      "date": null,
+      "created": "2026-10-02T03:06:52+02:00",
+      "modified": "2026-10-02T03:06:52+02:00",
+      "web": "https://www.muenchen-transparent.de/antraege/9759703"
+    },
+    {
+      "id": "https://www.muenchen-transparent.de/oparl/v1.0/paper/9760166",
+      "name": "Überprüfung einer Erhaltungssatzung nach § 172 Abs. 1 Satz 1 Nr. 2 BauGB im Stadtbezirk 06 (Sendling)",
+      "reference": "26-32/V00910",
+      "paper_type": "Stadtratsvorlage",
+      "date": null,
+      "created": "2026-10-02T18:13:56+02:00",
+      "modified": "2026-10-02T18:13:56+02:00",
+      "web": "https://www.muenchen-transparent.de/antraege/9760166"
+    },
+    {
+      "id": "https://www.muenchen-transparent.de/oparl/v1.0/paper/9769582",
+      "name": "Anpassung der Satzung über die Benutzung der Artothek der Landeshauptstadt München (Artothekssatzung) sowie der Satzung über die Gebühren für die Benutzung der\nArtothek der Landeshauptstadt München (Artotheksgebührensatzung)",
+      "reference": "26-32/V00984",
+      "paper_type": "Stadtratsvorlage",
+      "date": null,
+      "created": "2026-11-26T14:18:07+01:00",
+      "modified": "2026-11-26T14:18:07+01:00",
+      "web": "https://www.muenchen-transparent.de/antraege/9769582"
+    },
+    {
+      "id": "https://www.muenchen-transparent.de/oparl/v1.0/paper/9784027",
+      "name": "Erhaltungssatzung für die Heimstättensiedlung \n\nStadtbezirk 16 Ramersdorf-Perlach",
+      "reference": "26-32/V01050",
+      "paper_type": "Stadtratsvorlage",
+      "date": null,
+      "created": "2026-10-22T13:04:30+02:00",
+      "modified": "2026-10-22T13:04:30+02:00",
+      "web": "https://www.muenchen-transparent.de/antraege/9784027"
+    },
+    {
+      "id": "https://www.muenchen-transparent.de/oparl/v1.0/paper/9802129",
+      "name": "Stammkapitaleinlage beim Eigenbetrieb Friedhöfe und Bestattung München - \nSatzung zur Änderung der Betriebssatzung des Eigenbetriebs „Friedhöfe und Bestattung München (FBM)“",
+      "reference": "26-32/V01107",
+      "paper_type": "Stadtratsvorlage",
+      "date": null,
+      "created": "2026-10-04T03:23:18+02:00",
+      "modified": "2026-10-04T03:23:18+02:00",
+      "web": "https://www.muenchen-transparent.de/antraege/9802129"
+    },
+    {
+      "id": "https://www.muenchen-transparent.de/oparl/v1.0/paper/9814146",
+      "name": "Haushalt der Landeshauptstadt München für das Haushaltsjahr 2026;\nErlass der Nachtragshaushaltssatzung der Landeshauptstadt München\nmit Nachtragshaushaltsplan",
+      "reference": "26-32/V01139",
+      "paper_type": "Stadtratsvorlage",
+      "date": null,
+      "created": "2026-10-12T13:00:33+02:00",
+      "modified": "2026-10-12T13:00:33+02:00",
+      "web": "https://www.muenchen-transparent.de/antraege/9814146"
+    },
+    {
+      "id": "https://www.muenchen-transparent.de/oparl/v1.0/paper/9852393",
+      "name": "Satzung zur Änderung der Satzung über die\nStraßenreinigung der Landeshauptstadt München\n(Straßenreinigungssatzung)",
+      "reference": "26-32/V01240",
+      "paper_type": "Stadtratsvorlage",
+      "date": null,
+      "created": "2026-12-02T14:40:56+01:00",
+      "modified": "2026-12-02T14:40:56+01:00",
+      "web": "https://www.muenchen-transparent.de/antraege/9852393"
+    },
+    {
+      "id": "https://www.muenchen-transparent.de/oparl/v1.0/paper/9852636",
+      "name": "Satzung zur Änderung der Satzung über die Gebühren für Sondernutzungen auf öffentlichen\nStraßen der Landeshauptstadt München (Sondernutzungsgebührensatzung - SoNu-GebS -)",
+      "reference": "26-32/A00122",
+      "paper_type": "Stadtratsantrag",
+      "date": null,
+      "created": "2026-08-18T04:46:03+02:00",
+      "modified": "2026-08-18T04:46:03+02:00",
+      "web": "https://www.muenchen-transparent.de/antraege/9852636"
+    },
+    {
+      "id": "https://www.muenchen-transparent.de/oparl/v1.0/paper/9853171",
+      "name": "Anpassung des Hundesteuersatzes \nSatzung zur Änderung der Satzung über die \nErhebung der Hundesteuer in der \nLandeshauptstadt München (Hundesteuersatzung)",
+      "reference": "26-32/A00124",
+      "paper_type": "Stadtratsantrag",
+      "date": null,
+      "created": "2026-08-18T04:46:04+02:00",
+      "modified": "2026-08-18T04:46:04+02:00",
+      "web": "https://www.muenchen-transparent.de/antraege/9853171"
+    },
+    {
+      "id": "https://www.muenchen-transparent.de/oparl/v1.0/paper/9859895",
+      "name": "Satzung zur Änderung der Wahlordnung für den Migrationsbeirat der Landeshauptstadt München",
+      "reference": "26-32/V01279",
+      "paper_type": "Stadtratsvorlage",
+      "date": null,
+      "created": "2026-08-19T19:31:27+02:00",
+      "modified": "2026-08-19T19:31:27+02:00",
+      "web": "https://www.muenchen-transparent.de/antraege/9859895"
+    },
+    {
+      "id": "https://www.muenchen-transparent.de/oparl/v1.0/paper/9875982",
+      "name": "Satzung zur Änderung der Satzung über die Gebühren für Sondernutzungen auf \nöffentlichen Straßen der Landeshauptstadt München (Sondernutzungsgebührensatzung – SoNuGebS –)",
+      "reference": "26-32/A00136",
+      "paper_type": "Stadtratsantrag",
+      "date": null,
+      "created": "2026-09-25T13:03:04+02:00",
+      "modified": "2026-09-25T13:03:04+02:00",
+      "web": "https://www.muenchen-transparent.de/antraege/9875982"
+    },
+    {
+      "id": "https://www.muenchen-transparent.de/oparl/v1.0/paper/9956367",
+      "name": "Satzung zur Änderung der Satzung über den Migrationsbeirat der Landeshauptstadt München; Hier: beratende Mitglieder",
+      "reference": "26-32/V01405",
+      "paper_type": "Stadtratsvorlage",
+      "date": null,
+      "created": "2026-10-14T03:20:04+02:00",
+      "modified": "2026-10-14T03:20:04+02:00",
+      "web": "https://www.muenchen-transparent.de/antraege/9956367"
+    },
+    {
+      "id": "https://www.muenchen-transparent.de/oparl/v1.0/paper/9958305",
+      "name": "„Satzung zur Änderung der Wahlordnung für den Migrationsbeirat der Landeshauptstadt München“\na) Streichung des §3 Wahlberechtigung Absatz 2 der Wahlordnung des Migrationsbeirats mit dadurch erforderlichen\n Anpassungen in §§ 4 und 11\nb) Korrektur der Referenz in §16 Wahlvorschläge Absatz 8 Satz 1 wegen Nichtwählbarkeit zu § 4 Absatz 2",
+      "reference": "26-32/A00156",
+      "paper_type": "Stadtratsantrag",
+      "date": null,
+      "created": "2026-08-20T19:22:48+02:00",
+      "modified": "2026-08-20T19:22:48+02:00",
+      "web": "https://www.muenchen-transparent.de/antraege/9958305"
+    },
+    {
+      "id": "https://www.muenchen-transparent.de/oparl/v1.0/paper/9961983",
+      "name": "Münchner Stadtbibliothek;\nUmsetzung Eckdatenbeschluss: Erhöhung der Gebühreneinnahmen;\nSatzung zur Änderung der Satzung über die Erhebung von \nVerwaltungskosten für Amtshandlungen im eigenen Wirkungskreis \nder Landeshauptstadt München (Kostensatzung)",
+      "reference": "26-32/V01446",
+      "paper_type": "Stadtratsvorlage",
+      "date": null,
+      "created": "2026-12-04T22:07:47+01:00",
+      "modified": "2026-12-04T22:07:47+01:00",
+      "web": "https://www.muenchen-transparent.de/antraege/9961983"
+    },
+    {
+      "id": "https://www.muenchen-transparent.de/oparl/v1.0/paper/9963929",
+      "name": "Satzung zur Änderung der Satzung für die Seniorenvertretung\nder Landeshauptstadt München (SeniorenvertretungsS)",
+      "reference": "26-32/V01463",
+      "paper_type": "Stadtratsvorlage",
+      "date": null,
+      "created": "2026-12-06T13:55:39+01:00",
+      "modified": "2026-12-06T13:55:39+01:00",
+      "web": "https://www.muenchen-transparent.de/antraege/9963929"
+    },
+    {
+      "id": "https://www.muenchen-transparent.de/oparl/v1.0/paper/9966438",
+      "name": "Änderungen beim Bayerischen Kinderbildungs- und -betreuungsgesetz (BayKiBiG); \nAuswirkungen auf die Landeshauptstadt München\n\nÄnderung der Satzung der Landeshauptstadt München über die Gebühren für den \nBesuch der städtischen Kinderkrippen, Kindergärten, Horte, \nHäuser für Kinder und Tagesheime \n(Kita-Gebührensatzung)\n\nÄnderung der Satzung über die Einführung einer Anmeldefrist gemäß § 24 Abs. 3 SGB VIII",
+      "reference": "26-32/V01487",
+      "paper_type": "Stadtratsvorlage",
+      "date": null,
+      "created": "2026-11-26T09:16:04+01:00",
+      "modified": "2026-11-26T09:16:04+01:00",
+      "web": "https://www.muenchen-transparent.de/antraege/9966438"
+    },
+    {
+      "id": "https://www.muenchen-transparent.de/oparl/v1.0/paper/9966468",
+      "name": "Sektoraler Bebauungsplan Nr. 2190 der Landeshauptstadt München\nEngadiner Straße (südlich), Schweizer Platz (nördlich), Graubündener Straße (östlich)\n\n-Satzungsbeschluss-\n\nStadtbezirk 19 Thalkirchen-Obersendling-Forstenried-Fürstenried-Solln",
+      "reference": "26-32/V01488",
+      "paper_type": "Stadtratsvorlage",
+      "date": null,
+      "created": "2026-10-09T07:01:14+02:00",
+      "modified": "2026-10-09T07:01:14+02:00",
+      "web": "https://www.muenchen-transparent.de/antraege/9966468"
+    },
+    {
+      "id": "https://www.muenchen-transparent.de/oparl/v1.0/paper/9973500",
+      "name": "Vollzug der Naturschutzgesetze:\nErlass der Verordnung über den Schutz des Landschaftsbestandteils\n„Quellbereiche Oberföhringer Isarinsel“",
+      "reference": "26-32/V01536",
+      "paper_type": "Stadtratsvorlage",
+      "date": null,
+      "created": "2026-11-27T21:01:06+01:00",
+      "modified": "2026-11-27T21:01:06+01:00",
+      "web": "https://www.muenchen-transparent.de/antraege/9973500"
+    },
+    {
+      "id": "https://www.muenchen-transparent.de/oparl/v1.0/paper/10005982",
+      "name": "Umsetzung des Eckdatenbeschlusses der Landeshauptstadt München 2027;\nStärkung der finanziellen Handlungsfähigkeit der Landeshauptstadt München durch\nAufgabenkritik / Ergebnisbericht PD – Berater der öffentlichen Hand GmbH\n(Sitzungsvorlage Nr. 26-32 / V 00456)\n\nAnpassung der Gebührenhöhe und -struktur durch Änderung der Gebühren- und Benutzungssatzungen der Städtischen Sing- und Musikschule und der Städtischen Schule der Phantasie",
+      "reference": "26-32/V01673",
+      "paper_type": "Stadtratsvorlage",
+      "date": null,
+      "created": "2026-12-02T21:38:06+01:00",
+      "modified": "2026-12-02T21:38:06+01:00",
+      "web": "https://www.muenchen-transparent.de/antraege/10005982"
+    },
+    {
+      "id": "https://www.muenchen-transparent.de/oparl/v1.0/paper/10020585",
+      "name": "Abfallwirtschaftsbetrieb München (AWM);\n• Satzung zur Änderung der Satzung über die\n   Hausmüllentsorgung der Landeshauptstadt München\n   (Hausmüllentsorgungssatzung) \n• Satzung zur Änderung der Satzung über die\n   Entsorgung von Gewerbe- und Bauabfällen in der\n   Landeshauptstadt München \n   (Gewerbe- und Bauabfallentsorgungssatzung) \n• Satzung zur Änderung der Satzung über die\n   Hausratsperrmüll-Gebühren der Landeshauptstadt\n   München (Hausratsperrmüllgebührensatzung)",
+      "reference": "26-32/V01727",
+      "paper_type": "Stadtratsvorlage",
+      "date": null,
+      "created": "2026-11-29T09:53:24+01:00",
+      "modified": "2026-11-29T09:53:24+01:00",
+      "web": "https://www.muenchen-transparent.de/antraege/10020585"
+    },
+    {
+      "id": "https://www.muenchen-transparent.de/oparl/v1.0/paper/10038964",
+      "name": "Neuerlass der Satzung über die Benutzung \nder Flüchtlingsunterkünfte der Landeshauptstadt München \n(Benutzungssatzung dezentrale Flüchtlingsunterkünfte)",
+      "reference": "26-32/V01804",
+      "paper_type": "Stadtratsvorlage",
+      "date": null,
+      "created": "2026-12-06T13:54:13+01:00",
+      "modified": "2026-12-06T13:54:13+01:00",
+      "web": "https://www.muenchen-transparent.de/antraege/10038964"
+    },
+    {
+      "id": "https://www.muenchen-transparent.de/oparl/v1.0/paper/10052996",
+      "name": "Verordnung zur Änderung der Verordnung über Parkgebühren in Bereichen mit Parkscheinautomaten\nin der Landeshauptstadt München (Parkgebührenordnung)",
+      "reference": "26-32/V01834",
+      "paper_type": "Stadtratsvorlage",
+      "date": null,
+      "created": "2026-12-05T14:04:04+01:00",
+      "modified": "2026-12-05T14:04:04+01:00",
+      "web": "https://www.muenchen-transparent.de/antraege/10052996"
+    },
+    {
+      "id": "https://www.muenchen-transparent.de/oparl/v1.0/paper/10053207",
+      "name": "Satzung zur Änderung der Satzung der Landeshauptstadt München zur Errichtung einer\nFachakademie für Augenoptik und zur Umwandlung in eine Fachschule für Augenoptik\nund Optometrie",
+      "reference": "26-32/V01836",
+      "paper_type": "Stadtratsvorlage",
+      "date": null,
+      "created": "2026-12-03T14:53:02+01:00",
+      "modified": "2026-12-03T14:53:02+01:00",
+      "web": "https://www.muenchen-transparent.de/antraege/10053207"
+    },
+    {
+      "id": "https://www.muenchen-transparent.de/oparl/v1.0/paper/10066511",
+      "name": "Umsetzung des Eckdatenbeschlusses der Landeshauptstadt München 2027;\nStärkung der finanziellen Handlungsfähigkeit der Landeshauptstadt München durch Aufgabenkritik / Ergebnisbericht PD - Berater der öffentlichen Hand GmbH\n(Sitzungsvorlage Nr. 26-32 / V 00456)\nSatzung zur Änderung der Kita-Gebührensatzung\nab dem Kindertageseinrichtungsjahr 2027/2028",
+      "reference": "26-32/V01855",
+      "paper_type": "Stadtratsvorlage",
+      "date": null,
+      "created": "2026-12-01T21:25:42+01:00",
+      "modified": "2026-12-01T21:25:42+01:00",
+      "web": "https://www.muenchen-transparent.de/antraege/10066511"
+    },
+    {
+      "id": "https://www.muenchen-transparent.de/oparl/v1.0/paper/10068407",
+      "name": "Bebauungsplan mit Grünordnung Nr. 2168 \nSchützenstraße (südlich und östlich), Luitpoldstraße (westlich), Prielmayerstraße (nördlich) \n(Teiländerung der Bebauungspläne Nrn. 41b, 41c und 688) \n-Satzungsbeschluss- \n\nStadtbezirk 02 – Ludwigsvorstadt-Isarvorstadt",
+      "reference": "26-32/V01866",
+      "paper_type": "Stadtratsvorlage",
+      "date": null,
+      "created": "2026-12-02T14:40:33+01:00",
+      "modified": "2026-12-02T14:40:33+01:00",
+      "web": "https://www.muenchen-transparent.de/antraege/10068407"
+    },
+    {
+      "id": "https://www.muenchen-transparent.de/oparl/v1.0/paper/10070921",
+      "name": "Satzung zur Änderung der Satzung zur Durchführung von Bürgerbegehren und Bürgerentscheiden in der Landeshauptstadt München und in den Stadtbezirken (Bürgerbegehren- und BürgerentscheideS)",
+      "reference": "26-32/V01895",
+      "paper_type": "Stadtratsvorlage",
+      "date": null,
+      "created": "2026-11-27T21:01:29+01:00",
+      "modified": "2026-11-27T21:01:29+01:00",
+      "web": "https://www.muenchen-transparent.de/antraege/10070921"
+    },
+    {
+      "id": "https://www.muenchen-transparent.de/oparl/v1.0/paper/10075506",
+      "name": "Vorhabenbezogener Bebauungsplan mit Grünordnung Nr. 1956c \nBothestraße (südlich), Leuchtenbergring (westlich), Bahnlinie München-Rosenheim (nördlich) \n - Satzungsbeschluss - \n \nStadtbezirk 5 – Au - Haidhausen",
+      "reference": "26-32/V01944",
+      "paper_type": "Stadtratsvorlage",
+      "date": null,
+      "created": "2026-12-02T14:40:33+01:00",
+      "modified": "2026-12-02T14:40:33+01:00",
+      "web": "https://www.muenchen-transparent.de/antraege/10075506"
+    },
+    {
+      "id": "https://www.muenchen-transparent.de/oparl/v1.0/paper/10082819",
+      "name": "Satzung über die Gebühren für die Benutzung der Bestattungseinrichtungen der Landeshauptstadt München (Friedhofsgebührensatzung)\nSatzung zur Änderung der Satzung über die Erhebung von Verwaltungskosten für Amtshandlungen im eigenen Wirkungskreis der Landeshauptstadt München (Kostensatzung)\nStrategische Weiterentwicklung des Grabangebots\nVollzug des Art. 8 Kommunalabgabengesetz\nGebühren für die Jahre 2027 - 2028",
+      "reference": "26-32/V01992",
+      "paper_type": "Stadtratsvorlage",
+      "date": null,
+      "created": "2026-12-06T21:11:29+01:00",
+      "modified": "2026-12-06T21:11:29+01:00",
+      "web": "https://www.muenchen-transparent.de/antraege/10082819"
+    },
+    {
+      "id": "https://www.muenchen-transparent.de/oparl/v1.0/paper/10154421",
+      "name": "Satzung zur Änderung der Satzung über die\nStraßenreinigung der Landeshauptstadt München\n(Straßenreinigungssatzung)",
+      "reference": "26-32/A00334",
+      "paper_type": "Stadtratsantrag",
+      "date": null,
+      "created": "2026-12-02T14:40:57+01:00",
+      "modified": "2026-12-02T14:40:57+01:00",
+      "web": "https://www.muenchen-transparent.de/antraege/10154421"
+    },
+    {
+      "id": "https://www.muenchen-transparent.de/oparl/v1.0/paper/10156363",
+      "name": "Anpassung der Gebührenhöhe und -struktur durch Änderung\nder Gebühren- und Benutzungssatzungen der Städtischen Singund Musikschule und der Städtischen Schule der Phantasie",
+      "reference": "26-32/A00339",
+      "paper_type": "Stadtratsantrag",
+      "date": null,
+      "created": "2026-12-03T23:18:19+01:00",
+      "modified": "2026-12-03T23:18:19+01:00",
+      "web": "https://www.muenchen-transparent.de/antraege/10156363"
+    }
+  ],
+  "fehler": []
+}
