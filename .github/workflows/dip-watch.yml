@@ -44,9 +44,32 @@ jobs:
             data/gii/manifest.jsonl
           key: gii-${{ steps.woche.outputs.woche }}
           restore-keys: gii-
-      - run: cargo build --release
-      - name: Fetch GII corpus
-        run: ./target/release/leanrecht fetch --data-dir data/gii
+      - run: cargo build --release -p leanrecht-cli
+      - name: Fetch or restore GII corpus
+        id: corpus
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if curl -fsSI --connect-timeout 10 --max-time 15 https://www.gesetze-im-internet.de/gii-toc.xml >/dev/null 2>&1; then
+            echo "GII erreichbar: starte direkten Abruf."
+            ./target/release/leanrecht fetch --data-dir data/gii
+            echo "quelle=gesetze-im-internet.de (live)" >> "$GITHUB_OUTPUT"
+          elif [ -f data/gii/gii-toc.xml ] && [ -d data/gii/xml ]; then
+            echo "GII vom Runner nicht erreichbar: nutze vorhandenen Weekly-Cache."
+            echo "quelle=GitHub Actions Cache (GII vom Runner blockiert)" >> "$GITHUB_OUTPUT"
+          else
+            echo "GII vom Runner nicht erreichbar: lade verifizierten Release-Snapshot (Tag gii-corpus)."
+            mkdir -p data/gii "$RUNNER_TEMP/gii-snap"
+            gh release download gii-corpus \
+              --repo "${{ github.repository }}" \
+              --pattern "gii-corpus.tar.zst" \
+              --pattern "gii-corpus.sha256" \
+              --dir "$RUNNER_TEMP/gii-snap"
+            (cd "$RUNNER_TEMP/gii-snap" && sha256sum -c gii-corpus.sha256)
+            tar --zstd -xf "$RUNNER_TEMP/gii-snap/gii-corpus.tar.zst" -C data/gii
+            rm -rf "$RUNNER_TEMP/gii-snap"
+            echo "quelle=Release-Snapshot gii-corpus (SHA-256 geprüft, GII vom Runner blockiert)" >> "$GITHUB_OUTPUT"
+          fi
       - name: dip-watch
         env:
           DIP_API_KEY: ${{ secrets.DIP_API_KEY }}
@@ -56,13 +79,16 @@ jobs:
           --out results/dip_ci_live.json --cache-dir data/dip
       - name: Summary
         if: always()
+        env:
+          CORPUS_QUELLE: ${{ steps.corpus.outputs.quelle }}
         run: |
           test -f results/dip_ci_live.json || exit 0
           python3 - <<'EOF' >> "$GITHUB_STEP_SUMMARY"
-          import json
+          import json, os
           d = json.load(open("results/dip_ci_live.json"))
           z = d["zusammenfassung"]
           print("## DIP-Watch\n")
+          print(f"GII-Korpus: {os.environ.get('CORPUS_QUELLE', 'unbekannt')}\n")
           print(f"{z['entwuerfe']} Entwürfe, Status {z['nach_status']}, Befehle {z['erkannte_befehle']} "
                 f"(Abdeckung {z['abdeckung']*100:.1f} %), behoben {z['behobene_bestandsfehler']}, "
                 f"neu {z['neu_eingefuehrte_fehler']} (gesichert {z['davon_gesichert']}, fraglich {z['davon_fraglich']})\n")

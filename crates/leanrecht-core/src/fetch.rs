@@ -127,6 +127,16 @@ pub fn client() -> Result<reqwest::blocking::Client> {
         .build()?)
 }
 
+fn fehler_kette(e: &(dyn std::error::Error + 'static)) -> String {
+    let mut teile = vec![e.to_string()];
+    let mut cur = e.source();
+    while let Some(s) = cur {
+        teile.push(s.to_string());
+        cur = s.source();
+    }
+    teile.join(": ")
+}
+
 /// GET with exponential backoff on transport errors, 429 and 5xx.
 pub fn get_mit_retry(
     c: &reqwest::blocking::Client,
@@ -155,7 +165,7 @@ pub fn get_mit_retry(
                     break;
                 }
             }
-            Err(e) => letzter = format!("{e}"),
+            Err(e) => letzter = fehler_kette(&e),
         }
     }
     bail!("{url}: {letzter}")
