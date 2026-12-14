@@ -3,7 +3,7 @@
 Stichtagsbezogene formale Verifikation deutschen Bundesrechts in Rust und Lean 4: Verweisfehler im geltenden Recht mit Normfehler-Meldung, Gesetzentwürfe des 21. Bundestags als CI-Lauf gegen das ganze Bundesrecht, Transferentzugsraten 2026 und Fristberechnung in allen 16 Ländern – jede Aussage mit Lean-Satz, den `lean/scripts/audit.sh` auf Axiome prüft.
 
 ## Architektur
-Ein Cargo-Workspace (`Cargo.toml`, ein `Cargo.lock`) mit vier Crates:
+Ein Cargo-Workspace (`Cargo.toml`, ein `Cargo.lock`) mit fünf Crates:
 
 | Crate | Inhalt | Binary |
 |---|---|---|
@@ -11,6 +11,7 @@ Ein Cargo-Workspace (`Cargo.toml`, ein `Cargo.lock`) mit vier Crates:
 | `crates/leanrecht-cli` | Kommandozeile über `leanrecht-core` | `leanrecht` |
 | `crates/leanrecht-fristen` | Fristen nach §§ 187–193 BGB, § 108 AO, § 222 ZPO, § 31 VwVfG; Rust-Spiegel von `lean/LeanRecht/Fristen*` ([README](crates/leanrecht-fristen/README.md)) | `fristen-verify` |
 | `crates/leanrecht-transfer` | Transferentzug 2026 (ESt, Soli, SV, Grundsicherung, Wohngeld, KiZ, Kindergeld) auf dem 10-€-Gitter; Spiegel von `lean/LeanRecht/Transfer*` | `transfer-export` |
+| `crates/leanrecht-muenchen` | Dreistufige Prüfung des Münchner Stadtrechts (München → Bayern → Bund), Zweitwohnungsteuer mit Art. 3 Abs. 3 BayKAG, OParl-Abgleich; Spiegel von `lean/LeanRecht/Muenchen*` | über `leanrecht` |
 
 - **Rust-Engine (`crates/leanrecht-core`, Binary `leanrecht` aus `crates/leanrecht-cli`):**
   - `fetch`: höflicher HTTP/1.1-GII-Fetcher mit Retry/Backoff (429/5xx), atomaren Schreibvorgängen und SHA-256-Manifest (`manifest.jsonl`, `manifest.json`).
@@ -31,6 +32,7 @@ Ein Cargo-Workspace (`Cargo.toml`, ein `Cargo.lock`) mit vier Crates:
   - `site`: statischer Generator für leanrecht.de (`site/index.html`, `site/data.json`, `site/CNAME`, `site/zertifikate/`, `site/meldungen/`).
   - `model`: vierwertige Prüfung, 1:1 gespiegelt zu `lean/LeanRecht/Kernel.lean`.
 - **Lean-4-Kernel (`lean/LeanRecht/Kernel.lean`):** vierwertiger Prüfstatus (`zielVorhanden`, `zielAufgehoben`, `zielFehltInVollstaendigemDokument`, `datenlageOffen`), orthogonale Verweistypen, `Gegenbeleg`. Jedes Zertifikat in `LeanRecht/Certs/` beweist das Rust-Urteil per `decide` neu – ohne `sorry`, ohne `native_decide`, ohne eigene Axiome.
+- **Lean-Module für München (`lean/LeanRecht/Muenchen*`):** `pruefeVerweisDreistufig` (Bundeskern plus Landesrecht), `pruefeErlass` (dynamische Nennung aufgehobener Gesetze, nie „fehlt“), `dmZuEuroCent`, die Zweitwohnungsteuer (§§ 4–6, 11 ZwStS) mit Art. 3 Abs. 3 BayKAG und die Zertifikate unter `Muenchen/Certs/`.
 - **Lean-Module für Fristen und Transfer (`lean/LeanRecht/Fristen*`, `lean/LeanRecht/Transfer*`):** allgemeine Sätze, 95 Fristen-Grenzfälle, die Länderdivergenz (`bundesland_divergenz_beweis`) und alle 43 Transferfallen, je `decide +kernel`. `LeanRecht.lean` importiert alle Bereiche, sodass `lake build` alles prüft.
 
 ## Schnellstart
@@ -50,6 +52,8 @@ cargo build --release
 ./target/release/leanrecht impact --slug owig_1968 --einheit "§ 36"
 ./target/release/fristen-verify --data-dir data/gii --out results/fristen_verify.json
 ./target/release/transfer-export --data-dir data/gii --out results/transfer_2026.json
+./target/release/leanrecht muenchen-scan --muenchen-dir data/muenchen --bayern-dir data/bayern --bund-dir data/gii --lean-dir lean --out results/muenchen_report.json
+./target/release/leanrecht muenchen-oparl --muenchen-dir data/muenchen --out results/muenchen_oparl_live.json   # live: OParl muenchen-transparent.de
 cd lean && lake build && ./scripts/audit.sh && cd ..
 ./target/release/leanrecht build-site --results-dir results --lean-dir lean --fixtures-dir fixtures --meldungen-dir meldungen --out site
 ./target/release/leanrecht mcp --data-dir data/gii                     # MCP-Server (stdio)
@@ -60,7 +64,7 @@ cd lean && lake build && ./scripts/audit.sh && cd ..
 ## Audit (`lean/scripts/audit.sh`)
 1. Textprüfung aller Lean-Quellen auf `sorry`, `admit`, `native_decide` und `axiom`-Deklarationen.
 2. Kernelprüfung: `#print axioms` für jedes Theorem aller Module, die `LeanRecht.lean` importiert (Kernel, Zertifikate, Fristen, Transfer). Zulässig sind nur `propext`, `Classical.choice` und `Quot.sound`. Ein `native_decide` würde als Axiom `…native_decide.ax_…` sichtbar und den Lauf scheitern lassen.
-3. Stand: 54 Module, 515 Sätze aus den Quellen (Kernel 10, Zertifikate 173, Transfer 155, Fristen 177; davon 128 ganz ohne Axiome, 387 nur mit den drei Standardaxiomen), dazu 303 erzeugte und 651 interne Hilfssätze – alle geprüft.
+3. Stand: 78 Module, 613 Sätze aus den Quellen (Kernel 10, Zertifikate 173, Transfer 155, Fristen 177, München 98 = Kern 16 + Zweitwohnungsteuer 42 + Zertifikate 40; davon 148 ganz ohne Axiome, 465 nur mit den drei Standardaxiomen), dazu 324 erzeugte und 741 interne Hilfssätze – alle geprüft.
 
 ## Designentscheidungen
 - **Kein Fehlen ohne Vollständigkeit:** Ist das Zieldokument nicht nachweislich vollständig importiert, lautet das Ergebnis `datenlageOffen`. Dasselbe gilt für EU-, Landes- und unbekannte Ziele, für statische und unbekannte Zeitbindung und für Satz-Ebene (Sätze werden nicht geprüft). „Absatz 1“ auf einer Einheit mit einem einzigen unnummerierten Absatz bleibt offen.
@@ -82,6 +86,10 @@ cd lean && lake build && ./scripts/audit.sh && cd ..
 - **Audit-Register (`fixtures/audit_verifiziert.json`):** 31 Fälle aus Referenz, Anker, Runde 1 und Runde 2 mit Urteil (`echter_fehler`, `gegenbeleg`, `fehlalarm`), Erwartung je Befund-ID, amtlichen Belegen und Lean-Zertifikaten. Der Scanner liest das Register nie für seine Urteile; es steuert nur Zertifikatspriorität, den Regressionstest `verified_audit_registry_holds_on_full_corpus` und die Website.
 - **Website (`leanrecht build-site`):** eine selbsttragende `index.html` ohne CDN (Daten eingebettet, Hell/Dunkel, responsiv), dieselben Daten als `data.json`, `CNAME`, alle zitierten Zertifikate unter `zertifikate/` und die Normfehler-Meldungen unter `meldungen/`. Abschnitte: 01 Befund-Explorer mit Fix-Tracker und Reparaturbefehl, 02 Live-CI des 21. Bundestags (bestätigter Fund BT-Drs. 21/8866 Art. 6, 20 Entwürfe, Szenarien 692/26 und § 36 OWiG), 03 Transferentzug mit Diagramm, Regler und allen 43 Fallen, 04 Fristenrechner, 05 Verweis- und EU-Graph, HdR-Prüfstand, MCP und Methodik. Jede Zahl stammt aus `results/`, `fixtures/`, `meldungen/` und `lean/`; ein fehlender oder ungenutzter Platzhalter bricht den Bau ab, der Bau ist byte-deterministisch. Der Fristenrechner läuft im Browser als JavaScript-Kopie des Lean-Kerns: Beim Laden rechnet er alle 95 Lean-Grenzfälle und die 7 Länderdivergenzen nach, und der Test `fristen_js_kernel_matches_the_rust_mirror` vergleicht ihn per Node mit dem Rust-Spiegel (alle Grenzfälle plus 24 000 Zufallsfälle 1991–2199, alle Länder und kommunalen Feiertage, Bekanntgabefiktion); in CI ist Node Pflicht. `.github/workflows/ci-pages.yml` prüft fmt, clippy, Tests, `lake build` + `audit.sh`, baut die Seite neu, verlangt, dass sie dem eingecheckten `site/` entspricht, und veröffentlicht sie bei Push auf `main` über GitHub Pages. Der GII-Korpus liegt nicht im Repository; die Vollkorpus-Tests laufen nur lokal.
 
+- **Münchner Stadtrecht (`leanrecht muenchen-scan`):** Stufe 1 sind die 348 Vorschriften unter `data/muenchen/ortsrecht/` (ARS 091620000000), Stufe 2 die 36 bayerischen Gesetze unter `data/bayern/`, Stufe 3 das GII-Bundesrecht. Beide Daten-Verzeichnisse liegen nicht im Repository. Der Parser erkennt Inhaltsübersichten (Läufe von mindestens drei Überschriften), Zusatzbuchstaben („§ 17 a“), abschließende Fußnotenblöcke und Nummernlücken; eine Lücke macht die Vorschrift unvollständig, sodass dort nichts „fehlt“. Präzisionsfilter: nachgestellte Gesetzesnamen („§ 53 Abs. 1 Nr. 3 Waffengesetz“), Ketten mit ausdrücklich externem Nachbarn, „§§ 19 Abs. 3, 20 WHG“ (mehrdeutig), Nummern weit hinter der letzten Einheit oder 0 bleiben offen. Aufgehobene Gesetze stehen in einem kuratierten Register (`erlasse.rs`) mit Aufhebungsdatum, Nachfolger und Beleg; statische, datierte, historische und Eingangsformel-Nennungen werden nie gewertet. Art. 57 Abs. 8 BayNatSchG ist als Fortgeltungs-Gegenbeleg für Verordnungen vor dem 1. März 2011 hinterlegt (Wortlaut im Test gegen die Datei geprüft); solche Befunde haben Konfidenz „niedrig“.
+- **Zweitwohnungsteuer:** Ganzzahlig in Cent, Bemessungsgrundlage in vollen Euro (§ 4 Abs. 4), Teiljahr in halben Cent (3·B·m). Art. 3 Abs. 3 BayKAG hat keine Klippe: ab der Grenze steigt die Steuer höchstens um ein Drittel des Mehreinkommens (`gleitender_einstieg`), die volle Steuer gilt genau ab Grenze + 3 · Steuer (`volle_steuer_ab`). `gitter_bitgleich` beweist 648 Gitterpunkte gegen die von Rust erzeugte Tabelle.
+- **OParl (`leanrecht muenchen-oparl`):** Der Body von muenchen-transparent.de nennt `/oparl/v1.0/list/paper`, das mit 404 antwortet; funktionsfähig ist `/oparl/v1.0/body/0/list/paper` mit Cursor-Paginierung über `links.next` und serverseitigem `created_since`. Das Werkzeug versucht die beworbene URL zuerst und dokumentiert den Rückfall im Ergebnis.
+
 ## Grenzen
 - Die Pfadanzeige im Bericht ist kosmetisch (z. B. „Abs. 1 Satz 2 Nr. 3“). Satzebene wird nicht verifiziert.
 - Befunde in historischen Texten (DMBilG) sind formal korrekt, praktisch aber gegenstandslos; Zitate aus Anlage I/II des EinigVtr bleiben offen (Fassung 1990).
@@ -92,4 +100,5 @@ cd lean && lake build && ./scripts/audit.sh && cd ..
 - Der Sanktionsscan (Phase 1) nutzt nur die Absatz-/Nummerngliederung; Verweise in Strichlisten (z. B. Eingangsformeln) erfasst nur `ci-lint`. `results/sanctions_report.json` wurde mit den Korrekturen der Audit-Runde 2 neu erzeugt (128 → 116 Befunde).
 - Außer BR-Drs. 692/26 ist kein weiterer realer Entwurf als Prosa-Fixture eingebunden. `dip-watch` prüft die 20 jüngsten Entwürfe live; „fraglich“ heißt, ein nicht modellierter Befehl desselben Entwurfs kann den Befund auflösen. Bestätigt ist nur, was gegen GII und Verkündungsfassung von Hand geprüft ist (derzeit BT-Drs. 21/8866 Art. 6).
 - Transfer: drei Modellhaushalte mit festen Annahmen zu Miete, Mietenstufe und Kindern; Bewilligungszeiträume und Wahlrechte stehen als Voraussetzung an jeder Falle. Fristen: gesetzliche und kommunale Feiertage, keine Zugangsfragen, keine Wiedereinsetzung.
+- München: Das Register aufgehobener Gesetze und die Fortgeltungsanordnungen sind kuratiert und vor Veröffentlichung gegen amtliche Quellen zu prüfen. Die Münchner Texte stammen aus dem Abzug unter `data/muenchen/`; ob stadt.muenchen.de inzwischen eine neuere Fassung führt, prüft der Scan nicht.
 - `KetteKlauselFehlt` beruht überwiegend auf alten Katalogformen (z. B. AMG §§ 95/96) und ist ein formaler Hinweis, kein Rechtsfehler.
