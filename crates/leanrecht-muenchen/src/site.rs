@@ -34,12 +34,15 @@ const BAYERN_GRAPH: [&str; 9] = [
 ];
 /// Bundesgesetze der Graph-Spalte: (Slug, Anzeige). `bbaug` ist der Slug des BauGB auf
 /// gesetze-im-internet.de; `sgb` ist die Familie aller SGB-Bücher (`bund_familien`).
-const BUND_GRAPH: [(&str, &str); 5] = [
+const BUND_GRAPH: [(&str, &str); 8] = [
     ("bbaug", "BauGB"),
     ("owig_1968", "OWiG"),
     ("bgb", "BGB"),
     ("sgb", "SGB"),
     ("ao_1977", "AO"),
+    ("whg_2009", "WHG"),
+    ("krwg", "KrWG"),
+    ("waffg_2002", "WaffG"),
 ];
 const MONATE: [&str; 12] = [
     "Januar",
@@ -468,16 +471,26 @@ impl Kontext<'_> {
     }
 }
 
-/// Eine Zeile der Graph-Spalte; Balkenbreite = Anteil an allen Münchner Vorschriften.
-fn gesetz_zeile(name: &str, titel: &str, n: u64, gesamt: u64, bund: bool) -> String {
+/// Eine klickbare Zeile im Blast-Radius-Explorer; Balkenbreite = Anteil an allen Münchner Vorschriften.
+fn gesetz_zeile(
+    slug: &str,
+    name: &str,
+    titel: &str,
+    n: u64,
+    gesamt: u64,
+    bund: bool,
+    aktiv: bool,
+) -> String {
     let anteil = if gesamt == 0 {
         0.0
     } else {
         n as f64 * 100.0 / gesamt as f64
     };
     format!(
-        r#"<div class="gesetz-zeile{}" title="{}"><b>{}</b><span class="spur"><span class="fuell" style="width:{}%"></span></span><span class="num">{}</span></div>"#,
+        r#"<button type="button" class="gesetz-zeile{}" data-slug="{}" aria-pressed="{}" title="{}"><b>{}</b><span class="spur"><span class="fuell" style="width:{}%"></span></span><span class="num">{}</span></button>"#,
         if bund { " bund" } else { "" },
+        html(slug),
+        if aktiv { "true" } else { "false" },
         html(titel),
         html(name),
         dezimal(anteil, 1).replace(',', "."),
@@ -485,7 +498,80 @@ fn gesetz_zeile(name: &str, titel: &str, n: u64, gesamt: u64, bund: bool) -> Str
     )
 }
 
-fn graph(bericht: &Value) -> Result<(String, Value)> {
+fn normen_fuer_slug(br: &Value, liste: &str, slug: &str) -> Vec<Value> {
+    let mut alle: Vec<&Value> = br[liste]
+        .as_array()
+        .into_iter()
+        .flatten()
+        .filter(|n| {
+            let s = text(&n["slug"]);
+            if slug == "sgb" {
+                s.starts_with("sgb_")
+            } else {
+                s == slug
+            }
+        })
+        .collect();
+    alle.sort_by(|a, b| {
+        let a_kaputt = text(&a["status_heute"]) != "ZielVorhanden";
+        let b_kaputt = text(&b["status_heute"]) != "ZielVorhanden";
+        b_kaputt
+            .cmp(&a_kaputt)
+            .then_with(|| zahl(&b["satzungen"]).cmp(&zahl(&a["satzungen"])))
+            .then_with(|| text(&a["einheit"]).cmp(text(&b["einheit"])))
+    });
+    alle.into_iter()
+        .take(8)
+        .map(|n| {
+            let label = if slug == "sgb" {
+                format!("{} {}", text(&n["bezeichnung"]), text(&n["einheit"]))
+            } else {
+                text(&n["einheit"]).to_string()
+            };
+            json!({
+                "einheit": label,
+                "satzungen": zahl(&n["satzungen"]),
+                "verweise": zahl(&n["verweise"]),
+                "status": text(&n["status_heute"]),
+            })
+        })
+        .collect()
+}
+
+fn befunde_fuer_slug(register: &Register, kontext: &Kontext<'_>, slug: &str) -> Vec<Value> {
+    let mut out = Vec::new();
+    for e in &register.eintraege {
+        for f in &e.fundstellen {
+            let Ok(b) = kontext.befund(&f.befund_id) else {
+                continue;
+            };
+            let ziel_slug = text(&b["ziel"]["slug"]);
+            let erlass_slug = text(&b["erlass"]["slug"]);
+            let passt = match slug {
+                "sgb" => ziel_slug.starts_with("sgb_") || erlass_slug == "bshg",
+                "krwg" => ziel_slug == "krwg" || erlass_slug == "krw_abfg",
+                s => ziel_slug == s,
+            };
+            if passt {
+                out.push(json!({
+                    "nr": e.nr,
+                    "kurztitel": e.kurztitel,
+                    "stelle": f.stelle,
+                    "zitiert": f.zitiert,
+                    "urteil": f.urteil.name(),
+                    "nachfolgenorm": f.nachfolgenorm,
+                }));
+            }
+        }
+    }
+    out
+}
+
+fn graph(
+    bericht: &Value,
+    register: &Register,
+    kontext: &Kontext<'_>,
+) -> Result<(String, Value, Vec<Value>)> {
     let br = &bericht["blast_radius"];
     let gesamt = zahl(&bericht["muenchen"]["dateien"]);
     let titel_bayern: BTreeMap<&str, &str> = bericht["bayern"]["liste"]
@@ -502,57 +588,185 @@ fn graph(bericht: &Value) -> Result<(String, Value)> {
             .with_context(|| format!("blast_radius: {slug} fehlt"))
     };
     let mut bayern = Vec::new();
+    let mut explorer = Vec::new();
     for slug in BAYERN_GRAPH {
         let g = suchen(&["bayern_gesetze"], slug)?;
-        bayern.push((
-            text(&g["bezeichnung"]).to_string(),
-            titel_bayern.get(slug).copied().unwrap_or(""),
-            zahl(&g["satzungen"]),
-        ));
+        let name = text(&g["bezeichnung"]).to_string();
+        let titel = titel_bayern.get(slug).copied().unwrap_or("").to_string();
+        let satz = zahl(&g["satzungen"]);
+        bayern.push((slug.to_string(), name.clone(), titel.clone(), satz));
+        explorer.push(json!({
+            "slug": slug,
+            "name": name,
+            "titel": titel,
+            "stufe": "Bayern",
+            "satzungen": satz,
+            "normtext": zahl(&g["satzungen_normtext"]),
+            "eingangsformel": zahl(&g["satzungen_eingangsformel"]),
+            "bussgeld": zahl(&g["satzungen_bussgeld"]),
+            "verweise": zahl(&g["verweise"]),
+            "normen": normen_fuer_slug(br, "bayern_normen", slug),
+            "befunde": befunde_fuer_slug(register, kontext, slug),
+        }));
     }
     let mut bund = Vec::new();
     for (slug, name) in BUND_GRAPH {
-        let n = zahl(&suchen(&["bund_gesetze", "bund_familien"], slug)?["satzungen"]);
-        let titel = if slug == "sgb" {
-            "Sozialgesetzbuch, alle Bücher (Vereinigungsmenge)".to_string()
-        } else {
-            format!("gesetze-im-internet.de/{slug}")
+        let g = suchen(&["bund_gesetze", "bund_familien"], slug)?;
+        let satz = zahl(&g["satzungen"]);
+        let titel = match slug {
+            "sgb" => "Sozialgesetzbuch, alle Bücher (Vereinigungsmenge)".to_string(),
+            "bbaug" => "Baugesetzbuch (gesetze-im-internet.de/bbaug)".to_string(),
+            "ao_1977" => "Abgabenordnung (gesetze-im-internet.de/ao_1977)".to_string(),
+            "owig_1968" => "Gesetz über Ordnungswidrigkeiten (owig_1968)".to_string(),
+            "bgb" => "Bürgerliches Gesetzbuch (bgb)".to_string(),
+            "whg_2009" => "Wasserhaushaltsgesetz (whg_2009)".to_string(),
+            "krwg" => "Kreislaufwirtschaftsgesetz (krwg)".to_string(),
+            "waffg_2002" => "Waffengesetz (waffg_2002)".to_string(),
+            _ => format!("gesetze-im-internet.de/{slug}"),
         };
-        bund.push((name.to_string(), titel, n));
+        bund.push((slug.to_string(), name.to_string(), titel.clone(), satz));
+        explorer.push(json!({
+            "slug": slug,
+            "name": name,
+            "titel": titel,
+            "stufe": "Bund",
+            "satzungen": satz,
+            "normtext": zahl(&g["satzungen_normtext"]),
+            "eingangsformel": zahl(&g["satzungen_eingangsformel"]),
+            "bussgeld": zahl(&g["satzungen_bussgeld"]),
+            "verweise": zahl(&g["verweise"]),
+            "normen": normen_fuer_slug(br, "bund_normen", slug),
+            "befunde": befunde_fuer_slug(register, kontext, slug),
+        }));
     }
-    bayern.sort_by(|a, b| b.2.cmp(&a.2).then(a.0.cmp(&b.0)));
-    bund.sort_by(|a, b| b.2.cmp(&a.2).then(a.0.cmp(&b.0)));
+    bayern.sort_by(|a, b| b.3.cmp(&a.3).then(a.1.cmp(&b.1)));
+    bund.sort_by(|a, b| b.3.cmp(&a.3).then(a.1.cmp(&b.1)));
     let v = &bericht["verweise"];
     let html_bayern: String = bayern
         .iter()
-        .map(|(n, t, z)| gesetz_zeile(n, t, *z, gesamt, false))
+        .enumerate()
+        .map(|(i, (s, n, t, z))| gesetz_zeile(s, n, t, *z, gesamt, false, i == 0))
         .collect();
     let html_bund: String = bund
         .iter()
-        .map(|(n, t, z)| gesetz_zeile(n, t, *z, gesamt, true))
+        .map(|(s, n, t, z)| gesetz_zeile(s, n, t, *z, gesamt, true, false))
         .collect();
     let seite = format!(
-        r#"<div class="ebenen">
-  <div class="ebene"><h3>München</h3><p class="sub">Stadtrecht der Landeshauptstadt</p><div class="gross">{satzungen}</div><p class="sub">Satzungen und Verordnungen mit {verweise} Verweisen, davon {intern} innerhalb des Stadtrechts</p></div>
-  <div class="pfeil-ebene" aria-hidden="true">→</div>
-  <div class="ebene"><h3>Bayern</h3><p class="sub">{bayern_n} Landesgesetze im Index · {bayern_v} Verweise</p>{html_bayern}</div>
-  <div class="pfeil-ebene" aria-hidden="true">→</div>
-  <div class="ebene"><h3>Bund</h3><p class="sub">{bund_n} Bundesgesetze im Index · {bund_v} Verweise</p>{html_bund}</div>
+        r#"<div class="sankey-wrap">
+  <div class="liste-kopf"><h4>Verweisfluss über drei Ebenen ({verweise} Verweise aus {satzungen} Satzungen)</h4><span class="klein" id="fluss-info">Über ein Band fahren für Details</span></div>
+  <div class="sankey-scroll"><svg id="fluss-svg" viewBox="0 0 920 278" role="img" aria-labelledby="fluss-svg-titel"><title id="fluss-svg-titel">Verweisfluss von 348 Münchner Satzungen über München, Bayern und Bund zum vierwertigen Prüfurteil</title></svg></div>
+  <div class="legende">
+    <span><i class="flaeche-ok"></i>Ziel vorhanden</span>
+    <span><i class="flaeche-offen"></i>Datenlage offen (statisch / unaufgelöst / EU)</span>
+    <span><i class="flaeche"></i>Ziel fehlt oder aufgehoben (Prüfkandidaten)</span>
+  </div>
 </div>
-<p class="klein" style="margin-top:12px">Balken: Anteil der {satzungen} Münchner Vorschriften, die das Gesetz zitieren. BauGB heißt auf gesetze-im-internet.de <code>bbaug</code>; „SGB“ zählt jede Satzung einmal, gleich welches Buch sie zitiert.</p>"#,
+<div class="explorer-grid">
+  <div class="ebenen-listen">
+    <div class="ebene"><h3>Bayern</h3><p class="sub">{bayern_n} Landesgesetze · {bayern_v} Verweise (klickbar)</p>{html_bayern}</div>
+    <div class="ebene"><h3>Bund</h3><p class="sub">{bund_n} Bundesgesetze · {bund_v} Verweise (klickbar)</p>{html_bund}</div>
+  </div>
+  <div class="panel" id="gesetz-detail" aria-live="polite"></div>
+</div>
+<p class="klein" style="margin-top:12px">Balken: Anteil der {satzungen} Münchner Vorschriften, die das Gesetz zitieren. Klicken Sie ein Gesetz an, um Eingangsformel, Normtext, Bußgeldbezüge, meistzitierte Paragrafen und betroffene bestätigte Befunde zu sehen.</p>"#,
         satzungen = tausender(gesamt),
         verweise = tausender(zahl(&v["gesamt"])),
-        intern = tausender(zahl(&v["muenchen_intern"]["gesamt"])),
         bayern_n = tausender(zahl(&bericht["bayern"]["gesetze"])),
         bayern_v = tausender(zahl(&v["bayern"]["gesamt"])),
         bund_n = tausender(zahl(&bericht["bund"]["dokumente"])),
         bund_v = tausender(zahl(&v["bund"]["gesamt"])),
     );
     let daten = json!({
-        "bayern": bayern.iter().map(|(n, t, z)| json!({"gesetz": n, "titel": t, "satzungen": z})).collect::<Vec<_>>(),
-        "bund": bund.iter().map(|(n, t, z)| json!({"gesetz": n, "titel": t, "satzungen": z})).collect::<Vec<_>>(),
+        "bayern": bayern.iter().map(|(_, n, t, z)| json!({"gesetz": n, "titel": t, "satzungen": z})).collect::<Vec<_>>(),
+        "bund": bund.iter().map(|(_, n, t, z)| json!({"gesetz": n, "titel": t, "satzungen": z})).collect::<Vec<_>>(),
     });
-    Ok((seite, daten))
+    Ok((seite, daten, explorer))
+}
+
+fn fluss_daten(bericht: &Value, register: &Register) -> Value {
+    let v = &bericht["verweise"];
+    let st = |ebene: &str, key: &str| zahl(&v[ebene]["nach_status"][key]);
+    let intern_v = st("muenchen_intern", "zielVorhanden");
+    let intern_o = st("muenchen_intern", "datenlageOffen");
+    let intern_f = st("muenchen_intern", "zielFehltInVollstaendigemDokument")
+        + st("muenchen_intern", "zielAufgehoben");
+    let bayern_v = st("bayern", "zielVorhanden");
+    let bayern_o = st("bayern", "datenlageOffen");
+    let bayern_f =
+        st("bayern", "zielFehltInVollstaendigemDokument") + st("bayern", "zielAufgehoben");
+    let bund_v = st("bund", "zielVorhanden");
+    let bund_o = st("bund", "datenlageOffen");
+    let bund_f = st("bund", "zielFehltInVollstaendigemDokument") + st("bund", "zielAufgehoben");
+    let sonst_o = zahl(&v["unaufgeloest"]["gesamt"]) + zahl(&v["eu"]["gesamt"]);
+    let echt_seiten = register
+        .eintraege
+        .iter()
+        .filter(|e| e.urteil == Urteil::EchterFehler)
+        .count();
+    let echt_f: usize = register
+        .fundstellen()
+        .filter(|(_, f)| f.urteil == Urteil::EchterFehler)
+        .count();
+    json!({
+        "satzungen": zahl(&bericht["muenchen"]["dateien"]),
+        "verweise": zahl(&v["gesamt"]),
+        "ebenen": [
+            { "id": "intern", "label": "München intern", "gesamt": zahl(&v["muenchen_intern"]["gesamt"]), "vorhanden": intern_v, "offen": intern_o, "fehler": intern_f },
+            { "id": "bayern", "label": "Freistaat Bayern", "gesamt": zahl(&v["bayern"]["gesamt"]), "vorhanden": bayern_v, "offen": bayern_o, "fehler": bayern_f },
+            { "id": "bund", "label": "Bund", "gesamt": zahl(&v["bund"]["gesamt"]), "vorhanden": bund_v, "offen": bund_o, "fehler": bund_f },
+            { "id": "sonstige", "label": "Unaufgelöst & EU", "gesamt": sonst_o, "vorhanden": 0, "offen": sonst_o, "fehler": 0 },
+        ],
+        "status": {
+            "vorhanden": intern_v + bayern_v + bund_v,
+            "offen": intern_o + bayern_o + bund_o + sonst_o,
+            "fehler": intern_f + bayern_f + bund_f,
+        },
+        "trichter": {
+            "befunde": zahl(&bericht["befunde_statistik"]["gesamt"]),
+            "hoch": zahl(&bericht["befunde_statistik"]["hoch_plausibel"]),
+            "echt_seiten": echt_seiten,
+            "echt_fundstellen": echt_f,
+        },
+    })
+}
+
+fn buehne_daten(register: &Register, kontext: &Kontext<'_>) -> Result<Value> {
+    let mut faelle = serde_json::Map::new();
+    for nr in ["155", "580", "A19", "740", "A10"] {
+        let e = register
+            .eintraege
+            .iter()
+            .find(|x| x.nr == nr)
+            .with_context(|| format!("Bühne: Nr. {nr} fehlt im Register"))?;
+        let mut funde = Vec::new();
+        for f in &e.fundstellen {
+            let b = kontext.befund(&f.befund_id)?;
+            funde.push(json!({
+                "stelle": f.stelle,
+                "zitiert": f.zitiert,
+                "urteil": f.urteil.name(),
+                "nachfolgenorm": f.nachfolgenorm,
+                "zitat": text(&b["zitat"]),
+                "fundtext": text(&b["fundtext"]),
+                "fassung": datum_de(text(&b["fassung_gueltig_ab"])),
+                "status": text(&b["status"]),
+                "sha": text(&b["source_sha256"]).get(..12).unwrap_or(""),
+                "lean": text(&b["lean_modul"]).rsplit('.').next().unwrap_or(""),
+            }));
+        }
+        faelle.insert(
+            nr.to_string(),
+            json!({
+                "nr": e.nr,
+                "kurztitel": e.kurztitel,
+                "live_url": e.live_url,
+                "geprueft": datum_de(&e.live_geprueft),
+                "urteil": e.urteil.name(),
+                "funde": funde,
+            }),
+        );
+    }
+    Ok(Value::Object(faelle))
 }
 
 /// Erste Zeile eines OParl-Titels (Absätze im Titel trennen Unterpunkte).
@@ -783,7 +997,9 @@ pub fn bauen(
         },
     });
 
-    let (graph_html, graph_daten) = graph(&bericht)?;
+    let (graph_html, graph_daten, explorer_daten) = graph(&bericht, &register, &kontext)?;
+    let fluss = fluss_daten(&bericht, &register);
+    let buehne = buehne_daten(&register, &kontext)?;
     let (oparl_treffer, oparl_liste, oparl_daten) = oparl(&oparl_json)?;
     let gitter_zeilen = zwst::gitter().len();
     let stand = register.stand.clone();
@@ -856,7 +1072,12 @@ pub fn bauen(
         "oparl": oparl_daten,
         "zweitwohnungsteuer": zwst_daten,
     });
-    let seiten_daten = json!({ "zwst": zwst_daten });
+    let seiten_daten = json!({
+        "zwst": zwst_daten,
+        "fluss": fluss,
+        "explorer": explorer_daten,
+        "buehne": buehne,
+    });
 
     let pruef_s = zahl(&bericht["zeiten"]["gesamt_ms"]) as f64 / 1000.0;
     let ersetzungen: Vec<(&str, String)> = vec![
@@ -1085,6 +1306,9 @@ mod tests {
         assert!(seite.contains("§ 2 RDG"));
         assert!(seite.contains("§§ 2, 5 StBerG"));
         assert!(seite.contains("München Fix-Tracker"));
+        assert!(seite.contains("id=\"b-svg\""));
+        assert!(seite.contains("id=\"fluss-svg\""));
+        assert!(seite.contains("id=\"gesetz-detail\""));
         assert_eq!(daten["fixtracker"]["satzungen"], 14);
         assert_eq!(daten["fixtracker"]["fundstellen"], 21);
         assert_eq!(daten["fixtracker"]["nach_status"]["bestaetigt"], 14);

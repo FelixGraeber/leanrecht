@@ -72,22 +72,37 @@
       {
         "gesetz": "AO",
         "satzungen": 16,
-        "titel": "gesetze-im-internet.de/ao_1977"
+        "titel": "Abgabenordnung (gesetze-im-internet.de/ao_1977)"
       },
       {
         "gesetz": "BauGB",
         "satzungen": 13,
-        "titel": "gesetze-im-internet.de/bbaug"
+        "titel": "Baugesetzbuch (gesetze-im-internet.de/bbaug)"
+      },
+      {
+        "gesetz": "WHG",
+        "satzungen": 8,
+        "titel": "Wasserhaushaltsgesetz (whg_2009)"
+      },
+      {
+        "gesetz": "KrWG",
+        "satzungen": 5,
+        "titel": "Kreislaufwirtschaftsgesetz (krwg)"
+      },
+      {
+        "gesetz": "WaffG",
+        "satzungen": 4,
+        "titel": "Waffengesetz (waffg_2002)"
       },
       {
         "gesetz": "BGB",
         "satzungen": 3,
-        "titel": "gesetze-im-internet.de/bgb"
+        "titel": "Bürgerliches Gesetzbuch (bgb)"
       },
       {
         "gesetz": "OWiG",
         "satzungen": 2,
-        "titel": "gesetze-im-internet.de/owig_1968"
+        "titel": "Gesetz über Ordnungswidrigkeiten (owig_1968)"
       }
     ]
   },

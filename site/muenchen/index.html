@@ -460,21 +460,77 @@ details.fall[open] > summary .pfeil { transform: rotate(180deg); }
 .urteilsleiste { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
 .ebenen { display: grid; grid-template-columns: minmax(0, .8fr) 28px minmax(0, 1.2fr) 28px minmax(0, 1.2fr); gap: 10px; align-items: start; }
 .ebenen > * { min-width: 0; }
-.ebene { background: var(--bg-elev); border: 1px solid var(--rule); border-radius: 12px; padding: 14px; display: grid; gap: 10px; align-content: start; }
-.ebene h3 { font-size: 1.15rem; }
-.ebene .sub { font-size: .82rem; color: var(--ink-3); margin: 0; }
+.ebene { background: var(--bg-elev); border: 1px solid var(--rule); border-radius: 12px; padding: 14px; display: grid; gap: 6px; align-content: start; }
+.ebene h3 { font-size: 1.12rem; }
+.ebene .sub { font-size: .82rem; color: var(--ink-3); margin: 0 0 4px; }
 .ebene .gross { font-family: var(--serif); font-size: 2.2rem; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
 .pfeil-ebene { align-self: center; justify-self: center; color: var(--ink-3); font-size: 1.4rem; line-height: 1; }
-.gesetz-zeile { display: grid; grid-template-columns: minmax(0, 7.5em) minmax(0, 1fr) 2.6em; gap: 8px; align-items: center; font-size: .86rem; }
-.gesetz-zeile b { font-family: var(--mono); font-size: .8rem; font-weight: 600; overflow-wrap: anywhere; }
-.gesetz-zeile .spur { height: 10px; background: var(--bg-sunk); border-radius: 5px; overflow: hidden; }
-.gesetz-zeile .fuell { display: block; height: 100%; background: var(--accent); opacity: .75; border-radius: 0 4px 4px 0; }
-.gesetz-zeile.bund .fuell { background: var(--ink-2); }
-.gesetz-zeile .num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
-@media (max-width: 860px) {
-  .ebenen { grid-template-columns: minmax(0, 1fr); }
-  .pfeil-ebene { transform: rotate(90deg); }
-}
+button.gesetz-zeile { all: unset; box-sizing: border-box; width: 100%; cursor: pointer; display: grid; grid-template-columns: minmax(0, 7.2em) minmax(0, 1fr) 2.6em; gap: 8px; align-items: center; font-size: .86rem; padding: 5px 7px; border-radius: 7px; border: 1px solid transparent; transition: background .12s, border-color .12s; }
+button.gesetz-zeile:hover { background: var(--bg-sunk); }
+button.gesetz-zeile[aria-pressed="true"] { background: var(--bg-sunk); border-color: var(--ink); }
+button.gesetz-zeile:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+button.gesetz-zeile b { font-family: var(--mono); font-size: .8rem; font-weight: 600; overflow-wrap: anywhere; }
+button.gesetz-zeile .spur { height: 10px; background: var(--bg); border: 1px solid var(--rule); border-radius: 5px; overflow: hidden; }
+button.gesetz-zeile .fuell { display: block; height: 100%; background: var(--accent); opacity: .82; border-radius: 0 4px 4px 0; }
+button.gesetz-zeile.bund .fuell { background: var(--ink-2); }
+button.gesetz-zeile .num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+
+/* Interaktive Beweisbühne (00) */
+.buehne { background: var(--bg-elev); border: 1px solid var(--rule); border-radius: 14px; padding: 18px; box-shadow: var(--shadow); display: grid; gap: 16px; }
+.buehne > *, .sankey-wrap > * { min-width: 0; }
+@media (max-width: 560px) { .buehne { padding: 12px; } }
+.buehne-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.btab { font: inherit; font-size: .84rem; font-weight: 500; border: 1px solid var(--rule-strong); background: var(--bg); color: var(--ink-2); padding: 6px 12px; border-radius: 999px; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; transition: background .12s, border-color .12s, color .12s; }
+.btab:hover { border-color: var(--ink-3); color: var(--ink); }
+.btab[aria-selected="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); font-weight: 600; }
+.btab .pkt { width: 8px; height: 8px; border-radius: 50%; flex: none; background: var(--accent); }
+.btab .pkt.warn { background: var(--warn); }
+.btab .pkt.muted { background: var(--muted); }
+.buehne-text { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 14px; align-items: stretch; }
+@media (max-width: 780px) { .buehne-text { grid-template-columns: minmax(0, 1fr); } }
+.buehne-box { background: var(--bg); border: 1px solid var(--rule); border-radius: 10px; padding: 12px 14px; display: grid; gap: 6px; align-content: start; min-width: 0; }
+.buehne-box .klabel { font-family: var(--mono); font-size: .72rem; text-transform: uppercase; letter-spacing: .07em; color: var(--ink-3); font-weight: 600; }
+.buehne-box blockquote { margin: 0; font-family: var(--serif); font-size: .96rem; line-height: 1.5; color: var(--ink); overflow-wrap: anywhere; }
+.buehne-box blockquote mark { background: var(--accent-soft); color: var(--accent); padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+.buehne-box .fazit { font-family: var(--serif); font-size: 1.04rem; line-height: 1.45; color: var(--ink); margin: 0; font-weight: 600; }
+.buehne-box .sub { font-size: .86rem; color: var(--ink-2); margin: 0; line-height: 1.45; }
+.buehne-svg-wrap { background: var(--bg); border: 1px solid var(--rule); border-radius: 10px; padding: 10px 8px; overflow-x: auto; }
+.buehne-svg-wrap svg { display: block; width: 100%; min-width: 560px; height: auto; }
+.buehne-fuss { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: space-between; border-top: 1px solid var(--rule); padding-top: 12px; }
+.buehne-beweise { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
+/* Sankey & Blast-Radius-Explorer (03) */
+.sankey-wrap { background: var(--bg-elev); border: 1px solid var(--rule); border-radius: 12px; padding: 14px 16px 10px; margin-bottom: 18px; display: grid; gap: 8px; }
+.sankey-wrap svg { display: block; width: 100%; height: auto; min-width: 560px; }
+.sankey-wrap .sankey-scroll { overflow-x: auto; }
+.sankey-band { transition: opacity .15s; cursor: pointer; }
+.sankey-wrap svg.hovering .sankey-band { opacity: .22; }
+.sankey-wrap svg.hovering .sankey-band.aktiv { opacity: .92; }
+.legende i.flaeche-ok { height: 10px; border: 0; background: var(--ok); opacity: .65; border-radius: 2px; }
+.legende i.flaeche-offen { height: 10px; border: 0; background: var(--muted); opacity: .55; border-radius: 2px; }
+.explorer-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 900px) { .explorer-grid { grid-template-columns: minmax(0, 1fr); } }
+.ebenen-listen { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+@media (max-width: 620px) { .ebenen-listen { grid-template-columns: minmax(0, 1fr); } }
+.detail-kopf { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline; justify-content: space-between; }
+.detail-kopf h3 { font-size: 1.28rem; }
+.detail-zahlen { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.detail-z { background: var(--bg); border: 1px solid var(--rule); border-radius: 8px; padding: 8px 10px; }
+.detail-z b { font-family: var(--serif); font-size: 1.35rem; display: block; line-height: 1.05; font-variant-numeric: tabular-nums; }
+.detail-z span { font-size: .76rem; color: var(--ink-3); }
+.norm-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.norm-chip { font-family: var(--mono); font-size: .78rem; padding: 3px 8px; border-radius: 6px; background: var(--bg); border: 1px solid var(--rule); color: var(--ink-2); }
+.norm-chip.kaputt { background: var(--accent-soft); border-color: transparent; color: var(--accent); font-weight: 600; }
+.befund-link-liste { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: .86rem; }
+.befund-link-liste li { background: var(--bg); border: 1px solid var(--rule); border-left: 3px solid var(--accent); border-radius: 0 7px 7px 0; padding: 7px 10px; display: flex; flex-wrap: wrap; gap: 4px 10px; justify-content: space-between; align-items: baseline; }
+.befund-link-liste li.gegenbeleg { border-left-color: var(--warn); }
+.presets { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; align-items: center; }
+.presets .label { font-size: .76rem; text-transform: uppercase; letter-spacing: .07em; color: var(--ink-3); font-weight: 600; margin-right: 4px; }
+.diagramm .ersparnis-fl { fill: var(--ok); opacity: .16; }
+.diagramm .ersparnis-l { stroke: var(--ok); stroke-width: 2; stroke-dasharray: 3 2; }
+.diagramm text.ersparnis-t { fill: var(--ok); font-weight: 700; font-size: 11px; }
+.diagramm .hover-l { stroke: var(--ink-3); stroke-width: 1; stroke-dasharray: 2 2; }
+.diagramm .hover-p { fill: var(--accent); stroke: var(--bg-elev); stroke-width: 2; }
 .ergebnis-zwst { display: grid; gap: 14px; }
 .zeile-wert { display: flex; justify-content: space-between; gap: 12px; font-size: .9rem; border-bottom: 1px solid var(--rule); padding: 6px 0; }
 .zeile-wert:last-child { border-bottom: 0; }
@@ -507,6 +563,7 @@ ul.ohne-zuordnung li { overflow-wrap: anywhere; }
     <a class="marke" href="../" aria-label="leanrecht.de, zur Bundesseite"><span class="p" aria-hidden="true">§</span>leanrecht</a>
     <nav class="nav" aria-label="Abschnitte">
       <a href="../" class="zurueck">Bund</a>
+      <a href="#so-funktionierts">Beweis-Beispiel</a>
       <a href="#befunde">Befunde</a>
       <a href="#zwst">Zweitwohnungsteuer</a>
       <a href="#graph">Graph</a>
@@ -545,6 +602,44 @@ ul.ohne-zuordnung li { overflow-wrap: anywhere; }
       <a href="#oparl"><span class="nr">04</span><strong>OParl-Monitor</strong><span class="t">1.116 Stadtratspapiere gegen das Register</span></a>
       <a href="#methodik"><span class="nr">05</span><strong>Methodik</strong><span class="t">Reichweite, Grenzen, Vorbehalt</span></a>
     </nav>
+  </div>
+</section>
+
+<section class="teil" id="so-funktionierts">
+  <div class="wrap">
+    <div class="teil-kopf">
+      <span class="nr">SO FUNKTIONIERT DIE PRÜFUNG</span>
+      <h2>Was leanrecht in einer Münchner Satzung sieht und beweist</h2>
+      <p>Kein Schlagwort-Suchlauf, sondern Strukturprüfung gegen die amtliche Gliederung des Zielgesetzes. Wählen Sie einen der fünf echten Münchner Fälle, um den exakten Fehler oder das bewusste Ausschlusskriterium im Bild zu sehen.</p>
+    </div>
+    <div class="buehne">
+      <div class="buehne-tabs" role="tablist" aria-label="Fünf echte Münchner Prüffälle" id="buehne-tabs">
+        <button class="btab" type="button" role="tab" data-fall="155" aria-selected="true"><span class="pkt"></span>Nr. 155 · Dante-StadionV (WaffG)</button>
+        <button class="btab" type="button" role="tab" data-fall="580" aria-selected="false"><span class="pkt warn"></span>Nr. 580 · Kita-Gebühren (Übergang)</button>
+        <button class="btab" type="button" role="tab" data-fall="A19" aria-selected="false"><span class="pkt"></span>Nr. A19 · GeschO 2026 (BSHG)</button>
+        <button class="btab" type="button" role="tab" data-fall="740" aria-selected="false"><span class="pkt"></span>Nr. 740 · HeimatpflegerS (BayGO)</button>
+        <button class="btab" type="button" role="tab" data-fall="A10" aria-selected="false"><span class="pkt muted"></span>Nr. A10 · Gegenbeispiel (Fremdbehörde)</button>
+      </div>
+      <div class="buehne-text">
+        <div class="buehne-box">
+          <span class="klabel" id="b-zitat-label">1. Amtlicher Wortlaut in München</span>
+          <blockquote id="b-zitat"></blockquote>
+          <p class="klein" id="b-meta"></p>
+        </div>
+        <div class="buehne-box">
+          <span class="klabel">2. Was die dreistufige Prüfung feststellt</span>
+          <p class="fazit" id="b-fazit"></p>
+          <p class="sub" id="b-erklaerung"></p>
+        </div>
+      </div>
+      <div class="buehne-svg-wrap">
+        <svg id="b-svg" viewBox="0 0 880 232" role="img" aria-labelledby="b-svg-titel"><title id="b-svg-titel">Schematische Darstellung des gewählten Münchner Prüffalls</title></svg>
+      </div>
+      <div class="buehne-fuss">
+        <div class="buehne-beweise" id="b-beweise"></div>
+        <button type="button" class="knopf primaer" id="b-sprung">Zur vollständigen Fundstelle ↓</button>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -2588,6 +2683,12 @@ end LeanRecht.Muenchen.Certs.M_muc_A18_8_Abs_2_by_baywg_Art_74_Abs_6_538b5850
       <h2>Rechner: ZwStS München und Art. 3 Abs. 3 BayKAG</h2>
       <p>Derselbe Rechenkern wie in Lean (<code>Zweitwohnungsteuer.lean</code>, 55 Sätze) und Rust: ganzzahlig in Cent, Bemessungsgrundlage in vollen Euro, Teiljahr exakt in Viertelcent. <code>gitter_bitgleich</code> beweist 1.512 Gitterpunkte im Kernel; ein Node-Test prüft diesen JavaScript-Kern gegen Rust.</p>
     </div>
+    <div class="presets" role="group" aria-label="Beispiel-Konstellationen">
+      <span class="label">Beispiele</span>
+      <button type="button" class="chip" data-preset="gleitzone">Gleitzone (32.000 €)</button>
+      <button type="button" class="chip" data-preset="frei">Unter Grenze (28.000 € · 0 €)</button>
+      <button type="button" class="chip" data-preset="einzug">Einzug 15. Mai (Folgemonat)</button>
+    </div>
     <div class="rechner">
       <form class="panel" id="zwst-form" onsubmit="return false">
         <div class="formular">
@@ -2629,10 +2730,12 @@ end LeanRecht.Muenchen.Certs.M_muc_A18_8_Abs_2_by_baywg_Art_74_Abs_6_538b5850
           <ol class="weg" id="z-weg"></ol>
         </div>
         <div class="diagramm" id="z-diagramm">
-          <svg id="z-svg" viewBox="0 0 640 300" role="img" aria-labelledby="z-svg-titel"><title id="z-svg-titel">Festgesetzte Steuer in Abhängigkeit von den Einkünften</title></svg>
+          <svg id="z-svg" viewBox="0 0 640 310" role="img" aria-labelledby="z-svg-titel"><title id="z-svg-titel">Festgesetzte Steuer in Abhängigkeit von den Einkünften</title></svg>
+          <div class="tooltip" id="z-tooltip" hidden></div>
           <div class="legende">
             <span><i class="mit"></i>mit fristgerechtem Antrag (Drittel-Gleitzone)</span>
             <span><i class="ohne"></i>ohne Antrag: volle Steuer</span>
+            <span><i class="flaeche-ok"></i>Ersparnis durch Antrag</span>
           </div>
         </div>
         <p class="klein" id="z-gleitzone"></p>
@@ -2648,14 +2751,23 @@ end LeanRecht.Muenchen.Certs.M_muc_A18_8_Abs_2_by_baywg_Art_74_Abs_6_538b5850
       <h2>Welche Gesetze das Münchner Stadtrecht trägt</h2>
       <p>Jede Zahl zählt die Münchner Satzungen und Verordnungen, die das Gesetz mindestens einmal ausdrücklich zitieren (Eingangsformel oder Normtext). Ändert der Landtag oder der Bundestag eines dieser Gesetze, sind diese Satzungen der Prüfumfang.</p>
     </div>
-<div class="ebenen">
-  <div class="ebene"><h3>München</h3><p class="sub">Stadtrecht der Landeshauptstadt</p><div class="gross">348</div><p class="sub">Satzungen und Verordnungen mit 6.415 Verweisen, davon 2.854 innerhalb des Stadtrechts</p></div>
-  <div class="pfeil-ebene" aria-hidden="true">→</div>
-  <div class="ebene"><h3>Bayern</h3><p class="sub">36 Landesgesetze im Index · 1.647 Verweise</p><div class="gesetz-zeile" title="Gemeindeordnung für den Freistaat Bayern"><b>BayGO</b><span class="spur"><span class="fuell" style="width:49.4%"></span></span><span class="num">172</span></div><div class="gesetz-zeile" title="Gesetz über den Schutz der Natur, die Pflege der Landschaft und die Erholung in der freien Natur"><b>BayNatSchG</b><span class="spur"><span class="fuell" style="width:17.2%"></span></span><span class="num">60</span></div><div class="gesetz-zeile" title="Bayerische Bauordnung"><b>BayBO</b><span class="spur"><span class="fuell" style="width:16.7%"></span></span><span class="num">58</span></div><div class="gesetz-zeile" title="Bayerisches Gesetz über das Erziehungs- und Unterrichtswesen"><b>BayEUG</b><span class="spur"><span class="fuell" style="width:15.5%"></span></span><span class="num">54</span></div><div class="gesetz-zeile" title="Kommunalabgabengesetz"><b>BayKAG</b><span class="spur"><span class="fuell" style="width:12.9%"></span></span><span class="num">45</span></div><div class="gesetz-zeile" title="Gesetz über das Landesstrafrecht und das Verordnungsrecht auf dem Gebiet der öffentlichen Sicherheit und Ordnung"><b>LStVG</b><span class="spur"><span class="fuell" style="width:5.5%"></span></span><span class="num">19</span></div><div class="gesetz-zeile" title="Bayerisches Verwaltungsverfahrensgesetz"><b>BayVwVfG</b><span class="spur"><span class="fuell" style="width:4.0%"></span></span><span class="num">14</span></div><div class="gesetz-zeile" title="Bayerisches Straßen- und Wegegesetz"><b>BayStrWG</b><span class="spur"><span class="fuell" style="width:3.7%"></span></span><span class="num">13</span></div><div class="gesetz-zeile" title="Kostengesetz"><b>BayKG</b><span class="spur"><span class="fuell" style="width:0.6%"></span></span><span class="num">2</span></div></div>
-  <div class="pfeil-ebene" aria-hidden="true">→</div>
-  <div class="ebene"><h3>Bund</h3><p class="sub">6.153 Bundesgesetze im Index · 587 Verweise</p><div class="gesetz-zeile bund" title="Sozialgesetzbuch, alle Bücher (Vereinigungsmenge)"><b>SGB</b><span class="spur"><span class="fuell" style="width:5.7%"></span></span><span class="num">20</span></div><div class="gesetz-zeile bund" title="gesetze-im-internet.de/ao_1977"><b>AO</b><span class="spur"><span class="fuell" style="width:4.6%"></span></span><span class="num">16</span></div><div class="gesetz-zeile bund" title="gesetze-im-internet.de/bbaug"><b>BauGB</b><span class="spur"><span class="fuell" style="width:3.7%"></span></span><span class="num">13</span></div><div class="gesetz-zeile bund" title="gesetze-im-internet.de/bgb"><b>BGB</b><span class="spur"><span class="fuell" style="width:0.9%"></span></span><span class="num">3</span></div><div class="gesetz-zeile bund" title="gesetze-im-internet.de/owig_1968"><b>OWiG</b><span class="spur"><span class="fuell" style="width:0.6%"></span></span><span class="num">2</span></div></div>
+<div class="sankey-wrap">
+  <div class="liste-kopf"><h4>Verweisfluss über drei Ebenen (6.415 Verweise aus 348 Satzungen)</h4><span class="klein" id="fluss-info">Über ein Band fahren für Details</span></div>
+  <div class="sankey-scroll"><svg id="fluss-svg" viewBox="0 0 920 278" role="img" aria-labelledby="fluss-svg-titel"><title id="fluss-svg-titel">Verweisfluss von 348 Münchner Satzungen über München, Bayern und Bund zum vierwertigen Prüfurteil</title></svg></div>
+  <div class="legende">
+    <span><i class="flaeche-ok"></i>Ziel vorhanden</span>
+    <span><i class="flaeche-offen"></i>Datenlage offen (statisch / unaufgelöst / EU)</span>
+    <span><i class="flaeche"></i>Ziel fehlt oder aufgehoben (Prüfkandidaten)</span>
+  </div>
 </div>
-<p class="klein" style="margin-top:12px">Balken: Anteil der 348 Münchner Vorschriften, die das Gesetz zitieren. BauGB heißt auf gesetze-im-internet.de <code>bbaug</code>; „SGB“ zählt jede Satzung einmal, gleich welches Buch sie zitiert.</p>
+<div class="explorer-grid">
+  <div class="ebenen-listen">
+    <div class="ebene"><h3>Bayern</h3><p class="sub">36 Landesgesetze · 1.647 Verweise (klickbar)</p><button type="button" class="gesetz-zeile" data-slug="by_baygo" aria-pressed="true" title="Gemeindeordnung für den Freistaat Bayern"><b>BayGO</b><span class="spur"><span class="fuell" style="width:49.4%"></span></span><span class="num">172</span></button><button type="button" class="gesetz-zeile" data-slug="by_baynatschg" aria-pressed="false" title="Gesetz über den Schutz der Natur, die Pflege der Landschaft und die Erholung in der freien Natur"><b>BayNatSchG</b><span class="spur"><span class="fuell" style="width:17.2%"></span></span><span class="num">60</span></button><button type="button" class="gesetz-zeile" data-slug="by_baybo" aria-pressed="false" title="Bayerische Bauordnung"><b>BayBO</b><span class="spur"><span class="fuell" style="width:16.7%"></span></span><span class="num">58</span></button><button type="button" class="gesetz-zeile" data-slug="by_bayeug" aria-pressed="false" title="Bayerisches Gesetz über das Erziehungs- und Unterrichtswesen"><b>BayEUG</b><span class="spur"><span class="fuell" style="width:15.5%"></span></span><span class="num">54</span></button><button type="button" class="gesetz-zeile" data-slug="by_baykag" aria-pressed="false" title="Kommunalabgabengesetz"><b>BayKAG</b><span class="spur"><span class="fuell" style="width:12.9%"></span></span><span class="num">45</span></button><button type="button" class="gesetz-zeile" data-slug="by_baylstvg" aria-pressed="false" title="Gesetz über das Landesstrafrecht und das Verordnungsrecht auf dem Gebiet der öffentlichen Sicherheit und Ordnung"><b>LStVG</b><span class="spur"><span class="fuell" style="width:5.5%"></span></span><span class="num">19</span></button><button type="button" class="gesetz-zeile" data-slug="by_bayvwvfg" aria-pressed="false" title="Bayerisches Verwaltungsverfahrensgesetz"><b>BayVwVfG</b><span class="spur"><span class="fuell" style="width:4.0%"></span></span><span class="num">14</span></button><button type="button" class="gesetz-zeile" data-slug="by_baystrwg" aria-pressed="false" title="Bayerisches Straßen- und Wegegesetz"><b>BayStrWG</b><span class="spur"><span class="fuell" style="width:3.7%"></span></span><span class="num">13</span></button><button type="button" class="gesetz-zeile" data-slug="by_baykg" aria-pressed="false" title="Kostengesetz"><b>BayKG</b><span class="spur"><span class="fuell" style="width:0.6%"></span></span><span class="num">2</span></button></div>
+    <div class="ebene"><h3>Bund</h3><p class="sub">6.153 Bundesgesetze · 587 Verweise (klickbar)</p><button type="button" class="gesetz-zeile bund" data-slug="sgb" aria-pressed="false" title="Sozialgesetzbuch, alle Bücher (Vereinigungsmenge)"><b>SGB</b><span class="spur"><span class="fuell" style="width:5.7%"></span></span><span class="num">20</span></button><button type="button" class="gesetz-zeile bund" data-slug="ao_1977" aria-pressed="false" title="Abgabenordnung (gesetze-im-internet.de/ao_1977)"><b>AO</b><span class="spur"><span class="fuell" style="width:4.6%"></span></span><span class="num">16</span></button><button type="button" class="gesetz-zeile bund" data-slug="bbaug" aria-pressed="false" title="Baugesetzbuch (gesetze-im-internet.de/bbaug)"><b>BauGB</b><span class="spur"><span class="fuell" style="width:3.7%"></span></span><span class="num">13</span></button><button type="button" class="gesetz-zeile bund" data-slug="whg_2009" aria-pressed="false" title="Wasserhaushaltsgesetz (whg_2009)"><b>WHG</b><span class="spur"><span class="fuell" style="width:2.3%"></span></span><span class="num">8</span></button><button type="button" class="gesetz-zeile bund" data-slug="krwg" aria-pressed="false" title="Kreislaufwirtschaftsgesetz (krwg)"><b>KrWG</b><span class="spur"><span class="fuell" style="width:1.4%"></span></span><span class="num">5</span></button><button type="button" class="gesetz-zeile bund" data-slug="waffg_2002" aria-pressed="false" title="Waffengesetz (waffg_2002)"><b>WaffG</b><span class="spur"><span class="fuell" style="width:1.1%"></span></span><span class="num">4</span></button><button type="button" class="gesetz-zeile bund" data-slug="bgb" aria-pressed="false" title="Bürgerliches Gesetzbuch (bgb)"><b>BGB</b><span class="spur"><span class="fuell" style="width:0.9%"></span></span><span class="num">3</span></button><button type="button" class="gesetz-zeile bund" data-slug="owig_1968" aria-pressed="false" title="Gesetz über Ordnungswidrigkeiten (owig_1968)"><b>OWiG</b><span class="spur"><span class="fuell" style="width:0.6%"></span></span><span class="num">2</span></button></div>
+  </div>
+  <div class="panel" id="gesetz-detail" aria-live="polite"></div>
+</div>
+<p class="klein" style="margin-top:12px">Balken: Anteil der 348 Münchner Vorschriften, die das Gesetz zitieren. Klicken Sie ein Gesetz an, um Eingangsformel, Normtext, Bußgeldbezüge, meistzitierte Paragrafen und betroffene bestätigte Befunde zu sehen.</p>
   </div>
 </section>
 
@@ -2777,7 +2889,7 @@ end LeanRecht.Muenchen.Certs.M_muc_A18_8_Abs_2_by_baywg_Art_74_Abs_6_538b5850
   </div>
 </footer>
 
-<script type="application/json" id="daten">{"zwst":{"gitter_zeilen":1512,"selbsttest":[{"antrag":true,"art":0,"einkuenfte":3200000,"eintritt":null,"gemeinsam":false,"jahr":2026,"miete":100000,"satz":"beispiel_ledig_32000","viertelcent":400000,"wegfall":null},{"antrag":true,"art":0,"einkuenfte":3548000,"eintritt":null,"gemeinsam":false,"jahr":2026,"miete":100000,"satz":"beispiel_schwelle_35480","viertelcent":864000,"wegfall":null},{"antrag":true,"art":0,"einkuenfte":3547999,"eintritt":null,"gemeinsam":false,"jahr":2026,"miete":100000,"satz":"beispiel_schwelle_35480","viertelcent":863996,"wegfall":null},{"antrag":true,"art":0,"einkuenfte":3224000,"eintritt":null,"gemeinsam":false,"jahr":2021,"miete":100000,"satz":"beispiel_schwelle_2021_32240","viertelcent":432000,"wegfall":null},{"antrag":true,"art":0,"einkuenfte":3223999,"eintritt":null,"gemeinsam":false,"jahr":2021,"miete":100000,"satz":"beispiel_schwelle_2021_32240","viertelcent":431996,"wegfall":null},{"antrag":true,"art":0,"einkuenfte":4000000,"eintritt":null,"gemeinsam":true,"jahr":2026,"miete":100000,"satz":"beispiel_ehegatten_40000","viertelcent":400000,"wegfall":null},{"antrag":false,"art":0,"einkuenfte":2000000,"eintritt":null,"gemeinsam":false,"jahr":2026,"miete":100000,"satz":"beispiel_ohne_antrag","viertelcent":864000,"wegfall":null},{"antrag":true,"art":0,"einkuenfte":3300000,"eintritt":[7,1],"gemeinsam":false,"jahr":2026,"miete":100000,"satz":"beispiel_teiljahr_juli","viertelcent":360000,"wegfall":null},{"antrag":false,"art":0,"einkuenfte":0,"eintritt":null,"gemeinsam":false,"jahr":2006,"miete":100000,"satz":"paragraph11_beispiel","viertelcent":396000,"wegfall":null},{"antrag":false,"art":1,"einkuenfte":0,"eintritt":null,"gemeinsam":false,"jahr":2026,"miete":111111,"satz":"beispiel_bruttokalt_abrundung","viertelcent":863928,"wegfall":null}]}}</script>
+<script type="application/json" id="daten">{"buehne":{"155":{"funde":[{"fassung":"10.12.2016","fundtext":"§ 55 Abs. 1 Nr. 25","lean":"M_muc_0155_9_Abs_2_waffg_2002_55_Abs_1_Nr_25_9e088cfa","nachfolgenorm":null,"sha":"8e40a068e5ed","status":"ZielFehltInVollstaendigemDokument","stelle":"§ 9 Abs. 2","urteil":"echter_fehler","zitat":"(2) Andere Bußgeldvorschriften, insbesondere § 55 Abs. 1 Nr. 25 Waffengesetz über den Gebrauch von Schusswaffen und § 53 Abs.","zitiert":"§ 55 Abs. 1 Nr. 25 WaffG"}],"geprueft":"14.12.2026","kurztitel":"Dante-StadionV","live_url":"https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/155/version2/0.html","nr":"155","urteil":"echter_fehler"},"580":{"funde":[{"fassung":"31.08.2024","fundtext":"Art. 23a Abs. 8","lean":"M_muc_0580_5_Abs_2_by_baykibig_Art_23a_Abs_8_ec740980","nachfolgenorm":"Art. 34 Abs. 4 BayKiBiG (Weiteranwendung)","sha":"80daf29aaf39","status":"ZielAufgehoben","stelle":"§ 5 Abs. 2","urteil":"gegenbeleg","zitat":"in dem das Kind das dritte Lebensjahr vollendet (Art. 23a Abs. 8 Bayerisches Kinderbildungs- und -betreuungsgesetz).","zitiert":"Art. 23a Abs. 8 BayKiBiG"},{"fassung":"31.08.2024","fundtext":"§ 58a des Achten Buchs Sozialgesetzbuch","lean":"M_muc_0580_4_sgb_8_58a_e6668f11","nachfolgenorm":"§ 58 Abs. 2 SGB VIII","sha":"80daf29aaf39","status":"ZielFehltInVollstaendigemDokument","stelle":"§ 4","urteil":"echter_fehler","zitat":"§ 58a des Achten Buchs Sozialgesetzbuch ist zum Nachweis des alleinigen Sorgerechts vorzulegen.","zitiert":"§ 58a SGB VIII"}],"geprueft":"14.12.2026","kurztitel":"Gebührensatzung","live_url":"https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/580/version6/0.html","nr":"580","urteil":"echter_fehler"},"740":{"funde":[{"fassung":"01.01.2021","fundtext":"Art. 19 Abs. 4 GO","lean":"M_muc_0740_2_Abs_4_by_baygo_Art_19_Abs_4_bd81ba13","nachfolgenorm":"Art. 19 Abs. 1 Satz 2 und Abs. 2 Satz 1 GO","sha":"48d42120580b","status":"ZielFehltInVollstaendigemDokument","stelle":"§ 2 Abs. 4","urteil":"echter_fehler","zitat":"(4) Die Abberufung sowie die Niederlegung des Amtes (Art. 19 Abs. 4 GO) ist nur bei Vorliegen eines wichtigen Grundes möglich.","zitiert":"Art. 19 Abs. 4 GO"}],"geprueft":"14.12.2026","kurztitel":"HeimatpflegerS","live_url":"https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/740/version2/0.html","nr":"740","urteil":"echter_fehler"},"A10":{"funde":[{"fassung":"17.12.1993","fundtext":"Art. 78","lean":"M_muc_A10_5_Abs_1_Nr_7_by_bayfischg_Art_78_7b0bef9d","nachfolgenorm":"Art. 58 BayFiG","sha":"e7f9443f92a3","status":"ZielFehltInVollstaendigemDokument","stelle":"§ 5 Abs. 1 Nr. 7","urteil":"gegenbeleg","zitat":"Unterhaltungsmaßnahmen an den Gewässern im gesetzlich zulässigen Umfang und Maßnahmen nach Art. 78 Bayerisches Fischereigesetz mit Zustimmung der Landeshauptstadt München oder des zuständigen Landratsamts sowie die Gewässeraufsicht;","zitiert":"Art. 78 Bayerisches Fischereigesetz"}],"geprueft":"14.12.2026","kurztitel":"NaturschutzgebieteV (Schwarzhölzl)","live_url":"https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/A10/version1/0.html","nr":"A10","urteil":"gegenbeleg"},"A19":{"funde":[{"fassung":"30.09.2026","fundtext":"Bundessozialhilfegesetz","lean":"E_muc_A19_4_erlass_bshg_2e59b9af","nachfolgenorm":"SGB XII","sha":"3e406904eb6e","status":"ZielAufgehoben","stelle":"§ 4 Nr. 26","urteil":"echter_fehler","zitat":"Ausreichung von Darlehen (ausgenommen Personalbaudarlehen, Umzugsdarlehen, Darlehen nach dem Bundessozialhilfegesetz und dem Bundesversorgungsgesetz);","zitiert":"Bundessozialhilfegesetz"}],"geprueft":"14.12.2026","kurztitel":"Geschäftsordnung des Stadtrats","live_url":"https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/A19/version32/0.html","nr":"A19","urteil":"echter_fehler"}},"explorer":[{"befunde":[{"kurztitel":"HeimatpflegerS","nachfolgenorm":"Art. 19 Abs. 1 Satz 2 und Abs. 2 Satz 1 GO","nr":"740","stelle":"§ 2 Abs. 4","urteil":"echter_fehler","zitiert":"Art. 19 Abs. 4 GO"}],"bussgeld":13,"eingangsformel":168,"name":"BayGO","normen":[{"einheit":"Art. 23","satzungen":162,"status":"ZielVorhanden","verweise":166},{"einheit":"Art. 24","satzungen":95,"status":"ZielVorhanden","verweise":137},{"einheit":"Art. 20a","satzungen":13,"status":"ZielVorhanden","verweise":24},{"einheit":"Art. 88","satzungen":10,"status":"ZielVorhanden","verweise":36},{"einheit":"Art. 18","satzungen":8,"status":"ZielVorhanden","verweise":9},{"einheit":"Art. 43","satzungen":8,"status":"ZielVorhanden","verweise":44},{"einheit":"Art. 60","satzungen":8,"status":"ZielVorhanden","verweise":14},{"einheit":"Art. 19","satzungen":7,"status":"ZielVorhanden","verweise":13}],"normtext":53,"satzungen":172,"slug":"by_baygo","stufe":"Bayern","titel":"Gemeindeordnung für den Freistaat Bayern","verweise":623},{"befunde":[],"bussgeld":0,"eingangsformel":40,"name":"BayKAG","normen":[{"einheit":"Art. 2","satzungen":34,"status":"ZielVorhanden","verweise":42},{"einheit":"Art. 8","satzungen":23,"status":"ZielVorhanden","verweise":23},{"einheit":"Art. 1","satzungen":22,"status":"ZielVorhanden","verweise":22},{"einheit":"Art. 13","satzungen":4,"status":"ZielVorhanden","verweise":6},{"einheit":"Art. 10","satzungen":3,"status":"ZielVorhanden","verweise":7},{"einheit":"Art. 3","satzungen":2,"status":"ZielVorhanden","verweise":2},{"einheit":"Art. 5","satzungen":2,"status":"ZielVorhanden","verweise":4},{"einheit":"Art. 18","satzungen":1,"status":"ZielVorhanden","verweise":1}],"normtext":7,"satzungen":45,"slug":"by_baykag","stufe":"Bayern","titel":"Kommunalabgabengesetz","verweise":112},{"befunde":[{"kurztitel":"Besondere SiedlungsgebieteVO","nachfolgenorm":"Art. 63 BayBO","nr":"930","stelle":"§ 7","urteil":"echter_fehler","zitiert":"Art. 88 BayBO"},{"kurztitel":"Staffel 9 – VO","nachfolgenorm":null,"nr":"A17","stelle":"§ 6","urteil":"fehlalarm","zitiert":"Art. 88 BayBO"}],"bussgeld":0,"eingangsformel":8,"name":"BayBO","normen":[{"einheit":"Art. 107","satzungen":3,"status":"ZielFehltInVollstaendigemDokument","verweise":9},{"einheit":"Art. 88","satzungen":3,"status":"ZielFehltInVollstaendigemDokument","verweise":4},{"einheit":"Art. 91","satzungen":1,"status":"ZielFehltInVollstaendigemDokument","verweise":2},{"einheit":"Art. 98","satzungen":1,"status":"ZielFehltInVollstaendigemDokument","verweise":3},{"einheit":"Art. 66","satzungen":39,"status":"ZielVorhanden","verweise":39},{"einheit":"Art. 81","satzungen":5,"status":"ZielVorhanden","verweise":6},{"einheit":"Art. 58","satzungen":4,"status":"ZielVorhanden","verweise":4},{"einheit":"Art. 62","satzungen":4,"status":"ZielVorhanden","verweise":4}],"normtext":55,"satzungen":58,"slug":"by_baybo","stufe":"Bayern","titel":"Bayerische Bauordnung","verweise":106},{"befunde":[],"bussgeld":15,"eingangsformel":17,"name":"LStVG","normen":[{"einheit":"Art. 54","satzungen":1,"status":"ZielAufgehoben","verweise":1},{"einheit":"Art. 23","satzungen":10,"status":"ZielVorhanden","verweise":29},{"einheit":"Art. 19","satzungen":7,"status":"ZielVorhanden","verweise":26},{"einheit":"Art. 38","satzungen":7,"status":"ZielVorhanden","verweise":11},{"einheit":"Art. 23b","satzungen":2,"status":"ZielVorhanden","verweise":4},{"einheit":"Art. 30","satzungen":2,"status":"ZielVorhanden","verweise":4},{"einheit":"Art. 16","satzungen":1,"status":"ZielVorhanden","verweise":2},{"einheit":"Art. 18","satzungen":1,"status":"ZielVorhanden","verweise":3}],"normtext":16,"satzungen":19,"slug":"by_baylstvg","stufe":"Bayern","titel":"Gesetz über das Landesstrafrecht und das Verordnungsrecht auf dem Gebiet der öffentlichen Sicherheit und Ordnung","verweise":85},{"befunde":[{"kurztitel":"Schul- und PrüfungsO (Werklehrer/-innen)","nachfolgenorm":null,"nr":"672","stelle":"§ 30 Abs. 3","urteil":"echter_fehler","zitiert":"Art. 33 Abs. 6 Satz 1 BayEUG"},{"kurztitel":"Schul- und PrüfungsO (Werklehrer/-innen)","nachfolgenorm":null,"nr":"672","stelle":"§ 36 Abs. 2","urteil":"echter_fehler","zitiert":"Art. 40 Abs. 5 Satz 3 BayEUG"},{"kurztitel":"Schul- und PrüfungsO (Werklehrer/-innen)","nachfolgenorm":null,"nr":"672","stelle":"§ 42 Abs. 1","urteil":"echter_fehler","zitiert":"Art. 63 Abs. 8 Satz 2 BayEUG"},{"kurztitel":"Schul- und PrüfungsO (Werklehrer/-innen)","nachfolgenorm":null,"nr":"672","stelle":"§ 45 Abs. 4","urteil":"echter_fehler","zitiert":"Art. 40 Abs. 5 BayEUG"},{"kurztitel":"FachschulS (Schnitt und Entwurf)","nachfolgenorm":"Art. 54 Abs. 5 Satz 1 BayEUG","nr":"680","stelle":"§ 22 Abs. 3","urteil":"echter_fehler","zitiert":"Art. 54 Abs. 6 Satz 1 BayEUG"},{"kurztitel":"FachschulS (Schnitt und Entwurf)","nachfolgenorm":"Art. 54 Abs. 5 Satz 2 BayEUG","nr":"680","stelle":"§ 22 Abs. 4","urteil":"echter_fehler","zitiert":"Art. 54 Abs. 6 Satz 2 BayEUG"},{"kurztitel":"FachakademieS (Darstellende Kunst, Studien- und PrüfungsS)","nachfolgenorm":"Art. 88 Abs. 4 BayEUG","nr":"705","stelle":"§ 34 Abs. 2","urteil":"echter_fehler","zitiert":"Art. 86 Abs. 9 BayEUG"}],"bussgeld":0,"eingangsformel":49,"name":"BayEUG","normen":[{"einheit":"Art. 27","satzungen":19,"status":"ZielVorhanden","verweise":25},{"einheit":"Art. 44","satzungen":17,"status":"ZielVorhanden","verweise":29},{"einheit":"Art. 15","satzungen":11,"status":"ZielVorhanden","verweise":11},{"einheit":"Art. 21","satzungen":10,"status":"ZielVorhanden","verweise":10},{"einheit":"Art. 13","satzungen":8,"status":"ZielVorhanden","verweise":8},{"einheit":"Art. 16","satzungen":4,"status":"ZielVorhanden","verweise":4},{"einheit":"Art. 18","satzungen":3,"status":"ZielVorhanden","verweise":3},{"einheit":"Art. 14","satzungen":2,"status":"ZielVorhanden","verweise":2}],"normtext":29,"satzungen":54,"slug":"by_bayeug","stufe":"Bayern","titel":"Bayerisches Gesetz über das Erziehungs- und Unterrichtswesen","verweise":123},{"befunde":[],"bussgeld":60,"eingangsformel":58,"name":"BayNatSchG","normen":[{"einheit":"Art. 13c","satzungen":2,"status":"ZielFehltInVollstaendigemDokument","verweise":4},{"einheit":"Art. 49a","satzungen":2,"status":"ZielFehltInVollstaendigemDokument","verweise":2},{"einheit":"Art. 6d","satzungen":1,"status":"ZielFehltInVollstaendigemDokument","verweise":1},{"einheit":"Art. 52","satzungen":54,"status":"ZielVorhanden","verweise":117},{"einheit":"Art. 49","satzungen":53,"status":"ZielVorhanden","verweise":57},{"einheit":"Art. 37","satzungen":52,"status":"ZielVorhanden","verweise":52},{"einheit":"Art. 9","satzungen":49,"status":"ZielVorhanden","verweise":96},{"einheit":"Art. 26","satzungen":12,"status":"ZielVorhanden","verweise":12}],"normtext":60,"satzungen":60,"slug":"by_baynatschg","stufe":"Bayern","titel":"Gesetz über den Schutz der Natur, die Pflege der Landschaft und die Erholung in der freien Natur","verweise":413},{"befunde":[],"bussgeld":3,"eingangsformel":1,"name":"BayStrWG","normen":[{"einheit":"Art. 18","satzungen":4,"status":"ZielVorhanden","verweise":4},{"einheit":"Art. 2","satzungen":4,"status":"ZielVorhanden","verweise":4},{"einheit":"Art. 66","satzungen":4,"status":"ZielVorhanden","verweise":4},{"einheit":"Art. 17","satzungen":3,"status":"ZielVorhanden","verweise":3},{"einheit":"Art. 53","satzungen":3,"status":"ZielVorhanden","verweise":3},{"einheit":"Art. 22","satzungen":2,"status":"ZielVorhanden","verweise":3},{"einheit":"Art. 1","satzungen":1,"status":"ZielVorhanden","verweise":1},{"einheit":"Art. 16","satzungen":1,"status":"ZielVorhanden","verweise":1}],"normtext":13,"satzungen":13,"slug":"by_baystrwg","stufe":"Bayern","titel":"Bayerisches Straßen- und Wegegesetz","verweise":31},{"befunde":[],"bussgeld":0,"eingangsformel":0,"name":"BayVwVfG","normen":[{"einheit":"Art. 20","satzungen":6,"status":"ZielVorhanden","verweise":6},{"einheit":"Art. 28","satzungen":4,"status":"ZielVorhanden","verweise":6},{"einheit":"Art. 3","satzungen":1,"status":"ZielVorhanden","verweise":1},{"einheit":"Art. 36","satzungen":1,"status":"ZielVorhanden","verweise":1},{"einheit":"Art. 3a","satzungen":1,"status":"ZielVorhanden","verweise":1},{"einheit":"Art. 48","satzungen":1,"status":"ZielVorhanden","verweise":1},{"einheit":"Art. 49","satzungen":1,"status":"ZielVorhanden","verweise":1}],"normtext":14,"satzungen":14,"slug":"by_bayvwvfg","stufe":"Bayern","titel":"Bayerisches Verwaltungsverfahrensgesetz","verweise":17},{"befunde":[],"bussgeld":0,"eingangsformel":1,"name":"BayKG","normen":[{"einheit":"Art. 1","satzungen":1,"status":"ZielVorhanden","verweise":1},{"einheit":"Art. 10","satzungen":1,"status":"ZielVorhanden","verweise":2},{"einheit":"Art. 20","satzungen":1,"status":"ZielVorhanden","verweise":1},{"einheit":"Art. 3","satzungen":1,"status":"ZielVorhanden","verweise":8},{"einheit":"Art. 5","satzungen":1,"status":"ZielVorhanden","verweise":3},{"einheit":"Art. 6","satzungen":1,"status":"ZielVorhanden","verweise":1},{"einheit":"Art. 9","satzungen":1,"status":"ZielVorhanden","verweise":2}],"normtext":2,"satzungen":2,"slug":"by_baykg","stufe":"Bayern","titel":"Kostengesetz","verweise":18},{"befunde":[],"bussgeld":0,"eingangsformel":7,"name":"BauGB","normen":[{"einheit":"§ 141","satzungen":3,"status":"ZielVorhanden","verweise":5},{"einheit":"§ 10","satzungen":2,"status":"ZielVorhanden","verweise":5},{"einheit":"§ 142","satzungen":2,"status":"ZielVorhanden","verweise":2},{"einheit":"§ 172","satzungen":2,"status":"ZielVorhanden","verweise":2},{"einheit":"§ 25","satzungen":2,"status":"ZielVorhanden","verweise":6},{"einheit":"§ 35","satzungen":2,"status":"ZielVorhanden","verweise":5},{"einheit":"§ 1","satzungen":1,"status":"ZielVorhanden","verweise":9},{"einheit":"§ 128","satzungen":1,"status":"ZielVorhanden","verweise":2}],"normtext":10,"satzungen":13,"slug":"bbaug","stufe":"Bund","titel":"Baugesetzbuch (gesetze-im-internet.de/bbaug)","verweise":78},{"befunde":[],"bussgeld":2,"eingangsformel":0,"name":"OWiG","normen":[{"einheit":"§ 120","satzungen":1,"status":"ZielVorhanden","verweise":1},{"einheit":"§ 30","satzungen":1,"status":"ZielVorhanden","verweise":1}],"normtext":2,"satzungen":2,"slug":"owig_1968","stufe":"Bund","titel":"Gesetz über Ordnungswidrigkeiten (owig_1968)","verweise":2},{"befunde":[],"bussgeld":0,"eingangsformel":0,"name":"BGB","normen":[{"einheit":"§ 181","satzungen":1,"status":"ZielVorhanden","verweise":1},{"einheit":"§ 232","satzungen":1,"status":"ZielVorhanden","verweise":1},{"einheit":"§ 240","satzungen":1,"status":"ZielVorhanden","verweise":1},{"einheit":"§ 560","satzungen":1,"status":"ZielVorhanden","verweise":1}],"normtext":3,"satzungen":3,"slug":"bgb","stufe":"Bund","titel":"Bürgerliches Gesetzbuch (bgb)","verweise":4},{"befunde":[{"kurztitel":"Gebührensatzung","nachfolgenorm":"§ 58 Abs. 2 SGB VIII","nr":"580","stelle":"§ 4","urteil":"echter_fehler","zitiert":"§ 58a SGB VIII"}],"bussgeld":0,"eingangsformel":4,"name":"SGB","normen":[{"einheit":"SGB 8 § 58a","satzungen":1,"status":"ZielFehltInVollstaendigemDokument","verweise":1},{"einheit":"SGB 8 § 35a","satzungen":4,"status":"ZielVorhanden","verweise":5},{"einheit":"SGB 4 § 8","satzungen":4,"status":"ZielVorhanden","verweise":4},{"einheit":"SGB 11 § 15","satzungen":3,"status":"ZielVorhanden","verweise":3},{"einheit":"SGB 8 § 24","satzungen":3,"status":"ZielVorhanden","verweise":9},{"einheit":"SGB 12 § 13","satzungen":2,"status":"ZielVorhanden","verweise":2},{"einheit":"SGB 8 § 19","satzungen":2,"status":"ZielVorhanden","verweise":2},{"einheit":"SGB 2 § 20","satzungen":2,"status":"ZielVorhanden","verweise":2}],"normtext":20,"satzungen":20,"slug":"sgb","stufe":"Bund","titel":"Sozialgesetzbuch, alle Bücher (Vereinigungsmenge)","verweise":76},{"befunde":[],"bussgeld":0,"eingangsformel":0,"name":"AO","normen":[{"einheit":"§ 52","satzungen":9,"status":"ZielVorhanden","verweise":9},{"einheit":"§ 39","satzungen":3,"status":"ZielVorhanden","verweise":3},{"einheit":"§ 227","satzungen":2,"status":"ZielVorhanden","verweise":4},{"einheit":"§ 1","satzungen":1,"status":"ZielVorhanden","verweise":3},{"einheit":"§ 140","satzungen":1,"status":"ZielVorhanden","verweise":1},{"einheit":"§ 163","satzungen":1,"status":"ZielVorhanden","verweise":6},{"einheit":"§ 222","satzungen":1,"status":"ZielVorhanden","verweise":1},{"einheit":"§ 234","satzungen":1,"status":"ZielVorhanden","verweise":1}],"normtext":16,"satzungen":16,"slug":"ao_1977","stufe":"Bund","titel":"Abgabenordnung (gesetze-im-internet.de/ao_1977)","verweise":30},{"befunde":[],"bussgeld":3,"eingangsformel":6,"name":"WHG","normen":[{"einheit":"§ 19a","satzungen":2,"status":"ZielFehltInVollstaendigemDokument","verweise":2},{"einheit":"§ 19g","satzungen":2,"status":"ZielFehltInVollstaendigemDokument","verweise":5},{"einheit":"§ 76","satzungen":4,"status":"ZielVorhanden","verweise":4},{"einheit":"§ 78","satzungen":4,"status":"ZielVorhanden","verweise":24},{"einheit":"§ 78a","satzungen":4,"status":"ZielVorhanden","verweise":15},{"einheit":"§ 41","satzungen":3,"status":"ZielVorhanden","verweise":6},{"einheit":"§ 78c","satzungen":3,"status":"ZielVorhanden","verweise":3},{"einheit":"§ 19","satzungen":2,"status":"ZielVorhanden","verweise":8}],"normtext":8,"satzungen":8,"slug":"whg_2009","stufe":"Bund","titel":"Wasserhaushaltsgesetz (whg_2009)","verweise":73},{"befunde":[],"bussgeld":5,"eingangsformel":0,"name":"KrWG","normen":[{"einheit":"§ 69","satzungen":5,"status":"ZielVorhanden","verweise":5},{"einheit":"§ 17","satzungen":4,"status":"ZielVorhanden","verweise":5},{"einheit":"§ 3","satzungen":2,"status":"ZielVorhanden","verweise":2},{"einheit":"§ 20","satzungen":1,"status":"ZielVorhanden","verweise":1}],"normtext":5,"satzungen":5,"slug":"krwg","stufe":"Bund","titel":"Kreislaufwirtschaftsgesetz (krwg)","verweise":13},{"befunde":[{"kurztitel":"Dante-StadionV","nachfolgenorm":null,"nr":"155","stelle":"§ 9 Abs. 2","urteil":"echter_fehler","zitiert":"§ 55 Abs. 1 Nr. 25 WaffG"}],"bussgeld":4,"eingangsformel":1,"name":"WaffG","normen":[{"einheit":"§ 42","satzungen":3,"status":"ZielVorhanden","verweise":3},{"einheit":"§ 53","satzungen":3,"status":"ZielVorhanden","verweise":3},{"einheit":"§ 1","satzungen":1,"status":"ZielVorhanden","verweise":1},{"einheit":"§ 10","satzungen":1,"status":"ZielVorhanden","verweise":1},{"einheit":"§ 39","satzungen":1,"status":"ZielVorhanden","verweise":1},{"einheit":"§ 54","satzungen":1,"status":"ZielVorhanden","verweise":1},{"einheit":"§ 55","satzungen":1,"status":"ZielVorhanden","verweise":1}],"normtext":4,"satzungen":4,"slug":"waffg_2002","stufe":"Bund","titel":"Waffengesetz (waffg_2002)","verweise":11}],"fluss":{"ebenen":[{"fehler":3,"gesamt":2854,"id":"intern","label":"München intern","offen":758,"vorhanden":2093},{"fehler":138,"gesamt":1647,"id":"bayern","label":"Freistaat Bayern","offen":816,"vorhanden":693},{"fehler":9,"gesamt":587,"id":"bund","label":"Bund","offen":87,"vorhanden":491},{"fehler":0,"gesamt":1327,"id":"sonstige","label":"Unaufgelöst & EU","offen":1327,"vorhanden":0}],"satzungen":348,"status":{"fehler":150,"offen":2988,"vorhanden":3277},"trichter":{"befunde":163,"echt_fundstellen":21,"echt_seiten":14,"hoch":27},"verweise":6415},"zwst":{"gitter_zeilen":1512,"selbsttest":[{"antrag":true,"art":0,"einkuenfte":3200000,"eintritt":null,"gemeinsam":false,"jahr":2026,"miete":100000,"satz":"beispiel_ledig_32000","viertelcent":400000,"wegfall":null},{"antrag":true,"art":0,"einkuenfte":3548000,"eintritt":null,"gemeinsam":false,"jahr":2026,"miete":100000,"satz":"beispiel_schwelle_35480","viertelcent":864000,"wegfall":null},{"antrag":true,"art":0,"einkuenfte":3547999,"eintritt":null,"gemeinsam":false,"jahr":2026,"miete":100000,"satz":"beispiel_schwelle_35480","viertelcent":863996,"wegfall":null},{"antrag":true,"art":0,"einkuenfte":3224000,"eintritt":null,"gemeinsam":false,"jahr":2021,"miete":100000,"satz":"beispiel_schwelle_2021_32240","viertelcent":432000,"wegfall":null},{"antrag":true,"art":0,"einkuenfte":3223999,"eintritt":null,"gemeinsam":false,"jahr":2021,"miete":100000,"satz":"beispiel_schwelle_2021_32240","viertelcent":431996,"wegfall":null},{"antrag":true,"art":0,"einkuenfte":4000000,"eintritt":null,"gemeinsam":true,"jahr":2026,"miete":100000,"satz":"beispiel_ehegatten_40000","viertelcent":400000,"wegfall":null},{"antrag":false,"art":0,"einkuenfte":2000000,"eintritt":null,"gemeinsam":false,"jahr":2026,"miete":100000,"satz":"beispiel_ohne_antrag","viertelcent":864000,"wegfall":null},{"antrag":true,"art":0,"einkuenfte":3300000,"eintritt":[7,1],"gemeinsam":false,"jahr":2026,"miete":100000,"satz":"beispiel_teiljahr_juli","viertelcent":360000,"wegfall":null},{"antrag":false,"art":0,"einkuenfte":0,"eintritt":null,"gemeinsam":false,"jahr":2006,"miete":100000,"satz":"paragraph11_beispiel","viertelcent":396000,"wegfall":null},{"antrag":false,"art":1,"einkuenfte":0,"eintritt":null,"gemeinsam":false,"jahr":2026,"miete":111111,"satz":"beispiel_bruttokalt_abrundung","viertelcent":863928,"wegfall":null}]}}</script>
 <script>
 /* ZWST-KERN-ANFANG */
 var ZK = (function () {
@@ -2871,13 +2983,255 @@ var ZK = (function () {
   }
   chips.forEach(function (c) { c.addEventListener("click", function () { filtern(c.getAttribute("data-filter")); }); });
 
-  /* 02 Zweitwohnungsteuer */
+  /* Hilfsfunktionen */
   function tausender(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "."); }
   function euroCent(c) { var neg = c < 0; c = Math.abs(c); return (neg ? "−" : "") + tausender(Math.floor(c / 100)) + "," + String(c % 100).padStart(2, "0") + " €"; }
   function euroViertel(v) {
     var c = Math.floor(v / 4), r = v % 4;
     return euroCent(c) + (r ? " (exakt " + tausender(Math.floor(c / 100)) + "," + String(c % 100).padStart(2, "0") + ["", "25", "5", "75"][r] + " €)" : "");
   }
+  function svgEl(name, attrs, text) {
+    var e = document.createElementNS("http://www.w3.org/2000/svg", name);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function springeZuKarte(nr) {
+    var el = $("nr-" + nr);
+    if (!el) return;
+    filtern("alle");
+    el.open = true;
+    el.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  /* 00 Interaktive Beweisbühne */
+  var BUEHNE_META = {
+    "155": {
+      ebene: "München → Bund (WaffG)",
+      fazit: "Die zitierte Nummer 25 existiert im geltenden § 55 Abs. 1 WaffG nicht.",
+      erklaerung: "§ 55 Abs. 1 WaffG regelt heute Ausnahmen für Behörden und endet nach Nummer 4. Der Bußgeldhinweis in der Dante-Stadionverordnung stammt aus einer früheren WaffG-Nummerierung."
+    },
+    "580": {
+      ebene: "München → Bund (SGB VIII) + Bayern (BayKiBiG)",
+      fazit: "Zwei Verweise in einer Satzung, zwei verschiedene Urteile: echter Fehler in § 4, Jahrgangs-Übergangsrecht in § 5 Abs. 2.",
+      erklaerung: "§ 58a SGB VIII existiert nicht mehr (heute § 58 Abs. 2 SGB VIII). Art. 23a BayKiBiG ist zwar aufgehoben, gilt aber nach Art. 34 Abs. 4 BayKiBiG für vor dem 01.01.2025 geborene Kinder fort — erst ab 01.01.2025 greift keine Übergangsvorschrift mehr."
+    },
+    "A19": {
+      ebene: "München → Bund (aufgehobenes BSHG)",
+      fazit: "Selbst die am 30.09.2026 geänderte Geschäftsordnung des Stadtrats zitiert noch das seit 2005 aufgehobene Bundessozialhilfegesetz.",
+      erklaerung: "Das BSHG trat zum 01.01.2005 zugunsten des SGB XII außer Kraft. Über 21 Jahre und 9 Monate später steht der Verweis in § 4 Nr. 26 der aktuellen Geschäftsordnung weiter im Wortlaut."
+    },
+    "740": {
+      ebene: "München → Bayern (BayGO)",
+      fazit: "Art. 19 Abs. 4 GO existiert nicht. Niederlegung und Abberufung stehen heute in Abs. 1 Satz 2 und Abs. 2 Satz 1.",
+      erklaerung: "Die Heimatpflegersatzung (Fassung 2021) verweist für den wichtigen Grund auf einen nicht vorhandenen vierten Absatz. Der Lean-4-Kernel beweist das Fehlen gegen den vollständigen Index der BayGO."
+    },
+    "A10": {
+      ebene: "Gegenbeispiel · Fremde Erlassbehörde",
+      fazit: "Obwohl Art. 78 BayFiG heute fehlt, scheidet leanrecht den Treffer aus: Die Verordnung stammt von der Regierung von Oberbayern.",
+      erklaerung: "Das Münchner Stadtrecht druckt auch Verordnungen fremder Behörden ab. Durch automatische Prüfung der Erlassbehörde verhindert leanrecht, dass der Stadt fremde Normtexte zugerechnet werden."
+    }
+  };
+  function zitatMarkieren(zitat, fundtext) {
+    var i = fundtext ? zitat.indexOf(fundtext) : -1;
+    if (i < 0) return esc(zitat);
+    return esc(zitat.slice(0, i)) + "<mark>" + esc(fundtext) + "</mark>" + esc(zitat.slice(i + fundtext.length));
+  }
+  function buehneSvgZeichnen(nr) {
+    var svg = $("b-svg");
+    while (svg.lastChild && svg.lastChild.nodeName !== "title") svg.removeChild(svg.lastChild);
+    var S = function (tag, a, t) { var el = svgEl(tag, a, t); svg.appendChild(el); return el; };
+    var box = function (x, y, w, h, fill, stroke, dash) {
+      var a = { x: x, y: y, width: w, height: h, rx: 9, fill: fill, stroke: stroke, "stroke-width": 1.4 };
+      if (dash) a["stroke-dasharray"] = dash;
+      return S("rect", a);
+    };
+    var txt = function (x, y, s, opts) {
+      var a = { x: x, y: y, fill: "var(--ink)", "font-family": "var(--sans)", "font-size": 12 };
+      for (var k in (opts || {})) a[k] = opts[k];
+      return S("text", a, s);
+    };
+    if (nr === "155") {
+      box(14, 30, 224, 174, "var(--bg-elev)", "var(--rule-strong)");
+      txt(28, 54, "MÜNCHEN · NR. 155", { "font-family": "var(--mono)", "font-size": 10.5, fill: "var(--ink-3)", "font-weight": 700 });
+      txt(28, 78, "Dante-StadionV", { "font-family": "var(--serif)", "font-size": 16, "font-weight": 700 });
+      txt(28, 98, "§ 9 Abs. 2 (Fassung 2016)", { "font-size": 11.5, fill: "var(--ink-2)" });
+      box(28, 118, 196, 52, "var(--accent-soft)", "var(--accent)");
+      txt(40, 139, "zitiert im Bußgeldhinweis:", { "font-size": 10.5, fill: "var(--accent)" });
+      txt(40, 158, "§ 55 Abs. 1 Nr. 25 WaffG", { "font-family": "var(--mono)", "font-size": 12, "font-weight": 700, fill: "var(--accent)" });
+
+      S("path", { d: "M238 144 C 270 144, 272 108, 306 108", fill: "none", stroke: "var(--accent)", "stroke-width": 2, "stroke-dasharray": "5 3" });
+      S("polygon", { points: "306,108 297,103 297,113", fill: "var(--accent)" });
+      txt(272, 92, "Bund", { "text-anchor": "middle", "font-family": "var(--mono)", "font-size": 10.5, fill: "var(--accent)", "font-weight": 700 });
+
+      box(310, 18, 556, 196, "var(--bg-elev)", "var(--rule-strong)");
+      txt(328, 42, "BUNDESRECHT · WAFFENGESETZ (WAFFG) · § 55 ABS. 1 HEUTE", { "font-family": "var(--mono)", "font-size": 10.5, fill: "var(--ink-3)", "font-weight": 700 });
+      var xs = [328, 418, 508, 598];
+      xs.forEach(function (x, idx) {
+        box(x, 62, 78, 68, "var(--ok-soft)", "var(--ok)");
+        txt(x + 39, 91, "Nr. " + (idx + 1), { "text-anchor": "middle", "font-family": "var(--mono)", "font-size": 13, "font-weight": 700, fill: "var(--ok)" });
+        txt(x + 39, 112, "vorhanden ✓", { "text-anchor": "middle", "font-size": 10, fill: "var(--ok)" });
+      });
+      txt(698, 100, "· · ·", { "text-anchor": "middle", "font-size": 18, "font-weight": 700, fill: "var(--ink-3)" });
+      box(720, 56, 130, 80, "var(--accent-soft)", "var(--accent)", "5 3");
+      txt(785, 89, "Nr. 25", { "text-anchor": "middle", "font-family": "var(--mono)", "font-size": 15, "font-weight": 700, fill: "var(--accent)" });
+      txt(785, 111, "✕ existiert nicht", { "text-anchor": "middle", "font-size": 11, "font-weight": 700, fill: "var(--accent)" });
+      box(328, 152, 522, 46, "var(--bg-sunk)", "var(--rule)");
+      txt(342, 171, "Geltender § 55 Abs. 1 WaffG zählt abschließend 4 Nummern (Ausnahmen für Behörden).", { "font-size": 11.5, fill: "var(--ink-2)" });
+      txt(342, 188, "Lean 4: ZielFehltInVollstaendigemDokument · live bestätigt am 14.12.2026", { "font-family": "var(--mono)", "font-size": 10.5, fill: "var(--ink-3)" });
+    } else if (nr === "580") {
+      /* Spur 1: § 4 -> § 58a SGB VIII */
+      box(14, 12, 852, 98, "var(--bg-elev)", "var(--rule-strong)");
+      txt(28, 32, "SPUR 1 · § 4 → SGB VIII (BUND)", { "font-family": "var(--mono)", "font-size": 10.5, fill: "var(--accent)", "font-weight": 700 });
+      box(28, 52, 118, 46, "var(--bg-sunk)", "var(--rule)");
+      txt(87, 80, "§ 57 SGB VIII", { "text-anchor": "middle", "font-family": "var(--mono)", "font-size": 11.5, fill: "var(--ink-2)" });
+      box(160, 52, 224, 46, "var(--ok-soft)", "var(--ok)");
+      txt(272, 72, "§ 58 Abs. 2 SGB VIII ✓", { "text-anchor": "middle", "font-family": "var(--mono)", "font-size": 12, "font-weight": 700, fill: "var(--ok)" });
+      txt(272, 89, "Alleinsorge-Auskunft heute hier", { "text-anchor": "middle", "font-size": 10.5, fill: "var(--ok)" });
+      box(404, 52, 228, 46, "var(--accent-soft)", "var(--accent)", "5 3");
+      txt(518, 72, "§ 58a SGB VIII ✕", { "text-anchor": "middle", "font-family": "var(--mono)", "font-size": 12.5, "font-weight": 700, fill: "var(--accent)" });
+      txt(518, 89, "zitiert in § 4 · fehlt im Gesetz", { "text-anchor": "middle", "font-size": 10.5, fill: "var(--accent)" });
+      box(650, 52, 118, 46, "var(--bg-sunk)", "var(--rule)");
+      txt(709, 80, "§ 59 SGB VIII", { "text-anchor": "middle", "font-family": "var(--mono)", "font-size": 11.5, fill: "var(--ink-2)" });
+      S("path", { d: "M492 52 C 492 34, 326 34, 326 50", fill: "none", stroke: "var(--ok)", "stroke-width": 1.8 });
+      S("polygon", { points: "326,51 321,42 331,42", fill: "var(--ok)" });
+      txt(409, 31, "Nachfolgenorm", { "text-anchor": "middle", "font-size": 10, "font-weight": 700, fill: "var(--ok)" });
+
+      /* Spur 2: § 5 Abs. 2 -> Art. 23a BayKiBiG (Jahrgangs-Zeitachse) */
+      box(14, 120, 852, 102, "var(--bg-elev)", "var(--rule-strong)");
+      txt(28, 140, "SPUR 2 · § 5 ABS. 2 → BAYKIBIG (ÜBERGANG)", { "font-family": "var(--mono)", "font-size": 10.5, fill: "var(--warn)", "font-weight": 700 });
+      box(28, 154, 440, 56, "var(--ok-soft)", "var(--ok)");
+      txt(44, 176, "Kinder geboren vor dem 01.01.2025", { "font-size": 12, "font-weight": 700, fill: "var(--ok)" });
+      txt(44, 196, "Art. 34 Abs. 4 BayKiBiG trägt weiter → Gegenbeleg ✓", { "font-size": 11, fill: "var(--ok)" });
+      box(482, 154, 370, 56, "var(--warn-soft)", "var(--warn)", "5 3");
+      txt(498, 176, "Kinder geboren ab dem 01.01.2025", { "font-size": 12, "font-weight": 700, fill: "var(--warn)" });
+      txt(498, 196, "Art. 23a aufgehoben · keine Übergangsregel", { "font-size": 11, fill: "var(--warn)" });
+      S("line", { x1: 475, x2: 475, y1: 146, y2: 214, stroke: "var(--ink)", "stroke-width": 2 });
+      box(429, 127, 92, 19, "var(--ink)", "var(--ink)");
+      txt(475, 140, "01.01.2025", { "text-anchor": "middle", "font-family": "var(--mono)", "font-size": 10, "font-weight": 700, fill: "var(--bg)" });
+    } else if (nr === "A19") {
+      box(14, 18, 852, 196, "var(--bg-elev)", "var(--rule-strong)");
+      txt(32, 42, "ZEITSTRAHL · BUNDESSOZIALHILFEGESETZ (BSHG) VS. GESCHÄFTSORDNUNG DES STADTRATS (NR. A19)", { "font-family": "var(--mono)", "font-size": 10.5, fill: "var(--ink-3)", "font-weight": 700 });
+      /* Aktiver Abschnitt 1961 - 2005 */
+      S("line", { x1: 64, x2: 330, y1: 118, y2: 118, stroke: "var(--ok)", "stroke-width": 6, "stroke-linecap": "round" });
+      txt(197, 102, "BSHG in Kraft (1961–2004)", { "text-anchor": "middle", "font-size": 11.5, "font-weight": 600, fill: "var(--ok)" });
+      /* Toter Abschnitt 2005 - 2026 */
+      box(336, 94, 444, 48, "var(--accent-soft)", "var(--accent)", "5 3");
+      txt(558, 114, "21 Jahre und 9 Monate außer Kraft", { "text-anchor": "middle", "font-family": "var(--serif)", "font-size": 14, "font-weight": 700, fill: "var(--accent)" });
+      txt(558, 132, "BSHG seit 01.01.2005 ersetzt durch SGB XII", { "text-anchor": "middle", "font-size": 11, fill: "var(--accent)" });
+      /* Punkte */
+      S("circle", { cx: 64, cy: 118, r: 7, fill: "var(--ok)" });
+      txt(64, 152, "1961", { "text-anchor": "middle", "font-family": "var(--mono)", "font-size": 11.5, "font-weight": 700 });
+      txt(64, 168, "BSHG erlassen", { "text-anchor": "middle", "font-size": 10.5, fill: "var(--ink-3)" });
+
+      S("circle", { cx: 330, cy: 118, r: 8, fill: "var(--ink)", stroke: "var(--bg-elev)", "stroke-width": 2 });
+      txt(330, 164, "01.01.2005", { "text-anchor": "middle", "font-family": "var(--mono)", "font-size": 12, "font-weight": 700 });
+      txt(330, 180, "BSHG aufgehoben", { "text-anchor": "middle", "font-size": 11, fill: "var(--ink-2)" });
+      txt(330, 196, "Nachfolger: SGB XII", { "text-anchor": "middle", "font-size": 10.5, "font-weight": 700, fill: "var(--ok)" });
+
+      S("circle", { cx: 786, cy: 118, r: 9, fill: "var(--accent)", stroke: "var(--bg-elev)", "stroke-width": 2 });
+      txt(786, 72, "30.09.2026", { "text-anchor": "middle", "font-family": "var(--mono)", "font-size": 12, "font-weight": 700, fill: "var(--accent)" });
+      txt(786, 86, "GeschO v32 geändert", { "text-anchor": "middle", "font-size": 10.5, fill: "var(--accent)" });
+      txt(786, 164, "§ 4 Nr. 26 GeschO", { "text-anchor": "middle", "font-size": 11.5, "font-weight": 700, fill: "var(--accent)" });
+      txt(786, 180, "nennt weiter BSHG ✕", { "text-anchor": "middle", "font-size": 11, fill: "var(--accent)" });
+    } else if (nr === "740") {
+      box(14, 30, 224, 174, "var(--bg-elev)", "var(--rule-strong)");
+      txt(28, 54, "MÜNCHEN · NR. 740", { "font-family": "var(--mono)", "font-size": 10.5, fill: "var(--ink-3)", "font-weight": 700 });
+      txt(28, 78, "HeimatpflegerS", { "font-family": "var(--serif)", "font-size": 16, "font-weight": 700 });
+      txt(28, 98, "§ 2 Abs. 4 (Fassung 2021)", { "font-size": 11.5, fill: "var(--ink-2)" });
+      box(28, 118, 196, 52, "var(--accent-soft)", "var(--accent)");
+      txt(40, 139, "zitiert im Satzungstext:", { "font-size": 10.5, fill: "var(--accent)" });
+      txt(40, 158, "Art. 19 Abs. 4 GO", { "font-family": "var(--mono)", "font-size": 13, "font-weight": 700, fill: "var(--accent)" });
+
+      S("path", { d: "M238 144 C 270 144, 272 114, 306 114", fill: "none", stroke: "var(--accent)", "stroke-width": 2, "stroke-dasharray": "5 3" });
+      S("polygon", { points: "306,114 297,109 297,119", fill: "var(--accent)" });
+      txt(272, 98, "Bayern", { "text-anchor": "middle", "font-family": "var(--mono)", "font-size": 10.5, fill: "var(--accent)", "font-weight": 700 });
+
+      box(310, 18, 556, 196, "var(--bg-elev)", "var(--rule-strong)");
+      txt(328, 40, "FREISTAAT BAYERN · GEMEINDEORDNUNG (BAYGO) · ART. 19 HEUTE", { "font-family": "var(--mono)", "font-size": 10.5, fill: "var(--ink-3)", "font-weight": 700 });
+      box(328, 94, 134, 66, "var(--ok-soft)", "var(--ok)");
+      txt(395, 119, "Abs. 1 Satz 2 ✓", { "text-anchor": "middle", "font-family": "var(--mono)", "font-size": 11.5, "font-weight": 700, fill: "var(--ok)" });
+      txt(395, 139, "Niederlegung", { "text-anchor": "middle", "font-size": 11, fill: "var(--ok)" });
+
+      box(474, 94, 134, 66, "var(--ok-soft)", "var(--ok)");
+      txt(541, 119, "Abs. 2 Satz 1 ✓", { "text-anchor": "middle", "font-family": "var(--mono)", "font-size": 11.5, "font-weight": 700, fill: "var(--ok)" });
+      txt(541, 139, "Abberufung", { "text-anchor": "middle", "font-size": 11, fill: "var(--ok)" });
+
+      box(620, 94, 84, 66, "var(--bg-sunk)", "var(--rule)");
+      txt(662, 131, "Abs. 3", { "text-anchor": "middle", "font-family": "var(--mono)", "font-size": 12, fill: "var(--ink-2)" });
+
+      box(716, 88, 134, 78, "var(--accent-soft)", "var(--accent)", "5 3");
+      txt(783, 121, "Abs. 4", { "text-anchor": "middle", "font-family": "var(--mono)", "font-size": 15, "font-weight": 700, fill: "var(--accent)" });
+      txt(783, 143, "✕ fehlt heute", { "text-anchor": "middle", "font-size": 11, "font-weight": 700, fill: "var(--accent)" });
+
+      S("path", { d: "M783 88 C 783 68, 468 68, 468 90", fill: "none", stroke: "var(--ok)", "stroke-width": 1.8 });
+      S("polygon", { points: "468,92 463,83 473,83", fill: "var(--ok)" });
+      txt(628, 62, "Sachregel heute in Abs. 1 S. 2 und Abs. 2 S. 1", { "text-anchor": "middle", "font-size": 10.5, "font-weight": 700, fill: "var(--ok)" });
+      txt(328, 194, "Art. 19 BayGO hat heute drei Absätze. Die Korrektur ist ein eindeutiger Einzeiler.", { "font-size": 11.5, fill: "var(--ink-2)" });
+    } else {
+      /* A10: Fehlalarm-Filter */
+      box(18, 44, 246, 148, "var(--bg-elev)", "var(--rule-strong)");
+      txt(34, 68, "1. TEXTBEFUND IM STADTRECHT", { "font-family": "var(--mono)", "font-size": 10, fill: "var(--ink-3)", "font-weight": 700 });
+      txt(34, 96, "Nr. A10 · Schwarzhölzl", { "font-family": "var(--serif)", "font-size": 15, "font-weight": 700 });
+      txt(34, 118, "§ 5 Abs. 1 Nr. 7 nennt Art. 78 BayFiG.", { "font-size": 11.5, fill: "var(--ink-2)" });
+      box(34, 136, 214, 38, "var(--accent-soft)", "var(--accent)");
+      txt(141, 159, "Art. 78 BayFiG fehlt heute", { "text-anchor": "middle", "font-family": "var(--mono)", "font-size": 11.5, "font-weight": 700, fill: "var(--accent)" });
+
+      S("line", { x1: 264, x2: 308, y1: 118, y2: 118, stroke: "var(--ink-3)", "stroke-width": 2 });
+      S("polygon", { points: "310,118 301,113 301,123", fill: "var(--ink-3)" });
+
+      box(314, 44, 252, 148, "var(--warn-soft)", "var(--warn)");
+      txt(330, 68, "2. ERLASSBEHÖRDE GEPRÜFT", { "font-family": "var(--mono)", "font-size": 10, fill: "var(--warn)", "font-weight": 700 });
+      txt(330, 96, "Wer hat die Norm erlassen?", { "font-family": "var(--serif)", "font-size": 15, "font-weight": 700, fill: "var(--ink)" });
+      txt(330, 118, "Kopfzeile der Verordnung:", { "font-size": 11.5, fill: "var(--ink-2)" });
+      box(330, 136, 220, 38, "var(--bg-elev)", "var(--warn)");
+      txt(440, 159, "Regierung von Oberbayern", { "text-anchor": "middle", "font-size": 12, "font-weight": 700, fill: "var(--warn)" });
+
+      S("line", { x1: 566, x2: 610, y1: 118, y2: 118, stroke: "var(--ok)", "stroke-width": 2 });
+      S("polygon", { points: "612,118 603,113 603,123", fill: "var(--ok)" });
+
+      box(616, 44, 246, 148, "var(--ok-soft)", "var(--ok)");
+      txt(632, 68, "3. URTEIL: AUSGESCHIEDEN", { "font-family": "var(--mono)", "font-size": 10, fill: "var(--ok)", "font-weight": 700 });
+      txt(632, 96, "Kein Münchner Fehler ✓", { "font-family": "var(--serif)", "font-size": 15, "font-weight": 700, fill: "var(--ok)" });
+      txt(632, 120, "Der Stadtrat kann diese Verordnung", { "font-size": 11.5, fill: "var(--ink-2)" });
+      txt(632, 138, "nicht ändern. Im Fix-Tracker wird", { "font-size": 11.5, fill: "var(--ink-2)" });
+      txt(632, 156, "der Treffer bewusst nicht gezählt.", { "font-size": 11.5, fill: "var(--ink-2)" });
+    }
+  }
+  var buehneAktiv = "155";
+  function zeigeBuehne(nr) {
+    if (!D.buehne || !D.buehne[nr]) return;
+    buehneAktiv = nr;
+    var f = D.buehne[nr], m = BUEHNE_META[nr];
+    var haupt = f.funde[0];
+    if (nr === "580" && f.funde.length > 1) {
+      $("b-zitat").innerHTML = "<strong>§ 4:</strong> " + zitatMarkieren(f.funde[1].zitat, f.funde[1].fundtext) +
+        "<br><strong>§ 5 Abs. 2:</strong> " + zitatMarkieren(f.funde[0].zitat, f.funde[0].fundtext);
+      haupt = f.funde[1];
+    } else {
+      $("b-zitat").innerHTML = "<strong>" + esc(haupt.stelle) + ":</strong> " + zitatMarkieren(haupt.zitat, haupt.fundtext);
+    }
+    $("b-zitat-label").textContent = "1. Amtlicher Wortlaut · Stadtrecht Nr. " + f.nr + " (" + f.kurztitel + ")";
+    $("b-meta").innerHTML = "Fassung ab " + esc(haupt.fassung) + " · live geprüft am " + esc(f.geprueft) +
+      ' · <a href="' + esc(f.live_url) + '" rel="noopener">stadt.muenchen.de</a>';
+    $("b-fazit").textContent = m.fazit;
+    $("b-erklaerung").textContent = m.erklaerung;
+    buehneSvgZeichnen(nr);
+    $("b-beweise").innerHTML =
+      '<span class="pille neutral">' + esc(m.ebene) + "</span>" +
+      '<span class="pille">Lean 4: <code>' + esc(haupt.lean) + "</code> · decide +kernel</span>" +
+      '<span class="pille neutral">SHA-256 <code>' + esc(haupt.sha) + "…</code></span>";
+    Array.prototype.forEach.call(document.querySelectorAll("#buehne-tabs .btab"), function (b) {
+      b.setAttribute("aria-selected", String(b.getAttribute("data-fall") === nr));
+    });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("#buehne-tabs .btab"), function (b) {
+    b.addEventListener("click", function () { zeigeBuehne(b.getAttribute("data-fall")); });
+  });
+  $("b-sprung").addEventListener("click", function () { springeZuKarte(buehneAktiv); });
+  zeigeBuehne("155");
+
+  /* 02 Zweitwohnungsteuer (mit interaktivem Hover, Ersparnis-Klammer und Beispielen) */
   function zahl(id) { var x = parseFloat(String($(id).value).replace(",", ".")); return isFinite(x) && x > 0 ? x : 0; }
   function eingaben() {
     var imJahr = $("z-eintritt").value === "1";
@@ -2892,28 +3246,24 @@ var ZK = (function () {
   }
   var MONATE = ["", "Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
   function zeile(a, b, summe) { return '<div class="zeile-wert' + (summe ? " summe" : "") + '"><span>' + a + "</span><span>" + b + "</span></div>"; }
-  function svgEl(name, attrs, text) {
-    var e = document.createElementNS("http://www.w3.org/2000/svg", name);
-    for (var k in attrs) e.setAttribute(k, attrs[k]);
-    if (text != null) e.textContent = text;
-    return e;
-  }
+  var zwstChartState = null;
   function zeichnen(x, r) {
     var svg = $("z-svg");
     while (svg.lastChild && svg.lastChild.nodeName !== "title") svg.removeChild(svg.lastChild);
-    var W = 640, H = 300, L = 62, R = 16, T = 18, B = 42;
+    var W = 640, H = 310, L = 62, R = 18, T = 20, B = 42;
     var g = r.g, t = r.t;
     var voll = g + 3 * Math.ceil(t / 4);
     var x0 = Math.max(0, g - 300000), x1 = Math.max(voll + 300000, g + 600000);
-    var yMax = Math.max(t, 4) * 1.15;
+    var yMax = Math.max(t, 4) * 1.18;
     function px(e) { return L + (e - x0) / (x1 - x0) * (W - L - R); }
     function py(v) { return T + (1 - v / yMax) * (H - T - B); }
-    var schritte = 160, d = "";
+    var schritte = 160, d = "", fl = "";
     for (var i = 0; i <= schritte; i++) {
       var e = Math.round(x0 + (x1 - x0) * i / schritte);
-      d += (i ? "L" : "M") + px(e).toFixed(1) + " " + py(ZK.festgesetztViertel(true, t, e, g)).toFixed(1);
+      var yv = py(ZK.festgesetztViertel(true, t, e, g)).toFixed(1);
+      d += (i ? "L" : "M") + px(e).toFixed(1) + " " + yv;
+      if (e <= voll) fl += (fl ? "L" : "M") + px(e).toFixed(1) + " " + yv;
     }
-    // Achse in runden Euro-Schritten, höchstens sechs Striche.
     var stufe = [1000, 2000, 2500, 5000, 10000, 20000, 25000, 50000, 100000, 200000, 250000, 500000, 1000000]
       .map(function (s) { return s * 100; }).filter(function (s) { return (x1 - x0) / s <= 6; })[0] || 100000000;
     for (var ex = Math.ceil(x0 / stufe) * stufe; ex <= x1; ex += stufe) {
@@ -2925,6 +3275,9 @@ var ZK = (function () {
       svg.appendChild(svgEl("line", { x1: L, x2: W - R, y1: py(v), y2: py(v), "class": q ? "gitter" : "null" }));
       svg.appendChild(svgEl("text", { x: L - 6, y: py(v) + 4, "text-anchor": "end" }, euroCent(Math.floor(v / 4)).replace(",00", "")));
     });
+    if (x.antrag && voll > g && t > 0 && fl) {
+      svg.appendChild(svgEl("path", { d: fl + "L" + px(voll).toFixed(1) + " " + py(t).toFixed(1) + "L" + px(x0).toFixed(1) + " " + py(t).toFixed(1) + "Z", "class": "ersparnis-fl" }));
+    }
     if (x.antrag && voll > g) svg.appendChild(svgEl("rect", { x: px(g), y: T, width: Math.max(0, px(voll) - px(g)), height: H - T - B, "class": "zone" }));
     svg.appendChild(svgEl("line", { x1: px(g), x2: px(g), y1: T, y2: H - B, "class": "grenze-l" }));
     svg.appendChild(svgEl("text", { x: px(g) + 4, y: T + 12, "class": "titel" }, "Grenze " + tausender(g / 100) + " €"));
@@ -2936,12 +3289,79 @@ var ZK = (function () {
     svg.appendChild(svgEl("path", { d: d, "class": "mit" }));
     var ein = Math.min(Math.max(x.einkuenfte, x0), x1);
     svg.appendChild(svgEl("line", { x1: px(ein), x2: px(ein), y1: T, y2: H - B, "class": "cursor" }));
+    if (x.antrag && r.f < t) {
+      var ersparnis = Math.floor((t - r.f) / 4);
+      var midY = (py(t) + py(r.f)) / 2;
+      svg.appendChild(svgEl("line", { x1: px(ein), x2: px(ein), y1: py(t), y2: py(r.f), "class": "ersparnis-l" }));
+      var rechts = px(ein) < W - 150;
+      svg.appendChild(svgEl("text", {
+        x: px(ein) + (rechts ? 8 : -8), y: midY + 4,
+        "text-anchor": rechts ? "start" : "end", "class": "ersparnis-t",
+        "paint-order": "stroke", stroke: "var(--bg-elev)", "stroke-width": 4
+      }, "−" + euroCent(ersparnis).replace(",00", "") + " durch Antrag"));
+    }
     svg.appendChild(svgEl("circle", { cx: px(ein), cy: py(r.f), r: 5, "class": "punkt" }));
-    svg.appendChild(svgEl("text", { x: L, y: H - 6, "class": "titel" }, "Maßgebliche Einkünfte"));
+    var hoverG = svgEl("g", { id: "z-hover-g", visibility: "hidden" });
+    hoverG.appendChild(svgEl("line", { id: "z-hover-l", y1: T, y2: H - B, "class": "hover-l" }));
+    hoverG.appendChild(svgEl("circle", { id: "z-hover-p", r: 4.5, "class": "hover-p" }));
+    svg.appendChild(hoverG);
+    svg.appendChild(svgEl("text", { x: L, y: H - 6, "class": "titel" }, "Maßgebliche Einkünfte (fahren oder klicken zum Prüfen)"));
+    zwstChartState = { W: W, L: L, R: R, x0: x0, x1: x1, g: g, t: t, antrag: x.antrag, px: px, py: py };
     $("z-gleitzone").textContent = t > 0
       ? "Gleitzone: Mit fristgerechtem Antrag steigt die Steuer ab " + tausender(g / 100) + " € um höchstens ein Drittel jedes weiteren Euros und erreicht die volle Steuer von " + euroViertel(t) + " bei " + euroCent(voll).replace(",00", "") + " (Lean: volle_steuer_ab, gleitender_einstieg)."
       : "Keine Steuerpflicht in diesem Zeitraum.";
   }
+  (function () {
+    var svg = $("z-svg"), tip = $("z-tooltip");
+    function posZuEinkuenften(ev) {
+      if (!zwstChartState) return null;
+      var rect = svg.getBoundingClientRect();
+      var sx = (ev.clientX - rect.left) / rect.width * zwstChartState.W;
+      var q = (sx - zwstChartState.L) / (zwstChartState.W - zwstChartState.L - zwstChartState.R);
+      if (q < 0 || q > 1) return null;
+      var e = Math.round((zwstChartState.x0 + q * (zwstChartState.x1 - zwstChartState.x0)) / 10000) * 10000;
+      return { e: e, relX: Math.min(Math.max(ev.clientX - rect.left, 70), rect.width - 70) };
+    }
+    svg.addEventListener("pointermove", function (ev) {
+      var p = posZuEinkuenften(ev);
+      var hg = $("z-hover-g");
+      if (!p || !hg) { tip.hidden = true; if (hg) hg.setAttribute("visibility", "hidden"); return; }
+      var mit = ZK.festgesetztViertel(true, zwstChartState.t, p.e, zwstChartState.g);
+      var diff = Math.floor((zwstChartState.t - mit) / 4);
+      var cx = zwstChartState.px(p.e), cy = zwstChartState.py(mit);
+      $("z-hover-l").setAttribute("x1", cx); $("z-hover-l").setAttribute("x2", cx);
+      $("z-hover-p").setAttribute("cx", cx); $("z-hover-p").setAttribute("cy", cy);
+      hg.setAttribute("visibility", "visible");
+      tip.innerHTML = "<strong>" + tausender(Math.round(p.e / 100)) + " €</strong> Einkünfte<br>mit Antrag: " +
+        euroCent(Math.floor(mit / 4)) + " · ohne: " + euroCent(Math.floor(zwstChartState.t / 4)) +
+        (diff > 0 ? "<br>Ersparnis: " + euroCent(diff) : "");
+      tip.style.left = p.relX + "px";
+      tip.style.top = "8px";
+      tip.hidden = false;
+    });
+    svg.addEventListener("pointerleave", function () {
+      tip.hidden = true;
+      var hg = $("z-hover-g");
+      if (hg) hg.setAttribute("visibility", "hidden");
+    });
+    svg.addEventListener("click", function (ev) {
+      var p = posZuEinkuenften(ev);
+      if (!p) return;
+      $("z-einkuenfte").value = Math.round(p.e / 100);
+      berechnen();
+    });
+  })();
+  Array.prototype.forEach.call(document.querySelectorAll("[data-preset]"), function (b) {
+    b.addEventListener("click", function () {
+      var p = b.getAttribute("data-preset");
+      $("z-miete").value = "1000"; $("z-art").value = "0"; $("z-gemeinsam").value = "0";
+      $("z-wegfall").value = "0"; $("z-antrag").checked = true;
+      if (p === "gleitzone") { $("z-eintritt").value = "0"; $("z-einkuenfte").value = "32000"; }
+      else if (p === "frei") { $("z-eintritt").value = "0"; $("z-einkuenfte").value = "28000"; }
+      else if (p === "einzug") { $("z-eintritt").value = "1"; $("z-tag").value = "15"; $("z-monat").value = "5"; $("z-einkuenfte").value = "32000"; }
+      berechnen();
+    });
+  });
   function berechnen() {
     $("z-einzug-feld").hidden = $("z-eintritt").value !== "1";
     var x = eingaben(), r = ZK.rechnen(x);
@@ -2972,6 +3392,160 @@ var ZK = (function () {
     $(id).addEventListener("change", berechnen);
   });
   berechnen();
+
+  /* 03 Proportionaler 3-Ebenen-Sankey & Interaktiver Blast-Radius-Explorer */
+  (function () {
+    var fl = D.fluss, svg = $("fluss-svg");
+    if (fl && svg) {
+      var W = 920, H = 278, topY = 34, botY = 256, span = botY - topY, gap = 12;
+      var total = fl.verweise || 1;
+      var xL = 16, wL = 16, xM = 344, wM = 16, xR = 678, wR = 16;
+      svg.appendChild(svgEl("text", { x: xL, y: 18, "font-family": "var(--mono)", "font-size": 10.5, fill: "var(--ink-3)", "font-weight": 700 }, "1 · MÜNCHNER KORPUS"));
+      svg.appendChild(svgEl("text", { x: xM, y: 18, "font-family": "var(--mono)", "font-size": 10.5, fill: "var(--ink-3)", "font-weight": 700 }, "2 · ZIEL-EBENE"));
+      svg.appendChild(svgEl("text", { x: xR, y: 18, "font-family": "var(--mono)", "font-size": 10.5, fill: "var(--ink-3)", "font-weight": 700 }, "3 · LEAN-PRÜFURTEIL"));
+
+      /* Linke Säule */
+      svg.appendChild(svgEl("rect", { x: xL, y: topY, width: wL, height: span, rx: 4, fill: "var(--ink)" }));
+      svg.appendChild(svgEl("text", { x: xL + wL + 10, y: topY + span / 2 - 8, "font-family": "var(--serif)", "font-size": 16, "font-weight": 700, fill: "var(--ink)", "paint-order": "stroke", stroke: "var(--bg-elev)", "stroke-width": 3 }, tausender(fl.verweise) + " Verweise"));
+      svg.appendChild(svgEl("text", { x: xL + wL + 10, y: topY + span / 2 + 10, "font-size": 11.5, fill: "var(--ink-2)", "paint-order": "stroke", stroke: "var(--bg-elev)", "stroke-width": 3 }, "aus " + tausender(fl.satzungen) + " Satzungen"));
+
+      /* Mittlere Säulen */
+      var midAvail = span - gap * (fl.ebenen.length - 1);
+      var midNodes = {}, curY = topY;
+      fl.ebenen.forEach(function (eb) {
+        var h = Math.max(16, eb.gesamt / total * midAvail);
+        midNodes[eb.id] = { y: curY, h: h, outY: curY, eb: eb };
+        curY += h + gap;
+      });
+      /* Rechte Säulen (3 Status) */
+      var rDefs = [
+        { id: "vorhanden", label: "Ziel vorhanden", n: fl.status.vorhanden, col: "var(--ok)" },
+        { id: "offen", label: "Datenlage offen", n: fl.status.offen, col: "var(--muted)" },
+        { id: "fehler", label: "Fehlt / Aufgehoben", n: fl.status.fehler, col: "var(--accent)" }
+      ];
+      var rAvail = span - gap * (rDefs.length - 1);
+      var rNodes = {}, rCur = topY;
+      rDefs.forEach(function (rd) {
+        var h = Math.max(22, rd.n / total * rAvail);
+        rNodes[rd.id] = { y: rCur, h: h, inY: rCur, rd: rd };
+        rCur += h + gap;
+      });
+
+      function band(x1, y1a, y1b, x2, y2a, y2b, fill, info) {
+        var cx = (x1 + x2) / 2;
+        var d = "M" + x1 + " " + y1a + " C " + cx + " " + y1a + ", " + cx + " " + y2a + ", " + x2 + " " + y2a +
+          " L " + x2 + " " + y2b + " C " + cx + " " + y2b + ", " + cx + " " + y1b + ", " + x1 + " " + y1b + " Z";
+        var p = svgEl("path", { d: d, fill: fill, opacity: "0.34", "class": "sankey-band" });
+        p.addEventListener("mouseenter", function () {
+          svg.classList.add("hovering"); p.classList.add("aktiv");
+          $("fluss-info").textContent = info;
+        });
+        p.addEventListener("mouseleave", function () {
+          svg.classList.remove("hovering"); p.classList.remove("aktiv");
+          $("fluss-info").textContent = "Über ein Band fahren für Details";
+        });
+        svg.appendChild(p);
+      }
+
+      /* Bänder links → Mitte */
+      var leftOutY = topY;
+      fl.ebenen.forEach(function (eb) {
+        var mn = midNodes[eb.id];
+        var lh = eb.gesamt / total * span;
+        var anteil = (eb.gesamt * 100 / total).toFixed(1).replace(".", ",");
+        band(xL + wL, leftOutY, leftOutY + lh, xM, mn.y, mn.y + mn.h,
+          eb.id === "bayern" ? "var(--accent)" : (eb.id === "bund" ? "var(--ink-2)" : "var(--muted)"),
+          eb.label + ": " + tausender(eb.gesamt) + " Verweise (" + anteil + " % aller Verweise)");
+        leftOutY += lh;
+      });
+
+      /* Bänder Mitte → Rechts */
+      fl.ebenen.forEach(function (eb) {
+        var mn = midNodes[eb.id];
+        [["vorhanden", eb.vorhanden, "var(--ok)", "Ziel vorhanden"],
+         ["offen", eb.offen, "var(--muted)", "Datenlage offen"],
+         ["fehler", eb.fehler, "var(--accent)", "Ziel fehlt oder aufgehoben"]].forEach(function (pair) {
+          var key = pair[0], val = pair[1], col = pair[2], lbl = pair[3];
+          if (!val) return;
+          var rn = rNodes[key];
+          var mh = Math.max(1.5, val / eb.gesamt * mn.h);
+          var rh = Math.max(2, val / rn.rd.n * rn.h);
+          band(xM + wM, mn.outY, Math.min(mn.y + mn.h, mn.outY + mh), xR, rn.inY, Math.min(rn.y + rn.h, rn.inY + rh), col,
+            eb.label + " → " + lbl + ": " + tausender(val) + " Verweise");
+          mn.outY += mh;
+          rn.inY += rh;
+        });
+      });
+
+      /* Knoten-Balken und Beschriftungen Mitte & Rechts */
+      fl.ebenen.forEach(function (eb) {
+        var mn = midNodes[eb.id];
+        var col = eb.id === "bayern" ? "var(--accent)" : (eb.id === "bund" ? "var(--ink)" : "var(--ink-3)");
+        svg.appendChild(svgEl("rect", { x: xM, y: mn.y, width: wM, height: mn.h, rx: 3, fill: col }));
+        svg.appendChild(svgEl("text", { x: xM + wM + 8, y: mn.y + mn.h / 2 + 4, "font-size": 11.5, "font-weight": 600, fill: "var(--ink)", "paint-order": "stroke", stroke: "var(--bg-elev)", "stroke-width": 3 }, eb.label + " (" + tausender(eb.gesamt) + ")"));
+      });
+      rDefs.forEach(function (rd) {
+        var rn = rNodes[rd.id];
+        svg.appendChild(svgEl("rect", { x: xR, y: rn.y, width: wR, height: rn.h, rx: 3, fill: rd.col }));
+        var ty = rn.y + rn.h / 2;
+        svg.appendChild(svgEl("text", { x: xR + wR + 8, y: ty - (rd.id === "fehler" ? 2 : -4), "font-size": 12, "font-weight": 700, fill: rd.id === "fehler" ? "var(--accent)" : "var(--ink)" }, rd.label + " (" + tausender(rd.n) + ")"));
+        if (rd.id === "fehler") {
+          svg.appendChild(svgEl("text", { x: xR + wR + 8, y: ty + 13, "font-size": 10.5, fill: "var(--accent)" }, "+ Erlassregister → " + fl.trichter.echt_seiten + " bestätigte Satzungen"));
+        }
+      });
+    }
+
+    /* Interaktiver Blast-Radius-Explorer */
+    var bySlug = {};
+    (D.explorer || []).forEach(function (g) { bySlug[g.slug] = g; });
+    function zeigeGesetz(slug) {
+      var g = bySlug[slug];
+      if (!g) return;
+      Array.prototype.forEach.call(document.querySelectorAll("button.gesetz-zeile[data-slug]"), function (b) {
+        b.setAttribute("aria-pressed", String(b.getAttribute("data-slug") === slug));
+      });
+      var gesamt = fl ? fl.satzungen : 348;
+      var anteil = (g.satzungen * 100 / gesamt).toFixed(1).replace(".", ",");
+      var html = '<div class="detail-kopf"><div><span class="pille neutral" style="margin-bottom:4px">' + esc(g.stufe) + '</span><h3>' + esc(g.name) + '</h3></div>' +
+        '<span class="klein"><strong>' + anteil + ' %</strong> des Stadtrechts</span></div>' +
+        '<p class="klein">' + esc(g.titel) + "</p>" +
+        '<div class="detail-zahlen">' +
+        '<div class="detail-z"><b>' + g.satzungen + "</b><span>Satzungen gesamt</span></div>" +
+        '<div class="detail-z"><b>' + g.verweise + "</b><span>Verweise gesamt</span></div>" +
+        '<div class="detail-z"><b style="color:' + (g.bussgeld ? "var(--accent)" : "var(--ink)") + '">' + g.bussgeld + "</b><span>mit Bußgeldbezug</span></div>" +
+        "</div>";
+      var maxS = Math.max(g.satzungen, 1);
+      html += '<div class="balken">' +
+        '<div class="balken-zeile"><span>Eingangsformel</span><span class="spur"><span class="fuell" style="width:' + (g.eingangsformel * 100 / maxS).toFixed(1) + '%"></span></span><span class="num">' + g.eingangsformel + "</span></div>" +
+        '<div class="balken-zeile"><span>Normtext</span><span class="spur"><span class="fuell" style="width:' + (g.normtext * 100 / maxS).toFixed(1) + '%"></span></span><span class="num">' + g.normtext + "</span></div>" +
+        '<div class="balken-zeile"><span>Bußgeldbezug</span><span class="spur"><span class="fuell" style="width:' + (g.bussgeld * 100 / maxS).toFixed(1) + '%;background:var(--accent)"></span></span><span class="num">' + g.bussgeld + "</span></div>" +
+        "</div>";
+      if (g.normen && g.normen.length) {
+        html += '<div><div class="h4">Meistzitierte Normen in ' + esc(g.name) + '</div><div class="norm-chips">' +
+          g.normen.map(function (n) {
+            var kaputt = n.status !== "ZielVorhanden";
+            return '<span class="norm-chip' + (kaputt ? " kaputt" : "") + '">' + esc(n.einheit) + " · " + n.satzungen + (kaputt ? " ✕ fehlt" : "") + "</span>";
+          }).join("") + "</div></div>";
+      }
+      if (g.befunde && g.befunde.length) {
+        html += '<div><div class="h4">Bestätigte Münchner Befunde zu ' + esc(g.name) + '</div><ul class="befund-link-liste">' +
+          g.befunde.map(function (b) {
+            return '<li class="' + esc(b.urteil) + '"><span><strong>Nr. ' + esc(b.nr) + " · " + esc(b.kurztitel) + "</strong> (" + esc(b.stelle) + " → " + esc(b.zitiert) + ")</span>" +
+              '<a href="#nr-' + esc(b.nr) + '" data-jump="' + esc(b.nr) + '">Fundstelle öffnen →</a></li>';
+          }).join("") + "</ul></div>";
+      } else {
+        html += '<p class="klein">Keine bestätigten Verweisfehler im Live-Register auf ' + esc(g.name) + " (alle geprüften Zitate vorhanden oder offen).</p>";
+      }
+      $("gesetz-detail").innerHTML = html;
+      Array.prototype.forEach.call($("gesetz-detail").querySelectorAll("[data-jump]"), function (a) {
+        a.addEventListener("click", function (ev) { ev.preventDefault(); springeZuKarte(a.getAttribute("data-jump")); });
+      });
+    }
+    Array.prototype.forEach.call(document.querySelectorAll("button.gesetz-zeile[data-slug]"), function (b) {
+      b.addEventListener("click", function () { zeigeGesetz(b.getAttribute("data-slug")); });
+    });
+    if (D.explorer && D.explorer.length) zeigeGesetz(D.explorer[0].slug);
+  })();
 
   /* Selbsttest gegen die Lean-Beispiele */
   var fehler = 0;
