@@ -1,7 +1,8 @@
 //! Bit-für-Bit-Gleichheit zwischen Rust und Lean für die Münchner Zweitwohnungsteuer.
 //!
 //! Lean beweist im Kernel `gitter = tabelleZwSt` (Zweitwohnungsteuer.lean); dieser Test zeigt,
-//! dass Rust auf denselben 648 Gitterpunkten dieselben Zahlen erzeugt. Zusätzlich prüft er die
+//! dass Rust auf denselben 1 512 Gitterpunkten (Steuerjahr × Mietart × Miete × Familienstand ×
+//! Einkünfte × Antrag × Eintritt) dieselben Zahlen erzeugt. Zusätzlich prüft er die
 //! Lean-Spiegel der Rust-Entscheidungsfunktionen (Kernel.lean) gegen die Rust-Seite.
 
 use std::fs;
@@ -9,8 +10,8 @@ use std::path::PathBuf;
 
 use leanrecht_muenchen::erlasse::dm_zu_euro_cent;
 use leanrecht_muenchen::zweitwohnungsteuer::{
-    EINKUENFTE_EURO, MONATSMIETEN_CENT, Mietart, festgesetzt_cent, gitter, grenze_cent,
-    kappung_cent, lean_tabelle,
+    EINKUENFTE_EURO, EINTRITTE, JAHRE, MONATSMIETEN_CENT, Mietart, festgesetzt_cent, gitter,
+    grenze_cent, kappung_cent, lean_tabelle,
 };
 
 fn lean_datei(name: &str) -> String {
@@ -46,9 +47,16 @@ fn lean_tabelle_ist_rust_gitter() {
     let rust = gitter();
     assert_eq!(
         lean.len(),
-        Mietart::ALLE.len() * MONATSMIETEN_CENT.len() * 2 * EINKUENFTE_EURO.len() * 2
+        JAHRE.len()
+            * Mietart::ALLE.len()
+            * MONATSMIETEN_CENT.len()
+            * 2
+            * EINKUENFTE_EURO.len()
+            * 2
+            * EINTRITTE.len()
     );
-    assert_eq!(lean.len(), 648);
+    assert_eq!(lean.len(), 1512);
+    assert!(lean.iter().all(|z| z.len() == 12));
     for (i, (l, r)) in lean.iter().zip(&rust).enumerate() {
         assert_eq!(l, r, "Gitterzeile {i}");
     }
@@ -60,6 +68,13 @@ fn lean_tabelle_ist_rust_gitter() {
 fn lean_beweist_die_bitgleichheit_im_kernel() {
     let text = lean_datei("Zweitwohnungsteuer.lean");
     assert!(text.contains("theorem gitter_bitgleich : gitter = tabelleZwSt := by decide +kernel"));
+    // § 11: 990 € (9 % · 12.000 € · 11/12), nicht 1.980 €.
+    assert!(text.contains("teilsteuerViertelcent 2006 12000 (monate 2006 none none) = 4 * 99000"));
+    assert!(
+        text.contains("def steuersatzProzent (jahr : Nat) : Nat := if jahr < 2022 then 9 else 18")
+    );
+    assert!(text.contains("M 10 K 21.1982"));
+    assert!(text.contains("**`antrag = true` bedeutet einen fristgerechten Antrag**"));
     for satz in [
         "bemessung_abgerundet",
         "bemessung_maximal",
@@ -77,6 +92,18 @@ fn lean_beweist_die_bitgleichheit_im_kernel() {
         "volle_steuer_ab",
         "unter_schwelle_gemindert",
         "ohne_antrag_volle_steuer",
+        "steuersatz_werte",
+        "steuersatz_vor_2022",
+        "steuersatz_ab_2022",
+        "satzwechsel_verdoppelt",
+        "beispiel_satzwechsel_2021_2022",
+        "vg_muenchen_folgemonat",
+        "monate_2006",
+        "paragraph11_beispiel",
+        "festgesetztViertel_ganzjahr",
+        "steuerViertel_ganzjahr",
+        "beispiel_schwelle_2021_32240",
+        "beispiel_teiljahr_juli",
     ] {
         assert!(
             text.contains(&format!("theorem {satz} ")),

@@ -2,7 +2,8 @@
 //! Rust-Spiegel von `lean/LeanRecht/Muenchen/Zweitwohnungsteuer.lean`.
 //!
 //! Exakte Ganzzahlarithmetik in Cent (Einkünfte, Mieten, Steuer), vollen Euro
-//! (Bemessungsgrundlage) und halben Cent (Teiljahresbetrag). Jede Rechenregel trägt das wörtliche
+//! (Bemessungsgrundlage) und Viertelcent (Teiljahresbetrag). Der Steuersatz hängt vom Steuerjahr
+//! ab (§ 5: 9 % bis 2021, 18 % ab 2022). Jede Rechenregel trägt das wörtliche
 //! Zitat aus der Datei auf der Platte; [`belege`] prüft Wortlaut, SHA-256 und Byte-Span.
 
 use leanrecht_core::gii::sha256_hex;
@@ -24,7 +25,7 @@ impl Mietart {
     pub const ALLE: [Mietart; 3] = [Self::Nettokalt, Self::Bruttokalt, Self::Bruttowarm];
 
     /// Code wie `Mietart.code` in Lean.
-    pub fn code(self) -> u64 {
+    pub const fn code(self) -> u64 {
         match self {
             Self::Nettokalt => 0,
             Self::Bruttokalt => 1,
@@ -48,27 +49,48 @@ pub fn bemessungsgrundlage_euro(art: Mietart, jahresmiete_cent: u64) -> u64 {
     jahresmiete_cent * art.prozent() / 10_000
 }
 
-/// § 5: 18 v. H. der Bemessungsgrundlage; 18 % von B Euro sind genau 18·B Cent.
-pub fn jahressteuer_cent(bemessung_euro: u64) -> u64 {
-    18 * bemessung_euro
+/// § 5 ZwStS: 9 v. H. für die Steuerjahre bis 2021 (Ursprungsfassung vom 22.12.2006), 18 v. H.
+/// ab dem Steuerjahr 2022 (Änderungssatzung vom 06.07.2021, MüABl. S. 524, gültig ab 01.01.2022).
+pub fn steuersatz_prozent(jahr: u64) -> u64 {
+    if jahr < 2022 { 9 } else { 18 }
 }
 
-/// § 6 Abs. 2 und 3: Monate der Steuerpflicht im Kalenderjahr. `eintritt` = (Monat, Tag) des
-/// Eintritts der Zweitwohnungseigenschaft im Jahr (`None` = schon vor dem Jahr),
+/// § 5: p v. H. der Bemessungsgrundlage; p % von B Euro sind genau p·B Cent.
+pub fn jahressteuer_cent(jahr: u64, bemessung_euro: u64) -> u64 {
+    steuersatz_prozent(jahr) * bemessung_euro
+}
+
+/// § 6 Abs. 2 ZwStS (und § 11 für 2006): erster Monat der Steuerpflicht. Die Folgemonatsregel
+/// gilt auch für einen Eintritt am Monatsersten (VG München, M 10 K 21.1982 u. a., Rn. 3 und 40:
+/// Mietbeginn 1. Juli, Steuerbeginn 1. August). 2006 frühestens Februar.
+pub fn beginn(jahr: u64, eintritt: Option<(u64, u64)>) -> u64 {
+    if jahr == 2006 {
+        match eintritt {
+            None => 2,
+            Some((m, t)) if m < 2 || (m == 2 && t == 1) => 2,
+            Some((m, _)) => m + 1,
+        }
+    } else {
+        match eintritt {
+            None | Some((1, 1)) => 1,
+            Some((m, _)) => m + 1,
+        }
+    }
+}
+
+/// § 6 Abs. 2 und 3: Monate der Steuerpflicht im Kalenderjahr `jahr`. `eintritt` = (Monat, Tag)
+/// des Eintritts der Zweitwohnungseigenschaft im Jahr (`None` = schon vor dem Jahr),
 /// `wegfall_monat` = Monat des Wegfalls (`None` = besteht fort).
-pub fn monate(eintritt: Option<(u64, u64)>, wegfall_monat: Option<u64>) -> u64 {
-    let beginn = match eintritt {
-        None | Some((1, 1)) => 1,
-        Some((m, _)) => m + 1,
-    };
+pub fn monate(jahr: u64, eintritt: Option<(u64, u64)>, wegfall_monat: Option<u64>) -> u64 {
+    let b = beginn(jahr, eintritt);
     let ende = wegfall_monat.unwrap_or(12);
-    if beginn <= ende { ende + 1 - beginn } else { 0 }
+    if b <= ende { ende + 1 - b } else { 0 }
 }
 
-/// Teiljahresbetrag (§ 6 Abs. 1 i. V. m. der 11/12-Regel des § 11) in **halben Cent**, exakt:
-/// 18·B·m/12 Cent = 3·B·m halbe Cent.
-pub fn teilsteuer_halbcent(bemessung_euro: u64, monate: u64) -> u64 {
-    3 * bemessung_euro * monate
+/// Teiljahresbetrag (§ 6 Abs. 1 Satz 3, § 11) in **Viertelcent**, exakt:
+/// p·B·m/12 Cent = (p/3)·B·m Viertelcent für p ∈ {9, 18}.
+pub fn teilsteuer_viertelcent(jahr: u64, bemessung_euro: u64, monate: u64) -> u64 {
+    steuersatz_prozent(jahr) / 3 * (bemessung_euro * monate)
 }
 
 /// Art. 3 Abs. 3 Satz 2 und 3 BayKAG: 29 000 € bzw. 37 000 € (Ehegatten, Lebenspartner).
@@ -96,7 +118,10 @@ pub fn kappung_cent(einkuenfte: u64, grenze: u64) -> u64 {
     einkuenfte.saturating_sub(grenze) / 3
 }
 
-/// Festgesetzte Steuer nach Art. 3 Abs. 3 Satz 2–7 BayKAG (Antrag nach Satz 7).
+/// Festgesetzte Steuer nach Art. 3 Abs. 3 Satz 2–7 BayKAG. `antrag = true` heißt
+/// **fristgerechter** Antrag (Satz 7: bis zum Ende des Kalendermonats, der auf das Steuerjahr
+/// folgt); ein verspäteter Antrag ist `false`. Der Vorbehalt der Nachforderung (Satz 8) und die
+/// Prognose nach Satz 5 werden nicht modelliert.
 pub fn festgesetzt_cent(antrag: bool, steuer: u64, einkuenfte: u64, grenze: u64) -> u64 {
     if !antrag {
         steuer
@@ -107,44 +132,257 @@ pub fn festgesetzt_cent(antrag: bool, steuer: u64, einkuenfte: u64, grenze: u64)
     }
 }
 
-/// Gitter für den Bit-für-Bit-Vergleich mit Lean (`gitter` in Zweitwohnungsteuer.lean).
-pub const MONATSMIETEN_CENT: [u64; 6] = [50_000, 83_333, 100_000, 111_111, 125_000, 250_000];
-pub const EINKUENFTE_EURO: [u64; 9] = [
-    20_000, 29_000, 29_001, 30_000, 32_000, 35_480, 37_000, 40_000, 100_000,
-];
+/// Dieselbe Festsetzung für einen Teiljahresbetrag in Viertelcent (Lean: `festgesetztViertel`);
+/// die Kappung bleibt der größte Cent-Betrag (Satz 6).
+pub fn festgesetzt_viertelcent(
+    antrag: bool,
+    teil_viertel: u64,
+    einkuenfte: u64,
+    grenze: u64,
+) -> u64 {
+    if !antrag {
+        teil_viertel
+    } else if einkuenfte <= grenze {
+        0
+    } else {
+        teil_viertel.min(4 * kappung_cent(einkuenfte, grenze))
+    }
+}
 
-/// Eine Gitterzeile: `[art, monatsmiete_cent, gemeinsam, einkuenfte_cent, antrag,
-/// bemessung_euro, jahressteuer_cent, festgesetzt_cent]`.
-pub fn gitterzeile(
+/// Steuer für ein (Teil-)Jahr in Viertelcent (Lean: `steuerViertel`) — der Rechner auf
+/// leanrecht.de/muenchen/ rechnet dieselbe Formel in JavaScript.
+#[allow(clippy::too_many_arguments)]
+pub fn steuer_viertelcent(
+    jahr: u64,
     art: Mietart,
     monatsmiete_cent: u64,
     gemeinsam: bool,
     einkuenfte_cent: u64,
     antrag: bool,
+    eintritt: Option<(u64, u64)>,
+    wegfall_monat: Option<u64>,
+) -> u64 {
+    let b = bemessungsgrundlage_euro(art, 12 * monatsmiete_cent);
+    let t = teilsteuer_viertelcent(jahr, b, monate(jahr, eintritt, wegfall_monat));
+    festgesetzt_viertelcent(antrag, t, einkuenfte_cent, grenze_cent(gemeinsam))
+}
+
+/// Ein Fall, dessen festgesetzte Steuer ein benannter Lean-Satz beweist.
+#[derive(Debug, Clone, Copy, serde::Serialize)]
+pub struct LeanBeispiel {
+    pub satz: &'static str,
+    pub jahr: u64,
+    pub art: u64,
+    pub miete: u64,
+    pub gemeinsam: bool,
+    pub einkuenfte: u64,
+    pub antrag: bool,
+    pub eintritt: Option<(u64, u64)>,
+    pub wegfall: Option<u64>,
+    pub viertelcent: u64,
+}
+
+#[allow(clippy::too_many_arguments)]
+const fn beispiel(
+    satz: &'static str,
+    jahr: u64,
+    art: Mietart,
+    miete: u64,
+    gemeinsam: bool,
+    einkuenfte: u64,
+    antrag: bool,
+    eintritt: Option<(u64, u64)>,
+    viertelcent: u64,
+) -> LeanBeispiel {
+    LeanBeispiel {
+        satz,
+        jahr,
+        art: art.code(),
+        miete,
+        gemeinsam,
+        einkuenfte,
+        antrag,
+        eintritt,
+        wegfall: None,
+        viertelcent,
+    }
+}
+
+/// Die Lean-Beispiele (Zweitwohnungsteuer.lean) als Eingaben des Rechners; Ganzjahresfälle über
+/// `steuerViertel_ganzjahr` (4 · `steuerJahr`). Die Seite prüft ihren JavaScript-Kern beim Laden
+/// gegen diese Liste.
+pub const LEAN_BEISPIELE: [LeanBeispiel; 10] = {
+    use Mietart::*;
+    [
+        beispiel(
+            "beispiel_ledig_32000",
+            2026,
+            Nettokalt,
+            100_000,
+            false,
+            3_200_000,
+            true,
+            None,
+            400_000,
+        ),
+        beispiel(
+            "beispiel_schwelle_35480",
+            2026,
+            Nettokalt,
+            100_000,
+            false,
+            3_548_000,
+            true,
+            None,
+            864_000,
+        ),
+        beispiel(
+            "beispiel_schwelle_35480",
+            2026,
+            Nettokalt,
+            100_000,
+            false,
+            3_547_999,
+            true,
+            None,
+            863_996,
+        ),
+        beispiel(
+            "beispiel_schwelle_2021_32240",
+            2021,
+            Nettokalt,
+            100_000,
+            false,
+            3_224_000,
+            true,
+            None,
+            432_000,
+        ),
+        beispiel(
+            "beispiel_schwelle_2021_32240",
+            2021,
+            Nettokalt,
+            100_000,
+            false,
+            3_223_999,
+            true,
+            None,
+            431_996,
+        ),
+        beispiel(
+            "beispiel_ehegatten_40000",
+            2026,
+            Nettokalt,
+            100_000,
+            true,
+            4_000_000,
+            true,
+            None,
+            400_000,
+        ),
+        beispiel(
+            "beispiel_ohne_antrag",
+            2026,
+            Nettokalt,
+            100_000,
+            false,
+            2_000_000,
+            false,
+            None,
+            864_000,
+        ),
+        beispiel(
+            "beispiel_teiljahr_juli",
+            2026,
+            Nettokalt,
+            100_000,
+            false,
+            3_300_000,
+            true,
+            Some((7, 1)),
+            360_000,
+        ),
+        beispiel(
+            "paragraph11_beispiel",
+            2006,
+            Nettokalt,
+            100_000,
+            false,
+            0,
+            false,
+            None,
+            396_000,
+        ),
+        beispiel(
+            "beispiel_bruttokalt_abrundung",
+            2026,
+            Bruttokalt,
+            111_111,
+            false,
+            0,
+            false,
+            None,
+            863_928,
+        ),
+    ]
+};
+
+/// Gitter für den Bit-für-Bit-Vergleich mit Lean (`gitter` in Zweitwohnungsteuer.lean).
+pub const JAHRE: [u64; 3] = [2006, 2021, 2022];
+/// Eintritt: schon vor dem Jahr und 1. Juli (VG München).
+pub const EINTRITTE: [Option<(u64, u64)>; 2] = [None, Some((7, 1))];
+pub const MONATSMIETEN_CENT: [u64; 3] = [83_333, 100_000, 111_111];
+pub const EINKUENFTE_EURO: [u64; 7] = [29_000, 29_001, 32_000, 35_480, 37_000, 40_000, 100_000];
+
+/// Code des Eintritts wie `eintrittCode` in Lean: 0 oder 100·Monat + Tag.
+pub fn eintritt_code(eintritt: Option<(u64, u64)>) -> u64 {
+    eintritt.map_or(0, |(m, t)| 100 * m + t)
+}
+
+/// Eine Gitterzeile: `[jahr, art, monatsmiete_cent, gemeinsam, einkuenfte_cent, antrag,
+/// eintritt, bemessung_euro, jahressteuer_cent, monate, teil_viertelcent, festgesetzt_viertelcent]`.
+pub fn gitterzeile(
+    jahr: u64,
+    art: Mietart,
+    monatsmiete_cent: u64,
+    gemeinsam: bool,
+    einkuenfte_cent: u64,
+    antrag: bool,
+    eintritt: Option<(u64, u64)>,
 ) -> Vec<u64> {
     let b = bemessungsgrundlage_euro(art, 12 * monatsmiete_cent);
-    let s = jahressteuer_cent(b);
-    let f = festgesetzt_cent(antrag, s, einkuenfte_cent, grenze_cent(gemeinsam));
+    let s = jahressteuer_cent(jahr, b);
+    let mo = monate(jahr, eintritt, None);
+    let t = teilsteuer_viertelcent(jahr, b, mo);
+    let f = festgesetzt_viertelcent(antrag, t, einkuenfte_cent, grenze_cent(gemeinsam));
     vec![
+        jahr,
         art.code(),
         monatsmiete_cent,
         gemeinsam as u64,
         einkuenfte_cent,
         antrag as u64,
+        eintritt_code(eintritt),
         b,
         s,
+        mo,
+        t,
         f,
     ]
 }
 
 pub fn gitter() -> Vec<Vec<u64>> {
     let mut out = Vec::new();
-    for art in Mietart::ALLE {
-        for m in MONATSMIETEN_CENT {
-            for g in [false, true] {
-                for e in EINKUENFTE_EURO {
-                    for a in [false, true] {
-                        out.push(gitterzeile(art, m, g, e * 100, a));
+    for j in JAHRE {
+        for art in Mietart::ALLE {
+            for m in MONATSMIETEN_CENT {
+                for g in [false, true] {
+                    for e in EINKUENFTE_EURO {
+                        for a in [false, true] {
+                            for ein in EINTRITTE {
+                                out.push(gitterzeile(j, art, m, g, e * 100, a, ein));
+                            }
+                        }
                     }
                 }
             }
@@ -217,6 +455,16 @@ pub const ZITATE: &[(&str, &str, &str)] = &[
     (
         "muenchen/ortsrecht/0997.md",
         "§ 11 Satz 2 ZwStS",
+        "Abweichend von § 5 und § 6 Abs. 1 und 2 gilt für das Jahr 2006:",
+    ),
+    (
+        "muenchen/ortsrecht/0997.md",
+        "§ 11 Satz 3 ZwStS",
+        "Die Steuerpflicht entsteht am 01. Februar.",
+    ),
+    (
+        "muenchen/ortsrecht/0997.md",
+        "§ 11 Satz 4 ZwStS",
         "Der Jahresbetrag beträgt 11/12 der sich aus §§ 4 und 5 ergebenden Beträge.",
     ),
     (
@@ -248,6 +496,11 @@ pub const ZITATE: &[(&str, &str, &str)] = &[
         "bayern/baykag/art-003.md",
         "Art. 3 Abs. 3 Satz 7 BayKAG",
         "Entscheidungen nach den Sätzen 2 bis 6 setzen einen Antrag voraus, der bis zum Ende des Kalendermonats, der auf das Steuerjahr folgt, gestellt sein muss.",
+    ),
+    (
+        "bayern/baykag/art-003.md",
+        "Art. 3 Abs. 3 Satz 8 BayKAG",
+        "Sie stehen in den Fällen des Satzes 5 unter dem Vorbehalt der Nachforderung.",
     ),
 ];
 
@@ -289,13 +542,39 @@ mod tests {
     use super::*;
 
     #[test]
+    fn lean_beispiele_im_rechner() {
+        for b in LEAN_BEISPIELE {
+            let art = Mietart::ALLE[b.art as usize];
+            let ist = steuer_viertelcent(
+                b.jahr,
+                art,
+                b.miete,
+                b.gemeinsam,
+                b.einkuenfte,
+                b.antrag,
+                b.eintritt,
+                b.wegfall,
+            );
+            assert_eq!(ist, b.viertelcent, "{}", b.satz);
+        }
+    }
+
+    #[test]
     fn beispiele_wie_in_lean() {
+        // § 5: 9 % bis 2021, 18 % ab 2022.
+        assert_eq!(
+            [2006, 2021, 2022, 2026].map(steuersatz_prozent),
+            [9, 9, 18, 18]
+        );
+        // Satzwechsel: 12.000 € → 1.080 € (2021) und 2.160 € (2022).
+        assert_eq!(jahressteuer_cent(2021, 12_000), 108_000);
+        assert_eq!(jahressteuer_cent(2022, 12_000), 216_000);
         // 1.000 € Nettokaltmiete im Monat → B = 12.000 €, Steuer 2.160 €.
         let b = bemessungsgrundlage_euro(Mietart::Nettokalt, 1_200_000);
-        assert_eq!((b, jahressteuer_cent(b)), (12_000, 216_000));
+        assert_eq!((b, jahressteuer_cent(2026, b)), (12_000, 216_000));
         // 1.111,11 € Bruttokaltmiete → 13.333,32 € · 0,9 = 11.999,988 € → 11.999 €.
         let b = bemessungsgrundlage_euro(Mietart::Bruttokalt, 1_333_332);
-        assert_eq!((b, jahressteuer_cent(b)), (11_999, 215_982));
+        assert_eq!((b, jahressteuer_cent(2026, b)), (11_999, 215_982));
         // 1.250 € Bruttowarmmiete → 15.000 € · 0,8 = 12.000 €.
         assert_eq!(
             bemessungsgrundlage_euro(Mietart::Bruttowarm, 1_500_000),
@@ -315,12 +594,17 @@ mod tests {
             festgesetzt_cent(true, 216_000, 3_547_999, grenze_cent(false)),
             215_999
         );
+        // 2021 (9 %): 29.000 € + 3 · 1.080 € = 32.240 €.
+        assert_eq!(
+            festgesetzt_cent(true, 108_000, 3_224_000, grenze_cent(false)),
+            108_000
+        );
         // Ehegatten, 40.000 €: (40.000 − 37.000) / 3 = 1.000 €.
         assert_eq!(
             festgesetzt_cent(true, 216_000, 4_000_000, grenze_cent(true)),
             100_000
         );
-        // Ohne Antrag keine Milderung.
+        // Ohne fristgerechten Antrag keine Milderung.
         assert_eq!(
             festgesetzt_cent(false, 216_000, 2_000_000, grenze_cent(false)),
             216_000
@@ -331,12 +615,40 @@ mod tests {
         }
         assert_eq!(festgesetzt_cent(true, 216_000, 2_900_003, 2_900_000), 1);
         // § 6: Eintritt 15.03. → April bis Dezember.
-        assert_eq!(monate(Some((3, 15)), None), 9);
-        assert_eq!(monate(None, None), 12);
-        assert_eq!(monate(Some((1, 1)), Some(6)), 6);
-        assert_eq!(monate(Some((12, 2)), None), 0);
-        // § 11: 11/12 exakt in halben Cent.
-        assert_eq!(12 * teilsteuer_halbcent(12_000, 11), 11 * 2 * 216_000);
+        assert_eq!(monate(2026, Some((3, 15)), None), 9);
+        assert_eq!(monate(2026, None, None), 12);
+        assert_eq!(monate(2026, Some((1, 1)), Some(6)), 6);
+        assert_eq!(monate(2026, Some((12, 2)), None), 0);
+        // VG München M 10 K 21.1982: Eintritt 1. Juli → Steuer ab 1. August, fünf Monate.
+        assert_eq!(
+            (beginn(2021, Some((7, 1))), monate(2021, Some((7, 1)), None)),
+            (8, 5)
+        );
+        // § 11: 2006 Februar bis Dezember, 11/12 von 9 % · 12.000 € = 990 €.
+        assert_eq!(monate(2006, None, None), 11);
+        assert_eq!(monate(2006, Some((2, 1)), None), 11);
+        assert_eq!(
+            teilsteuer_viertelcent(2006, 12_000, monate(2006, None, None)),
+            4 * 99_000
+        );
+        assert_eq!(
+            12 * teilsteuer_viertelcent(2022, 12_000, 11),
+            11 * 4 * 216_000
+        );
+        // Teiljahr: Einzug 1. Juli 2026, 33.000 €, Antrag → 900 €.
+        assert_eq!(
+            steuer_viertelcent(
+                2026,
+                Mietart::Nettokalt,
+                100_000,
+                false,
+                3_300_000,
+                true,
+                Some((7, 1)),
+                None
+            ),
+            4 * 90_000
+        );
         assert_eq!(
             massgebliche_einkuenfte_cent(3_000_000, 50_000, Some((2_800_000, 0))),
             2_800_000
@@ -350,8 +662,10 @@ mod tests {
     #[test]
     fn eigenschaften_auf_dem_gitter() {
         for z in gitter() {
-            let (s, f) = (z[6], z[7]);
-            assert!(f <= s);
+            let (s, mo, t, f) = (z[8], z[9], z[10], z[11]);
+            assert!(f <= t);
+            assert!(mo <= 12);
+            assert_eq!(12 * t, mo * 4 * s, "Teiljahr exakt: {z:?}");
         }
         // Monotonie und Steigung ≤ 1/3 in den Einkünften (Stichprobe über 0 … 40.000 €).
         let g = grenze_cent(false);
@@ -361,6 +675,18 @@ mod tests {
             assert!(f >= vorher);
             assert!(festgesetzt_cent(true, 216_000, e + 3, g) <= f + 1);
             vorher = f;
+        }
+        // Ganzjährig (außer 2006) ist die Viertelcent-Rechnung das Vierfache der Cent-Rechnung.
+        for j in [2021, 2022, 2026] {
+            for e in [2_000_000, 3_000_000, 3_400_000, 4_000_000] {
+                for a in [false, true] {
+                    let s = jahressteuer_cent(j, 12_000);
+                    assert_eq!(
+                        steuer_viertelcent(j, Mietart::Nettokalt, 100_000, false, e, a, None, None),
+                        4 * festgesetzt_cent(a, s, e, grenze_cent(false))
+                    );
+                }
+            }
         }
     }
 
